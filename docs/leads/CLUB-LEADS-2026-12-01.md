@@ -20,7 +20,7 @@ Most clubs do not post what they charge. Where no fee is shown, the row says so.
 - Note: The name A. Broyles is read from the email address. Find the first name before writing.
 - Email:
 
-> Hey, this is Adam. I build websites for travel baseball clubs. I was on your site. On your home page, where the newsletter sign up should be, it says "This newsletter signup form needs a storage option. Edit the block.". I just built one for a travel club on Long Island where every team has its own page and every player has a recruiting page a college coach can open. Want me to throw together a free sample for you guys? No pressure.
+> Hey, this is Adam. I build websites for travel baseball clubs. I was on your site. On your home page, where the newsletter sign up should be, it says "This newsletter signup form needs a storage option. Edit the block." I just built one for a travel club on Long Island where every team has its own page and every player has a recruiting page a college coach can open. Want me to throw together a free sample for you guys? No pressure.
 
 ### 2. West Chester Dragons (Malvern / Kennett Square (West Chester), PA)
 - Site: https://www.wcdragons.com/
