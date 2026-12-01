@@ -99,7 +99,7 @@
   var FOOT = [
     ['The club', [['teams.html', 'Teams'], ['players.html', 'Players'], ['schedule.html', 'Where to watch'], ['photos.html', 'Photos'], ['about.html', 'About']]],
     ['Players', [['family.html', 'My family'], ['register.html', 'Register'], ['tryouts.html', 'Tryouts'], ['my-profile.html', 'Build my profile'], ['cards.html?t=white-16u-elite', 'Team card set'], ['commits.html', 'Committed'], ['roadmap.html', 'Recruiting road map']]],
-    ['Club', [['news.html', 'News'], ['derby.html', 'Home Run Derby'], ['foundation.html', 'Foundation'], ['combine.html', 'Combine results'], ['sponsor.html', 'Sponsor Empire'], [D.club.store, 'Team store', 1], ['contact.html', 'Contact'], ['coach.html', 'Coach desk'], ['testing.html', 'Testing'], [D.club.instagram, 'Instagram', 1], [D.club.facebook, 'Facebook', 1]]]
+    ['Club', [['news.html', 'News'], ['derby.html', 'Home Run Derby'], ['foundation.html', 'Foundation'], ['combine.html', 'Combine results'], ['sponsor.html', 'Sponsor Empire'], [D.club.store, 'Team store', 1], ['contact.html', 'Contact'], ['coach.html', 'Coach desk'], ['testing.html', 'Testing'], ['roster-sheet.html', 'Tournament sheet'], [D.club.instagram, 'Instagram', 1], [D.club.facebook, 'Facebook', 1]]]
   ];
   function flink(n) { return '<a href="' + n[0] + '"' + (n[2] ? ' target="_blank" rel="noopener"' : '') + '>' + n[1] + '</a>'; }
   function header() {
@@ -166,7 +166,7 @@
     return '<div class="ev' + (e.showcase ? ' ev--show' : '') + '"><div class="ev__date"><i>' + MON[a.m] + '</i><b>' + a.d + '</b><small>' + (e.start === e.end ? a.y : 'to ' + (b.m === a.m ? '' : MON[b.m] + ' ') + b.d) + '</small></div>' +
       '<div class="ev__body"><h3>' + esc(e.name) + (e.showcase ? ' <span class="tag tag--ink">College showcase</span>' : '') + '</h3>' +
       '<div class="ev__place">' + esc(e.place) + ', ' + esc(e.city) + '</div>' + teams +
-      '<div class="ev__act"><a href="weekend.html?e=' + e.id + '">Weekend sheet</a><a href="rsvp.html?e=' + e.id + '">Who is coming</a>' + (e.showcase ? '<a href="scout.html?e=' + e.id + '">Scout sheet</a>' : '') + '<button type="button" data-ics="' + e.id + '">Add to my calendar</button>' +
+      '<div class="ev__act"><a href="weekend.html?e=' + e.id + '">Weekend sheet</a><a href="rsvp.html?e=' + e.id + '">Who is coming</a>' + (e.showcase ? '<a href="scout.html?e=' + e.id + '">Scout sheet</a>' : '') + '<a href="roster-sheet.html?e=' + e.id + (function () { var w = e.teams.filter(function (id) { return roster(id).length; })[0]; return w ? '&t=' + w : ''; })() + '">Tournament sheet</a>' + '<button type="button" data-ics="' + e.id + '">Add to my calendar</button>' +
       '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.place + ' ' + e.city) + '" target="_blank" rel="noopener">Directions</a></div></div></div>';
   }
   function staffRow(s, sub) {
@@ -281,7 +281,7 @@
     var evs = upcoming(EV().filter(function (e) { return e.teams.indexOf(t.id) > -1; }));
     var staff = t.staff || [{ name: t.coach, role: 'Head Coach' }];
     return pageHead(esc(t.color) + ' <span class="wm">' + esc(t.age) + '</span>' + (t.tag ? ' ' + esc(t.tag) : ''), 'Head coach ' + esc(t.coach) + '.' + (t.blurb ? ' ' + esc(t.blurb) : ''), ['teams.html', 'All teams'],
-      r.length ? '<div class="ph__act noprint"><a class="btn btn--sm" href="#sheet-roster">Roster sheet</a><a class="btn btn--sm" href="cards.html?t=' + t.id + '">Team card set</a><a class="btn btn--sm" href="schedule.html?t=' + t.id + '">Schedule</a>' + (t.ig ? '<a class="btn btn--sm" href="' + t.ig + '" target="_blank" rel="noopener">Team Instagram</a>' : '') + '</div>' : (t.ig ? '<div class="ph__act noprint"><a class="btn btn--sm" href="' + t.ig + '" target="_blank" rel="noopener">Team Instagram</a></div>' : '')) +
+      r.length ? '<div class="ph__act noprint"><a class="btn btn--sm" href="#sheet-roster">Roster sheet</a><a class="btn btn--sm" href="roster-sheet.html?t=' + t.id + '">Tournament sheet</a><a class="btn btn--sm" href="cards.html?t=' + t.id + '">Team card set</a><a class="btn btn--sm" href="schedule.html?t=' + t.id + '">Schedule</a>' + (t.ig ? '<a class="btn btn--sm" href="' + t.ig + '" target="_blank" rel="noopener">Team Instagram</a>' : '') + '</div>' : (t.ig ? '<div class="ph__act noprint"><a class="btn btn--sm" href="' + t.ig + '" target="_blank" rel="noopener">Team Instagram</a></div>' : '')) +
       (t.wide ? '<div class="wrap"><figure class="tphoto"><img src="' + t.wide + '" alt="' + esc(t.name) + ' team photo"></figure></div>' : '') +
       '<section class="sec sec--tight"><div class="wrap"><div class="sec__head"><h2 class="disp">Roster</h2>' + (r.length ? '<p>' + r.length + ' players. Open a player for her full recruiting page.</p>' : '') + '</div>' +
       (function () { var tr = RESULTS().filter(function (x) { return x.team === t.id; }); return tr.length ? '<div class="trs trs--row">' + tr.map(trophyRow).join('') + '</div>' : ''; })() +
@@ -540,6 +540,7 @@
       ['coach.html#dues', 'Registrations and dues', 'Who has paid, who owes, the jersey order and a spreadsheet.', 'Tap Add sample families.'],
       ['paperwork.html', 'Paperwork', 'Who is cleared to play on every team.', ''],
       ['potg.html', 'Player of the Game', 'The Brooklyn Delights award wall and a graphic to post.', 'Tap Make the graphic.'],
+      ['roster-sheet.html?t=white-16u-elite&e=e4', 'Tournament sheet', 'One page for college coaches at each tournament: every player\'s photo, class, GPA, number and positions, the head coach and a code to scan.', 'Rename it Empire Express Select and tap a name to leave her off.'],
       ['cards.html?t=white-16u-elite', 'Team card set', 'A player card for every player, a team poster and a roster graphic.', '']]],
     ['For the club', [
       ['derby.html', 'Home Run Derby pledges', 'Pledges per home run, team totals and who owes what after the Derby.', 'Make a pledge.'],
@@ -702,7 +703,7 @@
   var EXT = window.EMPIRE_EXT || { pages: {}, init: {} };
   Object.keys(EXT.pages || {}).forEach(function (k) { P[k] = function () { return EXT.pages[k](H); }; });
   /* coach tool pages share one strip of tabs so they read as one coach area */
-  var CTABS = [['coach.html', 'Desk', 'coach'], ['messages.html', 'Messages', 'messages'], ['tryout-night.html', 'Tryout night', 'tryoutnight'], ['testing.html', 'Testing', 'testing'], ['coach.html#dues', 'Dues', ''],
+  var CTABS = [['coach.html', 'Desk', 'coach'], ['messages.html', 'Messages', 'messages'], ['tryout-night.html', 'Tryout night', 'tryoutnight'], ['testing.html', 'Testing', 'testing'], ['roster-sheet.html', 'Tournament sheet', 'rsheet'], ['coach.html#dues', 'Dues', ''],
     ['paperwork.html', 'Paperwork', 'paperwork'], ['volunteer.html', 'Volunteers', 'volunteer'], ['potg.html', 'Player of the Game', 'potg'], ['derby.html#coach', 'Derby day', '']];
   var ctabs = CTABS.some(function (c) { return c[2] === page; }) ? '<nav class="ctabs noprint" aria-label="Coach tools"><div class="wrap"><span class="ctabs__lab">Coach tools</span>' +
     CTABS.map(function (c) { return '<a href="' + c[0] + '"' + (c[2] === page ? ' aria-current="page"' : '') + '>' + c[1] + '</a>'; }).join('') +
@@ -767,7 +768,7 @@
       players().forEach(function (p) { if ((p.name + ' ' + p.school + ' ' + p.grad + ' ' + p.pos.join(' ')).toLowerCase().indexOf(q) > -1) out.push(['player.html?p=' + p.id, p.name, 'Player, ' + p.grad + ', ' + p.pos.join(' / ')]); });
       D.teams.forEach(function (t) { if ((t.name + ' ' + t.coach).toLowerCase().indexOf(q) > -1) out.push(['team.html?t=' + t.id, t.name, 'Team, coach ' + t.coach]); });
       EV().forEach(function (e) { if ((e.name + ' ' + e.place + ' ' + e.city).toLowerCase().indexOf(q) > -1) out.push(['schedule.html', e.name, 'Event, ' + e.place + ', ' + e.city]); });
-      NAV.concat([['tryouts.html', 'Tryouts'], ['my-profile.html', 'Build my profile'], ['compare.html', 'Compare players'], ['commits.html', 'Committed players'], ['roadmap.html', 'Recruiting road map'], ['coach.html', 'Coach desk'], ['testing.html', 'Testing numbers'], ['register.html', 'Register for the season'], ['news.html', 'News'], ['family.html', 'My family'], ['derby.html', 'Home Run Derby'], ['sponsor.html', 'Sponsor Empire'], ['messages.html', 'Message families'], ['tryout-night.html', 'Tryout night'], ['rsvp.html', 'Who is coming'], ['paperwork.html', 'Paperwork'], ['volunteer.html', 'Volunteer jobs'], ['potg.html', 'Player of the Game'], ['foundation.html', 'Foundation and scholarship'], ['combine.html', 'Combine results'], ['tour.html', 'Tour this sample']]).forEach(function (n) { if (n[1].toLowerCase().indexOf(q) > -1) out.push([n[0], n[1], 'Page']); });
+      NAV.concat([['tryouts.html', 'Tryouts'], ['my-profile.html', 'Build my profile'], ['compare.html', 'Compare players'], ['commits.html', 'Committed players'], ['roadmap.html', 'Recruiting road map'], ['coach.html', 'Coach desk'], ['testing.html', 'Testing numbers'], ['roster-sheet.html', 'Tournament roster sheet'], ['register.html', 'Register for the season'], ['news.html', 'News'], ['family.html', 'My family'], ['derby.html', 'Home Run Derby'], ['sponsor.html', 'Sponsor Empire'], ['messages.html', 'Message families'], ['tryout-night.html', 'Tryout night'], ['rsvp.html', 'Who is coming'], ['paperwork.html', 'Paperwork'], ['volunteer.html', 'Volunteer jobs'], ['potg.html', 'Player of the Game'], ['foundation.html', 'Foundation and scholarship'], ['combine.html', 'Combine results'], ['tour.html', 'Tour this sample']]).forEach(function (n) { if (n[1].toLowerCase().indexOf(q) > -1) out.push([n[0], n[1], 'Page']); });
     }
     fr.innerHTML = out.slice(0, 12).map(function (o) { return '<a href="' + o[0] + '"><b>' + esc(o[1]) + '</b><span>' + esc(o[2]) + '</span></a>'; }).join('') || '<p class="mute">' + (q ? 'Nothing found. Try a name, a school, a position or a team.' : 'Type a name, school, position, team or event.') + '</p>';
   };
