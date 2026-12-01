@@ -527,6 +527,7 @@
       ['coach.html', 'Coach desk', 'Inbox from every form, the top banner, news, results, players and events.', 'Post a banner and watch it change on every page.'],
       ['messages.html', 'Message families', 'Text and email the right group in two taps. Nothing really sends.', 'Tap Add sample families, then Families who still owe.'],
       ['tryout-night.html', 'Tryout night', 'Check in, score 1 to 5, rank each age group and draft offers.', 'Tap Load sample tryout players.'],
+      ['testing.html', 'Testing numbers', 'Coaches enter exit velo, deadlift, sprints, jumps and pull downs. Records and season bests mark themselves in green and yellow, and each family sees only their own daughter.', 'Sign in with code 1313 and type a number.'],
       ['coach.html#dues', 'Registrations and dues', 'Who has paid, who owes, the jersey order and a spreadsheet.', 'Tap Add sample families.'],
       ['paperwork.html', 'Paperwork', 'Who is cleared to play on every team.', ''],
       ['potg.html', 'Player of the Game', 'The Brooklyn Delights award wall and a graphic to post.', 'Tap Make the graphic.'],
@@ -692,7 +693,7 @@
   var EXT = window.EMPIRE_EXT || { pages: {}, init: {} };
   Object.keys(EXT.pages || {}).forEach(function (k) { P[k] = function () { return EXT.pages[k](H); }; });
   /* coach tool pages share one strip of tabs so they read as one coach area */
-  var CTABS = [['coach.html', 'Desk', 'coach'], ['messages.html', 'Messages', 'messages'], ['tryout-night.html', 'Tryout night', 'tryoutnight'], ['coach.html#dues', 'Dues', ''],
+  var CTABS = [['coach.html', 'Desk', 'coach'], ['messages.html', 'Messages', 'messages'], ['tryout-night.html', 'Tryout night', 'tryoutnight'], ['testing.html', 'Testing', 'testing'], ['coach.html#dues', 'Dues', ''],
     ['paperwork.html', 'Paperwork', 'paperwork'], ['volunteer.html', 'Volunteers', 'volunteer'], ['potg.html', 'Player of the Game', 'potg'], ['derby.html#coach', 'Derby day', '']];
   var ctabs = CTABS.some(function (c) { return c[2] === page; }) ? '<nav class="ctabs noprint" aria-label="Coach tools"><div class="wrap"><span class="ctabs__lab">Coach tools</span>' +
     CTABS.map(function (c) { return '<a href="' + c[0] + '"' + (c[2] === page ? ' aria-current="page"' : '') + '>' + c[1] + '</a>'; }).join('') +
@@ -752,7 +753,7 @@
       players().forEach(function (p) { if ((p.name + ' ' + p.school + ' ' + p.grad + ' ' + p.pos.join(' ')).toLowerCase().indexOf(q) > -1) out.push(['player.html?p=' + p.id, p.name, 'Player, ' + p.grad + ', ' + p.pos.join(' / ')]); });
       D.teams.forEach(function (t) { if ((t.name + ' ' + t.coach).toLowerCase().indexOf(q) > -1) out.push(['team.html?t=' + t.id, t.name, 'Team, coach ' + t.coach]); });
       EV().forEach(function (e) { if ((e.name + ' ' + e.place + ' ' + e.city).toLowerCase().indexOf(q) > -1) out.push(['schedule.html', e.name, 'Event, ' + e.place + ', ' + e.city]); });
-      NAV.concat([['tryouts.html', 'Tryouts'], ['my-profile.html', 'Build my profile'], ['compare.html', 'Compare players'], ['commits.html', 'Committed players'], ['roadmap.html', 'Recruiting road map'], ['coach.html', 'Coach desk'], ['register.html', 'Register for the season'], ['news.html', 'News'], ['family.html', 'My family'], ['derby.html', 'Home Run Derby'], ['sponsor.html', 'Sponsor Empire'], ['messages.html', 'Message families'], ['tryout-night.html', 'Tryout night'], ['rsvp.html', 'Who is coming'], ['paperwork.html', 'Paperwork'], ['volunteer.html', 'Volunteer jobs'], ['potg.html', 'Player of the Game'], ['foundation.html', 'Foundation and scholarship'], ['combine.html', 'Combine results'], ['tour.html', 'Tour this sample']]).forEach(function (n) { if (n[1].toLowerCase().indexOf(q) > -1) out.push([n[0], n[1], 'Page']); });
+      NAV.concat([['tryouts.html', 'Tryouts'], ['my-profile.html', 'Build my profile'], ['compare.html', 'Compare players'], ['commits.html', 'Committed players'], ['roadmap.html', 'Recruiting road map'], ['coach.html', 'Coach desk'], ['testing.html', 'Testing numbers'], ['register.html', 'Register for the season'], ['news.html', 'News'], ['family.html', 'My family'], ['derby.html', 'Home Run Derby'], ['sponsor.html', 'Sponsor Empire'], ['messages.html', 'Message families'], ['tryout-night.html', 'Tryout night'], ['rsvp.html', 'Who is coming'], ['paperwork.html', 'Paperwork'], ['volunteer.html', 'Volunteer jobs'], ['potg.html', 'Player of the Game'], ['foundation.html', 'Foundation and scholarship'], ['combine.html', 'Combine results'], ['tour.html', 'Tour this sample']]).forEach(function (n) { if (n[1].toLowerCase().indexOf(q) > -1) out.push([n[0], n[1], 'Page']); });
     }
     fr.innerHTML = out.slice(0, 12).map(function (o) { return '<a href="' + o[0] + '"><b>' + esc(o[1]) + '</b><span>' + esc(o[2]) + '</span></a>'; }).join('') || '<p class="mute">' + (q ? 'Nothing found. Try a name, a school, a position or a team.' : 'Type a name, school, position, team or event.') + '</p>';
   };
