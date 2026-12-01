@@ -99,7 +99,7 @@
   var FOOT = [
     ['The club', [['teams.html', 'Teams'], ['players.html', 'Players'], ['schedule.html', 'Where to watch'], ['photos.html', 'Photos'], ['about.html', 'About']]],
     ['Players', [['family.html', 'My family'], ['register.html', 'Register'], ['tryouts.html', 'Tryouts'], ['my-profile.html', 'Build my profile'], ['cards.html?t=white-16u-elite', 'Team card set'], ['commits.html', 'Committed'], ['roadmap.html', 'Recruiting road map']]],
-    ['Club', [['news.html', 'News'], ['derby.html', 'Home Run Derby'], ['foundation.html', 'Foundation'], ['combine.html', 'Combine results'], ['sponsor.html', 'Sponsor Empire'], [D.club.store, 'Team store', 1], ['contact.html', 'Contact'], ['coach.html', 'Coach desk'], [D.club.instagram, 'Instagram', 1], [D.club.facebook, 'Facebook', 1]]]
+    ['Club', [['news.html', 'News'], ['derby.html', 'Home Run Derby'], ['foundation.html', 'Foundation'], ['combine.html', 'Combine results'], ['sponsor.html', 'Sponsor Empire'], [D.club.store, 'Team store', 1], ['contact.html', 'Contact'], ['coach.html', 'Coach desk'], ['testing.html', 'Testing'], [D.club.instagram, 'Instagram', 1], [D.club.facebook, 'Facebook', 1]]]
   ];
   function flink(n) { return '<a href="' + n[0] + '"' + (n[2] ? ' target="_blank" rel="noopener"' : '') + '>' + n[1] + '</a>'; }
   function header() {
