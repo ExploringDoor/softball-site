@@ -103,12 +103,12 @@
     return '<a class="skip" href="#main">Skip to content</a>' +
       '<a class="bar" href="tryouts.html">' + esc(club().banner || 'Registration and tryout sign-ups are open') + ' ' + I.arrow + '</a>' +
       '<header class="top"><div class="wrap top__in">' +
-      '<a class="top__logo" href="index.html" aria-label="Empire Softball home"><img src="img/crest-sm.webp" width="320" height="199" alt="Empire Softball"></a>' +
+      '<a class="top__logo" href="index.html" aria-label="Empire Softball home"><img src="img/logo-express.webp" width="578" height="358" alt="Empire Softball"></a>' +
       '<nav class="nav" aria-label="Main">' + links + '</nav>' +
       '<div class="top__act"><button class="top__find" id="findOpen" type="button" aria-label="Search the site">' + I.find + '</button><a class="top__sign" href="my-profile.html">Player sign in</a><a class="btn btn--sm btn--ink" href="register.html">Register</a>' +
       '<button class="menu-btn" id="menuOpen" aria-haspopup="dialog" aria-controls="sheet">Menu</button></div>' +
       '</div></header>' +
-      '<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu"><div class="sheet__top"><img src="img/crest-sm.webp" width="320" height="199" alt="">' +
+      '<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu"><div class="sheet__top"><img src="img/logo-express.webp" width="578" height="358" alt="">' +
       '<button class="menu-btn" id="menuClose">Close</button></div><div class="sheet__links">' + sheet + '</div>' +
       '<div class="sheet__soc"><a href="' + D.club.instagram + '" target="_blank" rel="noopener">Instagram</a><a href="' + D.club.facebook + '" target="_blank" rel="noopener">Facebook</a></div></div>' +
       '<dialog class="find" id="findDlg" aria-label="Search"><div class="find__bar"><input id="findQ" type="search" placeholder="Search players, teams, events" autocomplete="off" aria-label="Search the site"><button type="button" id="findX">Close</button></div><div id="findR" class="find__r"></div></dialog>';
