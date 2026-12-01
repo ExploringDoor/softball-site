@@ -95,31 +95,40 @@
   ];
   var here = { team: 'teams', player: 'players', cards: 'teams', builder: 'builder', compare: 'players' }[page] || page;
 
+  /* footer link groups, also used by the More menu at the top and the phone menu. [href, label, opens elsewhere] */
+  var FOOT = [
+    ['The club', [['teams.html', 'Teams'], ['players.html', 'Players'], ['schedule.html', 'Where to watch'], ['photos.html', 'Photos'], ['about.html', 'About']]],
+    ['Players', [['family.html', 'My family'], ['register.html', 'Register'], ['tryouts.html', 'Tryouts'], ['my-profile.html', 'Build my profile'], ['cards.html?t=white-16u-elite', 'Team card set'], ['commits.html', 'Committed'], ['roadmap.html', 'Recruiting road map']]],
+    ['Club', [['news.html', 'News'], ['derby.html', 'Home Run Derby'], ['foundation.html', 'Foundation'], ['combine.html', 'Combine results'], ['sponsor.html', 'Sponsor Empire'], [D.club.store, 'Team store', 1], ['contact.html', 'Contact'], ['coach.html', 'Coach desk'], [D.club.instagram, 'Instagram', 1], [D.club.facebook, 'Facebook', 1]]]
+  ];
+  function flink(n) { return '<a href="' + n[0] + '"' + (n[2] ? ' target="_blank" rel="noopener"' : '') + '>' + n[1] + '</a>'; }
   function header() {
     var links = NAV.slice(1).map(function (n) { return '<a href="' + n[0] + '"' + (n[2] === here ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('');
-    var sheet = NAV.concat([['family.html', 'My family', 'family'], ['register.html', 'Register', 'register'], ['tryouts.html', 'Tryouts', 'tryouts'], ['news.html', 'News', 'news'], ['commits.html', 'Committed', 'commits'], ['roadmap.html', 'Recruiting road map', 'roadmap'], ['my-profile.html', 'Player sign in', 'builder'], ['coach.html', 'Coach desk', 'coach']]).map(function (n, i) {
+    var sheetList = NAV.concat([['family.html', 'My family', 'family'], ['register.html', 'Register', 'register'], ['tryouts.html', 'Tryouts', 'tryouts'], ['news.html', 'News', 'news'], ['commits.html', 'Committed', 'commits'], ['roadmap.html', 'Recruiting road map', 'roadmap'], ['my-profile.html', 'Player sign in', 'builder'], ['coach.html', 'Coach desk', 'coach']]), sheetHrefs = sheetList.map(function (n) { return n[0]; });
+    var sheet = sheetList.map(function (n, i) {
       return '<a class="sheet__link" href="' + n[0] + '"' + (n[2] === here ? ' aria-current="page"' : '') + '><span>' + ('0' + (i + 1)).slice(-2) + '</span>' + n[1] + '</a>';
     }).join('');
     return '<a class="skip" href="#main">Skip to content</a>' +
       '<a class="bar" href="tryouts.html">' + esc(club().banner || 'Registration and tryout sign-ups are open') + ' ' + I.arrow + '</a>' +
       '<header class="top"><div class="wrap top__in">' +
       '<a class="top__logo" href="index.html" aria-label="Empire Express home"><img src="img/logo-express.webp" width="578" height="358" alt="Empire Express"></a>' +
-      '<nav class="nav" aria-label="Main">' + links + '</nav>' +
+      '<nav class="nav" aria-label="Main">' + links + '<button type="button" class="more__btn" id="moreBtn" aria-expanded="false" aria-controls="morePanel">More <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></nav>' +
+      '<div class="more__panel" id="morePanel" hidden>' + FOOT.map(function (g) { return '<div class="more__col"><b>' + g[0] + '</b>' + g[1].map(flink).join('') + '</div>'; }).join('') +
+      '<p class="more__foot"><a href="tour.html">Tour this sample</a></p></div>' +
       '<div class="top__act"><button class="top__find" id="findOpen" type="button" aria-label="Search the site">' + I.find + '</button><a class="top__sign" href="my-profile.html">Player sign in</a><a class="btn btn--sm btn--ink" href="register.html">Register</a>' +
       '<button class="menu-btn" id="menuOpen" aria-haspopup="dialog" aria-controls="sheet">Menu</button></div>' +
       '</div></header>' +
       '<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu"><div class="sheet__top"><img src="img/logo-express.webp" width="578" height="358" alt="">' +
       '<button class="menu-btn" id="menuClose">Close</button></div><div class="sheet__links">' + sheet + '</div>' +
+      '<div class="sheet__more"><b>More</b><div>' + FOOT.reduce(function (a, g) { return a.concat(g[1]); }, []).filter(function (n) { return (!n[2] || n[0] === D.club.store) && sheetHrefs.indexOf(n[0]) < 0; }).concat([['tour.html', 'Tour this sample']]).map(flink).join('') + '</div></div>' +
       '<div class="sheet__soc"><a href="' + D.club.instagram + '" target="_blank" rel="noopener">Instagram</a><a href="' + D.club.facebook + '" target="_blank" rel="noopener">Facebook</a></div></div>' +
       '<dialog class="find" id="findDlg" aria-label="Search"><div class="find__bar"><input id="findQ" type="search" placeholder="Search players, teams, events" autocomplete="off" aria-label="Search the site"><button type="button" id="findX">Close</button></div><div id="findR" class="find__r"></div></dialog>';
   }
 
   function footer() {
     return '<footer class="foot">' + sky('foot__sky') + '<div class="foot__body"><div class="wrap foot__in">' +
-      '<div class="foot__brand"><span class="foot__wm">Empire</span><span class="foot__wm foot__wm--b">Softball</span><p>' + esc(D.club.region) + '. Travel softball, ' + esc(D.club.ages) + '.</p></div>' +
-      '<div class="foot__col"><b>The club</b>' + NAV.slice(1, 4).concat([['photos.html', 'Photos'], ['about.html', 'About']]).map(function (n) { return '<a href="' + n[0] + '">' + n[1] + '</a>'; }).join('') + '</div>' +
-      '<div class="foot__col"><b>Players</b><a href="family.html">My family</a><a href="register.html">Register</a><a href="tryouts.html">Tryouts</a><a href="my-profile.html">Build my profile</a><a href="cards.html?t=white-16u-elite">Team card set</a><a href="commits.html">Committed</a><a href="roadmap.html">Recruiting road map</a></div>' +
-      '<div class="foot__col"><b>Club</b><a href="news.html">News</a><a href="derby.html">Home Run Derby</a><a href="foundation.html">Foundation</a><a href="combine.html">Combine results</a><a href="sponsor.html">Sponsor Empire</a><a href="' + D.club.store + '" target="_blank" rel="noopener">Team store</a><a href="contact.html">Contact</a><a href="coach.html">Coach desk</a><a href="' + D.club.instagram + '" target="_blank" rel="noopener">Instagram</a><a href="' + D.club.facebook + '" target="_blank" rel="noopener">Facebook</a></div>' +
+      '<div class="foot__brand"><span class="foot__wm">Empire</span><span class="foot__wm foot__wm--b">Express</span><p>' + esc(D.club.region) + '. Travel softball, ' + esc(D.club.ages) + '.</p></div>' +
+      FOOT.map(function (g) { return '<div class="foot__col"><b>' + g[0] + '</b>' + g[1].map(flink).join('') + '</div>'; }).join('') +
       '</div><div class="wrap foot__fine"><span>Empire Express</span><span><a href="tour.html">Tour this sample</a> / Sample site by Main Line Web Design</span></div></div></footer>';
   }
 
@@ -705,6 +714,11 @@
   document.getElementById('menuOpen').addEventListener('click', function () { sheet.classList.add('open'); document.documentElement.style.overflow = 'hidden'; document.getElementById('menuClose').focus(); });
   function closeMenu() { sheet.classList.remove('open'); document.documentElement.style.overflow = ''; }
   document.getElementById('menuClose').addEventListener('click', closeMenu);
+  var moreBtn = document.getElementById('moreBtn'), morePanel = document.getElementById('morePanel');
+  function closeMore(back) { if (morePanel.hidden) return; morePanel.hidden = true; moreBtn.setAttribute('aria-expanded', 'false'); if (back) moreBtn.focus(); }
+  moreBtn.addEventListener('click', function () { var open = morePanel.hidden; morePanel.hidden = !open; moreBtn.setAttribute('aria-expanded', String(open)); });
+  document.addEventListener('click', function (e) { if (!morePanel.hidden && !e.target.closest('#morePanel') && !e.target.closest('#moreBtn')) closeMore(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMore(true); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
 
   /* one click handler for the small shared buttons */
