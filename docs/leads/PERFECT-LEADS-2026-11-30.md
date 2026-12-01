@@ -1,8 +1,12 @@
 # Perfect leads, November 30 2026
 
-Seven people. Two pass every rule. Five have one soft spot each, named below. Full detail with the quoted payment lines is in `perfect-leads-2026-11-30.csv` in this folder.
+**The true count: 3 gold, 12 close.** Twenty-three search angles ran today across the whole country. Three people pass every rule with nothing to explain away. Twelve more miss on exactly one point, named under each. That is 15, not 50. The last section says what it would take to reach 50.
 
-Nobody here has been texted or emailed before (checked against 2,166 phone numbers and 1,750 org names from the text senders, the old lead sheets and the exclusion file). Nothing has been sent.
+Full detail with the quoted payment lines is in `perfect-leads-2026-11-30.csv` in this folder, gold first.
+
+Nobody here has been texted or emailed before (checked against 2,166 phone numbers and 1,775 org names from the text senders, the old lead sheets and the exclusion file). Nothing has been sent except the Malvern email draft, which is sitting in the business Gmail drafts folder.
+
+**Gold:** 1 Barry Emge (baseball tournaments, PA), 2 Kevin McCarry (basketball league, PA), 3 Todd Yates (baseball tournaments, UT).
 
 ## The rules every lead had to pass
 
@@ -71,7 +75,39 @@ Email first where there is an email, then a text three or four days later that m
 > Adam Miller
 > Mainline Web Design
 
-## 3. Mitch Aronson, Jersey Basketball League (north and central NJ): one soft spot
+## 3. Todd Yates, SU Baseball (St. George UT): passes every rule
+
+- Site: https://subaseball.wixsite.com/subaseball , payment line at https://subaseball.wixsite.com/subaseball/home , contacts at https://subaseball.wixsite.com/subaseball/contact
+- Todd Yates 435-632-8067 (the text-to-enter number), Nate Andrus 435-669-2478, SUBaseball@hotmail.com
+- 24 tournament weekends listed from July 2026 to August 2027, flat $895 a team. Their own who's coming sheets show 77 teams on Nov 13-14, 32 on Nov 20-21, and 36 already signed for Jan 29-30.
+- Payment line on the site: "Venmo Payments to @SUBaseball ... Checks, SU Baseball, 96 South Bridge Pointe Way, St. George, Utah ... Do not send as goods or services on Venmo". Also: "Email or text to be penciled in."
+- Free Wix address with the Wix ad bar. Each weekend is a Google Sheet where paid teams are colored green and deposit teams yellow.
+- Note: the site has a small hat shop with a cart. Entry fees do not go through it.
+
+**Text**
+> Hey Todd, this is Adam. I build websites for baseball tournaments. Saw you track who's paid by coloring teams green and yellow on a spreadsheet. I can set it up so teams enter and pay in one spot and the who's coming list fills itself in. Want me to throw together a free sample with your 2027 dates? No pressure.
+
+**Email**, subject: Your who's coming sheets
+> Hi Todd,
+>
+> My name is Adam Miller and I build websites for baseball tournaments.
+>
+> I was looking through your 2027 weekends and saw that teams text or email to get penciled in, pay by Venmo or check, and then get colored green or yellow on a spreadsheet for each weekend. With as many teams as you draw, that is a lot of sheets to keep current by hand.
+>
+> I can put it all in one place. A coach picks a weekend, enters and pays his deposit or the full fee, and shows up on the who's coming list on his own. Schedules, scores and brackets post to the same site, and you can text every coach at once when plans change.
+>
+> I built the Small Town Select and Texas Select tournament sites the same way. I would be glad to put together a free sample using your real 2027 weekends.
+>
+> Worth a look?
+>
+> Adam Miller
+> Mainline Web Design
+
+---
+
+# Close: one soft spot each
+
+## 4. Mitch Aronson, Jersey Basketball League (north and central NJ): one soft spot
 
 - Site: https://www.jbl-hoops.com/ , sign up wording at https://www.jbl-hoops.com/aboutus
 - 848-232-6500, JBL-Hoops@comcast.net
@@ -100,7 +136,7 @@ Email first where there is an email, then a text three or four days later that m
 > Adam Miller
 > Mainline Web Design
 
-## 4. Jose Gomez, Inter-County Basketball Association (Holland PA): soft spots
+## 5. Jose Gomez, Inter-County Basketball Association (Holland PA): soft spots
 
 - Site: https://icbabasketball.ottosport.ai/
 - Office email ICBAOffice@ICBABASKETBALL.COM. The phone 267-566-2022 comes from a sample screen in their registration guide and is not confirmed as his.
@@ -124,7 +160,7 @@ Email first where there is an email, then a text three or four days later that m
 > Adam Miller
 > Mainline Web Design
 
-## 5. Donnie Porter, Westmoreland County Elementary School Basketball League (Greensburg PA): soft spots
+## 6. Donnie Porter, Westmoreland County Elementary School Basketball League (Greensburg PA): soft spots
 
 - Site: https://wcesbl.weebly.com/
 - 724-875-8797. No email on the site.
@@ -136,7 +172,7 @@ Email first where there is an email, then a text three or four days later that m
 **Text**
 > Hey Donnie, this is Adam. I build websites for basketball leagues. Saw you type the whole WCESBL schedule onto one page by hand. I can set it up so teams sign up and pay online and the schedule and standings update on their own. Want me to throw together a free sample? No pressure.
 
-## 6. Chris Kappmeyer, 1st to 3rd Softball Events (Valley Springs CA): soft spots
+## 7. Chris Kappmeyer, 1st to 3rd Softball Events (Valley Springs CA): soft spots
 
 - Site: https://1stto3rd.com/ , payment page https://1stto3rd.com/payment/
 - 209-395-8817, chris.kappmeyer@pgf-mail.com
@@ -147,7 +183,7 @@ Email first where there is an email, then a text three or four days later that m
 **Text**
 > Hey Chris, this is Adam. I build websites for softball tournaments. Saw every team Venmos the entry fee to you personally. I can set it up so they pay when they enter and you never have to match a payment to a team again. Want me to throw together a free sample with your 2027 events? No pressure.
 
-## 7. Shawn Hendrickson, KGF Softball (Lexington KY): soft spots
+## 8. Shawn Hendrickson, KGF Softball (Lexington KY): soft spots
 
 - Site: https://kgfsoftball.com/
 - kgftournaments@gmail.com on the home page, kgfsoftball@gmail.com on the payments page. No phone on the site.
@@ -171,6 +207,109 @@ Email first where there is an email, then a text three or four days later that m
 > Adam Miller
 > Mainline Web Design
 
+## 9. Clint Horn, Run n Gun Basketball (Carthage MO): one soft spot
+
+- Site: https://www.runandgunbasketball.com/
+- 417-650-0367, runandgunbasketball@hotmail.com
+- 35 basketball tournament dates December to March at $190, leagues at $320 to $395, plus 51 baseball and softball tournament listings for March to July 2027 at $340 to $405.
+- Sign up line on the site: "For Information or To Register: CLINT HORN (417) 650-0367 runandgunbasketball@hotmail.com". No form, no checkout.
+- Soft spot: the site never says check, cash or Venmo in words, and team counts per tournament are not posted (24 teams counted in one league schedule).
+
+**Text**
+> Hey Clint, this is Adam. I build websites for basketball and baseball tournaments. Saw coaches have to call or email you to get into anything you run. I can set it up so they enter and pay online and you get one clean list for every weekend. Want me to throw together a free sample? No pressure.
+
+**Email**, subject: Run n Gun sign ups
+> Hi Clint,
+>
+> My name is Adam Miller and I build websites for basketball, baseball and softball tournaments.
+>
+> I was on the Run n Gun site and saw how much you run, and that the way into any of it is a call or an email to you. That is a lot of weekends to keep straight from a phone and an inbox.
+>
+> I can set it up so a coach picks a tournament, enters his team and pays, and you get one clean list per weekend with who is in and who has paid. Schedules and brackets post to the same site, and you can text every coach at once on game day.
+>
+> I would be glad to put together a free sample with your real winter dates in it.
+>
+> Worth a look?
+>
+> Adam Miller
+> Mainline Web Design
+
+## 10. Tom Bushka, West Suburban Baseball League (Villa Park IL): one soft spot
+
+- Site: https://wsbl.org/ , payment line at https://wsbl.org/league
+- president@wsbl.org. No phone on the site.
+- 163 teams on the 2027 teams page (8U to 14U) with sign up still open, $450 a team.
+- Payment line on the site: "Send in check for league fee of $450. Include Manager name, team name and age on check." Checks go to a PO box.
+- Soft spot: the site already does scheduling and standings on a rented league app, so the pitch is payment only, and the total sits right at the money line.
+
+**Email**, subject: WSBL league fee checks
+> Hi Tom,
+>
+> My name is Adam Miller and I build websites for baseball leagues.
+>
+> I was looking at the WSBL site and saw that after a manager registers, the next step is mailing a check to the PO box with the team name and age written on it. With as many teams as you have, somebody is matching a lot of envelopes to a lot of teams every winter.
+>
+> I can set it up so a manager pays as he registers and the team is marked paid on the spot. You would see who is in and who still owes at a glance, and anyone who prefers a check could still send one.
+>
+> I would be glad to show you a sample with your 2027 age groups in it.
+>
+> Worth a look?
+>
+> Adam Miller
+> Mainline Web Design
+
+## 11. Ken Miano, Merrimack Valley Youth Basketball League (Andover MA): one soft spot
+
+- Site: https://www.mvbasketball.com/
+- No phone or email for anyone on the site. Only the president's name and the mailing address, 12 Haskell Rd, Andover MA 01810.
+- About 235 teams from 26 towns in the 2026-27 team directory, $425 a team.
+- Payment line on the site: "Please make checks payable to Merrimack Valley Youth Basketball League ... Mail them to: ... 12 Haskell Rd. Andover, MA"
+- Soft spot: no way to reach him except a letter. If a town program director in that league can give you his email, this becomes gold.
+
+## 12. Nikki Ciminowasielewski, River City Sports Complex (Harrison OH): one soft spot
+
+- Site: https://rivercitysportscomplex.com/
+- 812-655-0635, nikki@rivercitysportscomplex.com
+- 77 adult softball teams counted in the fall league sheet, fees $450 to $1,325 a team in spring and summer, about 35 tournament weekends on the 2026 list.
+- Sign up is a Google Form and the schedule is a Google Sheet where every team is a number.
+- Soft spot: the site never says how teams pay ("Payment is due in full prior to the first game"). It is also a ballpark, and many of its tournament weekends belong to outside groups.
+
+**Text**
+> Hey Nikki, this is Adam. I build websites for softball leagues and tournaments. Saw your league schedule is a spreadsheet where every team is a number. I can set it up so teams sign up and pay online and each one sees its own schedule and standings. Want me to throw together a free sample? No pressure.
+
+## 13. Shannon Dubois, West Coast Premier Fastpitch (Modesto CA): one soft spot
+
+- Site: https://www.westcoastpremier.com/
+- 209-639-2079, info@westcoastpremier.com
+- 26 events listed for 2027 at $795 to $850, plus a $100 yearly team registration.
+- The only pay link on the site goes to her personal Venmo. Event sign up is a "pencil in" form with no payment step.
+- Soft spot: the team lists on her event pages are nearly empty, so she may be new or rebuilding. Real size is unknown.
+
+**Text**
+> Hey Shannon, this is Adam. I build websites for softball tournaments. Saw teams pencil in on a form and the pay link goes to your own Venmo. I can set it up so they enter and pay in one step and the team list on each event fills itself in. Want me to throw together a free sample with your 2027 events? No pressure.
+
+## 14. Abe Lewis, Tri-Lakes Shootout (Peculiar MO): one soft spot
+
+- Site: https://www.trilakesshootout.com/
+- Abe 816-500-6805, abe@trilakesshootout.com. Founder Todd Mercer 417-569-4977, todd@trilakesshootout.com
+- 8 one-day basketball tournaments at $165 plus a league at $375.
+- Every event signs up through one Google Form with no payment step.
+- Soft spot: the winter events alone may not reach the money line. The summer shootouts they have run for 28 years are not on the site right now.
+
+**Text**
+> Hey Abe, this is Adam. I build websites for basketball tournaments. Saw every Tri-Lakes event signs up through the same Google Form with no place to pay. I can set it up so teams enter and pay together and you get a clean list for each date. Want me to throw together a free sample? No pressure.
+
+## 15. Jay Rivera, Las Vegas Fil-Am International Basketball League (Henderson NV): one soft spot
+
+- Site: https://lvfilambl.wixsite.com/basketball
+- 702-689-1456 (the call or text line on the sign up page), jrfilam24@gmail.com
+- 63 adult teams this fall counted from the standings, $400 league fee plus $31 a game for refs.
+- Sign up line on the site: "FILL FORM OR CALL OR TEXT (702) 689-1456". The form offers cash, Zelle, Venmo, Apple Pay, CashApp or card in person.
+- Soft spot: the yearly total sits right at the money line, and his name comes from a post on the site, not a contact page.
+
+**Text**
+> Hey Jay, this is Adam. I build websites for basketball leagues. Saw you type in every night's scores and standings by hand. I can set it up so teams sign up and pay online and the standings update on their own. Want me to throw together a free sample? No pressure.
+
 ---
 
 ## Worth a second look by hand (not in the list)
@@ -183,13 +322,31 @@ Email first where there is an email, then a text three or four days later that m
 
 ## What this hunt learned
 
-Nine search angles ran. Four were new ground and came back empty or nearly so:
+Twenty-three search angles ran today. Where the leads came from:
 
-- **Nonprofit tax filings** (442 organizations with $100K to $3M in revenue checked): any group big enough to file already takes cards. Closed for good.
-- **Hotel booking company client lists**: none are public.
-- **Qualifier host lists**: the big fastpitch bodies run their own registration.
-- **Local umpire and facility pages**: they list Little League and their own events.
+- **Searching free website builders for payment words** (Wix, Weebly, Google Sites): found SU Baseball, the Greensburg league and the Las Vegas league. A second pass for baseball and softball came back empty, with SU Baseball repeating in the results, so it has found what there is.
+- **Plain payment words next to a league or set of dates**: found Barry, Malvern, the Jersey league and the two softball operators. Also near tapped out.
+- **A basketball tournament directory read town by town**: found Run n Gun and Tri-Lakes. A full pass of all 1,590 listings found 30 repeat hosts and every one registers on a card platform.
 
-What still finds people is searching the plain words of the payment itself ("checks payable", "Venmo") next to a league or a set of dates. That found all seven, and it is close to tapped out for web search.
+Closed for good, zero leads each:
 
-The pool of operators with real money, no card checkout and a weak site is small, and most of it is already in your text sender. More names will not fix a slow month. Better odds come from working the ones you have harder: a second and third touch, email as well as text, and a sample built before the first message for the top two.
+- Nonprofit tax filings (442 organizations with $100K to $3M checked). Any group big enough to file already takes cards.
+- Hotel booking company client lists. None are public.
+- Qualifier host lists. The big fastpitch bodies run their own registration.
+- Umpire association and ballpark pages.
+- Fastpitch forums. The good ones block automated readers.
+- Midwest school and church basketball leagues. The ones on checks charge too little.
+- HomeTeamsOnline. It refuses every page from this network. It opens from a phone on cellular.
+
+## What it would take to reach 50
+
+The rules are doing exactly what you built them to do, and together they leave very few people. Three ways to a longer list, your call:
+
+1. **Count the ones already found.** Earlier hunts verified about 40 no-card operators who are loaded in the text sender (the November 12, 13 and 17 sheets). Add today's 15 and you are past 50 verified people. The open question is how many of the 40 actually got a text and a second touch.
+2. **Loosen one rule.** Each of these would add real names today:
+   - Allow an optional card button next to Venmo or check. Adds 43SixtyAZ in Arizona (12 events, long team lists), Chicago Suburban Youth Baseball (70 towns, Zelle or check preferred), and four big Texas and California directors from the November 17 sheet.
+   - Allow fewer than six events when the event is huge. Adds Fast Pitch Classic in Toledo (up to 250 teams, Venmo or check).
+   - Allow a decent or new site. Adds Slammin Buckets Nation in Arkansas (29 tournaments, CashApp or Venmo) and LGA Tournaments on Staten Island.
+3. **Open HomeTeamsOnline from your phone.** About 40 adult baseball leagues and a batch of New England basketball leagues live there, none with card checkout. Eastern Maine Basketball League is the first one to look at.
+
+More names will not fix a slow month by themselves. Jay replied months after the first text. A second and third touch, email as well as text, and a sample built before the first message for the three gold ones has better odds than list size.
