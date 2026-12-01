@@ -69,7 +69,7 @@
       x.fillStyle = INK; x.fillRect(0, 0, S, S);
       x.strokeStyle = GOLD; x.lineWidth = 14; x.strokeRect(40, 40, S - 80, S - 80);
       x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-      x.fillStyle = GOLD; x.font = '900 40px ' + DISP; x.fillText('EMPIRE SOFTBALL', S / 2, 150);
+      x.fillStyle = GOLD; x.font = '900 40px ' + DISP; x.fillText('EMPIRE EXPRESS', S / 2, 150);
       x.font = '600 30px ' + BODY; x.fillText(short(H, w.team).toUpperCase(), S / 2, 200);
       x.fillStyle = GOLD; x.fillRect(110, 250, S - 220, 120);
       x.fillStyle = INK; x.font = '900 58px ' + DISP; x.fillText('PLAYER OF THE GAME', S / 2, 333, S - 260);

@@ -107,7 +107,7 @@
     var e = pickEvent(H); if (!e) return;
     var box = document.getElementById('scList'), star = document.getElementById('scStar');
     var txt = document.getElementById('scText');
-    txt.href = 'sms:?&body=' + encodeURIComponent('Empire Softball scout sheet for ' + e.name + ': ' + pageUrl(e));
+    txt.href = 'sms:?&body=' + encodeURIComponent('Empire Express scout sheet for ' + e.name + ': ' + pageUrl(e));
     star.addEventListener('change', function () { box.innerHTML = listHtml(H, e, star.checked); });
     /* site.js saves the star first (its listener was added earlier); redraw so the starred view stays true */
     document.addEventListener('click', function (ev) { if (star.checked && ev.target.closest('#scList [data-star]')) box.innerHTML = listHtml(H, e, true); });

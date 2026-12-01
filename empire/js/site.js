@@ -1,4 +1,4 @@
-/* Empire Softball sample: one script renders every page from js/data.js. No framework, no timers, nothing loops. */
+/* Empire Express sample: one script renders every page from js/data.js. No framework, no timers, nothing loops. */
 (function () {
   'use strict';
   var D = window.EMPIRE, C = window.EmpireCards;
@@ -54,11 +54,11 @@
   var STATS = [['avg', 'AVG'], ['obp', 'OBP'], ['hr', 'HR'], ['rbi', 'RBI'], ['sb', 'SB'], ['era', 'ERA'], ['k', 'K'], ['ip', 'IP']];
   var MEAS = [['ht', 'Height', ''], ['ev', 'Exit velo', 'mph'], ['ov', 'Overhand velo', 'mph'], ['h1', 'Home to first', 'sec'], ['pop', 'Pop time', 'sec'], ['pv', 'Pitch velo', 'mph']];
   function icsFile(list, fileName) {
-    var out = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Empire Softball//EN'];
+    var out = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Empire Express//EN'];
     list.forEach(function (e) {
       var s = e.start.replace(/-/g, ''); var en = ymd(e.end); var d = new Date(en.y, en.m, en.d + 1);
       var endX = d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
-      out.push('BEGIN:VEVENT', 'UID:' + e.id + '@empiresoftball', 'DTSTAMP:' + s + 'T000000Z', 'DTSTART;VALUE=DATE:' + s, 'DTEND;VALUE=DATE:' + endX, 'SUMMARY:Empire Softball: ' + e.name, 'LOCATION:' + e.place + '\\, ' + e.city.replace(',', '\\,'), 'END:VEVENT');
+      out.push('BEGIN:VEVENT', 'UID:' + e.id + '@empiresoftball', 'DTSTAMP:' + s + 'T000000Z', 'DTSTART;VALUE=DATE:' + s, 'DTEND;VALUE=DATE:' + endX, 'SUMMARY:Empire Express: ' + e.name, 'LOCATION:' + e.place + '\\, ' + e.city.replace(',', '\\,'), 'END:VEVENT');
     });
     out.push('END:VCALENDAR');
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out.join('\r\n')], { type: 'text/calendar' })); a.download = fileName;
@@ -103,7 +103,7 @@
     return '<a class="skip" href="#main">Skip to content</a>' +
       '<a class="bar" href="tryouts.html">' + esc(club().banner || 'Registration and tryout sign-ups are open') + ' ' + I.arrow + '</a>' +
       '<header class="top"><div class="wrap top__in">' +
-      '<a class="top__logo" href="index.html" aria-label="Empire Softball home"><img src="img/logo-express.webp" width="578" height="358" alt="Empire Softball"></a>' +
+      '<a class="top__logo" href="index.html" aria-label="Empire Express home"><img src="img/logo-express.webp" width="578" height="358" alt="Empire Express"></a>' +
       '<nav class="nav" aria-label="Main">' + links + '</nav>' +
       '<div class="top__act"><button class="top__find" id="findOpen" type="button" aria-label="Search the site">' + I.find + '</button><a class="top__sign" href="my-profile.html">Player sign in</a><a class="btn btn--sm btn--ink" href="register.html">Register</a>' +
       '<button class="menu-btn" id="menuOpen" aria-haspopup="dialog" aria-controls="sheet">Menu</button></div>' +
@@ -120,7 +120,7 @@
       '<div class="foot__col"><b>The club</b>' + NAV.slice(1, 4).concat([['photos.html', 'Photos'], ['about.html', 'About']]).map(function (n) { return '<a href="' + n[0] + '">' + n[1] + '</a>'; }).join('') + '</div>' +
       '<div class="foot__col"><b>Players</b><a href="family.html">My family</a><a href="register.html">Register</a><a href="tryouts.html">Tryouts</a><a href="my-profile.html">Build my profile</a><a href="cards.html?t=white-16u-elite">Team card set</a><a href="commits.html">Committed</a><a href="roadmap.html">Recruiting road map</a></div>' +
       '<div class="foot__col"><b>Club</b><a href="news.html">News</a><a href="derby.html">Home Run Derby</a><a href="foundation.html">Foundation</a><a href="combine.html">Combine results</a><a href="sponsor.html">Sponsor Empire</a><a href="' + D.club.store + '" target="_blank" rel="noopener">Team store</a><a href="contact.html">Contact</a><a href="coach.html">Coach desk</a><a href="' + D.club.instagram + '" target="_blank" rel="noopener">Instagram</a><a href="' + D.club.facebook + '" target="_blank" rel="noopener">Facebook</a></div>' +
-      '</div><div class="wrap foot__fine"><span>Empire Softball</span><span><a href="tour.html">Tour this sample</a> / Sample site by Main Line Web Design</span></div></div></footer>';
+      '</div><div class="wrap foot__fine"><span>Empire Express</span><span><a href="tour.html">Tour this sample</a> / Sample site by Main Line Web Design</span></div></div></footer>';
   }
 
   function pageHead(title, sub, crumb, extra) {
@@ -261,13 +261,13 @@
   };
 
   P.teams = function () {
-    return pageHead('The teams', D.teams.length + ' teams from ' + esc(D.club.ages) + ', in Black, White and Gold. On the field the teams play as ' + esc(D.club.teamBrand || 'Empire') + '.') +
+    return pageHead('The teams', D.teams.length + ' teams from ' + esc(D.club.ages) + ', in Black, White and Gold.') +
       '<section class="sec sec--tight"><div class="wrap"><div class="trows">' + D.teams.map(teamRow).join('') + '</div></div></section>' + tryoutCta();
   };
 
   P.team = function () {
     var t = team(qs.get('t')) || D.teams[1];
-    document.title = t.name + ' | Empire Softball';
+    document.title = t.name + ' | Empire Express';
     var r = roster(t.id);
     var evs = upcoming(EV().filter(function (e) { return e.teams.indexOf(t.id) > -1; }));
     var staff = t.staff || [{ name: t.coach, role: 'Head Coach' }];
@@ -326,13 +326,13 @@
     var p = player(qs.get('p')) || player(D.players[0].id);
     var t = team(p.team);
     var head = (t.staff || [])[0] || { name: t.coach };
-    document.title = p.name + ', ' + p.grad + ' ' + p.pos.join('/') + ' | Empire Softball';
+    document.title = p.name + ', ' + p.grad + ' ' + p.pos.join('/') + ' | Empire Express';
     var evs = upcoming(EV().filter(function (e) { return e.teams.indexOf(t.id) > -1; })).slice(0, 3);
     var nm = p.name.split(' ');
     var meas = MEAS.filter(function (m) { return p.m[m[0]]; });
     var vids = (p.vid || []).map(ytId).filter(Boolean);
     var st = STATS.filter(function (x) { return (p.stats || {})[x[0]]; });
-    var mail = 'mailto:?subject=' + encodeURIComponent(p.name + ', class of ' + p.grad + ', Empire Softball') + '&body=' + encodeURIComponent(p.name + '\n' + p.pos.join(' / ') + ', class of ' + p.grad + '\n' + p.school + '\n' + t.name + '\n\nFull profile: ' + purl(p));
+    var mail = 'mailto:?subject=' + encodeURIComponent(p.name + ', class of ' + p.grad + ', Empire Express') + '&body=' + encodeURIComponent(p.name + '\n' + p.pos.join(' / ') + ', class of ' + p.grad + '\n' + p.school + '\n' + t.name + '\n\nFull profile: ' + purl(p));
     return '<section class="pp"><div class="wrap pp__in">' +
       '<div class="pp__photo"><img src="' + pphoto(p) + '" width="720" height="900" alt="' + esc(p.name) + '">' + (p.num ? '<span class="pp__num">' + esc(p.num) + '</span>' : '') + '</div>' +
       '<div class="pp__head"><a class="crumb" href="team.html?t=' + t.id + '">' + I.back + esc(t.name) + '</a>' +
@@ -439,7 +439,7 @@
 
   P.cards = function () {
     var t = team(qs.get('t')) || D.teams[1];
-    document.title = t.name + ' card set | Empire Softball';
+    document.title = t.name + ' card set | Empire Express';
     var r = roster(t.id);
     return pageHead('Team <span class="wm">card set</span>', esc(t.name) + '. ' + (r.length ? 'One card for every player. Tap a card to save it, or print the whole set.' : ''), ['team.html?t=' + t.id, t.name],
       r.length ? '<div class="ph__act noprint">' + styleChips('pin') + '<button type="button" class="btn btn--sm" data-print>Print the set</button></div>' : '') +
@@ -795,7 +795,7 @@
     });
     function out(dl) {
       var p = getP(); msg.textContent = 'Drawing the card.';
-      gfx(p, kind, style, 1).then(function (c) { return C.share(c, 'empire-' + p.id + (kind === 'front' ? '' : '-' + kind) + '.png', p.name + ', Empire Softball', dl); })
+      gfx(p, kind, style, 1).then(function (c) { return C.share(c, 'empire-' + p.id + (kind === 'front' ? '' : '-' + kind) + '.png', p.name + ', Empire Express', dl); })
         .then(function (r) { msg.textContent = r === 'downloaded' ? 'Saved to your downloads.' : r === 'shared' ? 'Shared.' : ''; });
     }
     document.getElementById('cardShare').addEventListener('click', function () { out(false); });
@@ -828,7 +828,7 @@
       count.innerHTML = '<b>' + out.length + '</b> ' + (out.length === 1 ? 'player' : 'players');
       document.getElementById('mineN').textContent = l.length;
       mineBox.hidden = !state.mine || !out.length;
-      document.getElementById('mineMail').href = 'mailto:?subject=' + encodeURIComponent('My Empire Softball list') + '&body=' + encodeURIComponent(out.map(function (p) { return p.name + ', ' + p.grad + ', ' + p.pos.join('/') + ', ' + p.school + (notes()[p.id] ? '\nMy note: ' + notes()[p.id] : '') + '\n' + purl(p); }).join('\n\n'));
+      document.getElementById('mineMail').href = 'mailto:?subject=' + encodeURIComponent('My Empire Express list') + '&body=' + encodeURIComponent(out.map(function (p) { return p.name + ', ' + p.grad + ', ' + p.pos.join('/') + ', ' + p.school + (notes()[p.id] ? '\nMy note: ' + notes()[p.id] : '') + '\n' + purl(p); }).join('\n\n'));
       [].forEach.call(document.querySelectorAll('.chip[data-f]'), function (c) { c.setAttribute('aria-pressed', String(state[c.dataset.f] === c.dataset.v)); });
     };
     onStar = draw;
@@ -848,7 +848,7 @@
     var sh = document.getElementById('share');
     sh.addEventListener('click', function () {
       var p = cur(), done = function () { sh.textContent = 'Link copied'; };
-      if (navigator.share) { navigator.share({ title: p.name + ', Empire Softball', url: location.href }).catch(function () { }); return; }
+      if (navigator.share) { navigator.share({ title: p.name + ', Empire Express', url: location.href }).catch(function () { }); return; }
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done, done);
       else { var t = document.createElement('input'); t.value = location.href; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) { } t.remove(); done(); }
     });
@@ -920,13 +920,13 @@
     var drawTg = function () { tg('poster', 0.5).then(function (c) { document.getElementById('tgPoster').src = c.toDataURL('image/png'); return tg('roster', 0.5); }).then(function (c) { document.getElementById('tgRoster').src = c.toDataURL('image/png'); }); };
     document.querySelector('.gfx2').addEventListener('click', function (e) {
       var b = e.target.closest('[data-tg]'); if (!b) return;
-      tg(b.dataset.tg, 1).then(function (c) { return C.share(c, 'empire-' + b.dataset.tg + '.png', 'Empire Softball'); });
+      tg(b.dataset.tg, 1).then(function (c) { return C.share(c, 'empire-' + b.dataset.tg + '.png', 'Empire Express'); });
     });
     drawTg();
     setEl.addEventListener('click', function (e) {
       var b = e.target.closest('[data-card]'); if (!b) return; var p = player(b.dataset.card), msg = document.getElementById('cardMsg');
       msg.textContent = 'Drawing the card.';
-      C.render(cardOpts(p, setStyle, 1)).then(function (c) { return C.share(c, 'empire-' + p.id + '.png', p.name + ', Empire Softball'); }).then(function (r) { msg.textContent = r === 'downloaded' ? 'Saved to your downloads.' : ''; });
+      C.render(cardOpts(p, setStyle, 1)).then(function (c) { return C.share(c, 'empire-' + p.id + '.png', p.name + ', Empire Express'); }).then(function (r) { msg.textContent = r === 'downloaded' ? 'Saved to your downloads.' : ''; });
     });
     drawSet();
   }

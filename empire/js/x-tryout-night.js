@@ -29,7 +29,7 @@
   function teamsFor(D, age) { return D.teams.filter(function (t) { return t.age === age; }); }
   function offerText(H, p) {
     var t = H.team(p.team) || teamsFor(H.D, p.age)[0];
-    return 'Hi, thanks for trying out with Empire Softball. We would like to offer ' + first(p.name) + ' a spot on ' + (t ? t.name : 'our ' + p.age + ' team') +
+    return 'Hi, thanks for trying out with Empire Express. We would like to offer ' + first(p.name) + ' a spot on ' + (t ? t.name : 'our ' + p.age + ' team') +
       ' for the 2027 season. Reply to this message to let us know, and we will send the registration link. ' + (t ? 'Coach ' + t.coach : 'The Empire coaches');
   }
 

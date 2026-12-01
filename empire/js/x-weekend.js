@@ -91,7 +91,7 @@
 
   window.EMPIRE_EXT.init.weekend = function (H) {
     var e = getEvent(H); if (!e) return;
-    try { document.title = e.name + ' weekend sheet | Empire Softball'; } catch (x) { }
+    try { document.title = e.name + ' weekend sheet | Empire Express'; } catch (x) { }
     var box = document.getElementById('wkTeam'), msg = document.getElementById('wkShareMsg');
     function pageUrl(tid) { return location.origin + location.pathname + '?e=' + encodeURIComponent(e.id) + '&t=' + encodeURIComponent(tid); }
     var cur = pickTeam(H, e);
@@ -110,7 +110,7 @@
         if (box) box.innerHTML = teamPart(H, e, cur); return;
       }
       if (ev.target.closest('#wkShare')) {
-        var url = pageUrl(cur), title = 'Empire Softball: ' + e.name;
+        var url = pageUrl(cur), title = 'Empire Express: ' + e.name;
         var ok = function () { if (msg) msg.textContent = 'Link copied. Paste it in your family group text.'; };
         var copy = function () {
           if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, function () { fallback(url); ok(); });

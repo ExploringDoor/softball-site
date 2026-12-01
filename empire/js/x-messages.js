@@ -65,7 +65,7 @@
       '<div class="blk mt"><p class="kicker">Step 3</p><div class="blk__top"><h2>Write and check it</h2></div>' +
       '<form class="form cform" id="msgForm" novalidate><div class="fld"><label for="msgText">Message</label><textarea id="msgText" maxlength="600"></textarea><small id="msgLen"></small></div>' +
       '<div class="msg__pv"><div><p class="kicker">As a text</p><div class="msg__phone"><p class="msg__to" id="msgPhTo"></p><p class="msg__bub" id="msgBub"></p></div></div>' +
-      '<div><p class="kicker">As an email</p><div class="msg__mail"><p><b>To</b> <span id="msgMailTo"></span></p><p><b>Subject</b> <span id="msgSubj"></span></p><p class="msg__body" id="msgBody"></p><p class="fine">Empire Softball, ' + esc(H.D.club.region || 'Long Island') + '</p></div></div></div>' +
+      '<div><p class="kicker">As an email</p><div class="msg__mail"><p><b>To</b> <span id="msgMailTo"></span></p><p><b>Subject</b> <span id="msgSubj"></span></p><p class="msg__body" id="msgBody"></p><p class="fine">Empire Express, ' + esc(H.D.club.region || 'Long Island') + '</p></div></div></div>' +
       '<p class="fine">Texts are kept short. Over 160 letters can arrive as two texts. Game times are sample placeholders.</p>' +
       '<div class="hero__cta"><button type="submit" class="btn btn--ink" id="msgSend">Send to families ' + H.I.arrow + '</button></div><p class="form__err msg__err" id="msgErr" hidden></p></form></div>' +
       '<div class="blk mt" id="msgSentBox"><div class="blk__top"><h2>Sent</h2><button type="button" class="btn btn--sm" id="msgClear">Clear list</button></div>' +

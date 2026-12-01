@@ -1,9 +1,9 @@
-/* Empire Softball sample: all site content lives here.
+/* Empire Express sample: all site content lives here.
    Real = taken from empiresoftball.org on 2026-11-20 (teams, coaches, the White 16u Elite roster, About text).
    Sample = made up for the demo and marked sample:true (the event dates). */
 window.EMPIRE = {
   club: {
-    name: 'Empire Softball',
+    name: 'Empire Express',
     region: 'Long Island, New York',
     ages: '12U to 18U',
     mission: 'At Empire, our goal is to mold the future Empire generations into hard-working and successful individuals by providing a high quality coaching and training experience for our athletes. Through training and coaching, our coaches will teach lessons that extend well beyond the field.',
