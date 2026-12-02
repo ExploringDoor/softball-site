@@ -10,6 +10,7 @@
       ['tryouts.html', 'Tryouts', 'The real Dec 5 hitting workout and Dec 13 tryouts, with a sign up that tells you which session to come to.', ''],
       ['parents.html', 'Parents', 'Club fees, the culture and common questions, straight from the AF handbook.', ''],
       ['scores.html', 'Weekend results', 'Finals pulled from GameChanger after each game, with a box score.', ''],
+      ['textin.html', 'Text in a box score', 'Coaches text a photo or PDF of the GameChanger box score and the final posts by itself.', ''],
       ['stats.html', 'Season stats', 'Batting and pitching stats and club leaders, pulled from GameChanger after every game.', ''],
       ['calendar.html', 'Club calendar', 'Every club event, camp and AF tournament, with one tap add to calendar.', ''],
       ['store.html', 'Team store', 'Gear with the AF letters, shown on real looking product photos.', '']]],

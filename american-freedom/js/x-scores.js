@@ -63,7 +63,14 @@
     var n = g.fin || 7, h = hash(g.id), split = function (runs, seed) { var r = []; for (var i = 0; i < n; i++) r.push(0); for (var k = 0; k < runs; k++) { seed = (seed * 37 + 11) % 997; r[seed % n]++; } return r; };
     return { n: n, a: split(g.a, h), o: split(g.o, h + 7) };
   }
-  function all() { return games().slice(); }
+  /* finals a coach texted in (photo or PDF of the GameChanger box score), from x-textin.js */
+  function texted() {
+    return (X.TEXTIN ? X.TEXTIN.list(H0) : []).map(function (r) {
+      var t = H0.TBY[r.team]; if (!t) return null;
+      return { id: 'tx-' + r.id, t: t, ev: 'Texted in by the coach', place: '', day: 'Sat', time: '', field: '', color: 'Gray', s: 'final', a: +r.a || 0, o: +r.o || 0, fin: 0, opp: r.opp || 'Opponent', key: 9000 + (+r.when % 997), line: r.line || null, txt: true, img: r.img || '', file: r.file || '' };
+    }).filter(Boolean);
+  }
+  function all() { return texted().concat(games()); }
   function res(g) { return g.a > g.o ? 'W' : g.a < g.o ? 'L' : 'T'; }
   function tally(list) {
     var w = 0, l = 0, t = 0;
@@ -102,7 +109,7 @@
   function bar(g) {
     if (g.s === 'up') return '<div class="scores-bug__bar"><span class="scores-tag">' + g.day + '</span><b class="scores-bug__inn">' + g.time + '</b><span class="scores-bug__side">' + g.field + '</span></div>';
     var r = res(g);
-    return '<div class="scores-bug__bar"><span class="scores-tag scores-tag--final">Final</span>' + (g.fin ? '<span class="scores-bug__fin">' + g.fin + ' inn</span>' : '') + '<span class="scores-gc">' + GC + 'GameChanger</span>' +
+    return '<div class="scores-bug__bar"><span class="scores-tag scores-tag--final">Final</span>' + (g.fin ? '<span class="scores-bug__fin">' + g.fin + ' inn</span>' : '') + (g.txt ? '<span class="scores-gc">Texted in</span>' : '<span class="scores-gc">' + GC + 'GameChanger</span>') +
       '<span class="scores-res scores-res--' + r.toLowerCase() + '">' + { W: 'Win', L: 'Loss', T: 'Tie' }[r] + '</span></div>';
   }
   function card(g, rec, fol, mini) {
@@ -127,10 +134,11 @@
   }
   var GC = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>';
   function lineHtml(g) {
+    if (g.txt && !g.line) return '<details class="scores-ls"><summary>Box score</summary><div class="scores-ls__w">' + (g.img ? '<div class="scores-boxpic"><img src="' + g.img + '" alt="Box score the coach texted in"></div>' : '<p>PDF texted in: ' + esc(g.file) + '</p>') + '<p>Texted in by the coach.</p></div></details>';
     var L = g.line, cols = []; for (var i = 1; i <= L.n; i++) cols.push(i);
     var row = function (nm, r, tot) { return '<tr><th>' + esc(nm) + '</th>' + r.map(function (v) { return '<td>' + v + '</td>'; }).join('') + '<td class="scores-ls__t">' + tot + '</td></tr>'; };
     return '<details class="scores-ls"><summary>Box score</summary><div class="scores-ls__w"><table><thead><tr><th></th>' + cols.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '<th>R</th></tr></thead><tbody>' +
-      row(g.t.name.replace(/^\d+U\s+/, ''), L.a, g.a) + row(g.opp.replace('Demo ', ''), L.o, g.o) + '</tbody></table><p>Pulled from GameChanger after the final out.</p></div></details>';
+      row(g.t.name.replace(/^\d+U\s+/, ''), L.a, g.a) + row(g.opp.replace('Demo ', ''), L.o, g.o) + '</tbody></table>' + (g.img ? '<div class="scores-boxpic"><img src="' + g.img + '" alt="Box score the coach texted in"></div>' : '') + '<p>' + (g.txt ? 'Texted in by the coach as a photo of the GameChanger box score.' : 'Pulled from GameChanger after the final out.') + '</p></div></details>';
   }
 
   /* ---------- the scoreboard page ---------- */
@@ -169,6 +177,7 @@
     return H.pageHead('Weekend <span class="wm">results</span>', 'Every American Freedom final, pulled from GameChanger the moment each game ends. Coaches keep score in GameChanger like they already do. Families never have to text the coach.', null,
       '<div class="scores-sum" id="skSum">' + sumHtml(L) + '</div>' +
       '<div class="scores-meta"><span class="scores-meta__wk">' + wkName() + ': ' + weekend() + '</span>' + H.sample('Sample results') + '<span class="scores-meta__r"><button type="button" class="btn btn--sm" id="skRefresh">Check GameChanger</button><span id="skChecked" class="scores-meta__ck" aria-live="polite"></span></span></div>') +
+      (X.blocks.textinCallout ? X.blocks.textinCallout(H) : '') +
       '<section class="sec sec--tight" style="padding-bottom:0"><div class="wrap"><ol class="scores-how"><li><b>1</b><span>The coach scores the game in GameChanger, same as now.</span></li><li><b>2</b><span>When the game goes final, the score pulls onto this site by itself.</span></li><li><b>3</b><span>This page, the team page and the home page all update. Nothing to type twice.</span></li></ol></div></section>' +
       '<section class="sec sec--tight"><div class="wrap">' +
       '<div class="filters scores-filters">' + chipRow('Age', 'sa', F.age, [['', 'All ages']].concat(ages.map(function (a) { return [a, a]; }))) +
