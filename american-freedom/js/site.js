@@ -49,6 +49,14 @@
   function divTag(k) { return k ? '<span class="tag' + (k === 'D1' ? ' tag--ink' : '') + '">' + (k.charAt(0) === 'D' ? 'Div. ' + ['I', 'II', 'III'][+k.charAt(1) - 1] : k) + '</span>' : ''; }
   function wall(n, cls) { return '<div class="wall ' + (cls || '') + '">' + WALL.slice(0, n || WALL.length).map(function (w) { return '<figure><img src="img/alum/p-' + w[0] + '.webp" loading="lazy" alt="' + esc(w[1]) + '"><figcaption><b>' + esc(w[1]) + '</b><span>' + esc(w[2]) + '</span><i>' + divTag(w[3]) + (w[4] ? '<span class="tag">' + w[4] + '</span>' : '') + '</i></figcaption></figure>'; }).join('') + '</div>'; }
   function avatar(name) { var f = FACES[name]; return f ? '<img class="cm__av" src="img/alum/' + f + '.webp" loading="lazy" alt="' + esc(name) + '">' : '<span class="cm__av" aria-hidden="true">' + ini(name) + '</span>'; }
+  /* everyone with a role: coaches, regional directors, national directors, instructors */
+  var PEOPLE = {};
+  function person(name) { var k = slug(name); if (!PEOPLE[k]) PEOPLE[k] = { id: k, name: name, roles: [], teams: [], bio: [] }; return PEOPLE[k]; }
+  TEAMS.forEach(function (t) { t.staff.forEach(function (st) { var p = person(st[0]); p.teams.push([t, st[1]]); var c = A.coachContact[st[0]]; if (c) { p.phone = p.phone || c.phone; p.email = p.email || c.email; } }); });
+  A.regions.forEach(function (r) { if (r.director) { var p = person(r.director.name); p.roles.push('Regional Director, ' + r.name); p.region = r; p.phone = r.director.phone || p.phone; p.email = r.director.email || p.email; } });
+  A.instructors.forEach(function (x, i) { var p = person(x.name); p.roles.push(x.role); p.photo = x.photo; p.phone = p.phone || x.phone; p.bio = [x.lead].concat(x.more); p.instructor = i; });
+  A.leaders.forEach(function (l) { var p = person(l.name); p.roles.unshift(l.role); p.photo = l.photo || p.photo; p.phone = l.phone || p.phone; p.email = l.email || p.email; });
+  (function () { var kb = person('Kevin Blaskowski'); kb.bio = [A.director.lead].concat(A.director.more); kb.facts = A.director.facts; kb.big = 'img/staff/blaskowski.webp'; })();
   function coachOf(t) { return t.staff.length ? t.staff[0][0] : ''; }
   function shortlist() { return sget('af_list', []).filter(function (id) { return PBY[id]; }); }
   var COMMITS = D.commits; /* [year, name, college, division, team] */
@@ -68,7 +76,7 @@
     ['index.html', 'Home', 'home'], ['teams.html', 'Teams', 'teams'], ['players.html', 'Players', 'players'], ['recruiting.html', 'Recruiting', 'recruiting'],
     ['training.html', 'Training', 'training'], ['store.html', 'Store', 'store'], ['photos.html', 'Photos', 'photos'], ['about.html', 'About', 'about']
   ];
-  var here = { team: 'teams', player: 'players', leadership: 'about', doc: 'join', facility: 'training', camps: 'training', commits: 'recruiting' }[page] || page;
+  var here = { team: 'teams', player: 'players', leadership: 'about', coach: 'about', doc: 'join', facility: 'training', camps: 'training', commits: 'recruiting' }[page] || page;
   var FOOT = [
     ['The club', [['about.html', 'About'], ['leadership.html', 'Leadership'], ['coaches.html', 'Coaches by region'], ['teams.html', 'Teams'], ['schedule.html', 'Team schedules'], ['photos.html', 'Photos'], ['news.html', 'News']]],
     ['Players', [['players.html', 'Player board'], ['recruiting.html', 'Recruiting'], ['commits.html', 'College commitments'], ['join.html', 'Join us'], ['doc.html?d=handbook', 'Handbook'], ['app.html', 'AF app'], ['contact.html', 'Contact']]],
@@ -131,9 +139,10 @@
       (p.commit ? '<span class="prow__commit">Committed: ' + esc(p.commit) + '</span>' : '') + '</a>' + starBtn(p) + '</div>';
   }
   function staffRow(name, role, c, photo) {
-    c = c || {};
+    c = c || {}; var pp = PEOPLE[slug(name)]; photo = photo || (pp && pp.photo);
+    var name2 = pp ? '<a href="coach.html?c=' + pp.id + '" style="text-decoration:none">' + esc(name) + '</a>' : esc(name);
     return '<div class="st">' + (photo ? '<img src="' + photo + '" loading="lazy" alt="' + esc(name) + '">' : '<span class="st__ph" aria-hidden="true">' + ini(name) + '</span>') +
-      '<div><b>' + esc(name) + '</b><span>' + esc(role) + '</span>' +
+      '<div><b>' + name2 + '</b><span>' + esc(role) + '</span>' + (pp ? '<a class="st__more" href="coach.html?c=' + pp.id + '">View profile</a>' : '') +
       (c.phone || c.email ? '<div class="st__c">' + (c.phone ? '<a href="tel:' + c.phone.replace(/\D/g, '') + '">' + c.phone + '</a>' : '') + (c.email ? '<a href="mailto:' + c.email + '">' + c.email + '</a>' : '') + '</div>' : '') + '</div></div>';
   }
   function eventRow(e) {
@@ -315,6 +324,29 @@
     }); });
     return Object.keys(m).map(function (k) { return m[k]; }).filter(function (b) { return b.n >= 3; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 12);
   }
+  P.coach = function () {
+    var p = PEOPLE[qs.get('c')] || PEOPLE['kevin-blaskowski'], parts = p.name.split(' '), first = parts[0], last = parts.slice(1).join(' ');
+    var roles = p.roles.concat(p.teams.map(function (x) { return (x[1] || 'Coach') + ', ' + x[0].name; }));
+    var regs = p.teams.map(function (x) { return x[0].reg; }).filter(function (r, i, a) { return a.indexOf(r) === i; });
+    var kids = p.teams.reduce(function (a, x) { return a + x[0].roster.length; }, 0);
+    return '<section class="pp"><div class="wrap"><a class="crumb" href="coaches.html">' + I.back + 'Coaches</a><div class="pp__in" style="margin-top:18px">' +
+      (p.big || p.photo ? '<figure class="frame" style="max-width:420px"><img src="' + (p.big || p.photo) + '" alt="' + esc(p.name) + '" style="aspect-ratio:4/5;object-fit:cover;object-position:50% 15%"></figure>' :
+        '<div class="pp__card"><img src="img/logo.webp" width="300" height="348" alt=""><div class="pp__num" style="font-size:84px"><small>American Freedom</small>' + ini(p.name) + '</div><p>' + esc(roles[0] || 'Coach') + '</p></div>') +
+      '<div class="pp__head"><p class="kicker">' + esc(p.roles[0] || (p.teams.length ? REG[p.teams[0][0].reg].name : 'American Freedom')) + '</p>' +
+      '<h1 class="disp">' + esc(first) + ' <span class="wm">' + esc(last) + '</span></h1>' +
+      '<div class="pp__tags">' + roles.map(function (r, i) { return '<span class="tag' + (i ? '' : ' tag--ink') + '">' + esc(r) + '</span>'; }).join('') + '</div>' +
+      (p.facts ? '<div class="nums" style="margin:22px 0 0">' + p.facts.map(function (f) { return '<div><b>' + f[0] + '</b><span>' + f[1] + '</span></div>'; }).join('') + '</div>' :
+        (p.teams.length ? '<div class="nums" style="margin:22px 0 0;grid-template-columns:repeat(3,1fr)"><div><b>' + p.teams.length + '</b><span>' + (p.teams.length === 1 ? 'Team' : 'Teams') + '</span></div><div><b>' + (kids || 'TBA') + '</b><span>Players</span></div><div><b style="font-size:17px;line-height:1.3">' + esc(regs.map(function (r) { return REG[r].name; }).join(', ').replace('DFW / North Texas', 'DFW')) + '</b><span>Region</span></div></div>' : '')) +
+      '<div class="pp__act noprint">' + (p.phone ? '<a class="btn btn--ink" href="tel:' + p.phone.replace(/\D/g, '') + '">Call ' + p.phone + '</a>' : '') + (p.email ? '<a class="btn" href="mailto:' + p.email + '">Email</a>' : '') + (p.instructor != null ? '<a class="btn btn--red" href="training.html#book">Book a lesson</a>' : '') + (!p.phone && !p.email ? '<a class="btn" href="#ask">Send a message</a>' : '') + '</div></div></div></div></section>' +
+      '<section class="sec sec--tight"><div class="wrap pgrid">' +
+      (p.bio.length ? '<div class="blk blk--wide"><div class="blk__top"><h2>About ' + esc(first) + '</h2></div><div class="prose"><p class="lead">' + esc(p.bio[0]) + '</p>' + paras(p.bio.slice(1)) + '</div></div>' : '') +
+      (p.teams.length ? '<div class="blk blk--wide"><div class="blk__top"><h2>' + esc(first) + '\'s ' + (p.teams.length === 1 ? 'team' : 'teams') + '</h2></div><div class="trows">' + p.teams.map(function (x) { return teamRow(x[0]); }).join('') + '</div></div>' : '') +
+      (p.region ? '<div class="blk blk--wide"><div class="blk__top"><h2>' + esc(p.region.name) + ' region</h2><a class="more" href="teams.html?r=' + p.region.id + '">All ' + p.region.teams.length + ' teams</a></div><div class="trows">' + p.region.teams.slice(0, 6).map(teamRow).join('') + '</div></div>' : '') +
+      (!p.bio.length ? '<div class="blk"><div class="blk__top"><h2>Bio and photo</h2>' + sample('Coming in the full build') + '</div><div class="slot">Each coach adds their own photo, playing and coaching background and a note to families from their phone.</div></div>' : '') +
+      '<div class="blk blk--ink' + (p.bio.length ? ' blk--wide' : '') + ' noprint" id="ask"><div class="blk__top"><h2>Message ' + esc(first) + '</h2>' + sample() + '</div><form class="form" data-sample novalidate><div class="two">' + field('qN', 'Your name', 'text', 1) + field('qE', 'Email', 'email', 1) + '</div>' + field('qM', 'Message', 'textarea', 1) + '<div><button class="btn btn--red" type="submit">Send</button></div>' + okMsg() + '</form></div>' +
+      '</div></section>';
+  };
+
   P.schedule = function () {
     var r = REG[qs.get('r')] ? qs.get('r') : '';
     var list = TEAMS.filter(function (t) { return (!r || t.reg === r) && t.events.length; });
@@ -337,7 +369,7 @@
           '<div class="sheetbox" style="margin-top:0"><div class="tblwrap"><table class="tbl" style="min-width:480px"><thead><tr><th>Team</th><th>Coach</th><th>Role</th><th>Contact</th></tr></thead><tbody>' +
           r.teams.map(function (t) {
             var rows = t.staff.length ? t.staff : [['To be posted', '']];
-            return rows.map(function (s, i) { var c = A.coachContact[s[0]]; return '<tr><td>' + (i ? '' : '<a href="team.html?t=' + t.id + '">' + esc(t.name) + '</a>') + '</td><td>' + esc(s[0]) + '</td><td>' + esc(s[1]) + '</td><td>' + (c ? '<a href="tel:' + c.phone.replace(/\D/g, '') + '">' + c.phone + '</a>' : '') + '</td></tr>'; }).join('');
+            return rows.map(function (s, i) { var c = A.coachContact[s[0]]; return '<tr><td>' + (i ? '' : '<a href="team.html?t=' + t.id + '">' + esc(t.name) + '</a>') + '</td><td>' + (PEOPLE[slug(s[0])] ? '<a href="coach.html?c=' + slug(s[0]) + '">' + esc(s[0]) + '</a>' : esc(s[0])) + '</td><td>' + esc(s[1]) + '</td><td>' + (c ? '<a href="tel:' + c.phone.replace(/\D/g, '') + '">' + c.phone + '</a>' : '') + '</td></tr>'; }).join('');
           }).join('') + '</tbody></table></div></div>';
       }).join('') + '</div></section>' + joinCta();
   };
@@ -423,7 +455,7 @@
         return pcard(PROGPIC[g.id], g.kicker, g.name, g.text, g.list, '<a class="btn btn--sm btn--ink" href="' + (g.id === 'rentals' ? 'contact.html' : g.id === 'private' ? '#instructors' : 'camps.html') + '">' + (g.id === 'rentals' ? 'Ask about hours' : g.id === 'private' ? 'Meet the instructors' : 'Dates and sign up') + '</a>');
       }).join('') + '</div></div></section>' +
       '<section class="sec sec--soft" id="instructors"><div class="wrap"><div class="sec__head"><h2 class="disp">Instructors</h2></div>' + A.instructors.map(function (x) {
-        return '<div class="ins"><img src="' + x.photo + '" loading="lazy" alt="' + esc(x.name) + '"><div><h3>' + esc(x.name) + '</h3><span class="kicker">' + esc(x.role) + '</span><p>' + esc(x.lead) + '</p>' +
+        return '<div class="ins"><img src="' + x.photo + '" loading="lazy" alt="' + esc(x.name) + '"><div><h3><a href="coach.html?c=' + slug(x.name) + '" style="text-decoration:none">' + esc(x.name) + '</a></h3><span class="kicker">' + esc(x.role) + '</span><p>' + esc(x.lead) + '</p>' +
           '<details><summary>More about ' + esc(x.name.split(' ')[0]) + '</summary>' + paras(x.more) + '</details>' +
           '<p class="mt hero__cta" style="margin-top:14px"><a class="btn btn--sm btn--ink" href="#book" data-bk="' + A.instructors.indexOf(x) + '">See open times and book</a><a class="btn btn--sm" href="tel:' + x.phone.replace(/\D/g, '') + '">Call ' + x.phone + '</a></p></div></div>';
       }).join('') + '</div></section>' +
@@ -697,7 +729,7 @@
     A.regions.forEach(function (r) { IDX.push([r.name, 'Region, ' + r.teams.length + ' teams', 'teams.html?r=' + r.id, r.name + ' ' + r.st + (r.director ? ' ' + r.director.name : '')]); });
     TEAMS.forEach(function (t) { IDX.push([t.name, 'Team, ' + REG[t.reg].name + (coachOf(t) ? ', Coach ' + coachOf(t) : ''), 'team.html?t=' + t.id, t.name + ' ' + t.staff.map(function (s) { return s[0]; }).join(' ') + ' ' + REG[t.reg].name]); });
     PLAYERS.forEach(function (p) { var t = TBY[p.team]; IDX.push([p.name, 'Player, ' + t.name + (p.grad ? ', ' + p.grad : ''), 'player.html?p=' + p.id, p.name + ' ' + (p.home || '') + ' ' + (p.hs || '')]); });
-    A.leaders.concat(A.instructors).forEach(function (l) { IDX.push([l.name, l.role, l.lead ? 'training.html' : 'leadership.html', l.name + ' ' + l.role]); });
+    Object.keys(PEOPLE).forEach(function (k) { var p = PEOPLE[k]; IDX.push([p.name, p.roles[0] || ((p.teams[0][1] || 'Coach') + ', ' + p.teams[0][0].name), 'coach.html?c=' + k, p.name]); });
   }
   var findDraw = function () {
     var q = fqq.value.trim().toLowerCase();
