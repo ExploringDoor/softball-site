@@ -451,7 +451,7 @@
   };
 
   P.training = function () {
-    return '<section class="bighero"><img src="' + ph(8536) + '" alt="An American Freedom pitcher in her windup"><div class="bighero__t"><p class="kicker" style="color:var(--sky)">Open to players from every organization</p><h1 class="disp">Training</h1><p>Private lessons, camps and college exposure clinics with American Freedom instructors.</p></div></section>' +
+    return '<section class="bighero"><img src="' + ph('f1673561539330894') + '" alt="An American Freedom hitter locked in at the plate" style="object-position:50% 22%"><div class="bighero__t"><p class="kicker" style="color:var(--sky)">Open to players from every organization</p><h1 class="disp">Training</h1><p>Private lessons, camps and college exposure clinics with American Freedom instructors.</p></div></section>' +
       '<section class="sec sec--tight"><div class="wrap"><div class="pcards pcards--4">' + A.programs.map(function (g) {
         return pcard(PROGPIC[g.id], g.kicker, g.name, g.text, g.list, '<a class="btn btn--sm btn--ink" href="' + (g.id === 'rentals' ? 'contact.html' : g.id === 'private' ? '#instructors' : 'camps.html') + '">' + (g.id === 'rentals' ? 'Ask about hours' : g.id === 'private' ? 'Meet the instructors' : 'Dates and sign up') + '</a>');
       }).join('') + '</div></div></section>' +
