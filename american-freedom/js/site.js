@@ -16,7 +16,7 @@
   function ini(n) { return n.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase(); }
 
   /* ---------- data ---------- */
-  var AGES = ['18U', '16U', '14U', '12U', '10U', '8U'];
+  var AGES = ['18U', '16U', '14U', '12U', '10U', '9U', '8U'];
   var RECRUIT_AGES = ['18U', '16U', '14U']; /* only these ages get a page on the college coach board */
   var FIRST_CLASS = 2027;
   var TEAMS = D.teams, REG = {}, TBY = {}, PLAYERS = [], PBY = {};
@@ -128,6 +128,7 @@
       (c.phone || c.email ? '<div class="st__c">' + (c.phone ? '<a href="tel:' + c.phone.replace(/\D/g, '') + '">' + c.phone + '</a>' : '') + (c.email ? '<a href="mailto:' + c.email + '">' + c.email + '</a>' : '') + '</div>' : '') + '</div></div>';
   }
   function eventRow(e) {
+    if (e[2] === 'Location') e[2] = '';
     return '<div class="ev"><div class="ev__date">' + esc(e[0]) + '</div><div><h3>' + esc(e[1]) + '</h3>' +
       (e[2] || e[3] ? '<div class="ev__place">' + esc([e[3], e[2]].filter(Boolean).join(', ')) + (e[2] ? ' / <a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e[2]) + '" target="_blank" rel="noopener">Map</a>' : '') + '</div>' : '') + '</div></div>';
   }
@@ -217,7 +218,7 @@
   P.team = function () {
     var t = TBY[qs.get('t')] || TEAMS[0], r = REG[t.reg], yrs = t.roster.map(function (p) { return +p.grad; }).filter(Boolean).sort();
     var com = t.roster.filter(function (p) { return p.commit; }).length;
-    var cols = [['n', '#'], ['name', 'Player'], ['pos', 'Position'], ['grad', 'Class'], ['home', 'Hometown'], ['hs', 'High school'], ['commit', 'Committed']].filter(function (c) { return c[0] === 'name' || t.roster.some(function (p) { return p[c[0]]; }); });
+    var cols = [['n', '#'], ['name', 'Player'], ['pos', 'Position'], ['grad', 'Class'], ['by', 'Birth year'], ['home', 'Hometown'], ['hs', 'High school'], ['commit', 'Committed']].filter(function (c) { return c[0] === 'name' || t.roster.some(function (p) { return p[c[0]]; }); });
     var staff = t.staff.map(function (s) { return staffRow(s[0], s[1], A.coachContact[s[0]]); }).join('') + (r.director ? staffRow(r.director.name, 'Regional Director, ' + r.name, r.director) : '');
     var idx = TEAMS.indexOf(t), prev = TEAMS[(idx + TEAMS.length - 1) % TEAMS.length], next = TEAMS[(idx + 1) % TEAMS.length];
     return pageHead(esc(t.name), esc(r.name) + ', ' + esc(r.st) + (t.lvl ? ' / ' + esc(t.lvl) + ' level' : '') + (coachOf(t) ? ' / Coach ' + esc(coachOf(t)) : ''), ['teams.html?r=' + t.reg, r.name + ' teams']) +
