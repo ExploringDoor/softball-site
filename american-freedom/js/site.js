@@ -21,7 +21,16 @@
   function ini(n) { return n.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase(); }
 
   /* ---------- data ---------- */
-  var AGES = ['18U', '16U', '14U', '12U', '10U', '9U', '8U'];
+  /* the club's posted schedules use dashes: show date ranges with "to" and other dashes as commas */
+  var DASH = /\s*[-–—]+\s*/;
+  D.teams.forEach(function (t) { t.events.forEach(function (e) {
+    var r = String(e[0] || '').split(DASH);
+    if (r.length === 2 && /\d/.test(r[0]) && /\d/.test(r[1])) e[0] = r[0] === r[1] ? r[0] : r[0] + ' to ' + r[1];
+    e[1] = String(e[1] || '').replace(/\s+[-–—]+\s+/g, ', ');
+    e[2] = String(e[2] || '').replace(/\s+[-–—]+\s+/g, ', ');
+  }); });
+  (D.commits || []).forEach(function (c) { c[2] = String(c[2] || '').replace(/\s+[-–—]+\s+/g, ' '); });
+  var AGES =['18U', '16U', '14U', '12U', '10U', '9U', '8U'];
   var RECRUIT_AGES = ['18U', '16U', '14U']; /* only these ages get a page on the college coach board */
   var FIRST_CLASS = 2027;
   var TEAMS = D.teams, REG = {}, TBY = {}, PLAYERS = [], PBY = {};
@@ -30,7 +39,12 @@
     TBY[t.id] = t; REG[t.reg].teams.push(t);
     t.board = RECRUIT_AGES.indexOf(t.age) > -1;
     t.roster.forEach(function (p, i) {
-      p.name = ((p.f || '') + ' ' + (p.l || '')).replace(/\s+/g, ' ').trim();
+      /* two teams typed their roster in all caps: show those like every other team */
+      ['f', 'l', 'home', 'hs'].forEach(function (k) {
+        var v = p[k]; if (!v || !/[A-Z]{2}/.test(v) || v !== v.toUpperCase()) return;
+        p[k] = v.toLowerCase().replace(/(^|[\s'\-\/(.])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }).replace(/\bMc([a-z])/g, function (m, c) { return 'Mc' + c.toUpperCase(); }).replace(/,\s*([A-Za-z]{2})$/, function (m, s) { return ', ' + s.toUpperCase(); });
+      });
+      p.name =((p.f || '') + ' ' + (p.l || '')).replace(/\s+/g, ' ').trim();
       p.team = t.id;
       var id = t.id + '--' + slug(p.name); if (PBY[id]) id += '-' + i;
       p.id = id; PBY[id] = p;
@@ -197,7 +211,7 @@
   function regTile(r, href, on) {
     var pic = REGPIC[r.id];
     return '<a class="reg" href="' + href + '"' + (on ? ' aria-current="true"' : '') + '><span class="reg__pic"><img src="' + pic + '" loading="lazy" alt=""></span>' +
-      '<span class="reg__txt"><span class="reg__st">' + esc(r.st) + '</span><b>' + esc(r.name) + '</b><span>' + r.teams.length + (r.teams.length === 1 ? ' team' : ' teams') + '</span></span></a>';
+      '<span class="reg__txt"><span class="reg__st">' + esc(r.st === r.name ? 'Region' : r.st) + '</span><b>' + esc(r.name) + '</b><span>' + r.teams.length + (r.teams.length === 1 ? ' team' : ' teams') + '</span></span></a>';
   }
   function regionTiles(cur, base) {
     return '<div class="regs">' + A.regions.map(function (r) { return regTile(r, base + (cur === r.id ? '' : '?r=' + r.id) + (base === 'schedule.html' ? '#sl' : ''), cur === r.id); }).join('') + '</div>';
@@ -234,7 +248,7 @@
       '<h1 class="disp">The right fit <span class="wm">for every player.</span></h1>' +
       '<p class="hero__sub">A national-level program that sticks with its players, develops them, and helps each one get recruited to the school that fits her.</p>' +
       '<div class="hero__cta"><a class="btn btn--ink" href="teams.html">Find a team ' + I.arrow + '</a><a class="btn" href="join.html">Join us</a></div></div>' +
-      '<div class="collage"><figure class="shot"><img src="' + ph(6299) + '" fetchpriority="high" alt="An American Freedom pitcher in her delivery"></figure><figure class="shot"><img src="' + ph('f1673561539330894', 1) + '" alt="An American Freedom hitter locked in at the plate"></figure><figure class="shot"><img src="' + ph('f1673560462664335', 1) + '" alt="Teammates celebrating at the dugout"></figure></div>' +
+      '<div class="collage"><figure class="shot"><img src="' + ph(6299) + '" srcset="' + ph(6299, 1) + ' 640w, ' + ph(6299) + ' 1500w" sizes="(max-width: 900px) 55vw, 420px" fetchpriority="high" alt="An American Freedom pitcher in her delivery"></figure><figure class="shot"><img src="' + ph('f1673561539330894', 1) + '" alt="An American Freedom hitter locked in at the plate"></figure><figure class="shot"><img src="' + ph('f1673560462664335', 1) + '" alt="Teammates celebrating at the dugout"></figure></div>' +
       '</div><span class="stripes" aria-hidden="true"></span></section>' +
 
       '<section class="facts"><div class="wrap facts__in">' +
@@ -301,7 +315,7 @@
     var nav = [['roster', 'Roster'], ['schedule', 'Schedule'], ['results', 'Results'], ['stats', 'Stats'], ['coaches', 'Coaches'], ['support', 'Follow and support']];
     return '<section class="thero' + (t.photo ? '' : ' thero--nophoto') + '"><img class="thero__bg" src="' + heroPic + '" alt="' + esc(t.name) + (t.photo ? ' team photo' : '') + '">' +
       '<div class="wrap thero__in"><a class="crumb thero__crumb" href="teams.html?r=' + t.reg + '#tl">' + I.back + esc(r.name) + ' teams</a>' +
-      '<div class="thero__id"><span class="thero__age">' + t.age.replace('U', '') + '<i>U</i></span><div class="thero__nm"><p class="kicker">' + esc(r.name) + (r.st !== 'Texas' ? ', ' + esc(r.st) : '') + (t.lvl ? ' / ' + esc(t.lvl) : '') + '</p><h1 class="disp">' + esc(nm) + '</h1>' +
+      '<div class="thero__id"><span class="thero__age">' + t.age.replace('U', '') + '<i>U</i></span><div class="thero__nm"><p class="kicker">' + esc(r.name) + (r.st !== 'Texas' && r.st !== r.name ? ', ' + esc(r.st) : '') + (t.lvl ? ' / ' + esc(t.lvl) : '') + '</p><h1 class="disp">' + esc(nm) + '</h1>' +
       (coachOf(t) ? '<p class="thero__coach">Head coach <a href="coach.html?c=' + slug(coachOf(t)) + '">' + esc(coachOf(t)) + '</a></p>' : '') + '</div>' + badge + '</div>' +
       '<div class="thero__nums"><div><b>' + (t.roster.length || 'TBA') + '</b><span>Players</span></div><div><b>' + (yrs.length ? (yrs[0] === yrs[yrs.length - 1] ? yrs[0] : yrs[0] + ' to ' + String(yrs[yrs.length - 1]).slice(2)) : 'TBA') + '</b><span>Grad classes</span></div><div><b>' + (t.events.length || 'TBA') + '</b><span>Events posted</span></div><div><b>' + com + '</b><span>Committed</span></div></div></div></section>' +
       '<nav class="tnav noprint" aria-label="On this page"><div class="wrap">' + nav.map(function (n) { return '<a href="#' + n[0] + '">' + n[1] + '</a>'; }).join('') + '</div></nav>' +
@@ -352,7 +366,7 @@
     var p = PBY[qs.get('p')] || PLAYERS[0], t = TBY[p.team], r = REG[t.reg];
     var mates = t.roster, i = mates.indexOf(p), prev = mates[(i + mates.length - 1) % mates.length], next = mates[(i + 1) % mates.length];
     var on = shortlist().indexOf(p.id) > -1, c = coachOf(t);
-    var dl = [['Team', t.name], ['Region', r.name + ', ' + r.st], ['Positions', p.pos], ['Class', p.grad], ['Hometown', p.home], ['High school', p.hs], ['College', p.commit]].filter(function (x) { return x[1]; });
+    var dl = [['Team', t.name], ['Region', r.name + (r.st !== r.name ? ', ' + r.st : '')], ['Positions', p.pos], ['Class', p.grad], ['Hometown', p.home], ['High school', p.hs], ['College', p.commit]].filter(function (x) { return x[1]; });
     var pp = X.blocks.profilePhoto ? X.blocks.profilePhoto(H, p) : '';
     var heroPic = t.photo || ph(['f1673562479330800', 'f2634007719952933', 'f1673560462664335', 6308][(i < 0 ? 0 : i) % 4]);
     return '<section class="phero"><img class="phero__bg" src="' + heroPic + '" alt=""><div class="wrap phero__in">' +
@@ -423,7 +437,7 @@
   P.coaches = function () {
     return pageHead('Coaches', 'Every American Freedom team and its head coach, by region, with the regional director to call.') +
       '<section class="sec sec--tight"><div class="wrap"><h2 class="agehead">New this fall <span>Head coaches the club just announced</span></h2><div class="staff" style="margin-bottom:10px">' + (window.AF_NEWCOACH || []).map(function (x) { return staffRow(x.name, 'Head Coach, ' + x.team); }).join('') + '</div>' + A.regions.map(function (r) {
-        return '<h2 class="agehead" id="' + r.id + '">' + esc(r.name) + ' <span>' + esc(r.st) + '</span></h2>' +
+        return '<h2 class="agehead" id="' + r.id + '">' + esc(r.name) + (r.st !== r.name ? ' <span>' + esc(r.st) + '</span>' : '') + '</h2>' +
           (r.director ? '<div class="staff" style="margin-bottom:14px">' + staffRow(r.director.name, 'Regional Director', r.director) + '</div>' : '') +
           '<div class="sheetbox" style="margin-top:0"><div class="tblwrap"><table class="tbl" style="min-width:480px"><thead><tr><th>Team</th><th>Coach</th><th>Role</th><th>Contact</th></tr></thead><tbody>' +
           r.teams.map(function (t) {
@@ -589,6 +603,7 @@
 
   P.doc = function () {
     var k = qs.get('d') === 'teaminfo' ? 'teaminfo' : 'handbook', d = (window.AF_DOCS || {})[k], heads = [], html = '', inList = false;
+    d.blocks.forEach(function (b) { b[1] = String(b[1]).replace(/\s+[-–—]\s*$/, ':').replace(/\s+--\s+/g, ', ').replace(/\s+[-–—]\s+/g, ': '); });
     d.blocks.forEach(function (b, i) {
       if (b[0] !== 'li' && inList) { html += '</ul>'; inList = false; }
       if (b[0] === 'h') { heads.push([i, b[1]]); html += '<h2 id="s' + i + '">' + esc(b[1].charAt(0) + b[1].slice(1).toLowerCase()) + '</h2>'; }
@@ -637,6 +652,9 @@
     sget: sget, sset: sset, joinCta: joinCta, AGES: AGES, coachOf: coachOf };
   Object.keys(X.pages || {}).forEach(function (k) { P[k] = function () { return X.pages[k](H); }; });
   app.innerHTML = header() + '<main id="main">' + (P[page] || P.home)() + '</main>' + footer();
+  /* team, player, coach and handbook pages are shared as links: name the browser tab after what is on the page */
+  var tabName = page === 'team' ? (TBY[qs.get('t')] || TEAMS[0]).name : page === 'player' ? (PBY[qs.get('p')] || PLAYERS[0]).name : (/^(coach|doc)$/.test(page) || (page === 'showcases' && qs.get('e'))) && app.querySelector('main h1') ? app.querySelector('main h1').innerText : '';
+  if (tabName) document.title = tabName.replace(/\s+/g, ' ').trim() + ' | American Freedom Softball';
 
   /* menu + more */
   var sheet = document.getElementById('sheet');
@@ -797,8 +815,10 @@
     cq.addEventListener('input', cdraw); cdraw();
   }
 
-  if (X.init && X.init[page]) X.init[page](H);
-  (X.after || []).forEach(function (fn) { fn(H); });
+  /* one feature failing must never take the menu, search or print buttons down with it */
+  function safe(fn) { try { fn(H); } catch (e) { if (window.console) console.error(e); } }
+  if (X.init && X.init[page]) safe(X.init[page]);
+  (X.after || []).forEach(safe);
 
   /* search */
   var fd = document.getElementById('findDlg'), fqq = document.getElementById('findQ'), frr = document.getElementById('findR');

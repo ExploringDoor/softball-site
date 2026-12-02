@@ -154,7 +154,7 @@
       }).join('') +
       '<div class="fld"><span class="stu__lab">Photo</span><div class="stu__pics" id="stuPics"><label class="stu__up"><input type="file" accept="image/*" id="stuUp"><span>Upload</span></label>' +
       '<button type="button" class="stu__pic" data-src="" aria-label="Team photo" id="stuTeamPic" hidden></button>' +
-      ACTION.map(function (a) { return '<button type="button" class="stu__pic" data-src="' + H.ph(a) + '"><img src="' + H.ph(a, 1) + '" alt=""></button>'; }).join('') + '</div><small>Upload your own, or pick one of the club\'s photos.</small></div>' +
+      ACTION.map(function (a, i) { return '<button type="button" class="stu__pic" data-src="' + H.ph(a) + '" aria-label="Club photo ' + (i + 1) + '"><img src="' + H.ph(a, 1) + '" alt=""></button>'; }).join('') + '</div><small>Upload your own, or pick one of the club\'s photos.</small></div>' +
       '</form></div><p class="note">Sample tool. In the full build, coaches find this in their team page, their team and schedule fill in by themselves, and posts can go straight to the club\'s Instagram and Facebook.</p></div></section>';
   };
 

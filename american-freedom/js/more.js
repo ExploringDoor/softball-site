@@ -124,6 +124,7 @@
       }).join('') + '</div><p style="text-align:center;margin-top:18px"><button type="button" class="btn" id="scMore" hidden></button></p><p class="note">From the schedules each team posted, so some dates are from last season. In the full build every team keeps its own schedule current and this page fills itself in.</p></div></section>';
   };
   X.init.showcases = function () {
+    if (!document.getElementById('scMore')) return; /* a scout sheet has no event list to filter */
     var st = '', ag = '', draw = function () {
       document.querySelectorAll('.sc').forEach(function (c) { c.hidden = (st && c.dataset.st !== st) || (ag && (' ' + c.dataset.ages + ' ').indexOf(' ' + ag + ' ') < 0); });
       document.querySelectorAll('[data-sst]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.sst === st)); });
@@ -274,7 +275,7 @@
       '<section class="sec sec--tight"><div class="wrap"><div class="blk office">' + panel + '</div></div></section>';
   };
   X.init.office = function (H) {
-    var rerender = function () { location.reload(); };
+    var rerender = function () { if (!location.hash || document.querySelector('.ctabs a[href="' + location.hash + '"]')) location.reload(); }; /* only the office tabs redraw the page */
     window.addEventListener('hashchange', rerender);
     var f = document.getElementById('offF');
     if (f) f.addEventListener('submit', function (e) { e.preventDefault(); if (document.getElementById('offC').value.trim() === CODE) { sessionStorage.setItem('af_office', '1'); location.hash = '#overview'; location.reload(); } else document.getElementById('offBad').classList.add('on'); });
