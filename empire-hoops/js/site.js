@@ -2,7 +2,14 @@
 (function () {
   var D = window.EYA, page = document.body.getAttribute('data-page') || 'home', app = document.getElementById('app');
   var NAV = [['teams', 'Teams', 'teams.html'], ['tryouts', 'Tryouts', 'tryouts.html'], ['training', 'Training', 'training.html'], ['camps', 'Camps', 'camps.html'], ['college', 'College', 'college.html'], ['titles', 'Titles', 'titles.html']];
-  var MORE = [['news', 'News', 'news.html'], ['clinics', 'Little Dribblers + clinics', 'clinics.html'], ['girls', 'Girls program', 'girls.html'], ['recruiting', 'For college coaches', 'recruiting.html'], ['events', 'Calendar', 'events.html'], ['photos', 'Photos', 'photos.html'], ['foundation', 'Foundation + Shoot-a-Thon', 'foundation.html'], ['history', 'Our story', 'history.html'], ['partners', 'Partners + leagues', 'partners.html'], ['staff', 'Staff', 'staff.html'], ['contact', 'Contact', 'contact.html']];
+  var GROUPS = [
+    ['Play', [['register', 'Register', 'register.html'], ['clinics', 'Little Dribblers + clinics', 'clinics.html'], ['book', 'Book training', 'book.html'], ['girls', 'Girls program', 'girls.html'], ['faq', 'Parent FAQ', 'faq.html']]],
+    ['Empire', [['news', 'News', 'news.html'], ['coaches', 'Coaches', 'coaches.html'], ['events', 'Calendar', 'events.html'], ['photos', 'Photos', 'photos.html'], ['history', 'Our story', 'history.html'], ['staff', 'Staff', 'staff.html'], ['partners', 'Partners + leagues', 'partners.html']]],
+    ['Give', [['foundation', 'Foundation', 'foundation.html'], ['shootathon', 'Shoot-a-Thon', 'shootathon.html']]],
+    ['Tools', [['cards', 'Player card maker', 'cards.html'], ['champ', 'Champion post maker', 'champ.html'], ['profile', 'Recruiting profile', 'profile.html'], ['recruiting', 'For college coaches', 'recruiting.html'], ['coach', 'Coach desk', 'coach.html']]],
+    ['Reach us', [['contact', 'Contact', 'contact.html'], ['search', 'Search', 'search.html']]]
+  ];
+  var MORE = [].concat.apply([], GROUPS.map(function (g) { return g[1]; }));
   var X = window.EYA_X || { pages: {}, home: {}, after: {}, init: [] };
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var COURT = '<svg viewBox="0 0 500 470" fill="none" stroke="#c9ab5b" stroke-width="3" aria-hidden="true"><rect x="1.5" y="1.5" width="497" height="467"/><rect x="170" y="1.5" width="160" height="190"/><circle cx="250" cy="191" r="60"/><path d="M30 1.5v140a220 220 0 0 0 440 0V1.5"/><path d="M190 468a60 60 0 0 1 120 0"/><circle cx="250" cy="52" r="9"/><path d="M215 38h70"/></svg>';
@@ -23,12 +30,13 @@
     return '<a class="skip" href="#main">Skip to content</a><header class="hd"><div class="wrap hd__in">' +
       '<a class="hd__logo" href="index.html" aria-label="Empire Basketball home"><img src="img/logo.webp" alt="Empire Athletics" width="669" height="415"></a>' +
       '<nav class="hd__nav" aria-label="Main">' + NAV.map(function (n) { return '<a href="' + n[2] + '"' + (n[0] === page ? ' class="on" aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') +
-      '<details class="more"><summary' + (MORE.some(function (n) { return n[0] === page; }) ? ' class="on"' : '') + '>More</summary><div class="more__box">' + MORE.map(function (n) { return '<a href="' + n[2] + '"' + (n[0] === page ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') + '</div></details></nav>' +
+      '<details class="more"><summary' + (MORE.some(function (n) { return n[0] === page; }) ? ' class="on"' : '') + '>More</summary><div class="more__box">' + GROUPS.map(function (g) { return '<div class="more__g"><span>' + g[0] + '</span>' + g[1].map(function (n) { return '<a href="' + n[2] + '"' + (n[0] === page ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') + '</div>'; }).join('') + '</div></details></nav>' +
+      '<a class="hd__search" href="search.html" aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>' +
       '<a class="btn btn--sm hd__cta" href="tryouts.html">Try out</a>' +
       '<button class="burger" type="button" aria-label="Open menu" data-menu="open"><span></span></button></div></header>' +
       '<div class="menu" id="menu" role="dialog" aria-label="Menu"><div class="menu__top"><img src="img/logo.webp" alt="Empire Athletics"><button class="burger" type="button" aria-label="Close menu" data-menu="close" style="font:900 26px var(--disp)">X</button></div>' +
       NAV.map(function (n, i) { return '<a class="big" href="' + n[2] + '">' + n[1] + '<small>0' + (i + 1) + '</small></a>'; }).join('') +
-      '<div class="menu__more">' + MORE.map(function (n) { return '<a href="' + n[2] + '">' + n[1] + '</a>'; }).join('') + '</div>' +
+      GROUPS.map(function (g) { return '<p class="menu__gl">' + g[0] + '</p><div class="menu__more">' + g[1].map(function (n) { return '<a href="' + n[2] + '">' + n[1] + '</a>'; }).join('') + '</div>'; }).join('') +
       '<div class="menu__sub"><a href="' + sms(D.office.text) + '">Text ' + D.office.text + '</a><a href="' + tel(D.office.phone) + '">Call ' + D.office.phone + '</a><a href="' + D.links.softball + '">Empire Express Softball</a><a href="' + D.links.shop + '" target="_blank" rel="noopener">Shop Empire</a></div></div>';
   }
   function band(h, btn, href) {
@@ -37,8 +45,8 @@
   function footer() {
     return '<footer class="ft"><div class="wrap"><div class="ft__g">' +
       '<div><img class="ft__logo" src="img/logo.webp" alt="Empire Athletics" width="669" height="415"><p style="margin-top:16px;max-width:30ch" class="mute">Building the future Empire generation of athlete.</p></div>' +
-      '<div><h4>Basketball</h4><ul>' + NAV.concat(MORE.slice(0, 5)).map(function (n) { return '<li><a href="' + n[2] + '">' + n[1] + '</a></li>'; }).join('') + '</ul></div>' +
-      '<div><h4>Empire</h4><ul>' + MORE.slice(5).map(function (n) { return '<li><a href="' + n[2] + '">' + n[1] + '</a></li>'; }).join('') + '<li><a href="' + D.links.softball + '">Empire Express Softball</a></li><li><a href="training.html#performance">EYA Performance</a></li><li><a href="' + D.links.shop + '" target="_blank" rel="noopener">Shop Empire</a></li></ul></div>' +
+      '<div><h4>Basketball</h4><ul>' + NAV.concat(GROUPS[0][1]).map(function (n) { return '<li><a href="' + n[2] + '">' + n[1] + '</a></li>'; }).join('') + '</ul></div>' +
+      '<div><h4>Empire</h4><ul>' + GROUPS[1][1].concat(GROUPS[2][1], GROUPS[3][1], GROUPS[4][1]).map(function (n) { return '<li><a href="' + n[2] + '">' + n[1] + '</a></li>'; }).join('') + '<li><a href="' + D.links.softball + '">Empire Express Softball</a></li><li><a href="training.html#performance">EYA Performance</a></li><li><a href="' + D.links.shop + '" target="_blank" rel="noopener">Shop Empire</a></li></ul></div>' +
       '<div><h4>Visit</h4><ul><li>' + D.gym.street + '<br>' + D.gym.city + '</li><li><a href="' + tel(D.office.phone) + '">' + D.office.phone + '</a></li><li><a href="mailto:' + D.office.email + '" style="word-break:break-all">' + D.office.email + '</a></li><li><a href="' + D.links.instagram + '" target="_blank" rel="noopener">Instagram</a> &nbsp; <a href="' + D.links.facebook + '" target="_blank" rel="noopener">Facebook</a> &nbsp; <a href="' + D.links.x + '" target="_blank" rel="noopener">X</a></li></ul></div>' +
       '</div><div class="ft__base"><span>&copy; ' + new Date().getFullYear() + ' Empire Youth Athletics, Huntington, New York.</span><span>Sample site. Program details, results, college players and photos come from the club\'s own website, flyers, Instagram and Facebook. Forms on this sample do not send anywhere yet.</span></div></div></footer>';
   }
@@ -164,7 +172,7 @@
       (X.home.college ? X.home.college() : '') +
       '<section class="sec sec--floor"><div class="wrap"><div class="head head--split"><div>' + kicker('Six pillars of excellence') + '<h2 class="h2">It spells <em>Empire</em></h2></div><p class="lede">Our coaches teach lessons that reach well beyond the court. The goal is hard working, coachable athletes who share their love for the game with everyone around them.</p></div>' +
       '<div class="pillars">' + D.pillars.map(function (p) { return '<div class="pillar"><b>' + p.charAt(0) + '</b><span>' + p + '</span></div>'; }).join('') + '</div></div></section>' +
-      (X.home.news ? X.home.news() : '') +
+      (X.home.news ? X.home.news() : '') + (X.home.tools ? X.home.tools() : '') +
       '<section class="sec"><div class="wrap"><div class="head head--split"><div>' + kicker('Who runs it') + '<h2 class="h2">Led by two <em>LuHi</em> coaches</h2></div><div><p class="lede">Christina Raiti and Derek Klein own Empire and direct the girls and boys programs.</p><a class="btn btn--line" href="staff.html">Meet the staff ' + arrow() + '</a></div></div><div class="people">' + dir + '</div></div></section>' +
       (X.home.foundation ? X.home.foundation() : '') +
       gymBlock() +
@@ -201,9 +209,9 @@
       '<section class="sec sec--floor"><div class="wrap"><div class="two" style="align-items:start;gap:40px"><div>' + tag(past ? 'Held ' + w.label : 'Coming up', past) + '<h2 class="h2" style="margin:12px 0 8px">Winter <em>tryouts</em></h2><p class="lede">' + w.label + ' at ' + D.gym.name + ', ' + D.gym.street + ' Huntington. Players on a current Fall roster do not need to try out.</p>' +
       '<div class="slots">' + w.slots.map(function (s) { return '<div class="slot"><b>' + s.who + '</b><span class="t">' + s.time + '</span></div>'; }).join('') + '</div>' +
       '<div class="price"><b>$' + w.fee + '</b><span>' + w.feeNote + '</span></div>' +
-      '<div class="row">' + (past ? '<a class="btn" href="' + sms(D.office.text) + '">Missed it? Text ' + D.office.text + '</a>' : '<a class="btn" href="' + D.links.winterForm + '" target="_blank" rel="noopener">Register now ' + arrow() + '</a>') + '<a class="btn btn--line" href="' + D.gym.map + '" target="_blank" rel="noopener">Directions</a></div></div>' +
+      '<div class="row">' + (past ? '<a class="btn" href="' + sms(D.office.text) + '">Missed it? Text ' + D.office.text + '</a>' : '<a class="btn" href="register.html?p=tryout">Register now ' + arrow() + '</a>') + '<a class="btn btn--line" href="' + D.gym.map + '" target="_blank" rel="noopener">Directions</a></div></div>' +
       '<img class="flyer" src="img/flyer-winter.webp" alt="Empire Youth Athletics Winter Tryouts flyer, November 8th 2026" loading="lazy"></div></div></section>' +
-      '<section class="sec" id="spring"><div class="wrap"><div class="two" style="gap:40px;align-items:start"><div>' + tag('Up next') + '<h2 class="h2" style="margin:12px 0 14px">Spring <em>tryouts</em></h2><p class="lede">Every athlete tries out for Spring, boys and girls. Dates are not posted yet. Leave your name and we will reach out as soon as they are.</p><ul class="list" style="margin-top:18px"><li>Tryout results go out by email, so give us one you check.</li></ul></div>' +
+      '<section class="sec" id="spring"><div class="wrap"><div class="two" style="gap:40px;align-items:start"><div>' + tag('Up next') + '<h2 class="h2" style="margin:12px 0 14px">Spring <em>tryouts</em></h2><p class="lede">Every athlete tries out for Spring, boys and girls. Dates are not posted yet. Leave your name and we will reach out as soon as they are, or start your registration now.</p><div class="row" style="margin-top:18px"><a class="btn" href="register.html?p=tryout">Start registration ' + arrow() + '</a></div><ul class="list" style="margin-top:18px"><li>Tryout results go out by email, so give us one you check.</li></ul></div>' +
       form('spring-tryout', '<div class="f2">' + field('Athlete first name', 'first', 'text', { req: 1 }) + field('Athlete last name', 'last', 'text', { req: 1 }) + '</div><div class="f2">' + field('Boys or girls', 'program', 'select', { req: 1, options: ['Boys', 'Girls'] }) + field('Grade this school year', 'grade', 'select', { req: 1, options: GRADE_OPTS }) + '</div><div class="f2">' + field('Parent email', 'email', 'email', { req: 1, ac: 'email' }) + field('Parent cell', 'phone', 'tel', { ac: 'tel' }) + '</div>', 'Put me on the list', 'You are on the Spring tryout list.') +
       '</div></div></section>' + band('Not sure where you fit?', 'Find my team', 'teams.html#find');
   };
@@ -239,7 +247,7 @@
       '<section class="sec"><div class="wrap"><div class="two" style="gap:40px;align-items:start"><div>' + kicker('Basketball skills program') + '<h2 class="h2">Little <em>Dribblers</em></h2><p class="lede" style="margin-top:16px">For ' + L.grades + ' grade. ' + L.day + ', ' + L.time + ' at ' + D.gym.name + '.</p>' +
       '<div class="price"><b>$' + L.price + '</b><span>Per session<br>Reversible included</span></div>' +
       '<div class="slots">' + L.sessions.map(function (s) { var st = sessState(s); return '<div class="sess' + (st === 'done' ? ' done' : '') + '"><span class="sess__n">' + s.n + '</span><b>' + fmt(s.start) + ' to ' + fmt(s.end) + '</b>' + tag(st === 'now' ? 'On now' : st === 'next' ? 'Open' : 'Finished', st !== 'now') + '</div>'; }).join('') + '</div>' +
-      '<p class="mute" style="margin:16px 0 20px;font-size:15px">Sessions include built in breaks and holidays. Exact dates are sent when you register.</p><div class="row"><a class="btn" href="' + D.links.clinicForm + '" target="_blank" rel="noopener">Register now ' + arrow() + '</a></div></div>' +
+      '<p class="mute" style="margin:16px 0 20px;font-size:15px">Sessions include built in breaks and holidays. Exact dates are sent when you register.</p><div class="row"><a class="btn" href="register.html?p=dribblers">Register now ' + arrow() + '</a></div></div>' +
       '<img class="flyer" src="img/flyer-dribblers.webp" alt="Little Dribblers basketball skills program flyer" loading="lazy"></div></div></section>' +
       '<section class="sec sec--floor"><div class="wrap"><div class="two">' +
       '<div class="card"><h3>Saturday skills <em>clinics</em></h3><p>Saturday mornings at our home gym in Huntington, for 2nd to 6th grade girls and boys.</p><ul class="list"><li>Coach TJ works on fundamentals, teamwork and sportsmanship.</li><li>Good for beginners and for players sharpening their skills.</li></ul><a class="btn btn--line btn--sm" style="margin-top:16px" href="' + sms(D.office.text) + '">Text the office for dates</a></div>' +

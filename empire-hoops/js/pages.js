@@ -5,6 +5,10 @@
   function H() { return window.EYA_H; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ig(p, alt, small) { return '<img src="img/ig/' + (small ? 't/' : '') + p + '.webp" alt="' + esc(alt || '') + '" loading="lazy" decoding="async">'; }
+  /* coach desk posts (js/x-local.js): photo lives in D.localPhoto[photoKey]; no photo at all = empty string */
+  function pic(p, key, alt, small) { var L = D.localPhoto || {}; if (key && L[key]) return '<img src="' + L[key] + '" alt="' + esc(alt || '') + '" decoding="async">'; return p ? ig(p, alt, small) : ''; }
+  function tkey(t) { return (t.photoKey || t.p || t.date) + '|' + t.event; }
+  function tpost(t) { return { p: t.p, photoKey: t.photoKey, date: t.date, event: t.event, teams: [] }; }
   function shortDate(iso) { var h = H(), d = h.day(iso); return h.MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear(); }
   function monthYear(iso) { var h = H(), d = h.day(iso); return ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getMonth()] + ' ' + d.getFullYear(); }
   function chips(name, list, on) { return '<div class="chips chips--dark" data-filter="' + name + '" role="group">' + list.map(function (c) { return '<button class="chip" type="button" data-v="' + esc(c[0]) + '" aria-pressed="' + (c[0] === on) + '">' + c[1] + '</button>'; }).join('') + '</div>'; }
@@ -30,12 +34,13 @@
   };
   X.home.titles = function () {
     var h = H(), seen = {}, posts = [];
-    D.titles.forEach(function (t) { var k = t.p + t.event; if (!seen[k]) { seen[k] = { p: t.p, date: t.date, event: t.event, teams: [] }; posts.push(seen[k]); } seen[k].teams.push(t.team); });
+    D.titles.forEach(function (t) { var k = tkey(t); if (!seen[k]) { seen[k] = tpost(t); posts.push(seen[k]); } seen[k].teams.push(t.team); });
     return '<section class="sec sec--floor"><div class="wrap"><div class="head head--split"><div>' + h.kicker('Trophy case') + '<h2 class="h2"><em>' + D.titles.length + '</em> titles and counting</h2></div><div><p class="lede">Every championship the club has posted since 2022, from 2nd grade to 17U.</p><a class="btn btn--line" href="titles.html">Open the trophy case ' + h.arrow() + '</a></div></div>' +
       '<div class="tgrid">' + posts.slice(0, 6).map(tcard).join('') + '</div></div></section>';
   };
   function tcard(x) {
-    return '<article class="tcard"><div class="tcard__pic">' + ig(x.p, x.teams.join(', ') + ' with their trophy', true) + '</div><div class="tcard__b"><span class="tcard__d">' + shortDate(x.date) + '</span><h3>' + esc(x.event) + '</h3><ul>' + x.teams.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div></article>';
+    var im = pic(x.p, x.photoKey, x.teams.join(', ') + ' with their trophy', true);
+    return '<article class="tcard"><div class="tcard__pic' + (im ? '' : ' tcard__pic--none') + '">' + (im || '<span>Champions</span>') + '</div><div class="tcard__b"><span class="tcard__d">' + shortDate(x.date) + '</span><h3>' + esc(x.event) + '</h3><ul>' + x.teams.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div></article>';
   }
   X.home.college = function () {
     var h = H(), schools = []; D.college.forEach(function (c) { if (schools.indexOf(c.school) < 0) schools.push(c.school); });
@@ -44,11 +49,16 @@
   };
   X.home.news = function () {
     var h = H();
-    return '<section class="sec"><div class="wrap"><div class="head head--split"><div>' + h.kicker('Latest') + '<h2 class="h2">Empire <em>news</em></h2></div><div><a class="btn btn--line" href="news.html">All news ' + h.arrow() + '</a></div></div><div class="ngrid">' + D.news.filter(function (n) { return n.p; }).slice(0, 3).map(ncard).join('') + '</div></div></section>';
+    return '<section class="sec"><div class="wrap"><div class="head head--split"><div>' + h.kicker('Latest') + '<h2 class="h2">Empire <em>news</em></h2></div><div><a class="btn btn--line" href="news.html">All news ' + h.arrow() + '</a></div></div><div class="ngrid">' + D.news.filter(function (n) { return n.p || n.photoKey; }).slice(0, 3).map(ncard).join('') + '</div></div></section>';
   };
   function ncard(n) {
-    return '<article class="ncard" data-k="' + n.k + '">' + (n.p ? '<div class="ncard__pic">' + ig(n.p, n.h, true) + '</div>' : '') + '<div class="ncard__b"><span class="tcard__d">' + shortDate(n.d) + ' &nbsp;/&nbsp; ' + D.newsKinds[n.k] + '</span><h3>' + esc(n.h) + '</h3><p>' + esc(n.t) + '</p></div></article>';
+    var im = pic(n.p, n.photoKey, n.h, true);
+    return '<article class="ncard" data-k="' + esc(n.k) + '">' + (im ? '<div class="ncard__pic">' + im + '</div>' : '') + '<div class="ncard__b"><span class="tcard__d">' + shortDate(n.d) + ' &nbsp;/&nbsp; ' + D.newsKinds[n.k] + '</span><h3>' + esc(n.h) + '</h3><p>' + esc(n.t) + '</p></div></article>';
   }
+  X.home.tools = function () {
+    var h = H(), t = [['register.html', 'Register', 'Tryouts, Little Dribblers and boot camps in a few taps.'], ['cards.html', 'Player card maker', 'Turn a photo into an Empire trading card.'], ['champ.html', 'Champion post maker', 'Coaches: a title graphic ready for Instagram.'], ['profile.html', 'Recruiting profile', 'High schoolers: a one page sheet for college coaches.'], ['book.html', 'Book training', 'Pick a time with an Empire coach.'], ['shootathon.html', 'Shoot-a-Thon board', 'Back a shooter, watch the bar fill.'], ['faq.html', 'Parent FAQ', 'Uniforms, tryouts, practices, answered.'], ['coach.html', 'Coach desk', 'Inbox, post a title, tryout night ratings.']];
+    return '<section class="sec"><div class="wrap"><div class="head head--split"><div>' + h.kicker('Built for Empire families') + '<h2 class="h2">Tools, not just <em>pages</em></h2></div><p class="lede">Things families and coaches can actually do here.</p></div><div class="tools">' + t.map(function (x, i) { return '<a class="tool" href="' + x[0] + '"><span class="prog__n">' + (i < 9 ? '0' : '') + (i + 1) + '</span><b>' + x[1] + '</b><span>' + x[2] + '</span></a>'; }).join('') + '</div></div></section>';
+  };
   X.home.foundation = function () {
     var h = H();
     return '<section class="sec sec--floor"><div class="wrap gym"><div class="gym__pic">' + ig(70, 'Empire families at the 4th Annual Shoot-a-Thon') + '</div><div>' + h.kicker('Empire Athletics Foundation') + '<h2 class="h2">We shoot for <em>Coach Bizo</em></h2><p class="lede" style="margin-top:16px">Every spring the whole program comes together for the Shoot-a-Thon in memory of Coach Brandon Wilson. It funds scholarships, helps families who need it, and keeps Empire fees down.</p><div class="row"><a class="btn" href="foundation.html">The Foundation ' + h.arrow() + '</a></div></div></div></section>';
@@ -94,7 +104,7 @@
     var g = document.getElementById('tgrid'); if (!g) return;
     var list = D.titles.filter(function (t) { return (st.season === 'all' || season(t.date) === st.season) && (st.prog === 'all' || (st.prog === 'girls') === t.girls) && (st.age === 'all' || band3(t.team) === st.age); });
     var seen = {}, posts = [];
-    list.forEach(function (t) { var k = t.p + t.event; if (!seen[k]) { seen[k] = { p: t.p, date: t.date, event: t.event, teams: [] }; posts.push(seen[k]); } seen[k].teams.push(t.team); });
+    list.forEach(function (t) { var k = tkey(t); if (!seen[k]) { seen[k] = tpost(t); posts.push(seen[k]); } seen[k].teams.push(t.team); });
     document.getElementById('tcount').textContent = list.length + (list.length === 1 ? ' title' : ' titles') + ' at ' + posts.length + (posts.length === 1 ? ' event' : ' events');
     g.innerHTML = posts.length ? posts.map(tcard).join('') : '<p class="result__empty" style="color:var(--mute)">No titles match.</p>';
     var c = {}; list.forEach(function (t) { coachOf(t.team).forEach(function (n) { n = n.trim(); if (n && !/^(Girls|teams)$/.test(n) && n !== '') c[n] = (c[n] || 0) + 1; }); });
@@ -159,7 +169,7 @@
   /* ================= Girls ================= */
   X.pages.girls = function () {
     var h = H(), gt = D.titles.filter(function (t) { return t.girls; });
-    var seen = {}, posts = []; gt.forEach(function (t) { var k = t.p + t.event; if (!seen[k]) { seen[k] = { p: t.p, date: t.date, event: t.event, teams: [] }; posts.push(seen[k]); } seen[k].teams.push(t.team); });
+    var seen = {}, posts = []; gt.forEach(function (t) { var k = tkey(t); if (!seen[k]) { seen[k] = tpost(t); posts.push(seen[k]); } seen[k].teams.push(t.team); });
     return h.top('Girls program', 'Built by a <em>Naismith</em> coach', 'Directed by Christina Raiti, head coach of the nationally ranked LuHi girls and the youngest ever Naismith National Coach of the Year. Girls teams from 4th grade through high school.') +
       '<section class="sec"><div class="wrap gym"><div class="gym__pic">' + h.img('raiti', 'Coach Christina Raiti with young players') + '</div><div>' + h.kicker('From Coach Raiti') + '<p class="quote">"At Empire, it\'s more than just sports. It\'s about mastering development, learning invaluable lessons, and building lasting relationships with teammates and coaches."</p><p class="lede">Empire wants to be a place where young women learn skills that reach beyond the court and grow into leaders.</p></div></div></section>' +
       '<section class="sec sec--floor"><div class="wrap"><div class="two">' +
