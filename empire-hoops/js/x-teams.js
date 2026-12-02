@@ -19,6 +19,13 @@
       '<div class="teamgrid">' + D.teams.map(card).join('') + '</div></div></section>';
   };
 
+  function teamGames(name, h) {
+    var G = window.EYA_GAMES; if (!G) return '';
+    var all = G.games().filter(function (g) { return g.team === name; }); if (!all.length) return '';
+    var up = all.filter(function (g) { return g.status !== 'final'; }).slice(0, 3), fin = all.filter(function (g) { return g.status === 'final'; }).slice(-3).reverse(), r = G.record(name);
+    return '<div class="head head--split" style="margin-top:44px"><div>' + h.kicker('Games') + '<h2 class="h2">Schedule and <em>scores</em></h2></div><p class="lede">' + r[0] + ' and ' + r[1] + ' this winter. <a href="scores.html" style="color:var(--gold-hi)">All Empire scores</a> <span class="mute" style="font-size:14px">(sample games)</span></p></div>' +
+      '<div class="gmgrid">' + up.concat(fin).map(function (g) { return G.card(g); }).join('') + '</div>';
+  }
   X.pages.team = function () {
     var h = window.EYA_H, q = new URLSearchParams(location.search).get('t'), i = -1;
     D.teams.forEach(function (t, k) { if (t.name === q) i = k; });
@@ -36,7 +43,8 @@
       '<li><b>Season</b><span>' + t.season + '</span></li>' +
       '<li><b>Practice</b><span>' + (t.g === 'girls' ? 'Once or twice a week by grade' : 'Twice a week') + ', in Nassau or Suffolk</span></li>' +
       '<li><b>Plays</b><span>' + (older ? 'Tournaments across the tri-state area' + (/HGAL/.test(t.name) ? ', in the Hoop Group Academic League' : '') : 'Local leagues and tournaments') + '</span></li></ul></div>' +
-      '<div class="card"><h3>Roster and <em>schedule</em></h3><p>On the real site the coach keeps this team\'s roster, game times, gym addresses and scores here, updated from a phone in the coach desk. Families get a text when times change.</p><div class="row" style="margin-top:16px"><a class="btn btn--sm" href="register.html?p=tryout">Try out for this team</a><a class="btn btn--line btn--sm" href="events.html">Calendar</a></div></div></div>' +
+      '<div class="card"><h3>Roster and <em>schedule</em></h3><p>Roster, game times, gyms and scores for this team, kept up to date by the coach. Families get a text when a time changes.</p><div class="row" style="margin-top:16px"><a class="btn btn--sm" href="register.html?p=tryout">Try out for this team</a><a class="btn btn--line btn--sm" href="scores.html">Scores</a></div></div></div>' +
+      teamGames(t.name, h) +
       (ts.length ? '<div class="head" style="margin-top:44px">' + h.kicker('Titles') + '<h2 class="h2"><em>' + ts.length + '</em> ' + (ts.length === 1 ? 'title' : 'titles') + ' as ' + esc(t.name) + '</h2></div><div class="slots">' + ts.map(function (x) { return '<div class="slot"><b style="font-size:26px">' + esc(x.event) + '</b><span class="t" style="font-size:20px">' + h.fmt(x.date) + '</span></div>'; }).join('') + '</div>' : '') +
       (photos.length > 1 ? '<div class="head" style="margin-top:44px">' + h.kicker('Photos') + '</div><div class="teamph">' + photos.slice(1, 7).map(function (p) { return pic(p, t.name, true); }).join('') + '</div>' : '') +
       '<div class="teamnav"><a href="' + url(prev) + '"><span>Previous team</span><b>' + esc(prev.name) + '</b></a><a href="teams.html#teams" class="teamnav__all">All teams</a><a href="' + url(next) + '" class="teamnav__next"><span>Next team</span><b>' + esc(next.name) + '</b></a></div>' +

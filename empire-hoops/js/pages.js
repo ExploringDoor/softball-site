@@ -36,7 +36,7 @@
     var h = H(), seen = {}, posts = [];
     D.titles.forEach(function (t) { var k = tkey(t); if (!seen[k]) { seen[k] = tpost(t); posts.push(seen[k]); } seen[k].teams.push(t.team); });
     return '<section class="sec sec--floor"><div class="wrap"><div class="head head--split"><div>' + h.kicker('Trophy case') + '<h2 class="h2"><em>' + D.titles.length + '</em> titles and counting</h2></div><div><p class="lede">Every championship the club has posted since 2022, from 2nd grade to 17U.</p><a class="btn btn--line" href="titles.html">Open the trophy case ' + h.arrow() + '</a></div></div>' +
-      '<div class="tgrid">' + posts.slice(0, 6).map(tcard).join('') + '</div></div></section>';
+      '<div class="tgrid tgrid--swipe">' + posts.slice(0, 6).map(tcard).join('') + '</div></div></section>';
   };
   function teamLink(t) {
     if ((D.teams || []).some(function (x) { return x.name === t; })) return '<a href="team.html?t=' + encodeURIComponent(t) + '">' + esc(t) + '</a>';
@@ -45,7 +45,7 @@
   }
   function tcard(x) {
     var im = pic(x.p, x.photoKey, x.teams.join(', ') + ' with their trophy', true);
-    return '<article class="tcard"><div class="tcard__pic' + (im ? '' : ' tcard__pic--none') + '">' + (im || '<span>Champions</span>') + '</div><div class="tcard__b"><span class="tcard__d">' + shortDate(x.date) + '</span><h3>' + esc(x.event) + '</h3><ul>' + x.teams.map(function (t) { return '<li>' + teamLink(t) + '</li>'; }).join('') + '</ul></div></article>';
+    return '<article class="tcard"><div class="tcard__pic' + (im ? '' : ' tcard__pic--none') + '">' + (im || '<span>Champions</span>') + '</div><div class="tcard__b"><span class="tcard__d">' + shortDate(x.date) + '</span><h3>' + esc(x.event) + '</h3><ul>' + x.teams.slice(0, 3).map(function (t) { return '<li>' + teamLink(t) + '</li>'; }).join('') + (x.teams.length > 3 ? '<li class="tmore">+' + (x.teams.length - 3) + ' more</li>' : '') + '</ul></div></article>';
   }
   X.home.college = function () {
     var h = H(), schools = []; D.college.forEach(function (c) { if (schools.indexOf(c.school) < 0) schools.push(c.school); });
@@ -54,11 +54,11 @@
   };
   X.home.news = function () {
     var h = H();
-    return '<section class="sec"><div class="wrap"><div class="head head--split"><div>' + h.kicker('Latest') + '<h2 class="h2">Empire <em>news</em></h2></div><div><a class="btn btn--line" href="news.html">All news ' + h.arrow() + '</a></div></div><div class="ngrid">' + D.news.filter(function (n) { return n.p || n.photoKey; }).slice(0, 3).map(ncard).join('') + '</div></div></section>';
+    return '<section class="sec"><div class="wrap"><div class="head head--split"><div>' + h.kicker('Latest') + '<h2 class="h2">Empire <em>news</em></h2></div><div><a class="btn btn--line" href="news.html">All news ' + h.arrow() + '</a></div></div><div class="ngrid ngrid--swipe">' + D.news.filter(function (n) { return n.p || n.photoKey; }).slice(0, 3).map(ncard).join('') + '</div></div></section>';
   };
   function ncard(n) {
-    var im = pic(n.p, n.photoKey, n.h, true);
-    return '<article class="ncard" data-k="' + esc(n.k) + '">' + (im ? '<div class="ncard__pic">' + im + '</div>' : '') + '<div class="ncard__b"><span class="tcard__d">' + shortDate(n.d) + ' &nbsp;/&nbsp; ' + D.newsKinds[n.k] + '</span><h3>' + esc(n.h) + '</h3><p>' + esc(n.t) + '</p></div></article>';
+    var im = pic(n.p, n.photoKey, n.h, true), url = (D.igPost || {})[n.p], tag = url ? 'a' : 'article';
+    return '<' + tag + (url ? ' href="' + url + '" target="_blank" rel="noopener"' : '') + ' class="ncard' + (url ? ' ncard--link' : '') + '" data-k="' + esc(n.k) + '">' + (im ? '<div class="ncard__pic">' + im + '</div>' : '') + '<div class="ncard__b"><span class="tcard__d">' + shortDate(n.d) + ' &nbsp;/&nbsp; ' + D.newsKinds[n.k] + '</span><h3>' + esc(n.h) + '</h3><p>' + esc(n.t) + '</p>' + (url ? '<span class="ncard__go">See the post &rarr;</span>' : '') + '</div></' + tag + '>';
   }
   X.home.tools = function () {
     var h = H(), t = [['register.html', 'Register', 'Tryouts, Little Dribblers and boot camps in a few taps.'], ['cards.html', 'Player card maker', 'Turn a photo into an Empire trading card.'], ['champ.html', 'Champion post maker', 'Coaches: a title graphic ready for Instagram.'], ['profile.html', 'Recruiting profile', 'High schoolers: a one page sheet for college coaches.'], ['book.html', 'Book training', 'Pick a time with an Empire coach.'], ['shootathon.html', 'Shoot-a-Thon board', 'Back a shooter, watch the bar fill.'], ['faq.html', 'Parent FAQ', 'Uniforms, tryouts, practices, answered.'], ['coach.html', 'Coach desk', 'Inbox, post a title, tryout night ratings.']];
@@ -115,7 +115,11 @@
     var seen = {}, posts = [];
     list.forEach(function (t) { var k = tkey(t); if (!seen[k]) { seen[k] = tpost(t); posts.push(seen[k]); } seen[k].teams.push(t.team); });
     document.getElementById('tcount').textContent = list.length + (list.length === 1 ? ' title' : ' titles') + ' at ' + posts.length + (posts.length === 1 ? ' event' : ' events');
-    g.innerHTML = posts.length ? posts.map(tcard).join('') : '<p class="result__empty" style="color:var(--mute)">No titles match.</p>';
+    var lim = st.all ? posts.length : 12;
+    g.innerHTML = posts.length ? posts.slice(0, lim).map(tcard).join('') : '<p class="result__empty" style="color:var(--mute)">No titles match.</p>';
+    var more = document.getElementById('tmorebtn');
+    if (!more) { more = document.createElement('button'); more.id = 'tmorebtn'; more.type = 'button'; more.className = 'btn btn--line tmorebtn'; g.parentNode.insertBefore(more, g.nextSibling); more.addEventListener('click', function () { st.all = true; drawTitles(st); }); }
+    more.hidden = posts.length <= lim; more.textContent = 'Show all ' + posts.length + ' events';
     var c = {}; list.forEach(function (t) { coachOf(t.team).forEach(function (n) { n = n.trim(); if (n && !/^(Girls|teams)$/.test(n) && n !== '') c[n] = (c[n] || 0) + 1; }); });
     var top = Object.keys(c).map(function (k) { return [k, c[k]]; }).sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); }).slice(0, 10);
     var max = top.length ? top[0][1] : 1;
@@ -136,7 +140,7 @@
     return h.top('Camps and boot camps', 'Get better on your <em>days off</em>', 'Summer camp, holiday boot camps and skills academies with Empire coaches. Little ones start with Little Dribblers.') +
       '<section class="campstrip"><div class="wrap campstrip__in"><div><b>Where</b><span>Empire Gym, 423 Park Ave, Huntington. Summer camp at Portledge.</span></div><div><b>Who</b><span>Mostly grades 2 to 8, plus high school academies</span></div><div><b>How</b><span>Spots are limited. Register online.</span></div></div></section>' +
       '<section class="sec"><div class="wrap"><div class="camps2">' + D.camps.map(function (c, k) {
-        var photo = c.ph ? ig(c.ph, c.name) : c.site ? h.img(c.site, c.name) : '';
+        var photo = (c.ph ? ig(c.ph, c.name) : c.site ? h.img(c.site, c.name) : '').replace('<img ', c.pos ? '<img style="object-position:' + c.pos + '" ' : '<img ');
         return '<article class="camp2' + (k % 2 ? ' camp2--flip' : '') + '"><div class="camp2__pic">' + photo + '</div><div class="camp2__b"><span class="tcard__d">' + esc(c.who) + '</span><h3>' + esc(c.name) + '</h3>' +
           '<div class="camp2__when"><div><b>When</b><span>' + esc(c.when) + '</span></div><div><b>Where</b><span>' + esc(c.where) + '</span></div></div>' +
           '<ul class="camp2__list">' + c.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>' +
@@ -162,14 +166,10 @@
     var h = H(), F = D.foundation;
     return h.top('Empire Athletics Foundation', 'Bigger than <em>basketball</em>', 'A 501(c)(3) nonprofit started in 2020 to give opportunities to athletes who need them, fund scholarships for Empire players moving to the next level, and keep Empire affordable for every family.') +
       '<section class="nums nums--bone"><div class="wrap nums__in"><div class="num"><b>$80K+</b><span>Raised at the first Shoot-a-Thon, 2023</span></div><div class="num"><b>10%</b><span>Cut from seasonal player fees</span></div><div class="num"><b>5</b><span>Scholarships awarded in 2024</span></div><div class="num"><b>4</b><span>Shoot-a-Thons so far</span></div></div></section>' +
-      '<section class="sec"><div class="wrap gym"><div class="gym__pic">' + ig(141, 'Coach Brandon Wilson\'s number 25 jersey') + '</div><div>' + h.kicker('Coach Brandon Wilson') + '<h2 class="h2">Honoring <em>Coach Bizo</em></h2><p class="lede" style="margin-top:16px">Coach Wilson led the boys 17U team. He passed away in an accident in January 2022. He was the picture of what Empire wants to be: compassion, excellence and camaraderie. His first priority was that his players got better every day and were taken care of on and off the court.</p><p>The Brandon Wilson Scholarship Foundation, part of the EYAF, goes each year to an Empire athlete who carries his legacy on and off the court. The first collegiate scholarship went to Malachi Moore.</p></div></div></section>' +
+      '<section class="sec"><div class="wrap gym"><div class="gym__pic">' + ig(265, 'Coach Brandon Wilson\'s framed number 25 jersey') + '</div><div>' + h.kicker('Coach Brandon Wilson') + '<h2 class="h2">Honoring <em>Coach Bizo</em></h2><p class="lede" style="margin-top:16px">Coach Wilson led the boys 17U team. He passed away in an accident in January 2022. He was the picture of what Empire wants to be: compassion, excellence and camaraderie. His first priority was that his players got better every day and were taken care of on and off the court.</p><p>The Brandon Wilson Scholarship Foundation, part of the EYAF, goes each year to an Empire athlete who carries his legacy on and off the court. The first collegiate scholarship went to Malachi Moore.</p></div></div></section>' +
       '<section class="sec sec--floor"><div class="wrap"><div class="head head--split"><div>' + h.kicker('The Shoot-a-Thon') + '<h2 class="h2">Make shots. <em>Raise money.</em></h2></div><p class="lede">Every spring at Empire Gym: free throws, raffles, a DJ, food trucks and prizes. In 2026 teams also unlocked 20+ signed NBA and WNBA jerseys on a progress bar.</p></div>' +
       '<div class="two" style="gap:28px;align-items:start"><div class="card"><h3>Team <em>prizes</em></h3><ul class="facts">' + F.prizes.map(function (p) { return '<li><b>' + esc(p[0]) + '</b><span>' + esc(p[1]) + '</span></li>'; }).join('') + '</ul><p class="mute" style="font-size:14px;margin:12px 0 0">The 2025 prize list.</p></div>' +
-      '<div class="calc" id="pledge"><span class="tag">Pledge calculator</span><h3 style="font-size:40px;margin:12px 0 6px">Back a shooter</h3><p class="mute" style="font-size:15px">Pledge per made free throw, or a flat gift.</p>' +
-      '<div class="pl"><label>Per made shot<div class="calc__n"><button class="step" type="button" data-pl="per,-1" aria-label="Less per shot">-</button><output id="plper">$1</output><button class="step" type="button" data-pl="per,1" aria-label="More per shot">+</button></div></label>' +
-      '<label>Shots made<div class="calc__n"><button class="step" type="button" data-pl="made,-5" aria-label="Five fewer shots">-</button><output id="plmade">25</output><button class="step" type="button" data-pl="made,5" aria-label="Five more shots">+</button></div></label></div>' +
-      '<div class="calc__out"><div><b id="pltot">$25</b><span>Your pledge</span></div><div><b id="plten">$250</b><span>If 10 friends match it</span></div></div>' +
-      '<div class="row" style="margin-top:20px"><a class="btn" href="' + D.links.foundation + '" target="_blank" rel="noopener">Give to the Foundation ' + h.arrow() + '</a></div></div></div></div></section>' +
+      '<div class="card sat-cta"><h3>Back a <em>shooter</em></h3><p>Pledge per free throw made, or give a flat gift, and watch the bar fill on the Shoot-a-Thon page.</p><div class="row" style="margin-top:16px"><a class="btn" href="shootathon.html">Shoot-a-Thon ' + h.arrow() + '</a><a class="btn btn--line" href="' + D.links.foundation + '" target="_blank" rel="noopener">Give to the Foundation</a></div></div></div></div></section>' +
       '<section class="sec"><div class="wrap"><div class="head">' + h.kicker('Thank you') + '<h2 class="h2">2026 Shoot-a-Thon <em>sponsors</em></h2></div><div class="schools">' + F.sponsors26.map(function (s) { return '<span>' + s + '</span>'; }).join('') + '</div>' +
       '<p class="lede" style="margin-top:26px">In January 2026, Ariana Pursoo of the University of Texas tennis team was named a Hook \'Em Community Hero and chose the Empire Athletics Foundation as her charity.</p></div></section>' +
       h.band('Want to sponsor the next Shoot-a-Thon?', 'Contact the office', 'contact.html');
@@ -185,6 +185,7 @@
   X.pages.history = function () {
     var h = H();
     return h.top('Our story', 'Since <em>2018</em>', 'From Saturday clinics at LuHi to college games at Hofstra. The Empire story, told from the club\'s own posts.') +
+      '<div class="histph">' + [305, 162, 265, 173].map(function (p) { return ig(p, 'Empire Youth Athletics through the years', true); }).join('') + '</div>' +
       '<section class="sec"><div class="wrap"><ol class="tl">' + D.history.map(function (e) { return '<li><span class="tl__y">' + e.y + '</span><div><h3>' + esc(e.h) + '</h3><p>' + esc(e.t) + '</p></div></li>'; }).join('') + '</ol></div></section>' +
       '<section class="sec sec--floor"><div class="wrap"><div class="head">' + h.kicker('In the media') + '<h2 class="h2">Empire in the <em>news</em></h2></div><div class="mil">' + D.media.map(function (m) { return '<div class="mil__r"><b>' + esc(m.who) + '</b><span>' + esc(m.what) + '</span><i>' + m.when + '</i></div>'; }).join('') + '</div></div></section>' +
       h.band('Be part of the next chapter', 'Tryout info', 'tryouts.html');
@@ -282,7 +283,7 @@
   /* ================= wiring ================= */
   X.init.push(function (page) {
     if (page === 'college') { var st = { yr: 'all', q: '' }; drawCollege(st); onChips('yr', function (v) { st.yr = v; drawCollege(st); }); document.getElementById('cq').addEventListener('input', function (e) { st.q = e.target.value; drawCollege(st); }); }
-    if (page === 'titles') { var tt = { season: 'all', prog: 'all', age: 'all' }; drawTitles(tt); ['season', 'prog', 'age'].forEach(function (k) { onChips(k, function (v) { tt[k] = v; drawTitles(tt); }); }); }
+    if (page === 'titles') { var tt = { season: 'all', prog: 'all', age: 'all' }; drawTitles(tt); ['season', 'prog', 'age'].forEach(function (k) { onChips(k, function (v) { tt[k] = v; tt.all = false; drawTitles(tt); }); }); }
     if (page === 'news') onChips('kind', function (v) { document.querySelectorAll('#ngrid .ncard').forEach(function (c) { c.hidden = v !== 'all' && c.getAttribute('data-k') !== v; }); });
     if (page === 'foundation') wirePledge();
     if (page === 'camps') wireFlyers();

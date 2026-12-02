@@ -40,8 +40,8 @@
     o.titles.forEach(function (t) { var s = season(t.date); if (!by[s]) { by[s] = []; order.push(s); } by[s].push(t); });
     var photos = []; o.titles.forEach(function (t) { if (t.p && photos.indexOf(t.p) < 0) photos.push(t.p); });
     var rank = list.indexOf(o) + 1;
-    return h.top('Coach', 'Coach <em>' + esc(o.name) + '</em>', o.titles.length + (o.titles.length === 1 ? ' title' : ' titles') + ' posted by the club, ranked ' + h.ord(rank) + ' at Empire.' + (DIRECTOR[o.name] ? ' One of Empire\'s directors.' : '')) +
-      '<section class="nums"><div class="wrap nums__in"><div class="num"><b>' + o.titles.length + '</b><span>Titles</span></div><div class="num"><b>' + order.length + '</b><span>Seasons with a title</span></div><div class="num"><b>' + Object.keys(o.teams).length + '</b><span>Teams</span></div><div class="num"><b>' + h.ord(rank) + '</b><span>At Empire</span></div></div></section>' +
+    return h.top('Coach', 'Coach <em>' + esc(o.name) + '</em>', o.titles.length + (o.titles.length === 1 ? ' title' : ' titles') + ' posted by the club, across ' + order.length + (order.length === 1 ? ' season' : ' seasons') + ' and ' + Object.keys(o.teams).length + (Object.keys(o.teams).length === 1 ? ' team.' : ' teams.') + (DIRECTOR[o.name] ? ' One of Empire\'s directors.' : '')) +
+
       '<section class="sec"><div class="wrap"><div class="two" style="gap:40px;align-items:start"><div>' + h.kicker('Title by title') +
       order.map(function (s) { return '<h3 class="coachp__s">' + s + '</h3><div class="slots" style="margin-bottom:22px">' + by[s].map(function (t) { return '<div class="slot"><b style="font-size:24px">' + esc(t.event) + '</b><span class="t" style="font-size:18px">' + h.MONTHS[h.day(t.date).getMonth()] + ' ' + h.day(t.date).getDate() + '</span><small>' + esc(t.team) + '</small></div>'; }).join('') + '</div>'; }).join('') + '</div>' +
       '<div>' + h.kicker('Teams') + '<div class="schools" style="margin-bottom:30px">' + Object.keys(o.teams).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' +

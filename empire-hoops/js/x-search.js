@@ -3,6 +3,7 @@
   var X = window.EYA_X, D = window.EYA;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var PAGES = [
+    ['Scores and schedule', 'scores.html', 'scores schedule games results live final directions court weekend record'],
     ['Teams', 'teams.html', 'travel teams seasons fall winter spring summer practice nassau suffolk boys girls'],
     ['Tryouts', 'tryouts.html', 'tryouts winter spring summer fee 30 practice jersey register'],
     ['Register', 'register.html', 'register sign up tryout little dribblers boot camp uniform sizes'],
@@ -51,7 +52,7 @@
   X.pages.search = function () {
     var h = window.EYA_H;
     return h.top('Search', 'Find it <em>fast</em>', 'Search coaches, teams, titles, college players, camps and every page.') +
-      '<section class="sec"><div class="wrap"><div class="fld srch"><label for="sq">Search Empire</label><input id="sq" type="search" placeholder="Try Tous, Rochester, boot camp, uniform" autocomplete="off" enterkeyhint="search"></div>' +
+      '<section class="sec"><div class="wrap"><div class="fld srch"><label for="sq">Search Empire</label><input id="sq" type="search" placeholder="Coach, team, school" autocomplete="off" enterkeyhint="search"></div>' +
       '<div class="srch__try" id="stry">' + ['Little Dribblers', 'Tryouts', 'Hofstra', 'Serrano', 'Manhattanville', 'Shoot-a-Thon'].map(function (t) { return '<button class="chip" type="button" data-try="' + t + '">' + t + '</button>'; }).join('') + '</div>' +
       '<div id="sres" aria-live="polite"></div></div></section>';
   };

@@ -191,10 +191,10 @@
   /* ---------- camps and clinics ---------- */
   E.camps = [
     { name: 'Empire Summer Camp', fl: 64, ph: 305, when: 'August 10 to 13, 2026, 9 AM to 1 PM', where: 'Portledge HS, Chen Center Gymnasium', who: 'Co-ed, grades 2 to 8', items: ['High level training and competition', 'Film study and mindset development', 'Every athlete gets a reversible jersey', 'Limited to 60 athletes'] },
-    { name: 'Holiday Boot Camps', fl: 26, ph: 232, when: 'Columbus Day, Veterans Day, MLK Day, Presidents\' Day', where: 'Empire Gym', who: 'Grades 2 to 8, split by age', items: ['Skills, drills, conditioning and live play', 'Columbus Day 2026: 2nd to 4th grade 10 AM to 12 PM, 5th to 8th grade 12 to 2 PM', 'Run with Coach Tykei Greene'] },
+    { name: 'Holiday Boot Camps', fl: 26, ph: 232, pos: '50% 0%', when: 'Columbus Day, Veterans Day, MLK Day, Presidents\' Day', where: 'Empire Gym', who: 'Grades 2 to 8, split by age', items: ['Skills, drills, conditioning and live play', 'Columbus Day 2026: 2nd to 4th grade 10 AM to 12 PM, 5th to 8th grade 12 to 2 PM', 'Run with Coach Tykei Greene'] },
     { name: 'The Art of Finishing', fl: 103, site: 'greene', when: 'Veterans Day 2025', where: 'Empire Gym', who: '5th to 8th grade', items: ['Taught by Coach Tykei Greene, former pro and Kansas State and Stony Brook alum', 'When to attack, how to attack, how to avoid the shot blocker'] },
     { name: 'Empire Boot Camp (2 days)', ph: 187, when: 'July 2025, before the live period', where: 'Empire Gym', who: 'High school travel players', items: ['Talk from Coach Steve Raisfeld of Farmingdale State', 'Strength and conditioning, goal setting', 'Mental health check ins with Coach Kat', 'Defense with Coach Tous, film with Coach JR'] },
-    { name: 'EYA Night School', fl: 243, ph: 319, when: 'Summer, July and August', where: 'Empire Gym', who: '3rd grade to high school', items: ['Shooters and Wing Academy', 'Two Way Academy, offense and defense', 'Grind Sessions for 3rd to 7th grade', 'Point Guard Academy for 8th grade to high school', 'Max 30 athletes per session'] },
+    { name: 'EYA Night School', fl: 243, site: 'guard', when: 'Summer, July and August', where: 'Empire Gym', who: '3rd grade to high school', items: ['Shooters and Wing Academy', 'Two Way Academy, offense and defense', 'Grind Sessions for 3rd to 7th grade', 'Point Guard Academy for 8th grade to high school', 'Max 30 athletes per session'] },
     { name: 'D-League', ph: 33, when: '10 weeks in the spring', where: 'Empire Gym', who: 'Boys and girls, 2nd to 4th grade', items: ['Skills training plus live games', 'Fundamentals in a fun, competitive setting'] }
   ];
 
@@ -260,9 +260,9 @@
 /* Teams the club posted about in 2026 (teams carry their head coach's name). p = a photo from that team's own post. */
 window.EYA.teams = [
   { name: '4th Grade Boyd', season: 'Fall 2026', coach: 'Boyd', g: 'boys', p: 9, line: 'Hoopdreams/Hoops101 Fall League champions.' },
-  { name: '5th Grade Serrano', season: 'Fall 2026', coach: 'Serrano', g: 'boys', p: 23, line: 'Won the Xceed October Hoop Fest.' },
+  { name: '5th Grade Serrano', season: 'Fall 2026', coach: 'Serrano', g: 'boys', p: 106, line: 'Won the Xceed October Hoop Fest.' },
   { name: '7th Grade Greene', season: 'Fall 2026', coach: 'Greene', g: 'boys', p: 134, line: 'Won the Xceed October Hoop Fest.' },
-  { name: '8th Grade Altenord', season: 'Fall 2026', coach: 'Altenord', g: 'boys', p: 27, line: 'Won the Xceed October Hoop Fest and plays the Hoop Group NXT Gen Circuit.' },
+  { name: '8th Grade Altenord', season: 'Fall 2026', coach: 'Altenord', g: 'boys', p: 23, line: 'Won the Xceed October Hoop Fest and plays the Hoop Group NXT Gen Circuit.' },
   { name: '11U Sosa', season: 'Fall 2026', coach: 'Sosa', g: '', p: 5, line: 'Three straight wins to open the Fall/Winter season, the last one from behind.' },
   { name: '16U Klein', season: 'Fall 2026', coach: 'Klein', g: 'boys', p: 15, line: 'Xceed Basketball Bash champions.' },
   { name: '16U Serrano', season: 'Fall 2026', coach: 'Serrano', g: 'boys', p: 31, line: 'Won the Xceed Back to Ball Bash at their first fall tournament.' },
@@ -311,3 +311,6 @@ window.EYA.teams = [
     if (c.name === 'Justin Ortiz') c.p = 94;
   });
 })(window.EYA);
+
+/* Instagram post for each news item (club's own posts). */
+window.EYA.igPost = {"2": "https://www.instagram.com/p/DewwAVqve8P/", "3": "https://www.instagram.com/p/DgYXOE2iah7/", "5": "https://www.instagram.com/p/DgBklBfhI4_/", "7": "https://www.instagram.com/p/Df-JiG5p-3c/", "9": "https://www.instagram.com/p/DfgD6cZpyer/", "15": "https://www.instagram.com/p/DfN0BC0JtXz/", "23": "https://www.instagram.com/p/DeX8elSiVbB/", "26": "https://www.instagram.com/p/DeAB8dVJoP-/", "31": "https://www.instagram.com/p/DdhvIj5J5r3/", "36": "https://www.instagram.com/p/Db9U6B3pF6Q/", "64": "https://www.instagram.com/p/DYiBzHFPKEl/", "70": "https://www.instagram.com/reel/DYFTv3Xv8S-/", "78": "https://www.instagram.com/reel/DWrdsyYCWTj/", "79": "https://www.instagram.com/p/DWh1TdwCdIB/", "81": "https://www.instagram.com/p/DWYrhFrj8l5/", "82": "https://www.instagram.com/p/DVrtlfRiY7V/", "85": "https://www.instagram.com/p/DUqPaJBjcVy/", "98": "https://www.instagram.com/p/DSVlKQRiQfs/", "99": "https://www.instagram.com/p/DRu7qN1iUM3/", "130": "https://www.instagram.com/p/DJuMiOWNZ9O/", "163": "https://www.instagram.com/p/DD2jNKXy8Mb/", "209": "https://www.instagram.com/p/C329P_duX9w/"};

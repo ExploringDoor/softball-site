@@ -1,9 +1,9 @@
 /* Empire Basketball sample: one small renderer for every page. No build step, no libraries. */
 (function () {
   var D = window.EYA, page = document.body.getAttribute('data-page') || 'home', app = document.getElementById('app');
-  var NAV = [['teams', 'Teams', 'teams.html'], ['tryouts', 'Tryouts', 'tryouts.html'], ['training', 'Training', 'training.html'], ['camps', 'Camps', 'camps.html'], ['college', 'College', 'college.html'], ['titles', 'Titles', 'titles.html']];
+  var NAV = [['scores', 'Scores', 'scores.html'], ['teams', 'Teams', 'teams.html'], ['tryouts', 'Tryouts', 'tryouts.html'], ['training', 'Training', 'training.html'], ['college', 'College', 'college.html'], ['titles', 'Titles', 'titles.html']];
   var GROUPS = [
-    ['Play', [['register', 'Register', 'register.html'], ['clinics', 'Little Dribblers + clinics', 'clinics.html'], ['book', 'Book training', 'book.html'], ['girls', 'Girls program', 'girls.html'], ['faq', 'Parent FAQ', 'faq.html']]],
+    ['Play', [['register', 'Register', 'register.html'], ['camps', 'Camps', 'camps.html'], ['clinics', 'Little Dribblers + clinics', 'clinics.html'], ['book', 'Book training', 'book.html'], ['girls', 'Girls program', 'girls.html'], ['faq', 'Parent FAQ', 'faq.html']]],
     ['Empire', [['news', 'News', 'news.html'], ['coaches', 'Coaches', 'coaches.html'], ['events', 'Calendar', 'events.html'], ['photos', 'Photos', 'photos.html'], ['history', 'Our story', 'history.html'], ['staff', 'Staff', 'staff.html'], ['partners', 'Partners + leagues', 'partners.html']]],
     ['Give', [['foundation', 'Foundation', 'foundation.html'], ['shootathon', 'Shoot-a-Thon', 'shootathon.html']]],
     ['Tools', [['cards', 'Player card maker', 'cards.html'], ['champ', 'Champion post maker', 'champ.html'], ['profile', 'Recruiting profile', 'profile.html'], ['recruiting', 'For college coaches', 'recruiting.html'], ['coach', 'Coach desk', 'coach.html']]],
@@ -34,7 +34,7 @@
       '<a class="hd__search" href="search.html" aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>' +
       '<a class="btn btn--sm hd__cta" href="tryouts.html">Try out</a>' +
       '<button class="burger" type="button" aria-label="Open menu" data-menu="open"><span></span></button></div></header>' +
-      '<div class="menu" id="menu" role="dialog" aria-label="Menu"><div class="menu__top"><img src="img/logo.webp" alt="Empire Athletics"><button class="burger" type="button" aria-label="Close menu" data-menu="close" style="font:900 26px var(--disp)">X</button></div>' +
+      '<div class="menu" id="menu" role="dialog" aria-label="Menu"><div class="menu__top"><img src="img/logo.webp" alt="Empire Athletics"><button class="burger burger--x" type="button" aria-label="Close menu" data-menu="close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>' +
       NAV.map(function (n, i) { return '<a class="big" href="' + n[2] + '">' + n[1] + '<small>0' + (i + 1) + '</small></a>'; }).join('') +
       GROUPS.map(function (g) { return '<p class="menu__gl">' + g[0] + '</p><div class="menu__more">' + g[1].map(function (n) { return '<a href="' + n[2] + '">' + n[1] + '</a>'; }).join('') + '</div>'; }).join('') +
       '<div class="menu__sub"><a href="' + sms(D.office.text) + '">Text ' + D.office.text + '</a><a href="' + tel(D.office.phone) + '">Call ' + D.office.phone + '</a><a href="' + D.links.softball + '">Empire Express Softball</a><a href="' + D.links.shop + '" target="_blank" rel="noopener">Shop Empire</a></div></div>';
@@ -48,7 +48,7 @@
       '<div class="ft__top"><a href="index.html" class="ft__brand"><img class="ft__logo" src="img/logo.webp" alt="Empire Athletics" width="669" height="415"></a>' +
       '<div class="ft__contact"><a href="' + D.gym.map + '" target="_blank" rel="noopener">' + D.gym.street + ' ' + D.gym.city + '</a><a href="' + tel(D.office.phone) + '">' + D.office.phone + '</a><a href="' + sms(D.office.text) + '">Text ' + D.office.text + '</a><a href="mailto:' + D.office.email + '">' + D.office.email + '</a>' +
       '<span class="ft__soc"><a href="' + D.links.instagram + '" target="_blank" rel="noopener">Instagram</a><a href="' + D.links.facebook + '" target="_blank" rel="noopener">Facebook</a><a href="' + D.links.x + '" target="_blank" rel="noopener">X</a><a href="' + D.links.shop + '" target="_blank" rel="noopener">Shop</a><a href="' + D.links.softball + '">Softball</a></span></div></div>' +
-      '<nav class="ft__links" aria-label="Footer">' + cols.map(function (c) { return '<div><h4>' + c[0] + '</h4>' + c[1].map(function (n) { return '<a href="' + n[2] + '">' + n[1] + '</a>'; }).join('') + '</div>'; }).join('') + '</nav>' +
+      '<nav class="ft__links" aria-label="Footer">' + cols.map(function (c) { return '<details class="ft__grp"><summary>' + c[0] + '</summary>' + c[1].map(function (n) { return '<a href="' + n[2] + '">' + n[1] + '</a>'; }).join('') + '</details>'; }).join('') + '</nav>' +
       '<div class="ft__base"><span>&copy; ' + new Date().getFullYear() + ' Empire Youth Athletics, Huntington, New York.</span><span>Sample site built from the club\'s own website, flyers and Instagram. Forms do not send anywhere yet.</span></div></div></footer>';
   }
   function top(k, h, lede) {
@@ -114,7 +114,7 @@
     return '<section class="sec bone" id="find"><div class="wrap"><div class="head">' + kicker('Find my team') + '<h2 class="h2">Where does my <em>player</em> fit?</h2></div>' +
       '<div class="finder"><div style="display:grid;gap:22px"><div class="pick"><span class="pick__l">Player</span><div class="chips" data-pick="g"><button class="chip chip--wide" type="button" data-v="boys" aria-pressed="false">Boys</button><button class="chip chip--wide" type="button" data-v="girls" aria-pressed="false">Girls</button></div></div>' +
       '<div class="pick"><span class="pick__l">Grade this school year</span><div class="chips" data-pick="gr">' + GRADES.map(function (g, i) { return '<button class="chip" type="button" data-v="' + i + '" aria-pressed="false">' + g + '</button>'; }).join('') + '</div></div></div>' +
-      '<div class="result" id="result" aria-live="polite"><p class="result__empty">Pick boys or girls, then a grade.</p></div></div></div></section>';
+      '<div class="result result--empty" id="result" aria-live="polite"><p class="result__empty">Pick boys or girls, then a grade.</p></div></div></div></section>';
   }
   function wireFinder() {
     var st = { g: null, gr: null }, out = document.getElementById('result'); if (!out) return;
@@ -123,7 +123,7 @@
         var b = e.target.closest('.chip'); if (!b) return;
         grp.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
         st[grp.getAttribute('data-pick')] = b.getAttribute('data-v');
-        if (st.g && st.gr !== null) out.innerHTML = plan(st.g, +st.gr);
+        if (st.g && st.gr !== null) { out.classList.remove('result--empty'); out.innerHTML = plan(st.g, +st.gr); }
         else out.innerHTML = '<p class="result__empty">' + (st.g ? 'Now pick a grade.' : 'Now pick boys or girls.') + '</p>';
       });
     });
@@ -157,27 +157,23 @@
   /* ---------- pages ---------- */
   var P = {};
   P.home = function () {
-    var dir = D.directors.map(function (d) {
-      return '<article class="person"><div class="person__pic">' + img(d.img, d.name, true) + '</div><div class="person__b"><span class="person__role">' + d.role + '</span><h3>' + d.name + '</h3><ul>' + d.short.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul></div></article>';
-    }).join('');
     var progs = [['01', 'Travel teams', 'Fall, Winter and Spring/Summer. Teams for all skill levels, boys and girls.', 'boys-team', 'teams.html', 'See teams'], ['02', 'Tryouts', 'High energy, uplifting coaches. Pre-register online and check in fast.', 'defense', 'tryouts.html', 'Tryout info'], ['03', 'Training', 'Individual and small group work, matched to the right coach.', 'training', 'training.html', 'Rates and sign up'], ['04', 'Clinics', 'Little Dribblers and Saturday morning skills clinics at Empire Gym.', 'clinic-floor', 'clinics.html', 'See clinics']];
-    return '<section class="hero"><div class="hero__court">' + COURT + '</div><div class="wrap hero__in"><div class="hero__copy">' + kicker('Huntington, New York') +
+    return '<section class="hero"><div class="hero__court">' + COURT + '</div><div class="wrap hero__in"><div class="hero__copy">' + kicker('Huntington, NY') +
       '<h1><span>Empire</span><span class="g">Basketball</span></h1><p>Year round travel basketball on Long Island. Teams for all skill levels, with practices in Nassau and Suffolk.</p>' +
-      '<div class="row"><a class="btn" href="#find">Find my team ' + arrow() + '</a><a class="btn btn--line" href="training.html">Train with a coach</a></div></div>' +
-      '<figure class="hero__pic">' + img('huddle', 'An Empire coach talks with three players during a game') + '<figcaption>The next generation of athlete</figcaption></figure></div>' + nowStrip() + '</section>' +
-      (X.home.numbers ? X.home.numbers() : '') + (X.home.hofstra ? X.home.hofstra() : '') +
+      '<div class="row hero__btns"><a class="btn" href="#find">Find my team ' + arrow() + '</a><a class="btn btn--line" href="scores.html">Scores</a></div></div>' +
+      '<figure class="hero__pic">' + img('huddle', 'An Empire coach talks with three players during a game') + '<figcaption>The next generation of athlete</figcaption></figure></div>' +
+      '<div class="wrap gradebar"><span>What grade is your player?</span><div>' + ['K', '1', '2', '3', '4', '5', '6', '7', '8', 'HS'].map(function (g, i) { return '<a href="#find" data-grade="' + i + '">' + g + '</a>'; }).join('') + '</div></div>' + nowStrip() + '</section>' +
+      (X.home.numbers ? X.home.numbers() : '') +
       '<section class="sec"><div class="wrap"><div class="head head--split"><div>' + kicker('The program') + '<h2 class="h2">Four ways <em>in</em></h2></div><p class="lede">Play on a travel team, try out for the next season, work one on one with a coach, or start young on Saturday mornings.</p></div>' +
       '<div class="progs">' + progs.map(function (p) { return '<a class="prog" href="' + p[4] + '"><div class="prog__pic">' + img(p[3], '', true) + '</div><div class="prog__b"><span class="prog__n">' + p[0] + '</span><h3>' + p[1] + '</h3><p>' + p[2] + '</p><span class="prog__go">' + p[5] + ' ' + arrow() + '</span></div></a>'; }).join('') + '</div></div></section>' +
+      (X.home.gameday ? X.home.gameday() : '') +
       (X.home.titles ? X.home.titles() : '') +
       finder() +
       (X.home.college ? X.home.college() : '') +
-      '<section class="sec sec--floor"><div class="wrap"><div class="head head--split"><div>' + kicker('Six pillars of excellence') + '<h2 class="h2">It spells <em>Empire</em></h2></div><p class="lede">Our coaches teach lessons that reach well beyond the court. The goal is hard working, coachable athletes who share their love for the game with everyone around them.</p></div>' +
-      '<div class="pillars">' + D.pillars.map(function (p) { return '<div class="pillar"><b>' + p.charAt(0) + '</b><span>' + p + '</span></div>'; }).join('') + '</div></div></section>' +
+      '<section class="sec sec--floor quote"><div class="wrap quote__in"><div class="quote__pic">' + img('raiti', 'Coach Christina Raiti with young players') + '</div><div><p class="kicker"><span class="ticks"></span>Owner and Girls Director</p><blockquote>"It\'s more than just sports. It\'s about mastering development, learning invaluable lessons, and building lasting relationships."</blockquote><p class="quote__who">Christina Raiti<span>2023 Naismith National Coach of the Year, head coach of LuHi girls basketball</span></p><div class="row"><a class="btn btn--line" href="staff.html">Meet the staff ' + arrow() + '</a><a class="btn btn--line" href="girls.html">Girls program</a></div></div></div></section>' +
       (X.home.news ? X.home.news() : '') + (X.home.tools ? X.home.tools() : '') +
-      '<section class="sec"><div class="wrap"><div class="head head--split"><div>' + kicker('Who runs it') + '<h2 class="h2">Led by two <em>LuHi</em> coaches</h2></div><div><p class="lede">Christina Raiti and Derek Klein own Empire and direct the girls and boys programs.</p><a class="btn btn--line" href="staff.html">Meet the staff ' + arrow() + '</a></div></div><div class="people">' + dir + '</div></div></section>' +
       (X.home.foundation ? X.home.foundation() : '') +
       gymBlock() +
-      '<div class="run">' + ['girls-game', 'freethrow', 'guard', 'defense'].map(function (n) { return img(n, 'Empire basketball players in a game', true); }).join('') + '</div>' +
       band('Ready to play for Empire?', 'Tryout info', 'tryouts.html');
   };
   function gymBlock() {
@@ -284,6 +280,9 @@
   var body = (P[page] || P.home)();
   if (X.after[page]) { var cut = body.lastIndexOf('<section class="band">'); body = cut > 0 ? body.slice(0, cut) + X.after[page]() + body.slice(cut) : body + X.after[page](); }
   app.innerHTML = header() + '<main id="main">' + body + '</main>' + footer();
+  document.querySelectorAll('h1,h2,h3,.big,.tool b,.num span,.menu__more a,.more__box a,.ft__links a').forEach(function (el) { if (/Shoot-a-Thon/i.test(el.innerHTML)) el.innerHTML = el.innerHTML.replace(/Shoot-a-Thon/gi, function (m) { return m.replace(/-/g, '\u2011'); }); });
+  document.addEventListener('click', function (e) { var a = e.target.closest('[data-grade]'); if (!a) return; var c = document.querySelector('[data-pick="gr"] [data-v="' + a.getAttribute('data-grade') + '"]'); if (c) c.click(); });
+  var mq = window.matchMedia('(min-width: 600px)'); document.querySelectorAll('.ft__grp').forEach(function (d) { if (mq.matches) d.open = true; });
   X.init.forEach(function (f) { f(page); });
   var menu = document.getElementById('menu');
   document.addEventListener('click', function (e) {
