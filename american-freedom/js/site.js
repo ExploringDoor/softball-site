@@ -208,6 +208,22 @@
   /* ---------- pages ---------- */
   var P = {};
 
+  var DOORS = [
+    ['Parents', 'Her schedule, her coach, last weekend\'s results and paperwork, all in one place.', 'f1673560462664335', [['family.html', 'Family hub'], ['tryouts.html', 'Tryouts'], ['parents.html', 'Fees and questions']]],
+    ['Players', 'Your recruiting page, your numbers and your road to college.', 6308, [['my-profile.html', 'Build my profile'], ['roadmap.html', 'Road map'], ['combine.html', 'Combine']]],
+    ['College coaches', 'Every AF player by class and position, and where to see her play.', 'f1673562479330800', [['players.html', 'Player board'], ['showcases.html', 'Showcase finder'], ['stats.html', 'Stats']]],
+    ['Coaches', 'Practice plans, game day posts and box scores by text.', 12764, [['practice.html', 'Coach hub'], ['posts.html', 'Post studio'], ['textin.html', 'Text in scores']]]
+  ];
+  var MORE = [
+    ['training.html', 'Lessons and training', 'Hitting, pitching and catching instructors', ph(6308, 1)],
+    ['camps.html', 'Camps and clinics', 'In front of 20 to 30 college coaches a year', 'img/clinic.webp'],
+    ['facility.html', 'INPOWERiQ', 'The club\'s home in McKinney', 'img/facility.webp'],
+    ['host.html', 'AF tournaments', 'The club\'s own invites and exposure events', ph('f1307746304299935', 1)],
+    ['combine.html', 'Combine', 'Exit velo, speed and power, tested', ph(6417, 1)],
+    ['fundraise.html', 'Team fundraisers', 'Help a team get to nationals', ph('f1673563192664062', 1)],
+    ['store.html', 'Team store', 'Hoodies, tees, hats and bags', 'img/store/hoodie.webp'],
+    ['photos.html', 'Photos', '73 photos from AF teams', ph('f2634007719952933', 1)]
+  ];
   P.home = function () {
     var latest = COMMITS.slice(0, 6);
     return '<section class="hero"><div class="wrap hero__in"><div class="hero__txt">' +
@@ -224,12 +240,11 @@
       '<div class="fact"><b>300<i>plus</i></b><span>Players committed since 2006</span></div>' +
       '<div class="fact"><b>100<i>plus</i></b><span>To NCAA Division I programs</span></div></div></section>' +
 
-      '<nav class="ql" aria-label="Shortcuts"><div class="wrap ql__in"><a href="teams.html"><b>Teams</b><span>Rosters by region and age</span></a><a href="tryouts.html"><b>Tryouts</b><span>Dates and sign up</span></a><a href="players.html"><b>Player board</b><span>For college coaches</span></a><a href="store.html"><b>Team store</b><span>Fan wear and gear</span></a></div></nav>' +
-      (X.blocks.findTeaser ? X.blocks.findTeaser(H) : '') +
-      (X.blocks.next ? X.blocks.next(H) : '') +
+      '<section class="doors"><div class="wrap"><div class="doors__head"><h2 class="disp">Start <span class="wm">here.</span></h2><a class="doors__new" href="find.html"><b>New to AF?</b> Find her team in four questions ' + I.arrow + '</a></div><div class="doors__grid">' +
+      DOORS.map(function (d) { return '<div class="door"><a class="door__pic" href="' + d[3][0][0] + '"><img src="' + ph(d[2], 1) + '" loading="lazy" alt=""><span class="door__t"><small>For</small>' + d[0] + '</span></a><p>' + d[1] + '</p><ul>' + d[3].map(function (l) { return '<li><a href="' + l[0] + '">' + l[1] + I.arrow + '</a></li>'; }).join('') + '</ul></div>'; }).join('') +
+      '</div></div></section>' +
+      (X.blocks.next ? X.blocks.next(H).replace('class="nxs"', 'class="nxs nxs--row"') : '') +
       (X.blocks.scoresStrip ? X.blocks.scoresStrip(H) : '') +
-      '<div class="ribbon" aria-label="Photos"><div class="ribbon__in">' + ['f2634007719952933', 'f1673562479330800', 13458, 'f1673563192664062', 'f1673561972664184', 12764, 6308, 'f1673562919330756', 6300, 'f4996056650414683', 'f1673560759330972', 11134].map(function (i) { return '<img src="' + ph(i, 1) + '" loading="lazy" alt="">'; }).join('') + '</div></div>' +
-
       '<section class="sec"><div class="wrap recruit"><div><p class="kicker">For college coaches</p>' +
       '<h2 class="disp">Find your next <span class="wm">recruit.</span></h2>' +
       '<p class="lead">Every 14U, 16U and 18U player in the club is on one board. Sort by class, position and region, see her team\'s schedule, and save the ones you like to your own list.</p>' +
@@ -240,27 +255,15 @@
 
       '<section class="pano"><img src="' + ph(11937) + '" loading="lazy" alt="Hundreds of American Freedom players and coaches in one photo"><div class="pano__txt"><h2 class="disp">One club. <span class="wm wm--onink">' + TEAMS.length + ' teams.</span></h2><p>From 8U to 18U, in ' + STATES.join(', ') + '. Every team wears the same letters and plays for the same thing.</p></div></section>' +
       (X.blocks.map ? X.blocks.map(H) : '') +
-      '<section class="sec sec--soft"><div class="wrap"><div class="sec__head"><h2 class="disp">Pick your region</h2><p>' + TEAMS.length + ' teams in ' + A.regions.length + ' regions. Choose one for its teams, coaches and regional director.</p></div>' +
-      '<div class="regs">' + A.regions.map(function (r) { return regTile(r, 'teams.html?r=' + r.id + '#tl', false); }).join('') + '</div></div></section>' +
-
-      '<section class="sec sec--ink"><div class="wrap"><div class="sec__head"><p class="kicker">Competing at the right level</p><h2 class="disp">Three levels. <span class="wm">One club.</span></h2><p>American Freedom offers playing opportunities from 8U through 18U. Teams are open to all players, and the goal is to find the right team fit for each one.</p></div>' +
-      levels() + '</div></section>' +
-
-      '<section class="sec"><div class="wrap split"><div class="prose"><p class="kicker">The American Freedom way</p><h2 class="disp" style="font-size:clamp(28px,7.4vw,54px);margin:12px 0 16px">Our players mean more than <span class="wm">any college logo.</span></h2>' +
-      '<p>' + esc(A.way[3]) + '</p><p class="quote">' + esc(A.club.principle) + '</p><p><a class="more" href="about.html">Read the American Freedom way ' + I.arrow + '</a></p></div>' +
-      '<div class="side">' + A.pillars.map(function (p) { return '<div class="card"><h3>' + esc(p[0]) + '</h3><p>' + esc(p[1]) + '</p></div>'; }).join('') + '</div></div></section>' +
-
-      '<section class="sec sec--soft"><div class="wrap split split--rev"><div class="prose"><p class="kicker">Home base / McKinney, Texas</p><h2 class="disp" style="font-size:clamp(28px,7.4vw,54px);margin:12px 0 16px">Train where the club trains.</h2>' +
-      '<p>' + esc(A.facility.text[0]) + '</p><div class="hero__cta"><a class="btn btn--ink" href="facility.html">See the facility ' + I.arrow + '</a><a class="btn" href="training.html">Instructors and camps</a></div></div>' +
-      '<figure class="frame"><img src="img/facility.webp" width="1323" height="744" loading="lazy" alt="INPOWERiQ Performance Center at night with a Welcome American Freedom sign"><figcaption>INPOWERiQ Performance Center</figcaption></figure></div></section>' +
-      (X.blocks.familyTeaser ? X.blocks.familyTeaser(H) : '') + (X.blocks.combineTeaser ? X.blocks.combineTeaser(H) : '') + (X.blocks.hostTeaser ? X.blocks.hostTeaser(H) : '') + (X.blocks.fundTeaser ? X.blocks.fundTeaser(H) : '') +
-      '<section class="sec"><div class="wrap"><div class="sec__head"><p class="kicker">Open to every player</p><h2 class="disp">Lessons, camps <span class="wm">and clinics.</span></h2></div><div class="pcards pcards--4">' +
-      A.programs.map(function (g) { return pcard(PROGPIC[g.id], g.kicker, g.name, g.text.split('. ')[0] + '.', null, '<a class="more" href="' + (g.id === 'rentals' ? 'facility.html#rentals' : g.id === 'private' ? 'training.html' : 'camps.html') + '">Learn more ' + I.arrow + '</a>'); }).join('') + '</div></div></section>' +
+      '<section class="sec sec--tight regs-home"><div class="wrap"><div class="sec__head" style="margin-bottom:16px"><h2 class="disp">Pick your region</h2><p>' + TEAMS.length + ' teams in ' + A.regions.length + ' regions.</p></div>' +
+      '<div class="regs regs--row">' + A.regions.map(function (r) { return regTile(r, 'teams.html?r=' + r.id + '#tl', false); }).join('') + '</div></div></section>' +
+      '<section class="wayband"><img src="' + ph('f1673560462664335') + '" loading="lazy" alt=""><div class="wrap wayband__in"><p class="kicker">The American Freedom way</p><blockquote class="disp">' + esc(A.club.principle) + '</blockquote>' +
+      '<p class="wayband__sub">Three levels in every age group, Open, Gold and National, so every player competes where she fits.</p><div class="hero__cta"><a class="btn btn--red" href="about.html">Read the AF way ' + I.arrow + '</a><a class="btn btn--line" href="about.html#levels">The three levels</a></div></div></section>' +
+      '<section class="sec"><div class="wrap"><div class="sec__head"><p class="kicker">More from American Freedom</p><h2 class="disp">Everything <span class="wm">AF.</span></h2></div><div class="tiles">' +
+      MORE.map(function (m) { return '<a class="tile" href="' + m[0] + '"><img src="' + m[3] + '" loading="lazy" alt=""><span class="tile__t"><b>' + m[1] + '</b><span>' + m[2] + '</span></span></a>'; }).join('') + '</div></div></section>' +
       '<section class="sec follow"><div class="wrap"><div class="sec__head"><p class="kicker">Follow along</p><h2 class="disp">Game days, commits and <span class="wm">big moments.</span></h2><p>Every weekend, every commitment and every new team, posted first on the club\'s social media.</p></div>' +
       '<div class="follow__cards">' + SOC.map(function (x) { return '<a class="follow__c follow__c--' + x[2] + '" href="' + x[0] + '" target="_blank" rel="noopener"><span class="follow__i">' + SICON[x[2]] + '</span><span class="follow__t"><b>' + x[1] + '</b><span>' + esc(x[3]) + '</span>' + (x[2] === 'ig' ? '<small>389 posts / 1,185 followers</small>' : '') + '</span><span class="follow__go">Follow ' + I.arrow + '</span></a>'; }).join('') + '</div>' +
       '<div class="follow__pics">' + ['f1673562479330800', 'f2634007719952933', 'f1673560462664335', 'f4996056650414683', 'f1673563192664062', 12764].map(function (id) { return '<a href="' + A.club.instagram + '" target="_blank" rel="noopener" aria-label="See more on Instagram"><img src="' + ph(id, 1) + '" loading="lazy" alt=""></a>'; }).join('') + '</div></div></section>' +
-      '<section class="sec sec--ink"><div class="wrap split"><div><p class="kicker">Team store</p><h2 class="disp" style="font-size:clamp(28px,7.4vw,54px);margin:12px 0 16px">Wear the <span class="wm">letters.</span></h2><p class="lead" style="color:#c5d3e0">Hoodies, tees, hats and bags for players, parents and fans.</p><div class="hero__cta"><a class="btn btn--red" href="store.html">Shop the store ' + I.arrow + '</a></div></div>' +
-      '<div class="shop" style="grid-template-columns:1fr 1fr">' + STORE.slice(0, 2).map(function (x) { return '<a class="item" href="store.html" style="text-decoration:none;color:var(--ink)"><span class="item__pic"><img src="img/store/' + x.id + '.webp" loading="lazy" alt="' + esc(x.name) + '"></span><span class="item__b"><b>' + esc(x.name) + '</b><span class="item__p">$' + x.price + '</span></span></a>'; }).join('') + '</div></div></section>' +
       joinCta();
   };
 
@@ -289,13 +292,17 @@
     var cols = [['n', '#'], ['name', 'Player'], ['pos', 'Position'], ['grad', 'Class'], ['by', 'Birth year'], ['home', 'Hometown'], ['hs', 'High school'], ['commit', 'Committed']].filter(function (c) { return c[0] === 'name' || t.roster.some(function (p) { return p[c[0]]; }); });
     var staff = t.staff.map(function (s) { return staffRow(s[0], s[1], A.coachContact[s[0]]); }).join('') + (r.director ? staffRow(r.director.name, 'Regional Director, ' + r.name, r.director) : '');
     var idx = TEAMS.indexOf(t), prev = TEAMS[(idx + TEAMS.length - 1) % TEAMS.length], next = TEAMS[(idx + 1) % TEAMS.length];
-    return pageHead(esc(t.name), esc(r.name) + ', ' + esc(r.st) + (t.lvl ? ' / ' + esc(t.lvl) + ' level' : '') + (coachOf(t) ? ' / Coach ' + esc(coachOf(t)) : ''), ['teams.html?r=' + t.reg, r.name + ' teams']) +
+    var heroPic = t.photo || ph(['f1673562479330800', 'f2634007719952933', 'f1673560462664335', 6308][idx % 4]);
+    var badge = BADGE[t.lvl] && BADGE_AGE[t.lvl] === t.age ? '<img class="thero__badge" src="img/' + BADGE[t.lvl] + '.webp" alt="' + esc(t.lvl) + ' badge">' : '';
+    var nm = t.name.replace(/^\d+U\s+/, '');
+    var nav = [['roster', 'Roster'], ['schedule', 'Schedule'], ['results', 'Results'], ['stats', 'Stats'], ['coaches', 'Coaches'], ['support', 'Follow and support']];
+    return '<section class="thero' + (t.photo ? '' : ' thero--nophoto') + '"><img class="thero__bg" src="' + heroPic + '" alt="' + esc(t.name) + (t.photo ? ' team photo' : '') + '">' +
+      '<div class="wrap thero__in"><a class="crumb thero__crumb" href="teams.html?r=' + t.reg + '#tl">' + I.back + esc(r.name) + ' teams</a>' +
+      '<div class="thero__id"><span class="thero__age">' + t.age.replace('U', '') + '<i>U</i></span><div class="thero__nm"><p class="kicker">' + esc(r.name) + (r.st !== 'Texas' ? ', ' + esc(r.st) : '') + (t.lvl ? ' / ' + esc(t.lvl) : '') + '</p><h1 class="disp">' + esc(nm) + '</h1>' +
+      (coachOf(t) ? '<p class="thero__coach">Head coach <a href="coach.html?c=' + slug(coachOf(t)) + '">' + esc(coachOf(t)) + '</a></p>' : '') + '</div>' + badge + '</div>' +
+      '<div class="thero__nums"><div><b>' + (t.roster.length || 'TBA') + '</b><span>Players</span></div><div><b>' + (yrs.length ? (yrs[0] === yrs[yrs.length - 1] ? yrs[0] : yrs[0] + ' to ' + String(yrs[yrs.length - 1]).slice(2)) : 'TBA') + '</b><span>Grad classes</span></div><div><b>' + (t.events.length || 'TBA') + '</b><span>Events posted</span></div><div><b>' + com + '</b><span>Committed</span></div></div></div></section>' +
+      '<nav class="tnav noprint" aria-label="On this page"><div class="wrap">' + nav.map(function (n) { return '<a href="#' + n[0] + '">' + n[1] + '</a>'; }).join('') + '</div></nav>' +
       '<section class="sec sec--tight"><div class="wrap">' +
-      (t.photo ? '<figure class="tphoto" style="margin-top:0;margin-bottom:26px"><img src="' + t.photo + '" alt="' + esc(t.name) + ' team photo"></figure>' : '') +
-      '<div class="nums"><div><b>' + (t.roster.length || 'TBA') + '</b><span>Players</span></div><div><b>' + (yrs.length ? (yrs[0] === yrs[yrs.length - 1] ? yrs[0] : yrs[0] + ' to ' + String(yrs[yrs.length - 1]).slice(2)) : 'TBA') + '</b><span>Grad classes</span></div><div><b>' + (t.events.length || 'TBA') + '</b><span>Events posted</span></div><div><b>' + com + '</b><span>Committed</span></div></div>' +
-      (staff ? '<div class="staff">' + staff + '</div>' : '') +
-      (X.blocks.teamScores ? X.blocks.teamScores(H, t) : '') +
-      (X.blocks.teamStats ? X.blocks.teamStats(H, t) : '') +
       '<div class="sheetbox" id="roster"><div class="sheetbox__top"><h3>Roster</h3>' + (t.roster.length ? '<button type="button" data-print class="noprint">Print roster</button>' : '') + '</div>' +
       (t.roster.length ? '<div class="rt">' + t.roster.map(function (p) {
         var inner = '<span class="rt__n"><b>' + esc(p.n || '') + '</b><i>' + esc(p.pos || '') + '</i></span><span class="rt__t"><b>' + esc(p.name) + '</b><span>' + esc([p.grad ? 'Class of ' + p.grad : (p.by ? 'Born ' + p.by : ''), p.home || p.hs].filter(Boolean).join(' / ')) + '</span>' + (p.commit ? '<em>' + esc(p.commit) + '</em>' : '') + '</span>';
@@ -304,13 +311,18 @@
       (t.roster.length ? '<div class="tblwrap printonly"><table class="tbl"><thead><tr>' + cols.map(function (c) { return '<th>' + c[1] + '</th>'; }).join('') + '</tr></thead><tbody>' +
         t.roster.map(function (p) { return '<tr>' + cols.map(function (c) { return '<td>' + (c[0] === 'name' ? '<a href="player.html?p=' + p.id + '">' + esc(p.name) + '</a>' : esc(p[c[0]] || '')) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' :
         '<p style="padding:18px 16px" class="mute">This team has not posted its roster yet.</p>') + '</div>' +
-      '<h2 class="agehead" style="margin-top:44px">' + esc(t.evLabel ? t.evLabel.replace(/\s+/g, ' ') : 'Schedule') + '</h2>' +
+      '<h2 class="agehead tsec" id="schedule" style="margin-top:44px">' + esc(t.evLabel ? t.evLabel.replace(/\s+/g, ' ') : 'Schedule') + '</h2>' +
       (t.events.length ? '<div class="evs">' + t.events.map(eventRow).join('') + '</div>' : '<p class="mute">This team has not posted its schedule yet.</p>') +
       '<div class="chips noprint" style="margin-top:26px">' + (t.agl ? '<span class="chip">Athletes Go Live ID ' + esc(t.agl) + '</span>' : '') + (t.social || []).map(function (s) { return '<a class="chip" href="' + esc(s) + '" target="_blank" rel="noopener">' + (/instagram/.test(s) ? 'Team Instagram' : /facebook/.test(s) ? 'Team Facebook' : 'Team X') + '</a>'; }).join('') + '</div>' +
+      '<div class="tsec" id="results">' + (X.blocks.teamScores ? X.blocks.teamScores(H, t) : '') + '</div>' +
+      '<div class="tsec" id="stats" style="margin-top:30px">' + (X.blocks.teamStats ? X.blocks.teamStats(H, t) : '') + '</div>' +
+      (staff ? '<h2 class="agehead tsec" id="coaches">Coaches</h2><div class="staff">' + staff + '</div>' : '<span id="coaches"></span>') +
+      '<div class="tsec" id="support">' +
       (X.blocks.teamFund ? '<div class="noprint" style="margin-top:30px">' + X.blocks.teamFund(H, t) + '</div>' : '') +
       '<div class="pgrid noprint" style="margin-top:30px"><div class="blk blk--ink"><div class="blk__top"><h2>Follow ' + esc(t.name) + '</h2>' + sample() + '</div><p style="color:#c5d3e0">Get a text when the schedule changes, a game is moved, or results go up.</p>' +
         '<form class="form" data-sample data-kind="Team text alerts" novalidate style="margin-top:12px"><input type="hidden" id="fwT" data-label="Team" value="' + esc(t.name) + '"><div class="two">' + field('fwN', 'Your name', 'text', 1) + field('fwP', 'Mobile number', 'tel', 1) + '</div>' + select('fwW', 'I am a', ['Parent or family', 'Player', 'Fan', 'College coach']) + '<div><button class="btn btn--red" type="submit">Follow this team</button></div>' + okMsg() + '</form></div>' +
         '<div class="blk"><h2>Coach tools</h2><p>Make this team\'s posts in club colors, ready for Instagram.</p><div class="hero__cta" style="margin-top:14px"><a class="btn btn--sm btn--red" href="textin.html">Text in a box score</a><a class="btn btn--sm btn--ink" href="posts.html?t=gameday&team=' + t.id + '">Game day post</a><a class="btn btn--sm" href="posts.html?t=mvp&team=' + t.id + (t.roster[0] ? '&p=' + t.roster[0].id : '') + '">MVP post</a><button type="button" class="btn btn--sm" data-print>Print roster</button></div></div></div>' +
+      '</div>' +
       '<p class="note noprint">Roster and schedule are shown exactly as this team has them posted on the current American Freedom site' + (t.mod ? ' (last changed ' + t.mod.slice(5) + '/' + t.mod.slice(0, 4) + ')' : '') + '. In the finished site each coach updates their own team from their phone.</p>' +
       '<div class="pn2 noprint"><a href="team.html?t=' + prev.id + '">' + I.back + '<span><i>Previous team</i>' + esc(prev.name) + '</span></a><a href="team.html?t=' + next.id + '"><span><i>Next team</i>' + esc(next.name) + '</span>' + I.arrow + '</a></div>' +
       '</div></section>';
@@ -338,14 +350,17 @@
     var mates = t.roster, i = mates.indexOf(p), prev = mates[(i + mates.length - 1) % mates.length], next = mates[(i + 1) % mates.length];
     var on = shortlist().indexOf(p.id) > -1, c = coachOf(t);
     var dl = [['Team', t.name], ['Region', r.name + ', ' + r.st], ['Positions', p.pos], ['Class', p.grad], ['Hometown', p.home], ['High school', p.hs], ['College', p.commit]].filter(function (x) { return x[1]; });
-    return '<section class="pp"><div class="wrap"><a class="crumb" href="team.html?t=' + t.id + '">' + I.back + esc(t.name) + '</a><div class="pp__in" style="margin-top:18px">' +
-      ((X.blocks.profilePhoto && X.blocks.profilePhoto(H, p)) ? '<figure class="frame pp__ph"><img src="' + X.blocks.profilePhoto(H, p) + '" alt="' + esc(p.name) + '"><figcaption>#' + esc(p.n || '') + ' / ' + esc(t.name) + '</figcaption></figure>' : '<div class="pp__card"><img src="img/logo.webp" width="300" height="348" alt=""><div class="pp__num"><small>Jersey</small>' + esc(p.n || '--') + '</div><p>' + esc(t.name) + '</p></div>') +
-      '<div class="pp__head"><p class="kicker">' + (p.grad ? 'Class of ' + esc(p.grad) + ' / ' : '') + esc(r.name) + '</p>' +
-      '<h1 class="disp">' + esc(p.f || '') + ' <span class="wm">' + esc(p.l || '') + '</span></h1>' +
-      '<div class="pp__tags">' + (p.pos ? '<span class="tag tag--ink">' + esc(p.pos) + '</span>' : '') + (t.lvl ? '<span class="tag">' + esc(t.lvl) + ' level</span>' : '') + (p.commit ? '<span class="tag tag--red">Committed: ' + esc(p.commit) + '</span>' : '<span class="tag">Uncommitted</span>') + '</div>' +
-      '<dl class="dl">' + dl.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>' +
-      '<div class="pp__act noprint"><button type="button" class="star star--btn" data-star="' + p.id + '" aria-pressed="' + on + '">' + I.star + '<span>' + (on ? 'Saved to my list' : 'Save to my list') + '</span></button>' +
-      '<a class="btn" href="' + esc(p.sr || A.club.sportsRecruits) + '" target="_blank" rel="noopener">Sports Recruits</a><a class="btn" href="posts.html?t=card&p=' + p.id + '">Make her player card</a>' + (p.commit ? '<a class="btn" href="posts.html?t=commit&p=' + p.id + '">Committed post</a>' : '') + '</div></div></div></div></section>' +
+    var pp = X.blocks.profilePhoto ? X.blocks.profilePhoto(H, p) : '';
+    var heroPic = t.photo || ph(['f1673562479330800', 'f2634007719952933', 'f1673560462664335', 6308][(i < 0 ? 0 : i) % 4]);
+    return '<section class="phero"><img class="phero__bg" src="' + heroPic + '" alt=""><div class="wrap phero__in">' +
+      '<a class="crumb thero__crumb" href="team.html?t=' + t.id + '">' + I.back + esc(t.name) + '</a>' +
+      '<div class="phero__main"><div class="phero__num" aria-label="Jersey number">' + esc(p.n || '') + '</div>' +
+      (pp ? '<img class="phero__ph" src="' + pp + '" alt="' + esc(p.name) + '">' : '') +
+      '<div class="phero__id"><p class="kicker">' + (p.grad ? 'Class of ' + esc(p.grad) + ' / ' : '') + esc(t.name) + '</p><h1 class="disp"><span>' + esc(p.f || '') + '</span><span class="wm wm--onink">' + esc(p.l || '') + '</span></h1>' +
+      '<div class="phero__tags">' + (p.pos ? '<span>' + esc(p.pos) + '</span>' : '') + (t.lvl ? '<span>' + esc(t.lvl) + ' level</span>' : '') + (p.commit ? '<span class="is-commit">Committed: ' + esc(p.commit) + '</span>' : '') + '</div></div></div>' +
+      '<div class="phero__facts">' + dl.filter(function (x) { return x[0] !== 'Team'; }).slice(0, 4).map(function (x) { return '<div><span>' + x[0] + '</span><b>' + esc(x[1]) + '</b></div>'; }).join('') + '</div>' +
+      '<div class="pp__act phero__act noprint"><button type="button" class="star star--btn" data-star="' + p.id + '" aria-pressed="' + on + '">' + I.star + '<span>' + (on ? 'Saved to my list' : 'Save to my list') + '</span></button>' +
+      '<a class="btn btn--sm" href="' + esc(p.sr || A.club.sportsRecruits) + '" target="_blank" rel="noopener">Sports Recruits</a><a class="btn btn--sm" href="posts.html?t=card&p=' + p.id + '">Her player card</a>' + (p.commit ? '<a class="btn btn--sm" href="posts.html?t=commit&p=' + p.id + '">Committed post</a>' : '') + '</div></div></section>' +
       '<section class="sec sec--tight"><div class="wrap pgrid">' +
       '<div class="blk blk--wide"><div class="blk__top"><h2>Her team\'s schedule</h2><a class="more" href="team.html?t=' + t.id + '">Full team page</a></div>' + (t.events.length ? '<div class="evs">' + t.events.slice(0, 6).map(eventRow).join('') + '</div>' : '<p class="mute">Her team has not posted its schedule yet.</p>') + '</div>' +
       (X.blocks.playerStats ? '<div class="blk blk--wide">' + X.blocks.playerStats(H, p) + '</div>' : '') +
@@ -436,7 +451,7 @@
       '<div class="side"><figure class="frame"><img src="' + ph(6300) + '" alt="An American Freedom team with a National Champions banner"><figcaption>National champions</figcaption></figure>' +
       A.pillars.map(function (p) { return '<div class="card"><h3>' + esc(p[0]) + '</h3><p>' + esc(p[1]) + '</p></div>'; }).join('') + '</div></div></section>' +
       '<section class="pano"><img src="' + ph(11937) + '" loading="lazy" alt="Hundreds of American Freedom players and coaches in one photo"></section>' + (X.blocks.map ? X.blocks.map(H) : '') +
-      '<section class="sec sec--ink"><div class="wrap"><div class="sec__head"><p class="kicker">How the club is built</p><h2 class="disp">Three levels in <span class="wm">every age group.</span></h2><p>American Freedom offers playing opportunities in the 8U through 18U age divisions. Teams are open to all players and the goal is to find the right team fit for each player.</p></div>' + levels() + '</div></section>' +
+      '<section class="sec sec--ink" id="levels" style="scroll-margin-top:90px"><div class="wrap"><div class="sec__head"><p class="kicker">How the club is built</p><h2 class="disp">Three levels in <span class="wm">every age group.</span></h2><p>American Freedom offers playing opportunities in the 8U through 18U age divisions. Teams are open to all players and the goal is to find the right team fit for each player.</p></div>' + levels() + '</div></section>' +
       '<section class="sec"><div class="wrap split"><div class="prose"><p class="kicker">The record</p><h2 class="disp" style="font-size:clamp(26px,6.6vw,44px);margin:12px 0 16px">Our model works.</h2>' + paras(A.record) + '<p><a class="more" href="commits.html">See the college commitments ' + I.arrow + '</a></p></div>' +
       '<div class="prose"><p class="kicker">Growth</p><h2 class="disp" style="font-size:clamp(26px,6.6vw,44px);margin:12px 0 16px">Quality over quantity.</h2>' + paras(A.growth) + '</div></div></section>' +
       '<section class="sec sec--soft"><div class="wrap"><div class="sec__head"><h2 class="disp">National club directors</h2></div><div class="staff">' + A.leaders.map(function (l) { return staffRow(l.name, l.role, l, l.photo); }).join('') + '</div><p class="mt"><a class="more" href="leadership.html">About our director ' + I.arrow + '</a></p></div></section>' + joinCta();
