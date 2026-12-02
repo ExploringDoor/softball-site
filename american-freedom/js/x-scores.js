@@ -67,7 +67,7 @@
   function texted() {
     return (X.TEXTIN ? X.TEXTIN.list(H0) : []).map(function (r) {
       var t = H0.TBY[r.team]; if (!t) return null;
-      return { id: 'tx-' + r.id, t: t, ev: 'Texted in by the coach', place: '', day: 'Sat', time: '', field: '', color: 'Gray', s: 'final', a: +r.a || 0, o: +r.o || 0, fin: 0, opp: r.opp || 'Opponent', key: 9000 + (+r.when % 997), line: r.line || null, txt: true, img: r.img || '', file: r.file || '' };
+      return { id: 'tx-' + r.id, t: t, ev: 'Texted in by the coach', place: '', day: 'Sat', time: '', field: '', color: 'Gray', s: 'final', a: +r.a || 0, o: +r.o || 0, fin: 0, opp: r.opp || 'Opponent', key: 9000 + (+r.when % 997), line: r.line || null, txt: true, img: r.img || '', file: r.file || '', bat: r.bat || null, pit: r.pit || null };
     }).filter(Boolean);
   }
   function all() { return texted().concat(games()); }
@@ -138,7 +138,8 @@
     var L = g.line, cols = []; for (var i = 1; i <= L.n; i++) cols.push(i);
     var row = function (nm, r, tot) { return '<tr><th>' + esc(nm) + '</th>' + r.map(function (v) { return '<td>' + v + '</td>'; }).join('') + '<td class="scores-ls__t">' + tot + '</td></tr>'; };
     return '<details class="scores-ls"><summary>Box score</summary><div class="scores-ls__w"><table><thead><tr><th></th>' + cols.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '<th>R</th></tr></thead><tbody>' +
-      row(g.t.name.replace(/^\d+U\s+/, ''), L.a, g.a) + row(g.opp.replace('Demo ', ''), L.o, g.o) + '</tbody></table>' + (g.img ? '<div class="scores-boxpic"><img src="' + g.img + '" alt="Box score the coach texted in"></div>' : '') + '<p>' + (g.txt ? 'Texted in by the coach as a photo of the GameChanger box score.' : 'Pulled from GameChanger after the final out.') + '</p></div></details>';
+      row(g.t.name.replace(/^\d+U\s+/, ''), L.a, g.a) + row(g.opp.replace('Demo ', ''), L.o, g.o) + '</tbody></table>' + (g.bat ? '<table class="scores-ls__b"><thead><tr><th>Batting</th><th>AB</th><th>R</th><th>H</th><th>RBI</th></tr></thead><tbody>' + g.bat.map(function (b) { return '<tr><th>' + esc(b[0]) + '</th><td>' + b[1] + '</td><td>' + b[2] + '</td><td>' + b[3] + '</td><td>' + b[4] + '</td></tr>'; }).join('') + '</tbody></table>' +
+      '<table class="scores-ls__b"><thead><tr><th>Pitching</th><th>IP</th><th>H</th><th>ER</th><th>K</th></tr></thead><tbody>' + g.pit.map(function (p) { return '<tr><th>' + esc(p[0]) + '</th><td>' + p[1] + '</td><td>' + p[2] + '</td><td>' + p[3] + '</td><td>' + p[5] + '</td></tr>'; }).join('') + '</tbody></table><p><a href="stats.html?t=' + esc(g.t.id) + '">These lines are in the season stats</a></p>' : '') + (g.img ? '<div class="scores-boxpic"><img src="' + g.img + '" alt="Box score the coach texted in"></div>' : '') + '<p>' + (g.txt ? 'Texted in by the coach as a photo of the GameChanger box score. The score and every line were read from the picture.' : 'Pulled from GameChanger after the final out.') + '</p></div></details>';
   }
 
   /* ---------- the scoreboard page ---------- */
