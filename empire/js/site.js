@@ -91,13 +91,13 @@
 
   var NAV = [
     ['index.html', 'Home', 'home'], ['teams.html', 'Teams', 'teams'], ['players.html', 'Players', 'players'],
-    ['schedule.html', 'Where to watch', 'schedule'], ['photos.html', 'Photos', 'photos'], ['about.html', 'About', 'about'], ['contact.html', 'Contact', 'contact']
+    ['schedule.html', 'Where to watch', 'schedule'], ['scores.html', 'Scores', 'scores'], ['photos.html', 'Photos', 'photos'], ['about.html', 'About', 'about'], ['contact.html', 'Contact', 'contact']
   ];
-  var here = { team: 'teams', player: 'players', cards: 'teams', builder: 'builder', compare: 'players' }[page] || page;
+  var here = { team: 'teams', player: 'players', cards: 'teams', builder: 'builder', compare: 'players', tourney: 'scores' }[page] || page;
 
   /* footer link groups, also used by the More menu at the top and the phone menu. [href, label, opens elsewhere] */
   var FOOT = [
-    ['The club', [['teams.html', 'Teams'], ['players.html', 'Players'], ['schedule.html', 'Where to watch'], ['photos.html', 'Photos'], ['about.html', 'About']]],
+    ['The club', [['teams.html', 'Teams'], ['players.html', 'Players'], ['schedule.html', 'Where to watch'], ['scores.html', 'Scores'], ['photos.html', 'Photos'], ['about.html', 'About']]],
     ['Players', [['family.html', 'My family'], ['register.html', 'Register'], ['tryouts.html', 'Tryouts'], ['my-profile.html', 'Build my profile'], ['cards.html?t=white-16u-elite', 'Team card set'], ['commits.html', 'Committed'], ['roadmap.html', 'Recruiting road map']]],
     ['Club', [['news.html', 'News'], ['derby.html', 'Home Run Derby'], ['foundation.html', 'Foundation'], ['combine.html', 'Combine results'], ['sponsor.html', 'Sponsor Empire'], [D.club.store, 'Team store', 1], ['contact.html', 'Contact'], ['coach.html', 'Coach desk'], ['testing.html', 'Testing'], ['roster-sheet.html', 'Tournament sheet'], [D.club.instagram, 'Instagram', 1], [D.club.facebook, 'Facebook', 1]]]
   ];
@@ -166,7 +166,7 @@
     return '<div class="ev' + (e.showcase ? ' ev--show' : '') + '"><div class="ev__date"><i>' + MON[a.m] + '</i><b>' + a.d + '</b><small>' + (e.start === e.end ? a.y : 'to ' + (b.m === a.m ? '' : MON[b.m] + ' ') + b.d) + '</small></div>' +
       '<div class="ev__body"><h3>' + esc(e.name) + (e.showcase ? ' <span class="tag tag--ink">College showcase</span>' : '') + '</h3>' +
       '<div class="ev__place">' + esc(e.place) + ', ' + esc(e.city) + '</div>' + teams +
-      '<div class="ev__act"><a href="weekend.html?e=' + e.id + '">Weekend sheet</a><a href="rsvp.html?e=' + e.id + '">Who is coming</a>' + (e.showcase ? '<a href="scout.html?e=' + e.id + '">Scout sheet</a>' : '') + '<a href="roster-sheet.html?e=' + e.id + (function () { var w = e.teams.filter(function (id) { return roster(id).length; })[0]; return w ? '&t=' + w : ''; })() + '">Tournament sheet</a>' + '<button type="button" data-ics="' + e.id + '">Add to my calendar</button>' +
+      '<div class="ev__act"><a href="tournament.html?e=' + e.id + '">Pools and bracket</a><a href="weekend.html?e=' + e.id + '">Weekend sheet</a><a href="rsvp.html?e=' + e.id + '">Who is coming</a>' + (e.showcase ? '<a href="scout.html?e=' + e.id + '">Scout sheet</a>' : '') + '<a href="roster-sheet.html?e=' + e.id + (function () { var w = e.teams.filter(function (id) { return roster(id).length; })[0]; return w ? '&t=' + w : ''; })() + '">Tournament sheet</a>' + '<button type="button" data-ics="' + e.id + '">Add to my calendar</button>' +
       '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.place + ' ' + e.city) + '" target="_blank" rel="noopener">Directions</a></div></div></div>';
   }
   function staffRow(s, sub) {
@@ -521,6 +521,8 @@
     ['For families', [
       ['register.html', 'Season registration', 'Five short steps, uniform sizes, signed agreements and a payment plan.', 'Finish it, then open the coach desk to see it land.'],
       ['family.html', 'My family', 'Next game, what is owed and the forms checklist for one player.', 'Pick Kaitlyn Lozano.'],
+      ['scores.html', 'Scores and schedule', 'Every Empire final from GameChanger with a box score, and what is coming up next.', 'Pick one team, then open a Box score.'],
+      ['tournament.html?e=f2&a=16U', 'Tournament brackets', 'Pool standings, every pool game and the bracket for each tournament, in Empire colors.', 'Scroll to the bracket and follow the gold line.'],
       ['weekend.html?e=e3', 'Weekend sheet', 'Arrive by time, jersey, field, directions and a bring list for a tournament.', 'Tick a few items on the bring list.'],
       ['rsvp.html', 'Who is coming', 'Going, not going or maybe for each player, with a coach summary.', ''],
       ['volunteer.html', 'Volunteer jobs', 'Families claim jobs and track hours toward a season goal.', ''],
@@ -768,7 +770,7 @@
       players().forEach(function (p) { if ((p.name + ' ' + p.school + ' ' + p.grad + ' ' + p.pos.join(' ')).toLowerCase().indexOf(q) > -1) out.push(['player.html?p=' + p.id, p.name, 'Player, ' + p.grad + ', ' + p.pos.join(' / ')]); });
       D.teams.forEach(function (t) { if ((t.name + ' ' + t.coach).toLowerCase().indexOf(q) > -1) out.push(['team.html?t=' + t.id, t.name, 'Team, coach ' + t.coach]); });
       EV().forEach(function (e) { if ((e.name + ' ' + e.place + ' ' + e.city).toLowerCase().indexOf(q) > -1) out.push(['schedule.html', e.name, 'Event, ' + e.place + ', ' + e.city]); });
-      NAV.concat([['tryouts.html', 'Tryouts'], ['my-profile.html', 'Build my profile'], ['compare.html', 'Compare players'], ['commits.html', 'Committed players'], ['roadmap.html', 'Recruiting road map'], ['coach.html', 'Coach desk'], ['testing.html', 'Testing numbers'], ['roster-sheet.html', 'Tournament roster sheet'], ['register.html', 'Register for the season'], ['news.html', 'News'], ['family.html', 'My family'], ['derby.html', 'Home Run Derby'], ['sponsor.html', 'Sponsor Empire'], ['messages.html', 'Message families'], ['tryout-night.html', 'Tryout night'], ['rsvp.html', 'Who is coming'], ['paperwork.html', 'Paperwork'], ['volunteer.html', 'Volunteer jobs'], ['potg.html', 'Player of the Game'], ['foundation.html', 'Foundation and scholarship'], ['combine.html', 'Combine results'], ['tour.html', 'Tour this sample']]).forEach(function (n) { if (n[1].toLowerCase().indexOf(q) > -1) out.push([n[0], n[1], 'Page']); });
+      NAV.concat([['tryouts.html', 'Tryouts'], ['my-profile.html', 'Build my profile'], ['compare.html', 'Compare players'], ['commits.html', 'Committed players'], ['roadmap.html', 'Recruiting road map'], ['coach.html', 'Coach desk'], ['testing.html', 'Testing numbers'], ['roster-sheet.html', 'Tournament roster sheet'], ['scores.html', 'Scores and schedule'], ['tournament.html', 'Tournament brackets and results'], ['register.html', 'Register for the season'], ['news.html', 'News'], ['family.html', 'My family'], ['derby.html', 'Home Run Derby'], ['sponsor.html', 'Sponsor Empire'], ['messages.html', 'Message families'], ['tryout-night.html', 'Tryout night'], ['rsvp.html', 'Who is coming'], ['paperwork.html', 'Paperwork'], ['volunteer.html', 'Volunteer jobs'], ['potg.html', 'Player of the Game'], ['foundation.html', 'Foundation and scholarship'], ['combine.html', 'Combine results'], ['tour.html', 'Tour this sample']]).forEach(function (n) { if (n[1].toLowerCase().indexOf(q) > -1) out.push([n[0], n[1], 'Page']); });
     }
     fr.innerHTML = out.slice(0, 12).map(function (o) { return '<a href="' + o[0] + '"><b>' + esc(o[1]) + '</b><span>' + esc(o[2]) + '</span></a>'; }).join('') || '<p class="mute">' + (q ? 'Nothing found. Try a name, a school, a position or a team.' : 'Type a name, school, position, team or event.') + '</p>';
   };
