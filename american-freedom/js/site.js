@@ -45,6 +45,8 @@
       if (p.board) PLAYERS.push(p);
     });
   });
+  var FACES = window.AF_FACES || {};
+  function avatar(name) { var f = FACES[name]; return f ? '<img class="cm__av" src="img/alum/' + f + '.webp" loading="lazy" alt="' + esc(name) + '">' : '<span class="cm__av" aria-hidden="true">' + ini(name) + '</span>'; }
   function coachOf(t) { return t.staff.length ? t.staff[0][0] : ''; }
   function shortlist() { return sget('af_list', []).filter(function (id) { return PBY[id]; }); }
   var COMMITS = D.commits; /* [year, name, college, division, team] */
@@ -64,10 +66,10 @@
     ['index.html', 'Home', 'home'], ['teams.html', 'Teams', 'teams'], ['players.html', 'Players', 'players'], ['recruiting.html', 'Recruiting', 'recruiting'],
     ['training.html', 'Training', 'training'], ['store.html', 'Store', 'store'], ['photos.html', 'Photos', 'photos'], ['about.html', 'About', 'about']
   ];
-  var here = { team: 'teams', player: 'players', leadership: 'about', facility: 'training', camps: 'training', commits: 'recruiting' }[page] || page;
+  var here = { team: 'teams', player: 'players', leadership: 'about', doc: 'join', facility: 'training', camps: 'training', commits: 'recruiting' }[page] || page;
   var FOOT = [
     ['The club', [['about.html', 'About'], ['leadership.html', 'Leadership'], ['coaches.html', 'Coaches by region'], ['teams.html', 'Teams'], ['schedule.html', 'Team schedules'], ['photos.html', 'Photos'], ['news.html', 'News']]],
-    ['Players', [['players.html', 'Player board'], ['recruiting.html', 'Recruiting'], ['commits.html', 'College commitments'], ['join.html', 'Join us'], ['app.html', 'AF app'], ['contact.html', 'Contact']]],
+    ['Players', [['players.html', 'Player board'], ['recruiting.html', 'Recruiting'], ['commits.html', 'College commitments'], ['join.html', 'Join us'], ['doc.html?d=handbook', 'Handbook'], ['app.html', 'AF app'], ['contact.html', 'Contact']]],
     ['Training and gear', [['facility.html', 'Facility'], ['training.html', 'Instructors and training'], ['camps.html', 'Camps and clinics'], ['store.html', 'Team store'], ['partners.html', 'Partners']]]
   ];
   var SOC = [[A.club.instagram, 'Instagram'], [A.club.facebook, 'Facebook'], [A.club.twitter, 'X']];
@@ -344,12 +346,12 @@
     var cur = TEAMS.reduce(function (a, t) { return a.concat(t.roster.filter(function (p) { return p.commit; }).map(function (p) { return [p, t]; })); }, []);
     return pageHead('College <span class="wm">commitments</span>', 'More than 300 players committed since 2006, more than 100 of them to NCAA Division I programs.') +
       '<section class="sec sec--tight"><div class="wrap">' +
-      '<div class="pgrid"><div class="blk blk--ink"><h2>Classes of 2015 to 2025, by level</h2><div class="bars mt">' + ['D1', 'D2', 'D3', 'NAIA', 'NJCAA'].map(function (k) { return '<div><span>' + (k.charAt(0) === 'D' ? 'Div. ' + ['I', 'II', 'III'][+k.charAt(1) - 1] : k) + '</span><i style="width:' + Math.round(by[k] / max * 100) + '%"></i><span>' + by[k] + '</span></div>'; }).join('') + '</div><p class="fine" style="color:#c5d3e0">' + COMMITS.length + ' players are listed below by name. The club total goes back to 2006.</p></div>' +
+      '<div class="pgrid"><div class="blk blk--ink"><h2>Classes of 2015 to 2025, by level</h2><div class="bars mt">' + ['D1', 'D2', 'D3', 'NAIA', 'NJCAA'].map(function (k) { return '<button type="button" data-div="' + k + '" data-jump aria-pressed="false"><span>' + (k.charAt(0) === 'D' ? 'Div. ' + ['I', 'II', 'III'][+k.charAt(1) - 1] : k) + '</span><i style="width:' + Math.round(by[k] / max * 100) + '%"></i><span>' + by[k] + '</span></button>'; }).join('') + '</div><p class="fine" style="color:#c5d3e0">Tap a level to see those players. ' + COMMITS.length + ' are listed by name. The club total goes back to 2006.</p></div>' +
       '<div class="blk"><h2>Where they have played</h2><p>PAC-12, Big XII, SEC, The American, Big East, Conference USA, Sunbelt, Mountain West, Western Athletic, Southland, Big South, Missouri Valley, Pacific Coast and the Southern Conference, plus some of the top nationally-ranked Div. II, Div. III, NAIA and NJCAA programs in the nation.</p><a class="btn btn--ink" href="players.html?open=1">See uncommitted players ' + I.arrow + '</a></div></div>' +
-      (cur.length ? '<h2 class="cyear">On current rosters <span>' + cur.length + ' committed players</span></h2><div class="cm">' + cur.map(function (x) { return '<div class="cm__row"><b>' + (x[0].board ? '<a href="player.html?p=' + x[0].id + '">' + esc(x[0].name) + '</a>' : esc(x[0].name)) + '</b><i>' + esc(x[0].commit) + ' / ' + esc(x[1].name) + '</i>' + (x[0].grad ? '<span class="tag">' + esc(x[0].grad) + '</span>' : '') + '</div>'; }).join('') + '</div>' : '') +
+      (cur.length ? '<h2 class="cyear">On current rosters <span>' + cur.length + ' committed players</span></h2><div class="cm">' + cur.map(function (x) { return '<div class="cm__row">' + avatar(x[0].name) + '<b>' + (x[0].board ? '<a href="player.html?p=' + x[0].id + '">' + esc(x[0].name) + '</a>' : esc(x[0].name)) + '</b><i>' + esc(x[0].commit) + ' / ' + esc(x[1].name) + '</i>' + (x[0].grad ? '<span class="tag">' + esc(x[0].grad) + '</span>' : '') + '</div>'; }).join('') + '</div>' : '') +
       '<div class="filters" style="margin-top:40px"><div class="fld"><label for="cQ">Search past classes by player or college</label><input id="cQ" type="search" autocomplete="off"></div>' +
       '<div class="filters__row" role="group" aria-label="Level"><span class="filters__lab">Level</span>' + ['D1', 'D2', 'D3', 'NAIA', 'NJCAA'].map(function (k) { return '<button type="button" class="chip" data-div="' + k + '" aria-pressed="false">' + DIVN[k] + '</button>'; }).join('') + '</div></div>' +
-      '<div id="cList" style="margin-top:26px"></div></div></section>';
+      '<h2 class="grouphead" id="cHead" style="margin-top:30px;scroll-margin-top:100px"></h2><div id="cList"></div></div></section>';
   };
 
   P.about = function () {
@@ -388,7 +390,7 @@
     var regs = ['Not sure yet'].concat(A.regions.map(function (r) { return r.name; }));
     return pageHead('Join <span class="wm">us</span>', 'American Freedom is always looking to add quality players, coaches and teams.') +
       '<section class="sec sec--tight"><div class="wrap split"><div class="prose">' + paras(A.join.intro) +
-      '<h3>Read first</h3><ul><li><a href="' + A.club.handbook + '" target="_blank" rel="noopener">AF Softball organizational handbook</a></li><li><a href="' + A.club.teamInfo + '" target="_blank" rel="noopener">Information for teams interested in joining</a></li><li><a href="about.html">The American Freedom way and the three levels</a></li></ul></div>' +
+      '<h3>Read first</h3><ul><li><a href="doc.html?d=handbook">AF Softball organizational handbook</a></li><li><a href="doc.html?d=teaminfo">Information for teams interested in joining</a></li><li><a href="about.html">The American Freedom way and the three levels</a></li></ul></div>' +
       '<div class="blk blk--ink"><div class="blk__top"><h2>Tell us who you are</h2>' + sample() + '</div>' +
       '<form class="form" data-sample novalidate>' + select('jW', 'I am a', ['Player or parent', 'Coach', 'Team that wants to join', 'Someone who wants to start a region']) +
       '<div class="two">' + field('jN', 'Your name', 'text', 1) + field('jE', 'Email', 'email', 1) + '</div><div class="two">' + field('jP', 'Phone', 'tel') + select('jR', 'Region', regs) + '</div>' +
@@ -420,9 +422,16 @@
       '<section class="sec sec--soft" id="instructors"><div class="wrap"><div class="sec__head"><h2 class="disp">Instructors</h2></div>' + A.instructors.map(function (x) {
         return '<div class="ins"><img src="' + x.photo + '" loading="lazy" alt="' + esc(x.name) + '"><div><h3>' + esc(x.name) + '</h3><span class="kicker">' + esc(x.role) + '</span><p>' + esc(x.lead) + '</p>' +
           '<details><summary>More about ' + esc(x.name.split(' ')[0]) + '</summary>' + paras(x.more) + '</details>' +
-          '<p class="mt"><a class="btn btn--sm btn--ink" href="tel:' + x.phone.replace(/\D/g, '') + '">Call ' + x.phone + ' for lessons</a></p></div></div>';
+          '<p class="mt hero__cta" style="margin-top:14px"><a class="btn btn--sm btn--ink" href="#book" data-bk="' + A.instructors.indexOf(x) + '">See open times and book</a><a class="btn btn--sm" href="tel:' + x.phone.replace(/\D/g, '') + '">Call ' + x.phone + '</a></p></div></div>';
       }).join('') + '</div></section>' +
-      '<section class="sec"><div class="wrap"><div class="sec__head"><h2 class="disp">Where it happens</h2><p>' + esc(A.facility.name) + ', ' + esc(A.facility.address) + '.</p></div><div class="strip">' + shot(6417, 'Indoor batting cages', 1) + shot(6301, 'Players and coaches on the indoor turf', 1) + shot(11048, 'A team on the indoor turf', 1) + shot(6313, 'Bat bags and helmets', 1) + '</div><div class="hero__cta"><a class="btn btn--ink" href="facility.html">See the facility ' + I.arrow + '</a></div></div></section>';
+      '<section class="sec" id="book"><div class="wrap"><div class="sec__head"><p class="kicker">Private lessons</p><h2 class="disp">Book a <span class="wm">lesson.</span> ' + sample('Sample times') + '</h2><p>Pick an instructor, a day and an open time. Crossed out times are already taken.</p></div>' +
+      '<div class="bk"><div class="bk__who" role="group" aria-label="Instructor">' + A.instructors.map(function (x, i) { return '<button type="button" data-who="' + i + '" aria-pressed="' + (i === 0) + '"><img src="' + x.photo + '" alt="">' + esc(x.name) + '</button>'; }).join('') + '</div>' +
+      '<div class="bk__days" id="bkDays" role="group" aria-label="Day"></div><p class="bk__lab" id="bkLab"></p><div class="bk__slots" id="bkSlots"></div>' +
+      '<div class="bk__form" id="bkForm" hidden><form class="form" id="bkF" novalidate><p style="font-weight:700" id="bkPick"></p><div class="two">' + field('bN', 'Player name', 'text', 1) + field('bA', 'Age or grad year', 'text') + '</div><div class="two">' + field('bE', 'Parent email', 'email', 1) + field('bP', 'Parent phone', 'tel', 1) + '</div>' + field('bW', 'What she wants to work on', 'textarea') +
+      '<div><button class="btn btn--red" type="submit">Reserve this time</button></div></form></div>' +
+      '<p class="form__ok" id="bkOk" role="status" style="margin:14px"></p></div>' +
+      '<p class="note">These open times are sample data. In the finished site each instructor sets their own hours from their phone, a booked time disappears for everyone else, and both the family and the instructor get a confirmation text.</p></div></section>' +
+      '<section class="sec sec--soft"><div class="wrap"><div class="sec__head"><h2 class="disp">Where it happens</h2><p>' + esc(A.facility.name) + ', ' + esc(A.facility.address) + '.</p></div><div class="strip">' + shot(6417, 'Indoor batting cages', 1) + shot(6301, 'Players and coaches on the indoor turf', 1) + shot(11048, 'A team on the indoor turf', 1) + shot(6313, 'Bat bags and helmets', 1) + '</div><div class="hero__cta"><a class="btn btn--ink" href="facility.html">See the facility ' + I.arrow + '</a></div></div></section>';
   };
 
   P.camps = function () {
@@ -479,6 +488,21 @@
       '<div class="blk"><h2>Team apparel and equipment</h2><p>Team orders are processed through ' + esc(o.name) + ', ' + esc(o.role) + ', <a href="tel:' + o.phone.replace(/\D/g, '') + '">' + o.phone + '</a>. Partner stores are also inside the AF app.</p><a class="btn btn--ink" href="' + A.club.teamStore + '" target="_blank" rel="noopener">Open the team store ' + I.arrow + '</a></div></div>' +
       A.partners.map(function (g) { return '<h2 class="grouphead">' + esc(g[0]) + '</h2><div class="cards">' + g[1].map(function (x) { return '<div class="card"><h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p></div>'; }).join('') + '</div>'; }).join('') +
       '</div></section>';
+  };
+
+  P.doc = function () {
+    var k = qs.get('d') === 'teaminfo' ? 'teaminfo' : 'handbook', d = (window.AF_DOCS || {})[k], heads = [], html = '', inList = false;
+    d.blocks.forEach(function (b, i) {
+      if (b[0] !== 'li' && inList) { html += '</ul>'; inList = false; }
+      if (b[0] === 'h') { heads.push([i, b[1]]); html += '<h2 id="s' + i + '">' + esc(b[1].charAt(0) + b[1].slice(1).toLowerCase()) + '</h2>'; }
+      else if (b[0] === 's') html += '<h3>' + esc(b[1]) + '</h3>';
+      else if (b[0] === 'li') { if (!inList) { html += '<ul>'; inList = true; } html += '<li>' + esc(b[1]) + '</li>'; }
+      else html += '<p>' + esc(b[1]) + '</p>';
+    });
+    if (inList) html += '</ul>';
+    var other = k === 'handbook' ? ['doc.html?d=teaminfo', 'Information for prospective teams'] : ['doc.html?d=handbook', 'Organizational handbook'];
+    return pageHead(esc(d.title), 'From American Freedom Softball, in the club\'s own words.', ['join.html', 'Join us'], '<div class="ph__act noprint"><button type="button" class="btn btn--sm" data-print>Print or save as PDF</button><a class="btn btn--sm" href="' + other[0] + '">' + other[1] + '</a></div>') +
+      '<section class="sec sec--tight"><div class="wrap"><div class="doc"><details class="toc noprint"' + (heads.length < 18 ? ' open' : '') + '><summary><b style="display:inline">Jump to a section (' + heads.length + ')</b></summary>' + heads.map(function (h) { return '<a href="#s' + h[0] + '">' + esc(h[1].charAt(0) + h[1].slice(1).toLowerCase()) + '</a>'; }).join('') + '</details>' + html + '</div></div></section>' + joinCta();
   };
 
   P.news = function () {
@@ -566,6 +590,45 @@
     var cb = ev.target.closest('[data-camp]'); if (cb) { var kc = document.getElementById('kC'); if (kc) kc.value = cb.dataset.camp; }
   });
 
+  /* lesson booking (sample: open times are made by a fixed pattern, bookings stay on this device) */
+  var bkDays = document.getElementById('bkDays');
+  if (bkDays) {
+    var bw = 0, bd = null, bs = '', booked = sget('af_book', {});
+    var DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], days = [];
+    for (var di = 1; di <= 14; di++) { var dt = new Date(); dt.setDate(dt.getDate() + di); days.push(dt); }
+    var key = function (d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+    var slotsFor = function (w, d) {
+      var wd = d.getDay(), out = [];
+      if (wd === 0 || (w === 1 && wd === 3) || (w === 2 && wd === 1)) return out;
+      var times = wd === 6 ? ['9:00', '9:30', '10:00', '10:30', '11:00', '11:30', '12:00', '12:30'] : ['4:00', '4:30', '5:00', '5:30', '6:00', '6:30', '7:00', '7:30'];
+      times.forEach(function (t, i) { var taken = ((d.getDate() * 7 + i * 5 + w * 3) % 5) < 2; out.push([t + (wd === 6 && i < 6 ? ' am' : ' pm'), taken]); });
+      return out;
+    };
+    var bdraw = function () {
+      if (!bd || !slotsFor(bw, bd).length) bd = days.filter(function (d) { return slotsFor(bw, d).length; })[0];
+      document.querySelectorAll('[data-who]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.who === bw)); });
+      bkDays.innerHTML = days.map(function (d, i) { var n = slotsFor(bw, d).filter(function (x) { return !x[1] && !booked[bw + '|' + key(d) + '|' + x[0]]; }).length; return '<button type="button" data-day="' + i + '" aria-pressed="' + (key(d) === key(bd)) + '"' + (n ? '' : ' disabled') + '><i>' + DN[d.getDay()] + '</i><b>' + d.getDate() + '</b><small>' + (n ? n + ' open' : 'Off') + '</small></button>'; }).join('');
+      document.getElementById('bkLab').textContent = A.instructors[bw].name + ', ' + DN[bd.getDay()] + ' ' + MON[bd.getMonth() + 1] + ' ' + bd.getDate() + ' / 30 minute lessons';
+      document.getElementById('bkSlots').innerHTML = slotsFor(bw, bd).map(function (x) { var mine = booked[bw + '|' + key(bd) + '|' + x[0]]; return '<button type="button" data-slot="' + x[0] + '"' + (mine ? ' class="mine" disabled' : x[1] ? ' disabled' : '') + ' aria-pressed="' + (bs === x[0]) + '">' + (mine ? 'Yours ' : '') + x[0] + '</button>'; }).join('');
+      document.getElementById('bkForm').hidden = !bs;
+      if (bs) document.getElementById('bkPick').textContent = 'Lesson with ' + A.instructors[bw].name + ' on ' + DN[bd.getDay()] + ' ' + MON[bd.getMonth() + 1] + ' ' + bd.getDate() + ' at ' + bs;
+    };
+    document.addEventListener('click', function (ev) {
+      var w = ev.target.closest('[data-who]'), pre = ev.target.closest('[data-bk]'), d = ev.target.closest('[data-day]'), sl = ev.target.closest('[data-slot]');
+      if (w || pre) { bw = +(w ? w.dataset.who : pre.dataset.bk); bs = ''; bd = null; bdraw(); }
+      else if (d) { bd = days[+d.dataset.day]; bs = ''; bdraw(); }
+      else if (sl) { bs = sl.dataset.slot; document.getElementById('bkOk').classList.remove('on'); bdraw(); document.getElementById('bN').focus(); }
+    });
+    document.getElementById('bkF').addEventListener('submit', function (e) {
+      e.preventDefault(); var bad = null;
+      e.target.querySelectorAll('[required]').forEach(function (el) { var no = !el.value.trim(); el.classList.toggle('bad', no); if (no && !bad) bad = el; });
+      if (bad) { bad.focus(); return; }
+      booked[bw + '|' + key(bd) + '|' + bs] = 1; sset('af_book', booked);
+      var ok = document.getElementById('bkOk'); ok.textContent = 'Reserved: ' + document.getElementById('bkPick').textContent + '. This is a sample, so nothing was sent and no one was charged.'; ok.classList.add('on'); bs = ''; bdraw();
+    });
+    bdraw();
+  }
+
   /* photo gallery */
   var lb = document.getElementById('lb');
   if (lb) {
@@ -614,10 +677,11 @@
     var cdraw = function () {
       var q = cq.value.trim().toLowerCase(), years = {}, order = [];
       COMMITS.forEach(function (c) { if ((cdiv && c[3] !== cdiv) || (q && (c[1] + ' ' + c[2] + ' ' + c[4]).toLowerCase().indexOf(q) < 0)) return; if (!years[c[0]]) { years[c[0]] = []; order.push(c[0]); } years[c[0]].push(c); });
-      cl.innerHTML = order.length ? order.map(function (y, n) { return '<details class="cy"' + (n === 0 || q || cdiv ? ' open' : '') + '><summary>Class of ' + y + ' <span>' + years[y].length + (years[y].length === 1 ? ' player' : ' players') + '</span></summary><div class="cm">' + years[y].map(function (c) { return '<div class="cm__row"><b>' + esc(c[1]) + '</b><i>' + esc(c[2]) + (c[4] ? ' / ' + esc(c[4]) : '') + '</i>' + (c[3] ? '<span class="tag' + (c[3] === 'D1' ? ' tag--ink' : '') + '">' + (c[3].charAt(0) === 'D' ? 'Div. ' + ['I', 'II', 'III'][+c[3].charAt(1) - 1] : c[3]) + '</span>' : '') + '</div>'; }).join('') + '</div></details>'; }).join('') : '<div class="empty" style="margin-top:22px"><h3>No matches</h3><p>Try a different name or college.</p></div>';
+      var tot = order.reduce(function (a, y) { return a + years[y].length; }, 0); document.getElementById('cHead').textContent = (cdiv ? DIVN[cdiv] + ': ' : 'All levels: ') + tot + ' players';
+      cl.innerHTML = order.length ? order.map(function (y, n) { return '<details class="cy"' + (n === 0 || q || cdiv ? ' open' : '') + '><summary>Class of ' + y + ' <span>' + years[y].length + (years[y].length === 1 ? ' player' : ' players') + '</span></summary><div class="cm">' + years[y].map(function (c) { return '<div class="cm__row">' + avatar(c[1]) + '<b>' + esc(c[1]) + '</b><i>' + esc(c[2]) + (c[4] ? ' / ' + esc(c[4]) : '') + '</i>' + (c[3] ? '<span class="tag' + (c[3] === 'D1' ? ' tag--ink' : '') + '">' + (c[3].charAt(0) === 'D' ? 'Div. ' + ['I', 'II', 'III'][+c[3].charAt(1) - 1] : c[3]) + '</span>' : '') + '</div>'; }).join('') + '</div></details>'; }).join('') : '<div class="empty" style="margin-top:22px"><h3>No matches</h3><p>Try a different name or college.</p></div>';
       document.querySelectorAll('[data-div]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.div === cdiv)); });
     };
-    document.querySelectorAll('[data-div]').forEach(function (b) { b.addEventListener('click', function () { cdiv = cdiv === b.dataset.div ? '' : b.dataset.div; cdraw(); }); });
+    document.querySelectorAll('[data-div]').forEach(function (b) { b.addEventListener('click', function () { cdiv = cdiv === b.dataset.div ? '' : b.dataset.div; cdraw(); if (b.hasAttribute('data-jump') && cdiv) document.getElementById('cHead').scrollIntoView({ block: 'start' }); }); });
     cq.addEventListener('input', cdraw); cdraw();
   }
 

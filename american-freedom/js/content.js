@@ -120,7 +120,7 @@ window.AF = {
   },
 
   instructors: [
-    { name: 'Kevin Blaskowski', role: 'Hitting Instructor', photo: 'img/staff/blaskowski.webp', phone: '469-536-9800',
+    { name: 'Kevin Blaskowski', role: 'Hitting Instructor', photo: 'img/staff/blaskowski-2.webp', phone: '469-536-9800',
       lead: 'After over 800 victories in a twenty-five year collegiate coaching career, Blaskowski opened Coach B Softball and has been offering private lessons, instructional camps and coaching clinics since 2017. He is a certified Rapsodo instructor and uses the analytic training tool in lessons with his advanced hitters.',
       more: ['Blaskowski was named the National Fastpitch Coaches Association\'s National Coach of the Year in 2014, after leading his team to the NCAA Division II national championship. He has been named regional coach of the year three times and conference coach of the year six times.', 'His approach emphasizes strike zone awareness and pitch selection, evident in his teams totaling over 300 bases on balls in a season, a feat no other NCAA Division II team has accomplished. His teams did it three times.'] },
     { name: 'Jake Lindmeier', role: 'Catching, Hitting and Defensive Instructor', photo: 'img/staff/lindmeier.webp', phone: '715-212-0050',
