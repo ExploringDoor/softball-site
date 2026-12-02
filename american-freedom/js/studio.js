@@ -43,7 +43,7 @@
       var y = 950 + i * 76; rr(x, 60, y, W - 120, 64, 14); x.fillStyle = NAVY2; x.fill();
       rr(x, 60, y, 220, 64, 14); x.fillStyle = RED; x.fill();
       text(x, (r[0] || '').toUpperCase(), 170, y + 43, '700', 30, 196, WHITE, BODY, 'center');
-      text(x, 'vs ' + (r[1] || 'TBA'), 304, y + 43, '700', 32, r[2] ? 520 : 690, WHITE, BODY);
+      text(x, (/^(pool|bracket|game|semi|final|champ)/i.test(r[1] || '') ? '' : 'vs ') + (r[1] || 'TBA'), 304, y + 43, '700', 32, r[2] ? 520 : 690, WHITE, BODY);
       if (r[2]) text(x, r[2].toUpperCase(), W - 84, y + 42, '700', 24, 180, SKY, BODY, 'right');
     });
     footer(x, W, H, v.foot || 'FOLLOW ALONG / AMERICAN FREEDOM SOFTBALL');
@@ -183,7 +183,7 @@
     function fromTeam(tm) {
       teamPic(tm); var e = tm.events[0];
       set('team', tm.id); set('event', e ? e[1] : ''); set('place', e ? e[2] : '');
-      set('games', '9:00 AM | Opponent one | Field 1\n11:30 AM | Opponent two | Field 3\n2:00 PM | Bracket play | TBA');
+      set('games', '9:00 AM | Pool play game 1 | Field 1\n11:30 AM | Pool play game 2 | Field 3\n2:00 PM | Bracket play | TBA');
       set('foot', 'FOLLOW ' + tm.name.toUpperCase());
       if (tm.photo) pick(tm.photo); else pick(H.ph(ACTION[0]));
     }

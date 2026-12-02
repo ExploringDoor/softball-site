@@ -77,7 +77,7 @@
     var list = H.TEAMS.filter(function (t) { return t.age === age; });
     list.forEach(function (t) { d[t.id] = home && GEO[t.reg] ? miles(home, GEO[t.reg]) : 0; });
     return list.sort(function (a, b) {
-      return ((a.reg === reg ? 0 : 1) - (b.reg === reg ? 0 : 1)) || (d[a.id] - d[b.id]) || (lvlScore(b, want) - lvlScore(a, want)) || (b.roster.length - a.roster.length) || a.name.localeCompare(b.name);
+      return ((a.reg === reg ? 0 : 1) - (b.reg === reg ? 0 : 1)) || (lvlScore(b, want) - lvlScore(a, want)) || (d[a.id] - d[b.id]) || (b.roster.length - a.roster.length) || a.name.localeCompare(b.name);
     });
   }
   function atPos(t, pos) { return t.roster.filter(function (p) { return (p.groups || []).indexOf(pos) > -1; }).length; }

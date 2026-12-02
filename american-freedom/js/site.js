@@ -24,7 +24,10 @@
   /* the club's posted schedules use dashes: show date ranges with "to" and other dashes as commas */
   var DASH = /\s*[-–—]+\s*/;
   D.teams.forEach(function (t) { t.events.forEach(function (e) {
-    var r = String(e[0] || '').split(DASH);
+    var r = String(e[0] || '').replace(/(^|[^\d])0(\d)/g, '$1$2').split(DASH); /* 06/05 reads as 6/5, like the rest */
+    /* some posted schedules put the wrong picture next to an event: never show the AF Premier badge or the Triple Crown logo on someone else's event */
+    if (e[4] === 'af-premier-circle-logo' && !/american freedom|\bAF\b/i.test(e[1])) e[4] = '';
+    if (/^triple-crown/.test(e[4] || '') && !/triple crown|\bTCS?\b/i.test(e[1])) e[4] = '';
     if (r.length === 2 && /\d/.test(r[0]) && /\d/.test(r[1])) e[0] = r[0] === r[1] ? r[0] : r[0] + ' to ' + r[1];
     e[1] = String(e[1] || '').replace(/\s+[-–—]+\s+/g, ', ');
     e[2] = String(e[2] || '').replace(/\s+[-–—]+\s+/g, ', ');
@@ -38,12 +41,17 @@
   TEAMS.forEach(function (t) {
     TBY[t.id] = t; REG[t.reg].teams.push(t);
     t.board = RECRUIT_AGES.indexOf(t.age) > -1;
+    /* two teams typed their roster in all caps: show those like every other team (a team-wide check, so initials like KP stay as typed) */
+    var caps = t.roster.filter(function (p) { return p.l && /[A-Z]{2}/.test(p.l) && p.l === p.l.toUpperCase(); }).length > t.roster.length / 2;
+    var expClass = 2045 - parseInt(t.age, 10); /* the class a player of this age group graduates with in the 2027 season */
     t.roster.forEach(function (p, i) {
-      /* two teams typed their roster in all caps: show those like every other team */
       ['f', 'l', 'home', 'hs'].forEach(function (k) {
-        var v = p[k]; if (!v || !/[A-Z]{2}/.test(v) || v !== v.toUpperCase()) return;
-        p[k] = v.toLowerCase().replace(/(^|[\s'\-\/(.])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }).replace(/\bMc([a-z])/g, function (m, c) { return 'Mc' + c.toUpperCase(); }).replace(/,\s*([A-Za-z]{2})$/, function (m, s) { return ', ' + s.toUpperCase(); });
+        var v = p[k]; if (!v || !/[A-Z]{2}/.test(v) || v !== v.toUpperCase() || (!caps && (k === 'f' || k === 'l'))) return;
+        p[k] = v.toLowerCase().replace(/(^|[\s'\-\/(.])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }).replace(/\bMc([a-z])/g, function (m, c) { return 'Mc' + c.toUpperCase(); });
       });
+      ['home', 'hs', 'pos'].forEach(function (k) { if (p[k]) p[k] = String(p[k]).replace(/\s+,/g, ',').replace(/,\s*([A-Za-z]{2})$/, function (m, s) { return ', ' + s.toUpperCase(); }); });
+      /* a few rosters list a number in the class column that cannot be a graduation year (a 10U "Class of 2026"): leave it blank instead */
+      if (+p.grad && Math.abs(+p.grad - expClass) > 4) p.grad = '';
       p.name =((p.f || '') + ' ' + (p.l || '')).replace(/\s+/g, ' ').trim();
       p.team = t.id;
       var id = t.id + '--' + slug(p.name); if (PBY[id]) id += '-' + i;
@@ -97,7 +105,7 @@
     ['index.html', 'Home', 'home'], ['teams.html', 'Teams', 'teams'], ['players.html', 'Players', 'players'], ['recruiting.html', 'Recruiting', 'recruiting'],
     ['training.html', 'Training', 'training'], ['tryouts.html', 'Tryouts', 'tryouts'], ['store.html', 'Store', 'store'], ['about.html', 'About', 'about']
   ];
-  var here = { team: 'teams', player: 'players', leadership: 'about', coach: 'about', doc: 'join', facility: 'training', camps: 'training', commits: 'recruiting', showcases: 'recruiting', parents: 'about', office: 'about', posts: 'training', profile: 'players', combine: 'training', scores: 'teams', host: 'teams', calendar: 'teams', sponsor: 'about', tour: 'about', stats: 'teams', textin: 'teams', family: 'players', find: 'teams', roadmap: 'recruiting', practice: 'training', fundraise: 'about' }[page] || page;
+  var here = { team: 'teams', player: 'players', leadership: 'about', coach: 'about', doc: 'join', facility: 'training', camps: 'training', commits: 'recruiting', showcases: 'recruiting', parents: 'about', posts: 'training', profile: 'players', combine: 'training', scores: 'teams', host: 'teams', calendar: 'teams', sponsor: 'about', tour: 'about', stats: 'teams', textin: 'teams', family: 'players', find: 'teams', roadmap: 'recruiting', practice: 'training', fundraise: 'about' }[page] || page;
   var FOOT = [
     ['The club', [['about.html', 'About'], ['leadership.html', 'Leadership'], ['coaches.html', 'Coaches by region'], ['teams.html', 'Teams'], ['schedule.html', 'Team schedules'], ['scores.html', 'Weekend results'], ['textin.html', 'Text in a box score'], ['stats.html', 'Season stats'], ['calendar.html', 'Club calendar'], ['host.html', 'AF tournaments'], ['photos.html', 'Photos'], ['news.html', 'News'], ['fundraise.html', 'Team fundraisers'], ['sponsor.html', 'Sponsor the club'], ['office.html', 'Director\'s office']]],
     ['Players', [['family.html', 'Family hub'], ['find.html', 'Find your team'], ['tryouts.html', 'Tryouts'], ['parents.html', 'Parents'], ['my-profile.html', 'Build her profile'], ['roadmap.html', 'Recruiting road map'], ['players.html', 'Player board'], ['showcases.html', 'Showcase finder'], ['commits.html', 'College commitments'], ['join.html', 'Join us'], ['doc.html?d=handbook', 'Handbook'], ['app.html', 'AF app'], ['contact.html', 'Contact']]],
@@ -317,7 +325,7 @@
       '<div class="wrap thero__in"><a class="crumb thero__crumb" href="teams.html?r=' + t.reg + '#tl">' + I.back + esc(r.name) + ' teams</a>' +
       '<div class="thero__id"><span class="thero__age">' + t.age.replace('U', '') + '<i>U</i></span><div class="thero__nm"><p class="kicker">' + esc(r.name) + (r.st !== 'Texas' && r.st !== r.name ? ', ' + esc(r.st) : '') + (t.lvl ? ' / ' + esc(t.lvl) : '') + '</p><h1 class="disp">' + esc(nm) + '</h1>' +
       (coachOf(t) ? '<p class="thero__coach">Head coach <a href="coach.html?c=' + slug(coachOf(t)) + '">' + esc(coachOf(t)) + '</a></p>' : '') + '</div>' + badge + '</div>' +
-      '<div class="thero__nums"><div><b>' + (t.roster.length || 'TBA') + '</b><span>Players</span></div><div><b>' + (yrs.length ? (yrs[0] === yrs[yrs.length - 1] ? yrs[0] : yrs[0] + ' to ' + String(yrs[yrs.length - 1]).slice(2)) : 'TBA') + '</b><span>Grad classes</span></div><div><b>' + (t.events.length || 'TBA') + '</b><span>Events posted</span></div><div><b>' + com + '</b><span>Committed</span></div></div></div></section>' +
+      '<div class="thero__nums"><div><b>' + (t.roster.length || 'TBA') + '</b><span>Players</span></div><div><b>' + (yrs.length ? (yrs[0] === yrs[yrs.length - 1] ? yrs[0] : '\u2019' + String(yrs[0]).slice(2) + ' to \u2019' + String(yrs[yrs.length - 1]).slice(2)) : 'TBA') + '</b><span>Grad classes</span></div><div><b>' + (t.events.length || 'TBA') + '</b><span>Events posted</span></div><div><b>' + com + '</b><span>Committed</span></div></div></div></section>' +
       '<nav class="tnav noprint" aria-label="On this page"><div class="wrap">' + nav.map(function (n) { return '<a href="#' + n[0] + '">' + n[1] + '</a>'; }).join('') + '</div></nav>' +
       '<section class="sec sec--tight"><div class="wrap">' +
       '<div class="sheetbox" id="roster"><div class="sheetbox__top"><h3>Roster</h3>' + (t.roster.length ? '<button type="button" data-print class="noprint">Print roster</button>' : '') + '</div>' +
@@ -346,7 +354,8 @@
   };
 
   P.players = function () {
-    var years = PLAYERS.map(function (p) { return p.grad; }).filter(function (g, i, a) { return g && a.indexOf(g) === i; }).sort();
+    var ycount = {}; PLAYERS.forEach(function (p) { if (p.grad) ycount[p.grad] = (ycount[p.grad] || 0) + 1; });
+    var years = Object.keys(ycount).filter(function (g) { return ycount[g] >= 3 && +g <= FIRST_CLASS + 5; }).sort(); /* a stray class or two, or a 12 year old playing up, does not get its own button */
     return pageHead('Player <span class="wm">board</span>', 'For college coaches: every 14U, 16U and 18U player on an American Freedom roster. Tap a star to save a player to your own list. Younger teams are listed on their team pages only.') +
       '<section class="sec sec--tight"><div class="wrap">' +
       '<div class="filters"><div class="filters__in">' +
@@ -407,7 +416,7 @@
         '<div class="pp__card"><img src="img/logo.webp" width="300" height="348" alt=""><div class="pp__num" style="font-size:84px"><small>American Freedom</small>' + ini(p.name) + '</div><p>' + esc(roles[0] || 'Coach') + '</p></div>') +
       '<div class="pp__head"><p class="kicker">' + esc(p.roles[0] || (p.teams.length ? REG[p.teams[0][0].reg].name : 'American Freedom')) + '</p>' +
       '<h1 class="disp">' + esc(first) + ' <span class="wm">' + esc(last) + '</span></h1>' +
-      '<div class="pp__tags">' + roles.map(function (r, i) { return '<span class="tag' + (i ? '' : ' tag--ink') + '">' + esc(r) + '</span>'; }).join('') + '</div>' +
+      '<div class="pp__tags">' + roles.filter(function (r, i) { return !(i === 0 && p.roles[0]); }).map(function (r, i) { return '<span class="tag' + (i ? '' : ' tag--ink') + '">' + esc(r) + '</span>'; }) /* the first role is already the line above the name */.join('') + '</div>' +
       (p.facts ? '<div class="nums" style="margin:22px 0 0">' + p.facts.map(function (f) { return '<div><b>' + f[0] + '</b><span>' + f[1] + '</span></div>'; }).join('') + '</div>' :
         (p.teams.length ? '<div class="nums" style="margin:22px 0 0;grid-template-columns:repeat(3,1fr)"><div><b>' + p.teams.length + '</b><span>' + (p.teams.length === 1 ? 'Team' : 'Teams') + '</span></div><div><b>' + (kids || 'TBA') + '</b><span>Players</span></div><div><b style="font-size:17px;line-height:1.3">' + esc(regs.map(function (r) { return REG[r].name; }).join(', ').replace('DFW / North Texas', 'DFW')) + '</b><span>Region</span></div></div>' : '')) +
       '<div class="pp__act noprint">' + (p.phone ? '<a class="btn btn--ink" href="tel:' + p.phone.replace(/\D/g, '') + '">Call ' + p.phone + '</a>' : '') + (p.email ? '<a class="btn" href="mailto:' + p.email + '">Email</a>' : '') + (p.instructor != null ? '<a class="btn btn--red" href="training.html#book">Book a lesson</a>' : '') + '<a class="btn" href="posts.html?t=coach&c=' + p.id + '">Welcome post</a>' + (!p.phone && !p.email ? '<a class="btn" href="#ask">Send a message</a>' : '') + '</div></div></div></div></section>' +
@@ -731,8 +740,10 @@
       times.forEach(function (t, i) { var taken = ((d.getDate() * 7 + i * 5 + w * 3) % 5) < 2; out.push([t + (wd === 6 && i < 6 ? ' am' : ' pm'), taken]); });
       return out;
     };
+    var openCount = function (w, d) { return slotsFor(w, d).filter(function (x) { return !x[1] && !booked[w + '|' + key(d) + '|' + x[0]]; }).length; };
     var bdraw = function () {
-      if (!bd || !slotsFor(bw, bd).length) bd = days.filter(function (d) { return slotsFor(bw, d).length; })[0];
+      /* open on the first day that still has a free time, never on a day marked Off */
+      if (!bd || !openCount(bw, bd)) bd = days.filter(function (d) { return openCount(bw, d); })[0] || days[0];
       document.querySelectorAll('[data-who]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.who === bw)); });
       bkDays.innerHTML = days.map(function (d, i) { var n = slotsFor(bw, d).filter(function (x) { return !x[1] && !booked[bw + '|' + key(d) + '|' + x[0]]; }).length; return '<button type="button" data-day="' + i + '" aria-pressed="' + (key(d) === key(bd)) + '"' + (n ? '' : ' disabled') + '><i>' + DN[d.getDay()] + '</i><b>' + d.getDate() + '</b><small>' + (n ? n + ' open' : 'Off') + '</small></button>'; }).join('');
       document.getElementById('bkLab').textContent = A.instructors[bw].name + ', ' + DN[bd.getDay()] + ' ' + MON[bd.getMonth() + 1] + ' ' + bd.getDate() + ' / 30 minute lessons';

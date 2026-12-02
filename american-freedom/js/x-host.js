@@ -149,7 +149,7 @@
     P.forEach(function (g) { g.teams.forEach(function (t) { if (teams.indexOf(t) < 0) teams.push(t); var r = H.REG[t.reg]; if (r && regs.indexOf(r) < 0) regs.push(r); }); });
     var ages = teams.map(function (t) { return ageN(t.age); }).filter(Boolean).sort(function (a, b) { return a - b; });
     var listings = P.reduce(function (a, g) { return a + g.rows.length; }, 0);
-    return '<section class="bighero"><img src="' + H.ph('f1307746304299935') + '" alt="An American Freedom team and coaches showing off championship rings" style="object-position:50% 38%"><div class="bighero__t"><p class="kicker" style="color:var(--sky)">Hosted by American Freedom</p>' +
+    return '<section class="bighero"><img src="' + H.ph('f4996056663748015') + '" alt="American Freedom players on the field at an evening tournament game" style="object-position:50% 40%"><div class="bighero__t"><p class="kicker" style="color:var(--sky)">Hosted by American Freedom</p>' +
       '<h1 class="disp">AF <span class="wm wm--onink">tournaments</span></h1><p>The club\'s own invites and exposure weekends in Plano, Texas, and the AF teams that played them.</p></div></section>' +
       '<section class="facts"><div class="wrap facts__in">' +
       '<div class="fact"><b>' + P.length + '</b><span>AF tournaments on team schedules</span></div>' +
