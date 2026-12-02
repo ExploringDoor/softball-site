@@ -43,12 +43,13 @@
     return '<section class="band"><div class="wrap band__in"><h2>' + h + '</h2><div class="row"><a class="btn btn--dark" href="' + href + '">' + btn + ' ' + arrow() + '</a></div></div></section>';
   }
   function footer() {
-    return '<footer class="ft"><div class="wrap"><div class="ft__g">' +
-      '<div><img class="ft__logo" src="img/logo.webp" alt="Empire Athletics" width="669" height="415"><p style="margin-top:16px;max-width:30ch" class="mute">Building the future Empire generation of athlete.</p></div>' +
-      '<div><h4>Basketball</h4><ul>' + NAV.concat(GROUPS[0][1]).map(function (n) { return '<li><a href="' + n[2] + '">' + n[1] + '</a></li>'; }).join('') + '</ul></div>' +
-      '<div><h4>Empire</h4><ul>' + GROUPS[1][1].concat(GROUPS[2][1], GROUPS[3][1], GROUPS[4][1]).map(function (n) { return '<li><a href="' + n[2] + '">' + n[1] + '</a></li>'; }).join('') + '<li><a href="' + D.links.softball + '">Empire Express Softball</a></li><li><a href="training.html#performance">EYA Performance</a></li><li><a href="' + D.links.shop + '" target="_blank" rel="noopener">Shop Empire</a></li></ul></div>' +
-      '<div><h4>Visit</h4><ul><li>' + D.gym.street + '<br>' + D.gym.city + '</li><li><a href="' + tel(D.office.phone) + '">' + D.office.phone + '</a></li><li><a href="mailto:' + D.office.email + '" style="word-break:break-all">' + D.office.email + '</a></li><li><a href="' + D.links.instagram + '" target="_blank" rel="noopener">Instagram</a> &nbsp; <a href="' + D.links.facebook + '" target="_blank" rel="noopener">Facebook</a> &nbsp; <a href="' + D.links.x + '" target="_blank" rel="noopener">X</a></li></ul></div>' +
-      '</div><div class="ft__base"><span>&copy; ' + new Date().getFullYear() + ' Empire Youth Athletics, Huntington, New York.</span><span>Sample site. Program details, results, college players and photos come from the club\'s own website, flyers, Instagram and Facebook. Forms on this sample do not send anywhere yet.</span></div></div></footer>';
+    var cols = [['Teams', NAV], ['Play', GROUPS[0][1]], ['Empire', GROUPS[1][1].concat(GROUPS[2][1])], ['Tools', GROUPS[3][1].concat(GROUPS[4][1])]];
+    return '<footer class="ft"><div class="wrap">' +
+      '<div class="ft__top"><a href="index.html" class="ft__brand"><img class="ft__logo" src="img/logo.webp" alt="Empire Athletics" width="669" height="415"></a>' +
+      '<div class="ft__contact"><a href="' + D.gym.map + '" target="_blank" rel="noopener">' + D.gym.street + ' ' + D.gym.city + '</a><a href="' + tel(D.office.phone) + '">' + D.office.phone + '</a><a href="' + sms(D.office.text) + '">Text ' + D.office.text + '</a><a href="mailto:' + D.office.email + '">' + D.office.email + '</a>' +
+      '<span class="ft__soc"><a href="' + D.links.instagram + '" target="_blank" rel="noopener">Instagram</a><a href="' + D.links.facebook + '" target="_blank" rel="noopener">Facebook</a><a href="' + D.links.x + '" target="_blank" rel="noopener">X</a><a href="' + D.links.shop + '" target="_blank" rel="noopener">Shop</a><a href="' + D.links.softball + '">Softball</a></span></div></div>' +
+      '<nav class="ft__links" aria-label="Footer">' + cols.map(function (c) { return '<div><h4>' + c[0] + '</h4>' + c[1].map(function (n) { return '<a href="' + n[2] + '">' + n[1] + '</a>'; }).join('') + '</div>'; }).join('') + '</nav>' +
+      '<div class="ft__base"><span>&copy; ' + new Date().getFullYear() + ' Empire Youth Athletics, Huntington, New York.</span><span>Sample site built from the club\'s own website, flyers and Instagram. Forms do not send anywhere yet.</span></div></div></footer>';
   }
   function top(k, h, lede) {
     return '<section class="top"><div class="top__court">' + COURT + '</div><div class="wrap" style="position:relative">' + kicker(k) + '<h1>' + h + '</h1>' + (lede ? '<p class="lede">' + lede + '</p>' : '') + '</div></section>';
@@ -188,6 +189,7 @@
 
   P.teams = function () {
     return top('Travel teams', 'Three seasons. <em>One program.</em>', 'EYA Basketball runs year round: Fall, Winter and Spring/Summer. There are teams for all skill levels, with practice locations in both Nassau and Suffolk counties.') +
+      (X.home.teamDir ? X.home.teamDir() : '') +
       '<section class="sec"><div class="wrap"><div class="head">' + kicker('The year') + '<h2 class="h2">How the <em>seasons</em> work</h2></div><div class="seasons">' + D.seasons.map(function (s, i) { return '<div class="season">' + tag('Season 0' + (i + 1)) + '<h3 style="margin-top:10px">' + s.name + '</h3><p>' + s.text + '</p></div>'; }).join('') + '</div></div></section>' +
       '<section class="sec sec--floor"><div class="wrap"><div class="head">' + kicker('Boys and girls') + '<h2 class="h2">Practice and <em>play</em></h2></div><div class="two">' +
       '<div class="card"><h3>Boys <em>teams</em></h3><ul class="list"><li>Practice twice a week.</li><li>Winter tryouts this year covered 2nd through 8th grade.</li><li>High school teams were invited into the Hoop Group Academic League for Spring 2025.</li></ul></div>' +

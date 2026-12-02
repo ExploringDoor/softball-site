@@ -38,9 +38,14 @@
     return '<section class="sec sec--floor"><div class="wrap"><div class="head head--split"><div>' + h.kicker('Trophy case') + '<h2 class="h2"><em>' + D.titles.length + '</em> titles and counting</h2></div><div><p class="lede">Every championship the club has posted since 2022, from 2nd grade to 17U.</p><a class="btn btn--line" href="titles.html">Open the trophy case ' + h.arrow() + '</a></div></div>' +
       '<div class="tgrid">' + posts.slice(0, 6).map(tcard).join('') + '</div></div></section>';
   };
+  function teamLink(t) {
+    if ((D.teams || []).some(function (x) { return x.name === t; })) return '<a href="team.html?t=' + encodeURIComponent(t) + '">' + esc(t) + '</a>';
+    var c = coachOf(t)[0]; c = c && c.trim();
+    return c && !/^(Girls|teams)$/.test(c) ? '<a href="coaches.html?c=' + encodeURIComponent(c) + '">' + esc(t) + '</a>' : esc(t);
+  }
   function tcard(x) {
     var im = pic(x.p, x.photoKey, x.teams.join(', ') + ' with their trophy', true);
-    return '<article class="tcard"><div class="tcard__pic' + (im ? '' : ' tcard__pic--none') + '">' + (im || '<span>Champions</span>') + '</div><div class="tcard__b"><span class="tcard__d">' + shortDate(x.date) + '</span><h3>' + esc(x.event) + '</h3><ul>' + x.teams.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div></article>';
+    return '<article class="tcard"><div class="tcard__pic' + (im ? '' : ' tcard__pic--none') + '">' + (im || '<span>Champions</span>') + '</div><div class="tcard__b"><span class="tcard__d">' + shortDate(x.date) + '</span><h3>' + esc(x.event) + '</h3><ul>' + x.teams.map(function (t) { return '<li>' + teamLink(t) + '</li>'; }).join('') + '</ul></div></article>';
   }
   X.home.college = function () {
     var h = H(), schools = []; D.college.forEach(function (c) { if (schools.indexOf(c.school) < 0) schools.push(c.school); });
@@ -124,14 +129,29 @@
   /* ================= Camps ================= */
   X.pages.camps = function () {
     var h = H();
-    return h.top('Camps and boot camps', 'Get better on your <em>days off</em>', 'Summer camp, holiday boot camps and skills academies at Empire Gym. For the youngest players, see Little Dribblers.') +
-      '<section class="sec"><div class="wrap"><div class="camps">' + D.camps.map(function (c) {
-        return '<article class="camp">' + (c.p ? '<div class="camp__pic">' + ig(c.p, c.name + ' flyer', true) + '</div>' : '') + '<div class="camp__b"><h3>' + esc(c.name) + '</h3><ul class="facts"><li><b>When</b><span>' + esc(c.when) + '</span></li><li><b>Where</b><span>' + esc(c.where) + '</span></li><li><b>Who</b><span>' + esc(c.who) + '</span></li></ul><ul class="list">' + c.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></div></article>';
+    return h.top('Camps and boot camps', 'Get better on your <em>days off</em>', 'Summer camp, holiday boot camps and skills academies with Empire coaches. Little ones start with Little Dribblers.') +
+      '<section class="campstrip"><div class="wrap campstrip__in"><div><b>Where</b><span>Empire Gym, 423 Park Ave, Huntington. Summer camp at Portledge.</span></div><div><b>Who</b><span>Mostly grades 2 to 8, plus high school academies</span></div><div><b>How</b><span>Spots are limited. Register online.</span></div></div></section>' +
+      '<section class="sec"><div class="wrap"><div class="camps2">' + D.camps.map(function (c, k) {
+        var photo = c.ph ? ig(c.ph, c.name) : c.site ? h.img(c.site, c.name) : '';
+        return '<article class="camp2' + (k % 2 ? ' camp2--flip' : '') + '"><div class="camp2__pic">' + photo + '</div><div class="camp2__b"><span class="tcard__d">' + esc(c.who) + '</span><h3>' + esc(c.name) + '</h3>' +
+          '<div class="camp2__when"><div><b>When</b><span>' + esc(c.when) + '</span></div><div><b>Where</b><span>' + esc(c.where) + '</span></div></div>' +
+          '<ul class="camp2__list">' + c.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>' +
+          '<div class="row"><a class="btn btn--sm" href="register.html?p=bootcamp">Save a spot</a>' + (c.fl ? '<button class="btn btn--line btn--sm" type="button" data-flyer="' + c.fl + '">See the flyer</button>' : '') + '</div></div></article>';
       }).join('') + '</div></div></section>' +
       '<section class="sec sec--floor"><div class="wrap"><div class="two" style="gap:40px;align-items:start"><div>' + h.kicker('Next one') + '<h2 class="h2">Hear about the <em>next camp</em> first</h2><p class="lede" style="margin-top:16px">Boot camps fill fast. Leave your info and the office will send the next dates the day they go up.</p><div class="row" style="margin-top:18px"><a class="btn btn--line" href="clinics.html">Little Dribblers + clinics</a></div></div>' +
       h.form('camp-list', '<div class="f2">' + h.field('Athlete first name', 'first', 'text', { req: 1 }) + h.field('Grade', 'grade', 'select', { req: 1, options: h.GRADE_OPTS }) + '</div><div class="f2">' + h.field('Parent email', 'email', 'email', { req: 1, ac: 'email' }) + h.field('Interested in', 'camp', 'select', { options: ['Holiday boot camps', 'Summer camp', 'Night School', 'D-League', 'All of them'] }) + '</div>', 'Send me camp dates', 'You will hear about the next camp first.') + '</div></div></section>' +
+      '<div class="lb" id="flyerlb" role="dialog" aria-label="Camp flyer" hidden><button class="lb__x" type="button" data-flyx aria-label="Close">X</button><img id="flyerimg" alt="Camp flyer"></div>' +
       h.band('Rather work one on one?', 'Training', 'training.html');
   };
+  function wireFlyers() {
+    var lb = document.getElementById('flyerlb'); if (!lb) return;
+    function close() { lb.hidden = true; document.body.style.overflow = ''; }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-flyer]'); if (b) { document.getElementById('flyerimg').src = 'img/ig/' + b.getAttribute('data-flyer') + '.webp'; lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.lb__x').focus(); return; }
+      if (e.target.closest('[data-flyx]') || e.target === lb) close();
+    });
+    document.addEventListener('keydown', function (e) { if (!lb.hidden && e.key === 'Escape') close(); });
+  }
 
   /* ================= Foundation ================= */
   X.pages.foundation = function () {
@@ -261,6 +281,7 @@
     if (page === 'titles') { var tt = { season: 'all', prog: 'all', age: 'all' }; drawTitles(tt); ['season', 'prog', 'age'].forEach(function (k) { onChips(k, function (v) { tt[k] = v; drawTitles(tt); }); }); }
     if (page === 'news') onChips('kind', function (v) { document.querySelectorAll('#ngrid .ncard').forEach(function (c) { c.hidden = v !== 'all' && c.getAttribute('data-k') !== v; }); });
     if (page === 'foundation') wirePledge();
+    if (page === 'camps') wireFlyers();
     if (page === 'photos') wireLightbox();
     if (page === 'events') wireIcs();
   });
