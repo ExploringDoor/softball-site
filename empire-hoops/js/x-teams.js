@@ -24,7 +24,7 @@
     var all = G.games().filter(function (g) { return g.team === name; }); if (!all.length) return '';
     var up = all.filter(function (g) { return g.status !== 'final'; }).slice(0, 3), fin = all.filter(function (g) { return g.status === 'final'; }).slice(-3).reverse(), r = G.record(name);
     return '<div class="head head--split" style="margin-top:44px"><div>' + h.kicker('Games') + '<h2 class="h2">Schedule and <em>scores</em></h2></div><p class="lede">' + r[0] + ' and ' + r[1] + ' this winter. <a href="scores.html" style="color:var(--gold-hi)">All Empire scores</a> <span class="mute" style="font-size:14px">(sample games)</span></p></div>' +
-      '<div class="gmgrid">' + up.concat(fin).map(function (g) { return G.card(g); }).join('') + '</div>';
+      G.board(up.concat(fin), { day: 1 });
   }
   X.pages.team = function () {
     var h = window.EYA_H, q = new URLSearchParams(location.search).get('t'), i = -1;
