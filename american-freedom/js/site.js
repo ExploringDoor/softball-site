@@ -325,7 +325,7 @@
       '<div class="wrap thero__in"><a class="crumb thero__crumb" href="teams.html?r=' + t.reg + '#tl">' + I.back + esc(r.name) + ' teams</a>' +
       '<div class="thero__id"><span class="thero__age">' + t.age.replace('U', '') + '<i>U</i></span><div class="thero__nm"><p class="kicker">' + esc(r.name) + (r.st !== 'Texas' && r.st !== r.name ? ', ' + esc(r.st) : '') + (t.lvl ? ' / ' + esc(t.lvl) : '') + '</p><h1 class="disp">' + esc(nm) + '</h1>' +
       (coachOf(t) ? '<p class="thero__coach">Head coach <a href="coach.html?c=' + slug(coachOf(t)) + '">' + esc(coachOf(t)) + '</a></p>' : '') + '</div>' + badge + '</div>' +
-      '<div class="thero__nums"><div><b>' + (t.roster.length || 'TBA') + '</b><span>Players</span></div><div><b>' + (yrs.length ? (yrs[0] === yrs[yrs.length - 1] ? yrs[0] : '\u2019' + String(yrs[0]).slice(2) + ' to \u2019' + String(yrs[yrs.length - 1]).slice(2)) : 'TBA') + '</b><span>Grad classes</span></div><div><b>' + (t.events.length || 'TBA') + '</b><span>Events posted</span></div><div><b>' + com + '</b><span>Committed</span></div></div></div></section>' +
+      '<div class="thero__nums"><div><b>' + (t.roster.length || 'TBA') + '</b><span>Players</span></div><div><b' + (yrs.length > 1 && yrs[0] !== yrs[yrs.length - 1] ? ' class="sm"' : '') + '>' + (yrs.length ? (yrs[0] === yrs[yrs.length - 1] ? yrs[0] : '\u2019' + String(yrs[0]).slice(2) + ' to \u2019' + String(yrs[yrs.length - 1]).slice(2)) : 'TBA') + '</b><span>Grad classes</span></div><div><b>' + (t.events.length || 'TBA') + '</b><span>Events posted</span></div><div><b>' + com + '</b><span>Committed</span></div></div></div></section>' +
       '<nav class="tnav noprint" aria-label="On this page"><div class="wrap">' + nav.map(function (n) { return '<a href="#' + n[0] + '">' + n[1] + '</a>'; }).join('') + '</div></nav>' +
       '<section class="sec sec--tight"><div class="wrap">' +
       '<div class="sheetbox" id="roster"><div class="sheetbox__top"><h3>Roster</h3>' + (t.roster.length ? '<button type="button" data-print class="noprint">Print roster</button>' : '') + '</div>' +
@@ -375,7 +375,7 @@
     var p = PBY[qs.get('p')] || PLAYERS[0], t = TBY[p.team], r = REG[t.reg];
     var mates = t.roster, i = mates.indexOf(p), prev = mates[(i + mates.length - 1) % mates.length], next = mates[(i + 1) % mates.length];
     var on = shortlist().indexOf(p.id) > -1, c = coachOf(t);
-    var dl = [['Team', t.name], ['Region', r.name + (r.st !== r.name ? ', ' + r.st : '')], ['Positions', p.pos], ['Class', p.grad], ['Hometown', p.home], ['High school', p.hs], ['College', p.commit]].filter(function (x) { return x[1]; });
+    var dl = [['Team', t.name], ['Region', r.name + (r.name.indexOf(r.st) < 0 ? ', ' + r.st : '')], ['Positions', p.pos], ['Class', p.grad], ['Hometown', p.home], ['High school', p.hs], ['College', p.commit]].filter(function (x) { return x[1]; });
     var pp = X.blocks.profilePhoto ? X.blocks.profilePhoto(H, p) : '';
     var heroPic = t.photo || ph(['f1673562479330800', 'f2634007719952933', 'f1673560462664335', 6308][(i < 0 ? 0 : i) % 4]);
     return '<section class="phero"><img class="phero__bg" src="' + heroPic + '" alt=""><div class="wrap phero__in">' +
@@ -584,7 +584,7 @@
   P.store = function () {
     return pageHead('Team <span class="wm">store</span>', 'American Freedom gear for players, parents and fans. ' + sample('Sample items and prices')) +
       '<section class="sec sec--tight"><div class="wrap"><div class="shop">' + STORE.map(function (x) {
-        return '<div class="item"><div class="item__pic"><img src="img/store/' + x.id + '.webp" loading="lazy" alt="' + esc(x.name) + '">' + (x.tag ? '<span class="tag tag--red">' + x.tag + '</span>' : '') + '</div><div class="item__b"><b>' + esc(x.name) + '</b><span>' + esc(x.note) + '</span><span class="item__p">$' + x.price + '</span>' +
+        return '<div class="item"><div class="item__pic"><img src="img/store/' + x.id + '.webp" loading="lazy" alt="' + esc(x.name) + '"></div><div class="item__b">' + (x.tag ? '<span class="tag tag--red item__tag">' + x.tag + '</span>' : '') + '<b>' + esc(x.name) + '</b><span>' + esc(x.note) + '</span><span class="item__p">$' + x.price + '</span>' +
           (x.sizes.length ? '<div class="sizes" role="group" aria-label="Size">' + x.sizes.map(function (z, i) { return '<button type="button" aria-pressed="' + (i === 2 ? 'true' : 'false') + '">' + z + '</button>'; }).join('') + '</div>' : '') +
           '<button type="button" class="btn btn--ink" data-add="' + x.id + '">Add to cart</button></div></div>';
       }).join('') + '</div><div class="cartbar" id="cartbar" hidden><span id="cartTxt"></span><button type="button" class="btn" id="cartGo">Check out</button></div>' +
@@ -662,7 +662,7 @@
   Object.keys(X.pages || {}).forEach(function (k) { P[k] = function () { return X.pages[k](H); }; });
   app.innerHTML = header() + '<main id="main">' + (P[page] || P.home)() + '</main>' + footer();
   /* team, player, coach and handbook pages are shared as links: name the browser tab after what is on the page */
-  var tabName = page === 'team' ? (TBY[qs.get('t')] || TEAMS[0]).name : page === 'player' ? (PBY[qs.get('p')] || PLAYERS[0]).name : (/^(coach|doc)$/.test(page) || (page === 'showcases' && qs.get('e'))) && app.querySelector('main h1') ? app.querySelector('main h1').innerText : '';
+  var tabName = page === 'team' ? (TBY[qs.get('t')] || TEAMS[0]).name : page === 'player' ? (PBY[qs.get('p')] || PLAYERS[0]).name : page === 'coach' ? (PEOPLE[qs.get('c')] || PEOPLE['kevin-blaskowski']).name : (/^(doc)$/.test(page) || (page === 'showcases' && qs.get('e'))) && app.querySelector('main h1') ? app.querySelector('main h1').textContent : ''; /* textContent: innerText comes back in capitals */
   if (tabName) document.title = tabName.replace(/\s+/g, ' ').trim() + ' | American Freedom Softball';
 
   /* menu + more */
@@ -737,7 +737,7 @@
       var wd = d.getDay(), out = [];
       if (wd === 0 || (w === 1 && wd === 3) || (w === 2 && wd === 1)) return out;
       var times = wd === 6 ? ['9:00', '9:30', '10:00', '10:30', '11:00', '11:30', '12:00', '12:30'] : ['4:00', '4:30', '5:00', '5:30', '6:00', '6:30', '7:00', '7:30'];
-      times.forEach(function (t, i) { var taken = ((d.getDate() * 7 + i * 5 + w * 3) % 5) < 2; out.push([t + (wd === 6 && i < 6 ? ' am' : ' pm'), taken]); });
+      times.forEach(function (t, i) { var taken = ((d.getDate() * 7 + i * 3 + w * 5) % 5) < 2; /* about 2 in 5 times taken, different each day */ out.push([t + (wd === 6 && i < 6 ? ' am' : ' pm'), taken]); });
       return out;
     };
     var openCount = function (w, d) { return slotsFor(w, d).filter(function (x) { return !x[1] && !booked[w + '|' + key(d) + '|' + x[0]]; }).length; };
