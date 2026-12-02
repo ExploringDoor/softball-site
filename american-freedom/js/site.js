@@ -75,23 +75,23 @@
   /* ---------- chrome ---------- */
   var NAV = [
     ['index.html', 'Home', 'home'], ['teams.html', 'Teams', 'teams'], ['players.html', 'Players', 'players'], ['recruiting.html', 'Recruiting', 'recruiting'],
-    ['training.html', 'Training', 'training'], ['store.html', 'Store', 'store'], ['photos.html', 'Photos', 'photos'], ['about.html', 'About', 'about']
+    ['training.html', 'Training', 'training'], ['tryouts.html', 'Tryouts', 'tryouts'], ['store.html', 'Store', 'store'], ['about.html', 'About', 'about']
   ];
-  var here = { team: 'teams', player: 'players', leadership: 'about', coach: 'about', doc: 'join', facility: 'training', camps: 'training', commits: 'recruiting' }[page] || page;
+  var here = { team: 'teams', player: 'players', leadership: 'about', coach: 'about', doc: 'join', facility: 'training', camps: 'training', commits: 'recruiting', showcases: 'recruiting', parents: 'about', office: 'about' }[page] || page;
   var FOOT = [
-    ['The club', [['about.html', 'About'], ['leadership.html', 'Leadership'], ['coaches.html', 'Coaches by region'], ['teams.html', 'Teams'], ['schedule.html', 'Team schedules'], ['photos.html', 'Photos'], ['news.html', 'News']]],
-    ['Players', [['players.html', 'Player board'], ['recruiting.html', 'Recruiting'], ['commits.html', 'College commitments'], ['join.html', 'Join us'], ['doc.html?d=handbook', 'Handbook'], ['app.html', 'AF app'], ['contact.html', 'Contact']]],
+    ['The club', [['about.html', 'About'], ['leadership.html', 'Leadership'], ['coaches.html', 'Coaches by region'], ['teams.html', 'Teams'], ['schedule.html', 'Team schedules'], ['photos.html', 'Photos'], ['news.html', 'News'], ['office.html', 'Director\'s office']]],
+    ['Players', [['tryouts.html', 'Tryouts'], ['parents.html', 'Parents'], ['players.html', 'Player board'], ['showcases.html', 'Showcase finder'], ['commits.html', 'College commitments'], ['join.html', 'Join us'], ['doc.html?d=handbook', 'Handbook'], ['app.html', 'AF app'], ['contact.html', 'Contact']]],
     ['Training and gear', [['facility.html', 'Facility'], ['training.html', 'Instructors and training'], ['camps.html', 'Camps and clinics'], ['store.html', 'Team store'], ['partners.html', 'Partners']]]
   ];
   var SOC = [[A.club.instagram, 'Instagram'], [A.club.facebook, 'Facebook'], [A.club.twitter, 'X']];
   function flink(n) { return '<a href="' + n[0] + '"' + (n[2] ? ' target="_blank" rel="noopener"' : '') + '>' + n[1] + '</a>'; }
   function header() {
     var links = NAV.slice(1).map(function (n) { return '<a href="' + n[0] + '"' + (n[2] === here ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('');
-    var sheetList = NAV.concat([['commits.html', 'Commits', 'commits'], ['camps.html', 'Camps and clinics', 'camps'], ['join.html', 'Join us', 'join'], ['coaches.html', 'Coaches', 'coaches'], ['schedule.html', 'Schedules', 'schedule'], ['contact.html', 'Contact', 'contact']]), sheetHrefs = sheetList.map(function (n) { return n[0]; });
+    var sheetList = NAV.concat([['parents.html', 'Parents', 'parents'], ['showcases.html', 'Showcase finder', 'showcases'], ['commits.html', 'Commits', 'commits'], ['photos.html', 'Photos', 'photos'], ['camps.html', 'Camps and clinics', 'camps'], ['join.html', 'Join us', 'join'], ['coaches.html', 'Coaches', 'coaches'], ['schedule.html', 'Schedules', 'schedule'], ['contact.html', 'Contact', 'contact']]), sheetHrefs = sheetList.map(function (n) { return n[0]; });
     var sheet = sheetList.map(function (n, i) { return '<a class="sheet__link" href="' + n[0] + '"' + (n[2] === here ? ' aria-current="page"' : '') + '><span>' + ('0' + (i + 1)).slice(-2) + '</span>' + n[1] + '</a>'; }).join('');
     var logo = '<img src="img/logo.webp" width="300" height="348" alt="">';
     return '<a class="skip" href="#main">Skip to content</a>' +
-      '<a class="bar" href="app.html">Registration, payments and team stores are in the AF app ' + I.arrow + '</a>' +
+      (function () { var b = X.bar && X.bar(); return b ? '<a class="bar" href="' + b[1] + '">' + esc(b[0]) + ' ' + I.arrow + '</a>' : '<a class="bar" href="app.html">Registration, payments and team stores are in the AF app ' + I.arrow + '</a>'; })() +
       '<header class="top"><div class="wrap top__in">' +
       '<a class="top__logo" href="index.html" aria-label="American Freedom home">' + logo + '<span>American<i>Freedom</i></span></a>' +
       '<nav class="nav" aria-label="Main">' + links + '<button type="button" class="more__btn" id="moreBtn" aria-expanded="false" aria-controls="morePanel">More <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></nav>' +
@@ -203,7 +203,8 @@
       '<div class="fact"><b>300<i>plus</i></b><span>Players committed since 2006</span></div>' +
       '<div class="fact"><b>100<i>plus</i></b><span>To NCAA Division I programs</span></div></div></section>' +
 
-      '<nav class="ql" aria-label="Shortcuts"><div class="wrap ql__in"><a href="teams.html"><b>Teams</b><span>Rosters by region and age</span></a><a href="join.html"><b>Join us</b><span>Players, coaches, teams</span></a><a href="players.html"><b>Player board</b><span>For college coaches</span></a><a href="store.html"><b>Team store</b><span>Fan wear and gear</span></a></div></nav>' +
+      '<nav class="ql" aria-label="Shortcuts"><div class="wrap ql__in"><a href="teams.html"><b>Teams</b><span>Rosters by region and age</span></a><a href="tryouts.html"><b>Tryouts</b><span>Dates and sign up</span></a><a href="players.html"><b>Player board</b><span>For college coaches</span></a><a href="store.html"><b>Team store</b><span>Fan wear and gear</span></a></div></nav>' +
+      (X.blocks.next ? X.blocks.next(H) : '') +
       '<div class="ribbon" aria-label="Photos"><div class="ribbon__in">' + ['f2634007719952933', 'f1673562479330800', 13458, 'f1673563192664062', 'f1673561972664184', 12764, 6308, 'f1673562919330756', 6300, 'f4996056650414683', 'f1673560759330972', 11134].map(function (i) { return '<img src="' + ph(i, 1) + '" loading="lazy" alt="">'; }).join('') + '</div></div>' +
 
       '<section class="sec"><div class="wrap recruit"><div><p class="kicker">For college coaches</p>' +
@@ -215,6 +216,7 @@
       '</div></section>' +
 
       '<section class="pano"><img src="' + ph(11937) + '" loading="lazy" alt="Hundreds of American Freedom players and coaches in one photo"><div class="pano__txt"><h2 class="disp">One club. <span class="wm wm--onink">' + TEAMS.length + ' teams.</span></h2><p>From 8U to 18U, in ' + STATES.join(', ') + '. Every team wears the same letters and plays for the same thing.</p></div></section>' +
+      (X.blocks.map ? X.blocks.map(H) : '') +
       '<section class="sec sec--soft"><div class="wrap"><div class="sec__head"><h2 class="disp">Pick your region</h2><p>' + TEAMS.length + ' teams in ' + A.regions.length + ' regions. Choose one for its teams, coaches and regional director.</p></div>' +
       regionTiles('', 'teams.html') + '</div></section>' +
 
@@ -394,7 +396,7 @@
       '<section class="sec sec--tight"><div class="wrap split"><div class="prose"><p class="lead">' + esc(A.way[0]) + '</p><p class="quote">' + esc(A.club.principle) + '</p>' + paras(A.way.slice(1)) + '</div>' +
       '<div class="side"><figure class="frame"><img src="' + ph(6300) + '" alt="An American Freedom team with a National Champions banner"><figcaption>National champions</figcaption></figure>' +
       A.pillars.map(function (p) { return '<div class="card"><h3>' + esc(p[0]) + '</h3><p>' + esc(p[1]) + '</p></div>'; }).join('') + '</div></div></section>' +
-      '<section class="pano"><img src="' + ph(11937) + '" loading="lazy" alt="Hundreds of American Freedom players and coaches in one photo"></section>' +
+      '<section class="pano"><img src="' + ph(11937) + '" loading="lazy" alt="Hundreds of American Freedom players and coaches in one photo"></section>' + (X.blocks.map ? X.blocks.map(H) : '') +
       '<section class="sec sec--ink"><div class="wrap"><div class="sec__head"><p class="kicker">How the club is built</p><h2 class="disp">Three levels in <span class="wm">every age group.</span></h2><p>American Freedom offers playing opportunities in the 8U through 18U age divisions. Teams are open to all players and the goal is to find the right team fit for each player.</p></div>' + levels() + '</div></section>' +
       '<section class="sec"><div class="wrap split"><div class="prose"><p class="kicker">The record</p><h2 class="disp" style="font-size:clamp(26px,6.6vw,44px);margin:12px 0 16px">Our model works.</h2>' + paras(A.record) + '<p><a class="more" href="commits.html">See the college commitments ' + I.arrow + '</a></p></div>' +
       '<div class="prose"><p class="kicker">Growth</p><h2 class="disp" style="font-size:clamp(26px,6.6vw,44px);margin:12px 0 16px">Quality over quantity.</h2>' + paras(A.growth) + '</div></div></section>' +
@@ -416,7 +418,7 @@
       '<section class="sec sec--tight"><div class="wrap split"><div class="prose">' + paras(A.recruiting.slice(0, 2)) + '<p class="quote">Since 2017, over 90% of American Freedom players who wanted to play at the collegiate level have received scholarship opportunities to fulfill their goals.</p>' + paras(A.recruiting.slice(2)) + '</div>' +
       '<div class="side"><figure class="frame"><img src="img/recruit.webp" width="1000" height="1272" loading="lazy" alt="An American Freedom player on her college signing day" style="aspect-ratio:4/4.4;object-fit:cover;object-position:50% 20%"></figure></div></div></section>' +
       '<section class="sec sec--ink"><div class="wrap"><div class="sec__head"><p class="kicker">For college coaches</p><h2 class="disp">Start with the <span class="wm">player board.</span></h2><p>' + PLAYERS.length + ' players from 14U to 18U, with class, position, hometown, team and that team\'s schedule.</p></div>' +
-      '<div class="hero__cta"><a class="btn btn--red" href="players.html">Open the player board ' + I.arrow + '</a><a class="btn btn--line" href="commits.html">College commitments</a><a class="btn btn--line" href="' + A.club.sportsRecruits + '" target="_blank" rel="noopener">AF on Sports Recruits</a></div></div></section>' +
+      '<div class="hero__cta"><a class="btn btn--red" href="players.html">Open the player board ' + I.arrow + '</a><a class="btn btn--line" href="showcases.html">Showcase finder</a><a class="btn btn--line" href="commits.html">College commitments</a><a class="btn btn--line" href="' + A.club.sportsRecruits + '" target="_blank" rel="noopener">AF on Sports Recruits</a></div></div></section>' +
       '<section class="sec sec--soft"><div class="wrap"><div class="sec__head"><p class="kicker">Where they went</p><h2 class="disp">Committed.</h2></div>' + wall(12, 'wall--5') + '<p class="mt"><a class="more" href="commits.html">Every commitment since 2015 ' + I.arrow + '</a></p></div></section>' +
       '<section class="sec"><div class="wrap"><div class="sec__head"><h2 class="disp">Recruiting tools every family gets</h2><p>American Freedom encourages players to use recruiting services as a resource in the process.</p></div><div class="cards">' + A.recruitTools.map(function (x) { return '<div class="card"><h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p></div>'; }).join('') + '</div>' +
       '<div class="staff mt" style="margin-top:30px">' + staffRow(A.leaders[0].name, A.leaders[0].role, A.leaders[0], A.leaders[0].photo) + staffRow(A.leaders[2].name, A.leaders[2].role) + '</div></div></section>';
@@ -570,6 +572,11 @@
   };
 
   /* ---------- render ---------- */
+  var X = window.AF_EXT || { pages: {}, init: {}, blocks: {}, after: [] };
+  var H = { A: A, D: D, TEAMS: TEAMS, REG: REG, TBY: TBY, PLAYERS: PLAYERS, PBY: PBY, PEOPLE: PEOPLE, COMMITS: COMMITS, qs: qs, page: page, esc: esc, slug: slug, ini: ini, ph: ph, shot: shot,
+    pageHead: pageHead, sample: sample, paras: paras, field: field, select: select, okMsg: okMsg, teamRow: teamRow, eventRow: eventRow, staffRow: staffRow, playerRow: playerRow, I: I, MON: MON,
+    sget: sget, sset: sset, joinCta: joinCta, AGES: AGES, coachOf: coachOf };
+  Object.keys(X.pages || {}).forEach(function (k) { P[k] = function () { return X.pages[k](H); }; });
   app.innerHTML = header() + '<main id="main">' + (P[page] || P.home)() + '</main>' + footer();
 
   /* menu + more */
@@ -599,11 +606,18 @@
   });
 
   /* sample forms: check the required boxes, then say plainly that nothing was sent */
+  function logForm(f, kind, extra) {
+    var rec = { kind: kind, when: Date.now(), fields: [] };
+    if (f) f.querySelectorAll('input,select,textarea').forEach(function (el) { var v = (el.value || '').trim(); if (!v || el.type === 'submit' || el.type === 'search') return; var lab = f.querySelector('label[for="' + el.id + '"]'); rec.fields.push([lab ? lab.textContent : (el.name || el.id), v]); });
+    if (extra) rec.fields = extra.concat(rec.fields);
+    var ib = sget('af_inbox', []); ib.unshift(rec); sset('af_inbox', ib.slice(0, 200));
+  }
   document.querySelectorAll('form[data-sample]').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault(); var bad = null;
       f.querySelectorAll('[required]').forEach(function (el) { var no = !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value.trim())); el.classList.toggle('bad', no); if (no && !bad) bad = el; });
       if (bad) { bad.focus(); return; }
+      logForm(f, f.dataset.kind || { join: 'Join us', contact: 'Contact', camps: 'Camp sign up', player: 'Ask about a player', coach: 'Message to a coach' }[page] || 'Form');
       f.querySelector('.form__ok').classList.add('on');
     });
   });
@@ -622,7 +636,7 @@
       document.getElementById('cartTxt').textContent = cart.length + (cart.length === 1 ? ' item' : ' items') + ' / $' + cart.reduce(function (a, x) { return a + x.price; }, 0);
       return;
     }
-    if (ev.target.closest('#cartGo')) { document.getElementById('cartMsg').classList.add('on'); document.getElementById('cartMsg').scrollIntoView({ block: 'center' }); return; }
+    if (ev.target.closest('#cartGo')) { logForm(null, 'Store order', [['Items', cart.map(function (x) { return x.name; }).join(', ')], ['Total', '$' + cart.reduce(function (a, x) { return a + x.price; }, 0)]]); document.getElementById('cartMsg').classList.add('on'); document.getElementById('cartMsg').scrollIntoView({ block: 'center' }); return; }
     var cb = ev.target.closest('[data-camp]'); if (cb) { var kc = document.getElementById('kC'); if (kc) kc.value = cb.dataset.camp; }
   });
 
@@ -660,6 +674,7 @@
       e.target.querySelectorAll('[required]').forEach(function (el) { var no = !el.value.trim(); el.classList.toggle('bad', no); if (no && !bad) bad = el; });
       if (bad) { bad.focus(); return; }
       booked[bw + '|' + key(bd) + '|' + bs] = 1; sset('af_book', booked);
+      logForm(e.target, 'Lesson booking', [['Lesson', document.getElementById('bkPick').textContent]]);
       var ok = document.getElementById('bkOk'); ok.textContent = 'Reserved: ' + document.getElementById('bkPick').textContent + '. This is a sample, so nothing was sent and no one was charged.'; ok.classList.add('on'); bs = ''; bdraw();
     });
     bdraw();
@@ -720,6 +735,9 @@
     document.querySelectorAll('[data-div]').forEach(function (b) { b.addEventListener('click', function () { cdiv = cdiv === b.dataset.div ? '' : b.dataset.div; cdraw(); if (b.hasAttribute('data-jump') && cdiv) document.getElementById('cHead').scrollIntoView({ block: 'start' }); }); });
     cq.addEventListener('input', cdraw); cdraw();
   }
+
+  if (X.init && X.init[page]) X.init[page](H);
+  (X.after || []).forEach(function (fn) { fn(H); });
 
   /* search */
   var fd = document.getElementById('findDlg'), fqq = document.getElementById('findQ'), frr = document.getElementById('findR');
