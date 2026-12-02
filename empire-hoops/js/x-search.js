@@ -39,15 +39,16 @@
     var out = [];
     PAGES.forEach(function (p) { out.push({ g: 'Pages', t: p[0], s: '', u: p[1], k: (p[0] + ' ' + p[2]).toLowerCase() }); });
     var c = coachNames(); Object.keys(c).forEach(function (n) { out.push({ g: 'Coaches', t: 'Coach ' + n, s: c[n] + (c[n] === 1 ? ' title' : ' titles'), u: 'coaches.html?c=' + encodeURIComponent(n), k: ('coach ' + n).toLowerCase() }); });
+    (D.teams || []).forEach(function (t) { out.push({ g: 'Teams', t: t.name, s: t.season, u: 'team.html?t=' + encodeURIComponent(t.name), k: (t.name + ' ' + t.coach + ' team').toLowerCase() }); });
     D.college.forEach(function (p) { out.push({ g: 'College', t: p.name, s: p.school + (p.yr ? ', class of ' + p.yr : ''), u: 'college.html', k: (p.name + ' ' + p.school).toLowerCase() }); });
-    D.titles.forEach(function (t) { out.push({ g: 'Titles', t: t.team, s: t.event + ', ' + t.date.slice(0, 4), u: 'titles.html', k: (t.team + ' ' + t.event + ' ' + t.date.slice(0, 4)).toLowerCase() }); });
+    D.titles.forEach(function (t) { var tm = (D.teams || []).some(function (x) { return x.name === t.team; }), c = t.team.replace(/^(\d+(st|nd|rd|th) Grade|\d+U|Team)\s*/, '').replace(/\s+(Black|Gold)$/, '').split('/')[0].trim(); out.push({ g: 'Titles', t: t.team, s: t.event + ', ' + t.date.slice(0, 4), u: tm ? 'team.html?t=' + encodeURIComponent(t.team) : (c && !/^(Girls|teams)$/.test(c) ? 'coaches.html?c=' + encodeURIComponent(c) : 'titles.html'), k: (t.team + ' ' + t.event + ' ' + t.date.slice(0, 4)).toLowerCase() }); });
     D.news.forEach(function (n) { out.push({ g: 'News', t: n.h, s: n.d.slice(0, 4), u: 'news.html', k: (n.h + ' ' + n.t).toLowerCase() }); });
     D.camps.forEach(function (c) { out.push({ g: 'Camps', t: c.name, s: c.when, u: 'camps.html', k: (c.name + ' ' + c.when + ' ' + c.items.join(' ')).toLowerCase() }); });
-    D.events.forEach(function (e) { out.push({ g: 'Calendar', t: e.name, s: e.start, u: 'events.html', k: (e.name + ' ' + (e.what || '')).toLowerCase() }); });
+    D.events.forEach(function (e) { var M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], p = e.start.split('-'); out.push({ g: 'Calendar', t: e.name, s: M[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0], u: 'events.html', k: (e.name + ' ' + (e.what || '')).toLowerCase() }); });
     D.directors.concat(D.crew).forEach(function (p) { out.push({ g: 'Staff', t: p.name, s: p.role, u: 'staff.html', k: (p.name + ' ' + p.role).toLowerCase() }); });
     return out;
   }
-  var ORDER = ['Pages', 'Coaches', 'Staff', 'College', 'Titles', 'News', 'Camps', 'Calendar'];
+  var ORDER = ['Pages', 'Teams', 'Coaches', 'Staff', 'College', 'Titles', 'News', 'Camps', 'Calendar'];
 
   X.pages.search = function () {
     var h = window.EYA_H;

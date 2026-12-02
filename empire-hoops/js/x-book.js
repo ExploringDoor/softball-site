@@ -186,7 +186,7 @@
     if (step === 4) {
       var v = formVals(), bad = 0;
       FIELDS.forEach(function (n) { var m = fieldErr(n, v[n]); if (m) bad++; if (!quiet) showField(n, m); });
-      return bad ? 'Check the boxes marked above.' : '';
+      return bad ? 'Check the fields marked above.' : '';
     }
     return '';
   }
@@ -216,7 +216,7 @@
   function send() {
     for (var k = 1; k <= 4; k++) { var err = check(k, false); if (err) { go(k); msg(k, err); return; } }
     var r = rate(), v = formVals(), h = H();
-    var o = { kind: 'training-request', at: new Date().toISOString(), session: S.type === 'ind' ? 'Individual' : 'Small group', athletes: S.size, perAthlete: r.each, total: r.each * S.size, focus: focusNames(), note: S.note.trim(), times: S.picks.map(function (k) { return plain(label(k, true)); }), _slots: S.picks.slice(), athlete: v.athlete, grade: v.grade, others: S.type === 'grp' ? v.others : '', parent: v.parent, phone: v.phone, email: v.email };
+    var o = { kind: 'training-request', at: new Date().toISOString(), session: S.type === 'ind' ? 'Individual' : 'Small group', athletes: S.size, perAthlete: '$' + r.each, total: '$' + (r.each * S.size), focus: focusNames(), note: S.note.trim(), times: S.picks.map(function (k) { return plain(label(k, true)); }), _slots: S.picks.slice(), athlete: v.athlete, grade: v.grade, others: S.type === 'grp' ? v.others : '', parent: v.parent, phone: v.phone, email: v.email };
     try { var box = JSON.parse(localStorage.getItem('eh_inbox') || '[]'); if (!Array.isArray(box)) box = []; box.push(o); localStorage.setItem('eh_inbox', JSON.stringify(box)); } catch (e) { }
     S.sent = true;
     var done = $('bkDone');

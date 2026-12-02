@@ -190,12 +190,12 @@
 
   /* ---------- camps and clinics ---------- */
   E.camps = [
-    { name: 'Empire Summer Camp', fl: 64, ph: 305, when: 'August 10 to 13, 2026, 9 AM to 1 PM', where: 'Portledge HS, Chen Center Gymnasium', who: 'Co-ed, grades 2 to 8', items: ['High level training and competition', 'Film study and mindset development', 'Every athlete gets a reversible jersey', 'Limited to 60 athletes'] },
-    { name: 'Holiday Boot Camps', fl: 26, ph: 232, pos: '50% 0%', when: 'Columbus Day, Veterans Day, MLK Day, Presidents\' Day', where: 'Empire Gym', who: 'Grades 2 to 8, split by age', items: ['Skills, drills, conditioning and live play', 'Columbus Day 2026: 2nd to 4th grade 10 AM to 12 PM, 5th to 8th grade 12 to 2 PM', 'Run with Coach Tykei Greene'] },
-    { name: 'The Art of Finishing', fl: 103, site: 'greene', when: 'Veterans Day 2025', where: 'Empire Gym', who: '5th to 8th grade', items: ['Taught by Coach Tykei Greene, former pro and Kansas State and Stony Brook alum', 'When to attack, how to attack, how to avoid the shot blocker'] },
-    { name: 'Empire Boot Camp (2 days)', ph: 187, when: 'July 2025, before the live period', where: 'Empire Gym', who: 'High school travel players', items: ['Talk from Coach Steve Raisfeld of Farmingdale State', 'Strength and conditioning, goal setting', 'Mental health check ins with Coach Kat', 'Defense with Coach Tous, film with Coach JR'] },
-    { name: 'EYA Night School', fl: 243, site: 'guard', when: 'Summer, July and August', where: 'Empire Gym', who: '3rd grade to high school', items: ['Shooters and Wing Academy', 'Two Way Academy, offense and defense', 'Grind Sessions for 3rd to 7th grade', 'Point Guard Academy for 8th grade to high school', 'Max 30 athletes per session'] },
-    { name: 'D-League', ph: 33, when: '10 weeks in the spring', where: 'Empire Gym', who: 'Boys and girls, 2nd to 4th grade', items: ['Skills training plus live games', 'Fundamentals in a fun, competitive setting'] }
+    { name: 'Empire Summer Camp', fl: 64, ph: 305, past: 1, cost: '$595 (2026)', when: 'August 10 to 13, 2026, 9 AM to 1 PM', where: 'Portledge HS, Chen Center Gymnasium', who: 'Co-ed, grades 2 to 8', items: ['High level training and competition', 'Film study and mindset development', 'Every athlete gets a reversible jersey', 'Limited to 60 athletes'] },
+    { name: 'Holiday Boot Camps', fl: 26, ph: 232, pos: '50% 0%', cost: '$85 (Columbus Day 2026)', when: 'Columbus Day, Veterans Day, MLK Day, Presidents\' Day', where: 'Empire Gym', who: 'Grades 2 to 8, split by age', items: ['Skills, drills, conditioning and live play', 'Columbus Day 2026: 2nd to 4th grade 10 AM to 12 PM, 5th to 8th grade 12 to 2 PM', 'Run with Coach Tykei Greene'] },
+    { name: 'The Art of Finishing', fl: 103, site: 'greene', past: 1, when: 'Veterans Day 2025', where: 'Empire Gym', who: '5th to 8th grade', items: ['Taught by Coach Tykei Greene, former pro and Kansas State and Stony Brook alum', 'When to attack, how to attack, how to avoid the shot blocker'] },
+    { name: 'Empire Boot Camp (2 days)', ph: 187, past: 1, when: 'July 2025, before the live period', where: 'Empire Gym', who: 'High school travel players', items: ['Talk from Coach Steve Raisfeld of Farmingdale State', 'Strength and conditioning, goal setting', 'Mental health check ins with Coach Kat', 'Defense with Coach Tous, film with Coach JR'] },
+    { name: 'EYA Night School', fl: 243, site: 'guard', past: 1, when: 'Summer, July and August', where: 'Empire Gym', who: '3rd grade to high school', items: ['Shooters and Wing Academy', 'Two Way Academy, offense and defense', 'Grind Sessions for 3rd to 7th grade', 'Point Guard Academy for 8th grade to high school', 'Max 30 athletes per session'] },
+    { name: 'D-League', ph: 33, past: 1, when: '10 weeks in the spring', where: 'Empire Gym', who: 'Boys and girls, 2nd to 4th grade', items: ['Skills training plus live games', 'Fundamentals in a fun, competitive setting'] }
   ];
 
   /* ---------- history ---------- */
@@ -268,12 +268,12 @@ window.EYA.teams = [
   { name: '16U Serrano', season: 'Fall 2026', coach: 'Serrano', g: 'boys', p: 31, line: 'Won the Xceed Back to Ball Bash at their first fall tournament.' },
   { name: '3rd Grade Anderson', season: 'Spring 2026', coach: 'Anderson', g: 'boys', p: 71, line: 'Spring Sizzle champions, then another title Father\'s Day weekend.' },
   { name: '4th Grade Anderson', season: 'Spring 2026', coach: 'Anderson', g: 'boys', p: 49, line: 'Father\'s Day weekend champions.' },
-  { name: '5th Grade Pursoo', season: 'Spring 2026', coach: 'Pursoo', g: 'boys', p: 71, line: 'Spring Sizzle and Father\'s Day weekend champions.' },
+  { name: '5th Grade Pursoo', season: 'Spring 2026', coach: 'Pursoo', g: 'boys', p: 127, line: 'Spring Sizzle and Father\'s Day weekend champions.' },
   { name: '6th Grade Greene', season: 'Spring 2026', coach: 'Greene', g: 'boys', p: 54, line: 'Won the Premier Dan Trant Classic.' },
   { name: '6th Grade Rego Black', season: 'Spring 2026', coach: 'Rego', g: 'boys', p: 53, line: 'Father\'s Day weekend champions.' },
   { name: '6th Grade Rego Gold', season: 'Spring 2026', coach: 'Rego', g: 'boys', p: 53, line: 'Father\'s Day weekend champions.' },
   { name: '7th Grade Rich', season: 'Spring 2026', coach: 'Rich', g: 'boys', p: 46, line: 'Capped the spring with the Hoop Group Jersey Shore Showdown title.' },
-  { name: '8th Grade Tous', season: 'Spring 2026', coach: 'Tous', g: 'boys', p: 71, line: 'Spring Sizzle champions.' },
+  { name: '8th Grade Tous', season: 'Spring 2026', coach: 'Tous', g: 'boys', p: 86, line: 'Spring Sizzle champions.' },
   { name: '9th Grade Arthur', season: 'Spring 2026', coach: 'Arthur', g: 'boys', p: 71, line: 'Spring Sizzle champions.' },
   { name: '9th Grade Serrano', season: 'Spring 2026', coach: 'Serrano', g: 'boys', p: 75, line: 'ZG Chase for the Chain and Premier Dan Trant Classic champions.' },
   { name: '10th Grade Tous', season: 'Spring 2026', coach: 'Tous', g: 'boys', p: 72, line: 'ZG Long Island Classic and Spring Sizzle champions.' },

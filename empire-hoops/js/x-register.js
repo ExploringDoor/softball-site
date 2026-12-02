@@ -4,7 +4,7 @@
 (function () {
   var X = window.EYA_X; if (!X) return;
   var KEY = 'eh_reg_draft', REGS = 'eh_regs', INBOX = 'eh_inbox';
-  var SIZES = ['YM', 'YL', 'AS', 'AM', 'AL', 'AXL'];
+  var SIZES = ['YXS', 'YS', 'YM', 'YL', 'AS', 'AM', 'AL', 'AXL'];
   var EM = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var FLOWS = {
     tryout: ['program', 'athlete', 'home', 'uniform', 'family', 'agree', 'review', 'pay'],
@@ -49,7 +49,7 @@
     return {
       tryout: { name: 'Travel tryout', line: 'Boys 2nd to 8th grade, girls 4th grade to high school.', price: money(w.fee), unit: w.feeNote, jump: money(w.fee), pic: 'defense' },
       dribblers: { name: 'Little Dribblers', line: L.grades + ' grade, ' + L.day + ' ' + L.time + '.', price: money(L.price), unit: 'Per session, reversible included', jump: money(L.price) + ' a session', pic: 'clinic-floor' },
-      bootcamp: { name: 'Holiday boot camp', line: 'Grades 2 to 8 at Empire Gym on school holidays.', price: 'No fee', unit: 'Just a spot request', jump: 'No fee to ask', pic: 'training' }
+      bootcamp: { name: 'Holiday boot camp', line: 'Grades 2 to 8 at Empire Gym on school holidays.', price: 'Hold a spot', unit: 'Fee set per camp, $85 for Columbus Day 2026. Pay when the date is confirmed.', jump: 'Hold a spot', pic: 'training' }
     };
   }
   function seasons() {
@@ -89,7 +89,7 @@
     if (S.p === 'dribblers') return D.dribblers.price * chosenSess().length;
     return 0;
   }
-  function totalText() { return S.p === 'bootcamp' ? 'No fee' : S.p === 'dribblers' && !chosenSess().length ? '' : money(total()); }
+  function totalText() { return S.p === 'bootcamp' ? 'Pay later' : S.p === 'dribblers' && !chosenSess().length ? '' : money(total()); }
   function what() {
     if (S.p === 'tryout') { var s = season(); return s ? s.name + (s.date ? ', ' + s.when : ', date to come') : ''; }
     if (S.p === 'dribblers') return chosenSess().map(function (s) { return 'Session ' + s.n; }).join(', ');
@@ -315,6 +315,7 @@
   function setProg(v) {
     if (!FLOWS[v]) return;
     S.p = v; defaults();
+    try { history.replaceState(null, '', '?p=' + v); } catch (x) { }
     var sub = $('regsub'); if (sub) sub.innerHTML = subHtml();
     clearErr('p'); $('regprog').innerHTML = progHtml(); $('regnav').innerHTML = navHtml(); side(); mark(); save();
   }
@@ -438,7 +439,7 @@
     var short = { kind: 'registration', at: at, first: rec.first, last: rec.last, program: P.name };
     short[S.p === 'tryout' ? 'season' : S.p === 'dribblers' ? 'session' : 'days'] = rec.what;
     short.grade = rec.div || rec.dgrade || rec.bgrade || ''; short.parent = rec.pname; short.email = rec.email; short.phone = rec.phone;
-    short.total = tot ? money(tot) : 'No fee'; if (tot) short.pay = rec.payLabel; short.code = code; if (rec.notes) short.notes = rec.notes;
+    short.total = tot ? money(tot) : (S.p === 'bootcamp' ? 'Pay when the date is confirmed' : 'No fee'); if (tot) short.pay = rec.payLabel; short.code = code; if (rec.notes) short.notes = rec.notes;
     box.push(short); put(INBOX, box);
     del(KEY); savedAt = null;
     lastRec = rec; lastEv = calEvent(rec);
@@ -454,7 +455,7 @@
     rows.push(['Athlete', esc(rec.first + ' ' + rec.last)]);
     if (sl) rows.push(['Time', sl.time]);
     rows.push(['Where', D.gym.name + ', ' + D.gym.street + ' Huntington']);
-    rows.push([camp ? 'Fee' : 'Total', rec.total ? money(rec.total) + ', ' + esc(rec.payLabel) : 'No fee']);
+    rows.push([camp ? 'Fee' : 'Total', rec.total ? money(rec.total) + ', ' + esc(rec.payLabel) : (camp ? 'Set per camp, paid when the date is confirmed' : 'No fee')]);
     rows.push(['Email', esc(rec.email)]);
     if (rec.program === 'tryout') next = ev ? 'Check in at ' + D.gym.name + ' on ' + longDay(ev.date) + '. Tryout results come by email.' : 'Spring dates are not posted yet. We will email them to ' + esc(rec.email) + ' the day they go up.';
     else if (rec.program === 'dribblers') next = ev ? 'First Saturday: ' + longDay(ev.date) + ', ' + D.dribblers.time + '. Exact session dates come by email.' : 'Exact session dates come by email.';

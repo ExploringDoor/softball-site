@@ -47,7 +47,7 @@
     return '<footer class="ft"><div class="wrap">' +
       '<div class="ft__top"><a href="index.html" class="ft__brand"><img class="ft__logo" src="img/logo.webp" alt="Empire Athletics" width="669" height="415"></a>' +
       '<div class="ft__contact"><a href="' + D.gym.map + '" target="_blank" rel="noopener">' + D.gym.street + ' ' + D.gym.city + '</a><a href="' + tel(D.office.phone) + '">' + D.office.phone + '</a><a href="' + sms(D.office.text) + '">Text ' + D.office.text + '</a><a href="mailto:' + D.office.email + '">' + D.office.email + '</a>' +
-      '<span class="ft__soc"><a href="' + D.links.instagram + '" target="_blank" rel="noopener">Instagram</a><a href="' + D.links.facebook + '" target="_blank" rel="noopener">Facebook</a><a href="' + D.links.x + '" target="_blank" rel="noopener">X</a><a href="' + D.links.shop + '" target="_blank" rel="noopener">Shop</a><a href="' + D.links.softball + '">Softball</a></span></div></div>' +
+      '<span class="ft__soc"><a href="' + D.links.instagram + '" target="_blank" rel="noopener">Instagram</a><a href="' + D.links.facebook + '" target="_blank" rel="noopener">Facebook</a><a href="' + D.links.shop + '" target="_blank" rel="noopener">Shop</a><a href="' + D.links.softball + '">Softball</a></span></div></div>' +
       '<nav class="ft__links" aria-label="Footer">' + cols.map(function (c) { return '<details class="ft__grp"><summary>' + c[0] + '</summary>' + c[1].map(function (n) { return '<a href="' + n[2] + '">' + n[1] + '</a>'; }).join('') + '</details>'; }).join('') + '</nav>' +
       '<div class="ft__base"><span>&copy; ' + new Date().getFullYear() + ' Empire Youth Athletics, Huntington, New York.</span><span>Sample site built from the club\'s own website, flyers and Instagram. Forms do not send anywhere yet.</span></div></div></footer>';
   }
@@ -94,11 +94,11 @@
     } else {
       title = (g === 'boys' ? 'Boys ' : 'Girls ') + '<em>' + gl + '</em> travel';
       if (g === 'boys') {
-        facts.push(['Seasons', i === 9 ? 'Fall and Spring/Summer. This year\'s Winter tryouts were for grades 2 to 8.' : 'Fall, Winter and Spring/Summer.']);
+        facts.push(['Seasons', i === 9 ? 'Fall and Spring/Summer, with high school ball in the winter.' : 'Fall, Winter and Spring/Summer.']);
         facts.push(['Practice', 'Twice a week, in Nassau or Suffolk.']);
-        facts.push(['Tryouts', 'Try out in the Fall. Fall roster players can play Winter without trying out again. Everyone tries out for Spring.']);
-        if (i <= 8) { slot = D.winterTryout.slots[i <= 3 ? 0 : i <= 5 ? 1 : 2]; facts.push(['Winter slot', slot.time + ' on tryout day (' + D.winterTryout.label + ').']); }
-        else facts.push(['League', 'Empire\'s high school boys teams were invited into the Hoop Group Academic League for Spring 2025.']);
+        facts.push(['Tryouts', i === 9 ? 'Try out in the Fall and again for Spring.' : 'Try out in the Fall. Fall roster players can play Winter without trying out again. Everyone tries out for Spring.']);
+        if (i <= 8 && day(D.winterTryout.date) >= today()) { slot = D.winterTryout.slots[i <= 3 ? 0 : i <= 5 ? 1 : 2]; facts.push(['Winter slot', slot.time + ' on tryout day (' + D.winterTryout.label + ').']); }
+        if (i === 9) facts.push(['League', 'Hoop Group Academic League since 2025, built around players with strong grades.']);
       } else {
         facts.push(['Seasons', i <= 6 ? 'One combined Fall and Winter season, then Spring/Summer.' : 'A standard Fall season, then Spring/Summer.']);
         facts.push(['Practice', (i <= 5 ? 'Once a week' : 'Twice a week') + ', in Nassau or Suffolk.']);
@@ -108,6 +108,11 @@
       cta = ['Tryout details', 'tryouts.html'];
     }
     facts.push(['Training', 'Individual and small group training is open to every grade.']);
+    if (travel && D.teams) {
+      var lab = i === 9 ? /^(9th|10th|11th|12th) Grade|^1[4-7]U/ : new RegExp('^' + ord(i) + ' Grade' + (g === 'girls' ? '|^' + (i + 6) + 'U' : ''));
+      var tms = D.teams.filter(function (t) { return lab.test(t.name) && (t.g === g || !t.g); });
+      if (tms.length) facts.push(['Teams', tms.map(function (t) { return '<a href="team.html?t=' + encodeURIComponent(t.name) + '">' + t.name + '</a>'; }).join(', ')]);
+    }
     return '<h3>' + title + '</h3><ul class="facts">' + facts.map(function (f) { return '<li><b>' + f[0] + '</b><span>' + f[1] + '</span></li>'; }).join('') + '</ul><div class="row"><a class="btn" href="' + cta[1] + '">' + cta[0] + ' ' + arrow() + '</a><a class="btn btn--line" href="training.html">Training</a></div>';
   }
   function finder() {
@@ -188,7 +193,7 @@
       (X.home.teamDir ? X.home.teamDir() : '') +
       '<section class="sec"><div class="wrap"><div class="head">' + kicker('The year') + '<h2 class="h2">How the <em>seasons</em> work</h2></div><div class="seasons">' + D.seasons.map(function (s, i) { return '<div class="season">' + tag('Season 0' + (i + 1)) + '<h3 style="margin-top:10px">' + s.name + '</h3><p>' + s.text + '</p></div>'; }).join('') + '</div></div></section>' +
       '<section class="sec sec--floor"><div class="wrap"><div class="head">' + kicker('Boys and girls') + '<h2 class="h2">Practice and <em>play</em></h2></div><div class="two">' +
-      '<div class="card"><h3>Boys <em>teams</em></h3><ul class="list"><li>Practice twice a week.</li><li>Winter tryouts this year covered 2nd through 8th grade.</li><li>High school teams were invited into the Hoop Group Academic League for Spring 2025.</li></ul></div>' +
+      '<div class="card"><h3>Boys <em>teams</em></h3><ul class="list"><li>Practice twice a week.</li><li>Winter tryouts this year covered 2nd through 8th grade.</li><li>High school teams play in the Hoop Group Academic League, and joined the Hoop Group Showcase League in 2026.</li></ul></div>' +
       '<div class="card"><h3>Girls <em>teams</em></h3><ul class="list"><li>Grades 4 and 5 practice once a week.</li><li>From 6th grade on, every team practices twice a week.</li><li>Grades 4 to 6 play one combined Fall and Winter season.</li></ul></div>' +
       '<div class="card"><h3>Where teams <em>compete</em></h3><ul class="list"><li>Local leagues and tournaments.</li><li>As teams get older, they travel through the tri-state area.</li></ul></div>' +
       '<div class="card"><h3>Who <em>coaches</em></h3><ul class="list"><li>Girls program directed by Christina Raiti.</li><li>Boys program directed by Derek Klein, with Leon Pursoo.</li></ul><a class="btn btn--line btn--sm" style="margin-top:16px" href="staff.html">Meet the staff</a></div></div></div></section>' +
@@ -270,7 +275,7 @@
       '<a class="big-link" href="' + tel(D.office.phone) + '"><small>OFFICE</small>' + D.office.phone + '</a>' +
       '<a class="big-link" style="font-size:clamp(20px,3.6vw,34px)" href="mailto:' + D.office.email + '"><small>EMAIL</small>' + D.office.email + '</a>' +
       '<a class="big-link" style="font-size:clamp(28px,5vw,48px)" href="' + D.gym.map + '" target="_blank" rel="noopener"><small>EMPIRE GYM</small>' + D.gym.street + ' ' + D.gym.city + '</a>' +
-      '<div class="row" style="margin-top:22px"><a class="btn btn--line btn--sm" href="' + D.links.instagram + '" target="_blank" rel="noopener">Instagram</a><a class="btn btn--line btn--sm" href="' + D.links.facebook + '" target="_blank" rel="noopener">Facebook</a><a class="btn btn--line btn--sm" href="' + D.links.x + '" target="_blank" rel="noopener">X</a><a class="btn btn--line btn--sm" href="' + D.links.shop + '" target="_blank" rel="noopener">Shop Empire</a></div></div>' +
+      '<div class="row" style="margin-top:22px"><a class="btn btn--line btn--sm" href="' + D.links.instagram + '" target="_blank" rel="noopener">Instagram</a><a class="btn btn--line btn--sm" href="' + D.links.facebook + '" target="_blank" rel="noopener">Facebook</a><a class="btn btn--line btn--sm" href="' + D.links.shop + '" target="_blank" rel="noopener">Shop Empire</a></div></div>' +
       '<div>' + kicker('Send a message') + form('contact', '<div class="f2">' + field('First name', 'first', 'text', { req: 1, ac: 'given-name' }) + field('Last name', 'last', 'text', { req: 1, ac: 'family-name' }) + '</div><div class="f2">' + field('Email', 'email', 'email', { req: 1, ac: 'email' }) + field('Phone', 'phone', 'tel', { ac: 'tel' }) + '</div>' + field('What are you interested in?', 'topic', 'select', { options: ['Travel teams', 'Tryouts', 'Individual or small group training', 'Little Dribblers or clinics', 'EYA Performance', 'Something else'] }) + field('Message', 'message', 'textarea'), 'Send message', 'Thank you for reaching out.') + '</div></div></div></section>' + gymBlock();
   };
 
@@ -285,6 +290,8 @@
   var mq = window.matchMedia('(min-width: 600px)'); document.querySelectorAll('.ft__grp').forEach(function (d) { if (mq.matches) d.open = true; });
   X.init.forEach(function (f) { f(page); });
   var menu = document.getElementById('menu');
+  document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; if (menu.classList.contains('open')) { menu.classList.remove('open'); document.body.style.overflow = ''; } document.querySelectorAll('details.more[open]').forEach(function (d) { d.open = false; }); });
+  document.addEventListener('click', function (e) { document.querySelectorAll('details.more[open]').forEach(function (d) { if (!d.contains(e.target) || e.target.closest('.more__box a')) d.open = false; }); });
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-menu]'); if (!b) return;
     var open = b.getAttribute('data-menu') === 'open'; menu.classList.toggle('open', open); document.body.style.overflow = open ? 'hidden' : '';

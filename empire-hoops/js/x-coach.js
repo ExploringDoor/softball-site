@@ -8,7 +8,7 @@
   function H() { return window.EYA_H; }
 
   var CODE = '2018', SIGN = 'eh_coach', TABK = 'eh_coach_tab';
-  var KEYS = ['eh_inbox', 'eh_titles', 'eh_news', 'eh_banner', 'eh_evals', 'eh_regs', 'eh_reg_draft', 'eh_profile', 'eh_sat', 'eh_sat_pl'];
+  var KEYS = ['eh_inbox', 'eh_titles', 'eh_news', 'eh_banner', 'eh_evals', 'eh_regs', 'eh_reg_draft', 'eh_profile', 'eh_sat', 'eh_sat_pl', 'eh_games', 'eh_myteam'];
   var TABS = [['inbox', 'Inbox'], ['title', 'Post a title'], ['news', 'Post news'], ['bar', 'Announcement bar'], ['tryout', 'Tryout night']];
   var SK = [['sh', 'Shooting'], ['bh', 'Ball handling'], ['df', 'Defense'], ['iq', 'Basketball IQ'], ['ef', 'Effort', 1], ['co', 'Coachability', 1]];
   var FLAGS = [['make', 'Make the team'], ['maybe', 'Maybe'], ['not', 'Not this time']];
@@ -392,7 +392,7 @@
   function add12() {
     var all = evals(), have = {}, added = 0;
     all.forEach(function (p) { have[p.num] = 1; });
-    for (var n = 1; n <= 12; n++) if (!have[n]) { all.push({ id: uid('p') + n, num: n, grade: n <= 4 ? '4th' : n <= 8 ? '5th' : '6th', s: {}, notes: '', flag: '', sample: true }); added++; }
+    for (var n = 1; n <= 12; n++) if (!have[n]) { var sc = {}; SK.forEach(function (k, j) { sc[k[0]] = 1 + ((n * 7 + j * 3 + n * j) % 5); }); all.push({ id: uid('p') + n, num: n, grade: n <= 4 ? '4th' : n <= 8 ? '5th' : '6th', s: sc, notes: '', flag: n % 4 === 1 ? 'make' : '', sample: true }); added++; }
     write('eh_evals', all); panel(); tabs();
     msg('cd_pok', added ? 'Added ' + added + ' sample players. Tap a number to rate.' : 'Players #1 to #12 are already on the sheet.');
   }

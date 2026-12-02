@@ -36,6 +36,7 @@
   };
 
   function profile(o, h, list) {
+    document.title = 'Coach ' + o.name + ' | Empire Basketball';
     var by = {}, order = [];
     o.titles.forEach(function (t) { var s = season(t.date); if (!by[s]) { by[s] = []; order.push(s); } by[s].push(t); });
     var photos = []; o.titles.forEach(function (t) { if (t.p && photos.indexOf(t.p) < 0) photos.push(t.p); });
@@ -44,7 +45,7 @@
 
       '<section class="sec"><div class="wrap"><div class="two" style="gap:40px;align-items:start"><div>' + h.kicker('Title by title') +
       order.map(function (s) { return '<h3 class="coachp__s">' + s + '</h3><div class="slots" style="margin-bottom:22px">' + by[s].map(function (t) { return '<div class="slot"><b style="font-size:24px">' + esc(t.event) + '</b><span class="t" style="font-size:18px">' + h.MONTHS[h.day(t.date).getMonth()] + ' ' + h.day(t.date).getDate() + '</span><small>' + esc(t.team) + '</small></div>'; }).join('') + '</div>'; }).join('') + '</div>' +
-      '<div>' + h.kicker('Teams') + '<div class="schools" style="margin-bottom:30px">' + Object.keys(o.teams).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' +
+      '<div>' + h.kicker('Teams') + '<div class="coachp__teams">' + Object.keys(o.teams).map(function (t) { var has = (D.teams || []).some(function (x) { return x.name === t; }); return has ? '<a href="team.html?t=' + encodeURIComponent(t) + '">' + esc(t) + '</a>' : '<span>' + esc(t) + '</span>'; }).join('') + '</div>' +
       h.kicker('Photos') + '<div class="coachp__ph">' + photos.slice(0, 8).map(function (p) { return '<img src="img/ig/t/' + p + '.webp" alt="Coach ' + esc(o.name) + '\'s team with a trophy" loading="lazy">'; }).join('') + '</div>' +
       (DIRECTOR[o.name] ? '<a class="btn btn--line" style="margin-top:20px" href="staff.html">Full bio on the staff page</a>' : '') + '</div></div>' +
       '<div class="row" style="margin-top:34px"><a class="btn btn--line" href="coaches.html">All coaches</a><a class="btn btn--line" href="titles.html">Trophy case</a></div></div></section>' +

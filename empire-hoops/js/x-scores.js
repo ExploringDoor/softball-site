@@ -72,7 +72,7 @@
     var acts = fin || live ? '<a class="sb__act" href="https://www.ballertv.com" target="_blank" rel="noopener" aria-label="' + (live ? 'Watch live' : 'Watch the replay') + ' on BallerTV">' + ICON.play + '</a>'
       : '<a class="sb__act" href="' + map(g.venue) + '" target="_blank" rel="noopener" aria-label="Directions to ' + esc(g.venue[0]) + '">' + ICON.pin + '</a><button class="sb__act" type="button" data-gics="' + esc(g.id) + '" aria-label="Add to calendar">' + ICON.cal + '</button>';
     return '<div class="sb__r' + (g.team === myTeam() ? ' sb__r--mine' : '') + (fin ? ' sb__r--fin' : '') + '">' +
-      '<div class="sb__st">' + (opts.day ? '<i>' + DAYS[g.start.getDay()].slice(0, 3) + ' ' + g.start.getDate() + '</i>' : '') + st + '</div>' +
+      '<div class="sb__st">' + (opts.day ? '<i>' + DAYS[g.start.getDay()].slice(0, 3) + ', ' + MON[g.start.getMonth()] + ' ' + g.start.getDate() + '</i>' : '') + st + '</div>' +
       '<div class="sb__tm"><a class="sb__line' + (lost ? ' is-lose' : '') + '" href="team.html?t=' + encodeURIComponent(g.team) + '">' + av(g.team) + nm(g.team, g.short) + (fin || live ? '<b class="sb__sc' + (won ? ' is-win' : '') + '">' + g.us + '</b>' : '') + '</a>' +
       '<div class="sb__line' + (won ? ' is-lose' : '') + '">' + avOpp(g.opp) + nm(g.opp) + (fin || live ? '<b class="sb__sc' + (lost ? ' is-win' : '') + '">' + g.them + '</b>' : '') + '</div>' +
       '<div class="sb__meta"><div><span class="sb__where">' + esc(g.venue[0]) + ', Court ' + g.court + '</span><span class="sb__ev">' + esc(g.ev) + '</span></div><div class="sb__acts">' + acts + '</div></div></div></div>';
@@ -159,10 +159,11 @@
     if (page !== 'scores') return;
     var w = '0';
     paint(); drawBody(w);
-    document.getElementById('scPills').addEventListener('click', function (e) { var b = e.target.closest('.tpill'); if (!b) return; try { localStorage.setItem('eh_myteam', b.getAttribute('data-t')); } catch (er) { } paint(); drawBody(w); });
+    var onp = document.querySelector('.tpill.on'); if (onp && onp.getAttribute('data-t')) { var row = document.getElementById('scPills'); row.scrollLeft = onp.offsetLeft - row.offsetLeft - 20; }
+    document.getElementById('scPills').addEventListener('click', function (e) { var b = e.target.closest('.tpill'); if (!b) return; try { localStorage.setItem('eh_myteam', b.getAttribute('data-t')); } catch (er) { } paint(); drawBody(w); fillSel(); });
     document.getElementById('scTabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; w = b.getAttribute('data-w'); drawBody(w); });
     var sel = document.getElementById('scG');
-    function fillSel() { var played = games().filter(function (g) { return g.status !== 'up'; }).reverse().slice(0, 14); sel.innerHTML = played.map(function (g) { return '<option value="' + esc(g.id) + '">' + esc(g.team) + ' vs ' + esc(g.opp) + ', ' + DAYS[g.start.getDay()].slice(0, 3) + ' ' + MON[g.start.getMonth()] + ' ' + g.start.getDate() + '</option>'; }).join(''); }
+    function fillSel() { var mt = myTeam(), played = games().filter(function (g) { return g.status !== 'up' && (!mt || g.team === mt); }).reverse().slice(0, 14); sel.innerHTML = played.map(function (g) { return '<option value="' + esc(g.id) + '">' + esc(g.team) + ' vs ' + esc(g.opp) + ', ' + DAYS[g.start.getDay()].slice(0, 3) + ' ' + MON[g.start.getMonth()] + ' ' + g.start.getDate() + '</option>'; }).join(''); }
     fillSel();
     document.getElementById('scPost').addEventListener('submit', function (e) {
       e.preventDefault(); var msg = document.getElementById('scMsg');
@@ -170,7 +171,7 @@
       var us = +document.getElementById('scUs').value, them = +document.getElementById('scThem').value;
       if (us === them) { msg.textContent = 'Basketball has no ties. Check the score.'; return; }
       try { var l = JSON.parse(localStorage.getItem('eh_games') || '[]').filter(function (p) { return p.id !== sel.value; }); l.push({ id: sel.value, us: us, them: them }); localStorage.setItem('eh_games', JSON.stringify(l)); } catch (er) { }
-      cache = null; msg.textContent = 'Posted. Families see it now.'; paint(); drawBody(w); fillSel();
+      cache = null; msg.textContent = 'Posted. Families see it now.'; paint(); drawBody(w); fillSel(); ['scUs', 'scThem', 'scCode'].forEach(function (id) { document.getElementById(id).value = ''; });
     });
   });
 })();

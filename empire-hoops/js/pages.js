@@ -144,9 +144,9 @@
         return '<article class="camp2' + (k % 2 ? ' camp2--flip' : '') + '"><div class="camp2__pic">' + photo + '</div><div class="camp2__b"><span class="tcard__d">' + esc(c.who) + '</span><h3>' + esc(c.name) + '</h3>' +
           '<div class="camp2__when"><div><b>When</b><span>' + esc(c.when) + '</span></div><div><b>Where</b><span>' + esc(c.where) + '</span></div></div>' +
           '<ul class="camp2__list">' + c.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>' +
-          '<div class="row"><a class="btn btn--sm" href="register.html?p=bootcamp">Save a spot</a>' + (c.fl ? '<button class="btn btn--line btn--sm" type="button" data-flyer="' + c.fl + '">See the flyer</button>' : '') + '</div></div></article>';
+          (c.cost ? '<p class="camp2__cost"><b>Cost</b> ' + esc(c.cost) + '</p>' : '') + '<div class="row">' + (c.past ? '<a class="btn btn--sm" href="#camp-list">Get the next dates</a>' : '<a class="btn btn--sm" href="register.html?p=bootcamp">Save a spot</a>') + (c.fl ? '<button class="btn btn--line btn--sm" type="button" data-flyer="' + c.fl + '">See the flyer</button>' : '') + '</div></div></article>';
       }).join('') + '</div></div></section>' +
-      '<section class="sec sec--floor"><div class="wrap"><div class="two" style="gap:40px;align-items:start"><div>' + h.kicker('Next one') + '<h2 class="h2">Hear about the <em>next camp</em> first</h2><p class="lede" style="margin-top:16px">Boot camps fill fast. Leave your info and the office will send the next dates the day they go up.</p><div class="row" style="margin-top:18px"><a class="btn btn--line" href="clinics.html">Little Dribblers + clinics</a></div></div>' +
+      '<section class="sec sec--floor" id="camp-list"><div class="wrap"><div class="two" style="gap:40px;align-items:start"><div>' + h.kicker('Next one') + '<h2 class="h2">Hear about the <em>next camp</em> first</h2><p class="lede" style="margin-top:16px">Boot camps fill fast. Leave your info and the office will send the next dates the day they go up.</p><div class="row" style="margin-top:18px"><a class="btn btn--line" href="clinics.html">Little Dribblers + clinics</a></div></div>' +
       h.form('camp-list', '<div class="f2">' + h.field('Athlete first name', 'first', 'text', { req: 1 }) + h.field('Grade', 'grade', 'select', { req: 1, options: h.GRADE_OPTS }) + '</div><div class="f2">' + h.field('Parent email', 'email', 'email', { req: 1, ac: 'email' }) + h.field('Interested in', 'camp', 'select', { options: ['Holiday boot camps', 'Summer camp', 'Night School', 'D-League', 'All of them'] }) + '</div>', 'Send me camp dates', 'You will hear about the next camp first.') + '</div></div></section>' +
       '<div class="lb" id="flyerlb" role="dialog" aria-label="Camp flyer" hidden><button class="lb__x" type="button" data-flyx aria-label="Close">X</button><img id="flyerimg" alt="Camp flyer"></div>' +
       h.band('Rather work one on one?', 'Training', 'training.html');
@@ -215,7 +215,7 @@
   function wireLightbox() {
     var lb = document.getElementById('lb'); if (!lb) return;
     var i = 0, im = document.getElementById('lbimg'), sx = null;
-    function show(k) { i = (k + D.gallery.length) % D.gallery.length; im.src = 'img/ig/' + D.gallery[i] + '.webp'; document.getElementById('lbn').textContent = (i + 1) + ' / ' + D.gallery.length; }
+    function show(k) { i = (k + D.gallery.length) % D.gallery.length; var n = D.gallery[i], big = new Image(); im.src = 'img/ig/t/' + n + '.webp'; big.onload = function () { if (D.gallery[i] === n) im.src = big.src; }; big.src = 'img/ig/' + n + '.webp'; document.getElementById('lbn').textContent = (i + 1) + ' / ' + D.gallery.length; }
     function close() { lb.hidden = true; document.body.style.overflow = ''; }
     document.addEventListener('click', function (e) {
       var o = e.target.closest('[data-lb]'); if (o) { show(+o.getAttribute('data-lb')); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.lb__x').focus(); return; }
@@ -246,7 +246,7 @@
       var b = e.target.closest('[data-ics]'); if (!b) return;
       var ev = D.events[+b.getAttribute('data-ics')], s = ev.start.replace(/-/g, ''), en = (ev.end || ev.start).split('-');
       var d2 = new Date(+en[0], +en[1] - 1, +en[2] + 1), endStr = d2.getFullYear() + String(d2.getMonth() + 1).padStart(2, '0') + String(d2.getDate()).padStart(2, '0');
-      var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Empire Basketball//Sample//EN', 'BEGIN:VEVENT', 'UID:' + s + '-' + ev.name.replace(/\W+/g, '') + '@empire', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', 'DTSTART;VALUE=DATE:' + s, 'DTEND;VALUE=DATE:' + endStr, 'SUMMARY:Empire: ' + ev.name, 'LOCATION:' + (ev.where === 'Empire Gym' ? 'Empire Gym, 423 Park Ave, Huntington, NY 11743' : ev.where).replace(/,/g, '\\,'), 'DESCRIPTION:' + (ev.what || '').replace(/,/g, '\\,'), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Empire Basketball//Sample//EN', 'BEGIN:VEVENT', 'UID:' + s + '-' + ev.name.replace(/\W+/g, '') + '@empire', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', ].concat(/^Little Dribblers/.test(ev.name) ? ['DTSTART:' + s + 'T090000', 'DTEND:' + s + 'T100000', 'RRULE:FREQ=WEEKLY;UNTIL=' + (ev.end || ev.start).replace(/-/g, '') + 'T235959'] : ['DTSTART;VALUE=DATE:' + s, 'DTEND;VALUE=DATE:' + endStr]).concat([ 'SUMMARY:Empire: ' + ev.name, 'LOCATION:' + (ev.where === 'Empire Gym' ? 'Empire Gym, 423 Park Ave, Huntington, NY 11743' : ev.where).replace(/,/g, '\\,'), 'DESCRIPTION:' + (ev.what || '').replace(/,/g, '\\,'), 'END:VEVENT', 'END:VCALENDAR']).join('\r\n');
       var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'empire-' + ev.name.toLowerCase().replace(/\W+/g, '-') + '.ics'; document.body.appendChild(a); a.click(); a.remove();
     });
   }

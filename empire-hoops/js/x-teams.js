@@ -23,14 +23,15 @@
     var G = window.EYA_GAMES; if (!G) return '';
     var all = G.games().filter(function (g) { return g.team === name; }); if (!all.length) return '';
     var up = all.filter(function (g) { return g.status !== 'final'; }).slice(0, 3), fin = all.filter(function (g) { return g.status === 'final'; }).slice(-3).reverse(), r = G.record(name);
-    return '<div class="head head--split" style="margin-top:44px"><div>' + h.kicker('Games') + '<h2 class="h2">Schedule and <em>scores</em></h2></div><p class="lede">' + r[0] + ' and ' + r[1] + ' this winter. <a href="scores.html" style="color:var(--gold-hi)">All Empire scores</a> <span class="mute" style="font-size:14px">(sample games)</span></p></div>' +
-      G.board(up.concat(fin), { day: 1 });
+    fin = all.filter(function (g) { return g.status === 'final'; }).reverse();
+    return '<div class="head head--split" style="margin-top:44px"><div>' + h.kicker('Games') + '<h2 class="h2">Schedule and <em>scores</em></h2></div><p class="lede">Record this winter: ' + r[0] + ' and ' + r[1] + '. <a href="scores.html" style="color:var(--gold-hi)">All Empire scores</a> <span class="mute" style="font-size:14px">(sample games)</span></p></div>' +
+      (up.length ? '<h3 class="gsub">Coming up</h3>' + G.board(up, { day: 1 }) : '') + (fin.length ? '<h3 class="gsub">Results</h3>' + G.board(fin, { day: 1 }) : '');
   }
   X.pages.team = function () {
     var h = window.EYA_H, q = new URLSearchParams(location.search).get('t'), i = -1;
     D.teams.forEach(function (t, k) { if (t.name === q) i = k; });
     if (i < 0) return h.top('Teams', 'Team not <em>found</em>', 'Pick a team from the list.') + X.home.teamDir();
-    var t = D.teams[i], ts = titlesFor(t.name), prev = D.teams[(i - 1 + D.teams.length) % D.teams.length], next = D.teams[(i + 1) % D.teams.length];
+    var t = D.teams[i], ts = titlesFor(t.name); document.title = t.name + ' | Empire Basketball'; var prev = D.teams[(i - 1 + D.teams.length) % D.teams.length], next = D.teams[(i + 1) % D.teams.length];
     var coachTitles = t.coach ? D.titles.filter(function (x) { return x.team.indexOf(t.coach) >= 0; }).length : 0;
     var grade = t.name.match(/^(\d+(st|nd|rd|th) Grade|\d+U)/), older = /^1[3-7]U|^(9|10|11|12)th/.test(t.name);
     var photos = []; [t.p].concat(ts.map(function (x) { return x.p; })).forEach(function (p) { if (p && photos.indexOf(p) < 0) photos.push(p); });
@@ -38,7 +39,7 @@
       '<figure class="teamtop__pic">' + pic(t.p, t.name + ' team photo') + '</figure></div></section>' +
       '<section class="sec"><div class="wrap"><div class="two" style="gap:28px;align-items:start">' +
       '<div class="card"><h3>About the <em>team</em></h3><ul class="facts">' +
-      (t.coach ? '<li><b>Coach</b><span><a href="coaches.html?c=' + encodeURIComponent(t.coach) + '">Coach ' + esc(t.coach) + '</a>' + (coachTitles ? ', ' + coachTitles + ' Empire titles' : '') + '</span></li>' : '') +
+      (t.coach ? '<li><b>Coach</b><span><a href="coaches.html?c=' + encodeURIComponent(t.coach) + '">Coach ' + esc(t.coach) + '</a>' + (coachTitles ? ', ' + coachTitles + (coachTitles === 1 ? ' Empire title' : ' Empire titles') : '') + '</span></li>' : '') +
       '<li><b>Age</b><span>' + (grade ? grade[1] : 'High school') + (t.g ? ', ' + t.g : '') + '</span></li>' +
       '<li><b>Season</b><span>' + t.season + '</span></li>' +
       '<li><b>Practice</b><span>' + (t.g === 'girls' ? 'Once or twice a week by grade' : 'Twice a week') + ', in Nassau or Suffolk</span></li>' +
