@@ -17,7 +17,7 @@
   function shot(id, alt, sm) { return '<figure class="shot"><img src="' + ph(id, sm) + '" loading="lazy" alt="' + (alt || '') + '"></figure>'; }
   var MON = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var REGPIC = { dfw: 'img/teams/16u-af-national-sm.webp', etx: 'img/teams/10u-af-etx-rakowska-sm.webp', htx: 'img/teams/14u-af-htx-national-sm.webp', wtx: 'img/teams/18u-af-wtx-sm.webp', co: 'img/teams/16u-af-co-gold-sm.webp', stl: 'img/teams/14u-af-stl-2k10-sm.webp', ctx: 'img/ph/11134-sm.webp', texoma: 'img/ph/8161-sm.webp', lv: 'img/ph/12764-sm.webp' };
-  var GALLERY = [6299, 12764, 6308, 13458, 11937, 8536, 6300, 6305, 11146, 8534, 12907, 6425, 11134, 8531, 12209, 7212, 8530, 13072, 6307, 11345, 8535, 12665, 9721, 7743, 11933, 8161, 7737, 9959, 11389, 8533, 12794, 10096, 7746, 6417, 9722, 8178, 8865, 12163, 9704, 6301, 13436, 10801, 11048, 13634, 6313];
+  var GALLERY = ['f1673561539330894', 'f1673560462664335', 'f2634007719952933', 6299, 'f1673562479330800', 'f1673563192664062', 'f1673561972664184', 12764, 'f1673559425997772', 'f1673559809331067', 'f1673560369331011', 'f1673560542664327', 'f1673560759330972', 'f1673561022664279', 'f1673561692664212', 'f1673562385997476', 'f1673562679330780', 'f1673562919330756', 'f1673563035997411', 'f3728700193817008', 'f4996056650414683', 'f4996056663748015', 'f2555154927838213', 'f1307746304299935', 'f1325288622545703', 'f1696907848717110', 'f1696907882050440', 'f1536011804806716', 'f1549363303471566', 'f1150935146647719', 6308, 13458, 11937, 8536, 6300, 6305, 11146, 8534, 12907, 6425, 11134, 8531, 12209, 7212, 8530, 13072, 6307, 11345, 8535, 12665, 9721, 7743, 11933, 8161, 7737, 9959, 11389, 8533, 12794, 10096, 7746, 6417, 9722, 8178, 8865, 12163, 9704, 6301, 13436, 10801, 11048, 13634, 6313];
   function ini(n) { return n.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase(); }
 
   /* ---------- data ---------- */
@@ -55,6 +55,7 @@
   TEAMS.forEach(function (t) { t.staff.forEach(function (st) { var p = person(st[0]); p.teams.push([t, st[1]]); var c = A.coachContact[st[0]]; if (c) { p.phone = p.phone || c.phone; p.email = p.email || c.email; } }); });
   A.regions.forEach(function (r) { if (r.director) { var p = person(r.director.name); p.roles.push('Regional Director, ' + r.name); p.region = r; p.phone = r.director.phone || p.phone; p.email = r.director.email || p.email; } });
   A.instructors.forEach(function (x, i) { var p = person(x.name); p.roles.push(x.role); p.photo = x.photo; p.phone = p.phone || x.phone; p.bio = [x.lead].concat(x.more); p.instructor = i; });
+  (window.AF_NEWCOACH || []).forEach(function (x) { var p = person(x.name); p.roles.push('Head Coach, ' + x.team); p.photo = x.photo; p.isNew = true; });
   A.leaders.forEach(function (l) { var p = person(l.name); p.roles.unshift(l.role); p.photo = l.photo || p.photo; p.phone = l.phone || p.phone; p.email = l.email || p.email; });
   (function () { var kb = person('Kevin Blaskowski'); kb.bio = [A.director.lead].concat(A.director.more); kb.facts = A.director.facts; kb.big = 'img/staff/blaskowski.webp'; })();
   function coachOf(t) { return t.staff.length ? t.staff[0][0] : ''; }
@@ -193,7 +194,7 @@
       '<h1 class="disp">The right fit <span class="wm">for every player.</span></h1>' +
       '<p class="hero__sub">A national-level program that sticks with its players, develops them, and helps each one get recruited to the school that fits her.</p>' +
       '<div class="hero__cta"><a class="btn btn--ink" href="teams.html">Find a team ' + I.arrow + '</a><a class="btn" href="join.html">Join us</a></div></div>' +
-      '<div class="collage"><figure class="shot"><img src="' + ph(6299) + '" fetchpriority="high" alt="An American Freedom pitcher in her delivery"></figure><figure class="shot"><img src="' + ph(12764, 1) + '" alt="Players with hands in, seen from above"></figure><figure class="shot"><img src="' + ph(6308, 1) + '" alt="An American Freedom hitter at the plate"></figure></div>' +
+      '<div class="collage"><figure class="shot"><img src="' + ph(6299) + '" fetchpriority="high" alt="An American Freedom pitcher in her delivery"></figure><figure class="shot"><img src="' + ph('f1673561539330894', 1) + '" alt="An American Freedom hitter locked in at the plate"></figure><figure class="shot"><img src="' + ph('f1673560462664335', 1) + '" alt="Teammates celebrating at the dugout"></figure></div>' +
       '</div><span class="stripes" aria-hidden="true"></span></section>' +
 
       '<section class="facts"><div class="wrap facts__in">' +
@@ -203,7 +204,7 @@
       '<div class="fact"><b>100<i>plus</i></b><span>To NCAA Division I programs</span></div></div></section>' +
 
       '<nav class="ql" aria-label="Shortcuts"><div class="wrap ql__in"><a href="teams.html"><b>Teams</b><span>Rosters by region and age</span></a><a href="join.html"><b>Join us</b><span>Players, coaches, teams</span></a><a href="players.html"><b>Player board</b><span>For college coaches</span></a><a href="store.html"><b>Team store</b><span>Fan wear and gear</span></a></div></nav>' +
-      '<div class="ribbon" aria-label="Photos"><div class="ribbon__in">' + [8536, 13458, 6305, 6300, 8534, 11134, 6425, 12209, 8531, 13072].map(function (i) { return '<img src="' + ph(i, 1) + '" loading="lazy" alt="">'; }).join('') + '</div></div>' +
+      '<div class="ribbon" aria-label="Photos"><div class="ribbon__in">' + ['f2634007719952933', 'f1673562479330800', 13458, 'f1673563192664062', 'f1673561972664184', 12764, 6308, 'f1673562919330756', 6300, 'f4996056650414683', 'f1673560759330972', 11134].map(function (i) { return '<img src="' + ph(i, 1) + '" loading="lazy" alt="">'; }).join('') + '</div></div>' +
 
       '<section class="sec"><div class="wrap recruit"><div><p class="kicker">For college coaches</p>' +
       '<h2 class="disp">Find your next <span class="wm">recruit.</span></h2>' +
@@ -363,7 +364,7 @@
 
   P.coaches = function () {
     return pageHead('Coaches', 'Every American Freedom team and its head coach, by region, with the regional director to call.') +
-      '<section class="sec sec--tight"><div class="wrap">' + A.regions.map(function (r) {
+      '<section class="sec sec--tight"><div class="wrap"><h2 class="agehead">New this fall <span>Head coaches the club just announced</span></h2><div class="staff" style="margin-bottom:10px">' + (window.AF_NEWCOACH || []).map(function (x) { return staffRow(x.name, 'Head Coach, ' + x.team); }).join('') + '</div>' + A.regions.map(function (r) {
         return '<h2 class="agehead" id="' + r.id + '">' + esc(r.name) + ' <span>' + esc(r.st) + '</span></h2>' +
           (r.director ? '<div class="staff" style="margin-bottom:14px">' + staffRow(r.director.name, 'Regional Director', r.director) + '</div>' : '') +
           '<div class="sheetbox" style="margin-top:0"><div class="tblwrap"><table class="tbl" style="min-width:480px"><thead><tr><th>Team</th><th>Coach</th><th>Role</th><th>Contact</th></tr></thead><tbody>' +
