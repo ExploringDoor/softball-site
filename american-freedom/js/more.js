@@ -231,7 +231,7 @@
     var T = H.TEAMS, esc = H.esc, ib = inbox(H);
     var stale = T.filter(function (t) { return !t.mod || t.mod < '2026-01'; }), noRoster = T.filter(function (t) { return !t.roster.length; }), noSched = T.filter(function (t) { return !t.events.length; }), noCoach = T.filter(function (t) { return !t.staff.length; });
     var players = T.reduce(function (a, t) { return a + t.roster.length; }, 0);
-    var tabs = [['overview', 'Overview'], ['inbox', 'Inbox (' + ib.length + ')'], ['checkin', 'Tryout check in'], ['teams', 'All teams'], ['message', 'Message families']];
+    var tabs = [['overview', 'Overview'], ['inbox', 'Inbox (' + ib.length + ')'], ['checkin', 'Tryout check in'], ['teams', 'All teams'], ['coaches', 'Coach compliance'], ['message', 'Message families']];
     var cur = (location.hash || '#overview').slice(1);
     var panel = '';
     if (cur === 'inbox') {
@@ -248,6 +248,16 @@
     } else if (cur === 'teams') {
       panel = '<div class="blk__top"><h2>All ' + T.length + ' teams</h2></div><div class="tblwrap"><table class="tbl"><thead><tr><th>Team</th><th>Region</th><th>Head coach</th><th>Players</th><th>Events</th><th>Last updated</th></tr></thead><tbody>' +
         T.map(function (t) { var m = t.mod ? t.mod.slice(5) + '/' + t.mod.slice(0, 4) : 'Never'; return '<tr><td><a href="team.html?t=' + t.id + '">' + esc(t.name) + '</a></td><td>' + esc(H.REG[t.reg].name) + '</td><td>' + (H.coachOf(t) ? esc(H.coachOf(t)) : '<span class="flag">Missing</span>') + '</td><td>' + (t.roster.length || '<span class="flag">0</span>') + '</td><td>' + (t.events.length || '<span class="flag">0</span>') + '</td><td>' + (stale.indexOf(t) > -1 ? '<span class="flag">' + m + '</span>' : m) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    } else if (cur === 'coaches') {
+      var CHK = ['Background check', 'SafeSport', 'Concussion course', 'SURGE training'], hash = function (s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 9973; return h; };
+      var ppl = Object.keys(H.PEOPLE).map(function (k) { return H.PEOPLE[k]; }).filter(function (p) { return p.teams.length || p.region; }).sort(function (a, b) { return a.name.localeCompare(b.name); });
+      var stat = function (p, i) { var h = (hash(p.name) >> i) % 15; return h === 0 ? 'missing' : h === 1 ? 'due' : 'ok'; };
+      var miss = ppl.filter(function (p) { return CHK.some(function (c, i) { return stat(p, i) !== 'ok'; }); }).length;
+      panel = '<div class="blk__top"><h2>Coach compliance</h2>' + H.sample() + '</div><p class="mute" style="margin-bottom:14px">' + ppl.length + ' coaches and directors. ' + miss + ' need something before the season. Statuses are sample data.</p>' +
+        '<div class="tblwrap"><table class="tbl"><thead><tr><th>Coach</th><th>Team or region</th>' + CHK.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '<th></th></tr></thead><tbody>' +
+        ppl.map(function (p) { var bad = CHK.some(function (c, i) { return stat(p, i) !== 'ok'; }); return '<tr><td><a href="coach.html?c=' + p.id + '">' + esc(p.name) + '</a></td><td>' + esc(p.teams.length ? p.teams.map(function (x) { return x[0].name; }).join(', ') : p.region.name) + '</td>' +
+          CHK.map(function (c, i) { var st = stat(p, i); return '<td>' + (st === 'ok' ? '<span class="okk">Done</span>' : st === 'due' ? '<span class="flag">Due Jan 1</span>' : '<span class="flag">Missing</span>') + '</td>'; }).join('') +
+          '<td>' + (bad ? '<button type="button" class="btn btn--sm" data-remind="' + esc(p.name) + '">Send reminder</button>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
     } else if (cur === 'message') {
       panel = '<div class="blk__top"><h2>Message families</h2>' + H.sample('Sends nothing') + '</div><form class="form" id="msgF"><div class="two">' + H.select('mTo', 'Send to', ['Every family in the club'].concat(H.A.regions.map(function (r) { return 'Region: ' + r.name; }), ['10U', '12U', '14U', '16U', '18U'].map(function (a) { return 'Age group: ' + a; }), T.map(function (t) { return 'Team: ' + t.name; }))) +
         H.select('mHow', 'How', ['Text and email', 'Text only', 'Email only']) + '</div><p class="tsess" id="mCount"></p>' + H.field('mSub', 'Subject', 'text') + '<div class="fld"><label for="mBody">Message</label><textarea id="mBody">Reminder: Organizational Tryouts are Sunday, December 13 at Zadow Park in Melissa. Check in starts at 9:30 AM for 10U and 12U.</textarea></div>' +
@@ -273,6 +283,7 @@
     if (sm) sm.addEventListener('click', function () { var ib = inbox(H), now = Date.now(); SAMPLE_IN.forEach(function (s, i) { ib.push({ kind: s[0], when: now - (i + 1) * 3700e3, fields: s[1] }); }); ib.sort(function (a, b) { return b.when - a.when; }); H.sset('af_inbox', ib); location.reload(); });
     var cl = document.getElementById('offClear'); if (cl) cl.addEventListener('click', function () { H.sset('af_inbox', []); location.reload(); });
     document.addEventListener('click', function (e) { var b = e.target.closest('[data-chk]'); if (!b) return; var c = H.sget('af_checkin', {}), n = 101 + Object.keys(c).length; c[b.dataset.chk] = n; H.sset('af_checkin', c); location.reload(); });
+    document.addEventListener('click', function (e) { var b = e.target.closest('[data-remind]'); if (b) { b.textContent = 'Reminder sent (sample)'; b.disabled = true; } });
     var mf = document.getElementById('msgF');
     if (mf) {
       var to = document.getElementById('mTo'), cnt = document.getElementById('mCount');
