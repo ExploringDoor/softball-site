@@ -16,6 +16,7 @@
       blocks: [['Session 1: 10U and 12U', '10:00 AM to 12:30 PM, check in 9:30 AM'], ['Session 2: 14U to 16U', '1:00 PM to 5:00 PM, check in 12:30 PM'], ['Pitchers and catchers', '1:00 PM to 2:00 PM'], ['All other positions', '2:00 PM to 5:00 PM']] }
   ];
   var DAVID = { name: 'Coach David', phone: '214-952-7218' };
+  X.NEXT = NEXT; X.DAVID = DAVID;
   var MONS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function dparts(s) { var p = s.split('-'); return { y: +p[0], m: +p[1], d: +p[2] }; }
   function daysAway(s) { var p = dparts(s), t = new Date(), a = Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()), b = Date.UTC(p.y, p.m - 1, p.d); return Math.round((b - a) / 864e5); }
