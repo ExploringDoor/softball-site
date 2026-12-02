@@ -281,3 +281,33 @@ window.EYA.teams = [
   { name: '17U HGAL', season: 'Spring 2026', coach: '', g: 'boys', p: null, line: 'Hoop Group Academic League, on the live period circuit.' },
   { name: '17U Rivers', season: 'Spring 2026', coach: 'Rivers', g: 'boys', p: 62, line: 'Played the Pitt Jam Fest and the spring live period.' }
 ];
+
+/* Official college roster headshots and roster lines (found 12/1/2026 on each school's athletics site). */
+(function (E) {
+  var R = {
+    'Jayden Henriquez': ['jayden-henriquez', 'G', '6-0', 'So.', 'Hofstra Athletics, 2024-25 roster'],
+    'Mark Reeves Jr.': ['mark-reeves-jr', 'G', '6-4', 'Fr.', 'Manhattanville Athletics'],
+    'Amare Collins': ['amare-collins', '', '5-10', 'Fr.', 'SUNY Cobleskill Athletics'],
+    'Chris Williams': ['chris-williams', 'G', '5-11', 'So.', 'Fredonia Athletics'],
+    'Raymond Kinnard': ['raymond-kinnard', 'G', '5-11', 'Fr.', 'Mount Saint Vincent Athletics'],
+    'Ajanni Flemming': ['ajanni-flemming', 'G', '6-2', 'So.', 'Brockport Athletics'],
+    'Tyler Kuhn': ['tyler-kuhn', 'G', '6-0', 'Sr.', 'Manhattanville Athletics'],
+    'Nick Ruisi': ['nick-ruisi', 'F', '6-6', 'Sr.', 'Scranton Athletics'],
+    'Drew Feinstein': ['drew-feinstein', 'G', '6-4', 'Jr.', 'Lynn Athletics'],
+    'Myles Cumberland': ['myles-cumberland', 'G', '5-10', 'Sr.', 'Adelphi Athletics'],
+    'Derek Reed': ['derek-reed', 'G', '6-1', '', 'Farmingdale State Athletics'],
+    'Aaron Rodriguez': ['aaron-rodriguez', 'G', '5-11', 'Sr.', 'SUNY Canton Athletics'],
+    'Austyn Wrynn': ['austyn-wrynn', 'F', '6-5', 'Jr.', 'St. Joseph\'s Brooklyn Athletics'],
+    'Deshawn Wilson': ['deshawn-wilson', 'F', '6-4', 'Fr.', 'Manhattanville Athletics'],
+    'Jackson Carey': ['jackson-carey', 'G', '6-2', 'So.', 'Hobart Athletics'],
+    'Jaden Battle': ['jaden-battle', 'G', '6-1', 'Jr.', 'Mercy Athletics'],
+    'Stevie Williams': ['stevie-williams', 'G', '6-0', 'So.', 'Fredonia Athletics']
+  };
+  E.college.forEach(function (c) {
+    var r = R[c.name]; if (r) { c.ph = r[0]; c.pos = r[1]; c.ht = r[2]; c.cy = r[3]; c.credit = r[4]; c.p = null; }
+    if (c.name === 'Malachi Moore') { c.pos = 'G'; c.ht = '6-4'; c.cy = 'Sr.'; }
+    if (c.name === 'Derek Reed') { c.school = 'Farmingdale State College'; c.note = 'Started at SUNY Fredonia, then moved to Farmingdale State.'; }
+    if (c.name === 'Jack Loeffler') c.p = null;
+    if (c.name === 'Justin Ortiz') c.p = 94;
+  });
+})(window.EYA);

@@ -50,7 +50,7 @@
   X.home.college = function () {
     var h = H(), schools = []; D.college.forEach(function (c) { if (schools.indexOf(c.school) < 0) schools.push(c.school); });
     return '<section class="sec"><div class="wrap"><div class="head head--split"><div>' + h.kicker('The next level') + '<h2 class="h2">From Empire Gym to <em>' + schools.length + ' colleges</em></h2></div><div><p class="lede">"The goal has always been bigger than basketball." Empire players are suiting up from Temple to Rochester to Johns Hopkins.</p><div class="row"><a class="btn" href="college.html">See every player ' + h.arrow() + '</a><a class="btn btn--line" href="recruiting.html">For college coaches</a></div></div></div>' +
-      '<div class="schools">' + schools.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div></div></section>';
+      '<div class="faces">' + D.college.filter(function (c) { return c.ph; }).slice(0, 8).map(function (c) { return '<a class="face" href="college.html"><img src="img/college/' + c.ph + '.webp" alt="' + esc(c.name) + '" loading="lazy"><b>' + esc(c.name) + '</b><span>' + esc(c.school) + '</span></a>'; }).join('') + '</div></div></section>';
   };
   X.home.news = function () {
     var h = H();
@@ -83,7 +83,8 @@
   function drawCollege(state) {
     var g = document.getElementById('cgrid'); if (!g) return;
     var q = state.q.toLowerCase();
-    var list = D.college.filter(function (c) {
+    var rank = function (c) { return c.ph ? 0 : c.p ? 1 : c.commit ? 2 : 3; };
+    var list = D.college.slice().sort(function (a, b) { return rank(a) - rank(b); }).filter(function (c) {
       if (state.yr === 'commit' && !c.commit) return false;
       if (state.yr === 'now' && NOW.indexOf(c.name) < 0) return false;
       if (/^\d+$/.test(state.yr) && String(c.yr) !== state.yr) return false;
@@ -91,7 +92,10 @@
     });
     document.getElementById('ccount').textContent = list.length + (list.length === 1 ? ' player' : ' players');
     g.innerHTML = list.length ? list.map(function (c) {
-      return '<article class="ccard' + (c.commit ? ' ccard--commit' : '') + '">' + (c.p ? '<div class="ccard__pic">' + ig(c.p, c.name, true) + '</div>' : '') + '<div class="ccard__b"><span class="ccard__school">' + esc(c.school) + '</span><h3>' + esc(c.name) + '</h3><span class="tcard__d">' + (c.commit ? 'Committed, class of ' + c.yr : c.yr ? 'Class of ' + c.yr : 'College player') + '</span>' + (c.note ? '<p>' + esc(c.note) + '</p>' : '') + '</div></article>';
+      var initials = c.name.split(' ').filter(function (w) { return /^[A-Z]/.test(w) && w !== 'Jr.'; }).map(function (w) { return w[0]; }).join('').slice(0, 2);
+      var photo = c.ph ? '<img src="img/college/' + c.ph + '.webp" alt="' + esc(c.name) + '" loading="lazy">' : c.p ? ig(c.p, c.name, true) : '<div class="ccard__ini"><b>' + initials + '</b><span>' + esc(c.school) + '</span></div>';
+      var line = [c.pos, c.ht ? c.ht.replace('-', "'") + '"' : '', c.cy].filter(Boolean).join(' &nbsp;/&nbsp; ');
+      return '<article class="ccard' + (c.commit ? ' ccard--commit' : '') + '"><div class="ccard__pic">' + photo + (c.commit ? '<span class="ccard__flag">Committed</span>' : '') + '</div><div class="ccard__b"><span class="ccard__school">' + esc(c.school) + '</span><h3>' + esc(c.name) + '</h3><span class="tcard__d">' + (c.commit ? 'Class of ' + c.yr + ' commit' : c.yr ? 'Empire class of ' + c.yr : 'Empire alum') + '</span>' + (line ? '<span class="ccard__line">' + line + '</span>' : '') + (c.note ? '<p>' + esc(c.note) + '</p>' : '') + (c.credit ? '<small class="ccard__cr">Photo: ' + esc(c.credit) + '</small>' : '') + '</div></article>';
     }).join('') : '<p class="result__empty" style="color:var(--mute)">No match.</p>';
   }
 
