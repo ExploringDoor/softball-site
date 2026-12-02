@@ -45,7 +45,7 @@ window.EMPIRE = {
     { id: 'jessica-dobrzeniecki', name: 'Jessica Dobrzeniecki', team: 'white-16u-elite', pos: ['OF', '2B'], school: 'Massapequa HS', grad: 2027, gpa: '3.5', bats: 'R', throws: 'R', fl: 'jessica.dobrzeniecki' },
     { id: 'jocelyn-mueller', name: 'Jocelyn Mueller', team: 'white-16u-elite', pos: ['OF', 'SS'], school: 'Herricks HS', grad: 2028, gpa: '3.8', bats: 'R', throws: 'R', fl: 'jocelyn.mueller' },
     { id: 'julia-candelario', name: 'Julia Candelario', team: 'white-16u-elite', pos: ['SS', '2B', '3B', '1B', 'C'], school: 'Kellenberg HS', grad: 2027, gpa: '3.4', bats: 'R', throws: 'R', fl: 'julia.candelario' },
-    { id: 'kaitlyn-lozano', name: 'Kaitlyn Lozano', team: 'white-16u-elite', pos: ['C', 'OF'], school: 'Long Island Lutheran HS', grad: 2027, gpa: '4.0', bats: 'R', throws: 'R', fl: 'kaitlyn.lozano' },
+    { id: 'kaitlyn-lozano', name: 'Kaitlyn Lozano', team: 'white-16u-elite', pos: ['C', 'OF'], school: 'Long Island Lutheran HS', grad: 2027, gpa: '4.0', bats: 'R', throws: 'R' } /* her FieldLevel link (kaitlyn.lozano) went to Page Not Found on 2026-12-01: ask the club for the current one */,
     { id: 'kerriann-orth', name: 'Kerriann Orth', team: 'white-16u-elite', pos: ['C', '2B'], school: 'Plainview-Old Bethpage HS', grad: 2027, gpa: '4.3', bats: 'R', throws: 'R', fl: 'kerriann.orth' },
     { id: 'lia-arduini', name: 'Lia Arduini', team: 'white-16u-elite', pos: ['SS', '3B', '1B', 'P'], school: 'Wheatley HS', grad: 2027, gpa: '3.2', bats: 'R', throws: 'R', fl: 'lia.arduini' },
     { id: 'lily-suarez', name: 'Lily Suarez', team: 'white-16u-elite', pos: ['1B', 'OF'], school: 'Northport HS', grad: 2027, gpa: '3.9', bats: 'L', throws: 'R', fl: 'lily.suarez' },

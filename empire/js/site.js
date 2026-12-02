@@ -641,7 +641,7 @@
       '<div class="ig">' + D.photos.filter(function (ph) { return ph.src.indexOf('/ig/') > -1; }).slice(0, 6).map(function (ph) { return '<a href="' + D.club.instagram + '" target="_blank" rel="noopener"><img src="' + thumb(ph.src) + '" loading="lazy" alt="' + esc(ph.cap) + '"></a>'; }).join('') + '</div>' +
       '<p class="mt"><a class="btn btn--gold" href="' + D.club.instagram + '" target="_blank" rel="noopener">Follow Empire ' + I.arrow + '</a></p></div></section>' +
       '<section class="sec sec--tight"><div class="wrap"><div class="gal">' +
-      D.photos.map(function (ph, i) { return '<button type="button" data-i="' + i + '" aria-label="Open photo: ' + esc(ph.cap) + '"><img src="' + thumb(ph.src) + '" width="' + ph.w + '" height="' + ph.h + '" decoding="async" alt="' + esc(ph.cap) + '"><span>' + esc(ph.cap) + '</span></button>'; }).join('') +
+      D.photos.map(function (ph, i) { return '<button type="button" data-i="' + i + '" aria-label="Open photo: ' + esc(ph.cap) + '"><img src="' + thumb(ph.src) + '" width="' + ph.w + '" height="' + ph.h + '"' + (i > 3 ? ' loading="lazy"' : '') + ' decoding="async" alt="' + esc(ph.cap) + '"><span>' + esc(ph.cap) + '</span></button>'; }).join('') +
       '</div></div></section>' +
       '<dialog class="lb" id="lb"><div class="lb__in"><div class="lb__bar"><span id="lbCap"></span><button type="button" id="lbX">Close</button></div><div class="lb__mid"><img id="lbImg" alt=""></div><div class="lb__nav"><button type="button" id="lbP">Previous</button><button type="button" id="lbN">Next</button></div></div></dialog>';
   };
