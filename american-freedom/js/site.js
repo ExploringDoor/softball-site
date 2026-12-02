@@ -99,11 +99,11 @@
   /* real partners and sponsors, logos taken from the footer and partners page of the club's current site */
   var SPONS = [['ipc', 'INPOWERiQ Performance Center'], ['3n2', '3N2 Team Clutch'], ['oakley', 'Oakley'], ['lizardskins', 'Lizard Skins'], ['bownet', 'Bownet'], ['rapsodo', 'Rapsodo'], ['sportsrecruits', 'Sports Recruits'], ['agl', 'Athletes Go Live']];
   function sponsorStrip() {
-    return '<section class="spons-strip" aria-label="Partners and sponsors"><div class="wrap"><div class="spons-strip__head"><div><p class="kicker">Thank you to our</p><h2 class="disp">Partners and <span class="wm">sponsors</span></h2></div>' +
-      '<div class="spons-strip__btns"><a class="btn btn--sm" href="partners.html">Meet our partners</a><a class="btn btn--sm btn--red" href="sponsor.html">Become a sponsor</a></div></div>' +
-      '<div class="spons-strip__grid">' + SPONS.map(function (x) { return '<a class="spons-strip__t" href="partners.html" title="' + x[1] + '"><img src="img/spon/' + x[0] + '.webp" loading="lazy" alt="' + x[1] + '"></a>'; }).join('') + '</div>' +
-      '<div class="spons-strip__part"><span>Proud participant in</span><img src="img/spon/alliance.webp" loading="lazy" alt="Alliance Fastpitch"><img src="img/spon/tfl.webp" loading="lazy" alt="Texas Fastpitch League"></div></div></section>';
+    return '<section class="spons-strip" aria-label="Partners and sponsors"><div class="wrap spons-strip__in"><span class="spons-strip__lab">Partners</span><div class="spons-strip__row">' +
+      SPONS.concat([['alliance', 'Alliance Fastpitch'], ['tfl', 'Texas Fastpitch League']]).map(function (x) { return '<a href="partners.html" title="' + x[1] + '"><img src="img/spon/' + x[0] + '.webp" loading="lazy" alt="' + x[1] + '"></a>'; }).join('') +
+      '</div><a class="spons-strip__cta" href="sponsor.html">Become a sponsor</a></div></section>';
   }
+
   function flink(n) { return '<a href="' + n[0] + '"' + (n[2] ? ' target="_blank" rel="noopener"' : '') + '>' + n[1] + '</a>'; }
   function header() {
     var links = NAV.slice(1).map(function (n) { return '<a href="' + n[0] + '"' + (n[2] === here ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('');
@@ -125,12 +125,15 @@
       socBtns('sheet__soc') + '</div>' +
       '<dialog class="find" id="findDlg" aria-label="Search"><div class="find__bar"><input id="findQ" type="search" placeholder="Search teams, players, coaches" autocomplete="off" aria-label="Search the site"><button type="button" id="findX">Close</button></div><div id="findR" class="find__r"></div></dialog>';
   }
+  var FOOTQ = [['teams.html', 'Teams'], ['tryouts.html', 'Tryouts'], ['scores.html', 'Results'], ['recruiting.html', 'Recruiting'], ['training.html', 'Training'], ['store.html', 'Store'], ['contact.html', 'Contact'], ['tour.html', 'Site tour']];
   function footer() {
-    return sponsorStrip() + '<footer class="foot"><span class="stripes" aria-hidden="true"></span><div class="foot__body"><div class="wrap foot__in">' +
-      '<div class="foot__brand"><img src="img/logo.webp" width="300" height="348" alt=""><div><span class="foot__wm">American</span><span class="foot__wm foot__wm--b">Freedom</span><p>Travel softball, ' + esc(A.club.ages) + '. ' + STATES.join(', ') + '. Since ' + A.club.founded + '.</p>' + socBtns('foot__soc') + '</div></div>' +
-      FOOT.map(function (g) { return '<div class="foot__col"><b>' + g[0] + '</b>' + g[1].map(flink).join('') + '</div>'; }).join('') +
-      '</div><div class="wrap foot__fine"><span>Follow @afsoftball</span><span><a href="tour.html">Tour this site</a> / Sample site by Main Line Web Design</span></div></div></footer>';
+    return sponsorStrip() + '<footer class="foot"><span class="stripes" aria-hidden="true"></span><div class="foot__body"><div class="wrap foot__mini">' +
+      '<a class="foot__logo" href="index.html" aria-label="American Freedom home"><img src="img/logo.webp" width="300" height="348" alt=""><span>American<i>Freedom</i></span></a>' +
+      '<nav class="foot__q" aria-label="Footer">' + FOOTQ.map(function (n) { return '<a href="' + n[0] + '">' + n[1] + '</a>'; }).join('') + '</nav>' +
+      '<div class="foot__icons">' + SOC.map(function (x) { return '<a href="' + x[0] + '" target="_blank" rel="noopener" aria-label="American Freedom on ' + x[1] + '">' + SICON[x[2]] + '</a>'; }).join('') + '</div></div>' +
+      '<div class="wrap foot__fine"><span>Travel softball, ' + esc(A.club.ages) + ', since ' + A.club.founded + '</span><span>Sample site by Main Line Web Design</span></div></div></footer>';
   }
+
   function pageHead(title, sub, crumb, extra) {
     return '<section class="ph"><div class="wrap">' + (crumb ? '<a class="crumb" href="' + crumb[0] + '">' + I.back + esc(crumb[1]) + '</a>' : '') +
       '<h1 class="disp">' + title + '</h1>' + (sub ? '<p class="ph__sub">' + sub + '</p>' : '') + (extra || '') + '</div></section>';
