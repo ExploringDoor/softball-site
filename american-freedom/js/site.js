@@ -13,6 +13,11 @@
   function sset(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function ph(id, sm) { return 'img/ph/' + id + (sm ? '-sm' : '') + '.webp'; }
+  function shot(id, alt, sm) { return '<figure class="shot"><img src="' + ph(id, sm) + '" loading="lazy" alt="' + (alt || '') + '"></figure>'; }
+  var MON = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var REGPIC = { dfw: 'img/teams/16u-af-national-sm.webp', etx: 'img/teams/10u-af-etx-rakowska-sm.webp', htx: 'img/teams/14u-af-htx-national-sm.webp', wtx: 'img/teams/18u-af-wtx-sm.webp', co: 'img/teams/16u-af-co-gold-sm.webp', stl: 'img/teams/14u-af-stl-2k10-sm.webp', ctx: 'img/ph/11134-sm.webp', texoma: 'img/ph/8161-sm.webp', lv: 'img/ph/12764-sm.webp' };
+  var GALLERY = [6299, 12764, 6308, 13458, 11937, 8536, 6300, 6305, 11146, 8534, 12907, 6425, 11134, 8531, 12209, 7212, 8530, 13072, 6307, 11345, 8535, 12665, 9721, 7743, 11933, 8161, 7737, 9959, 11389, 8533, 12794, 10096, 7746, 6417, 9722, 8178, 8865, 12163, 9704, 6301, 13436, 10801, 11048, 13634, 6313];
   function ini(n) { return n.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase(); }
 
   /* ---------- data ---------- */
@@ -57,19 +62,19 @@
   /* ---------- chrome ---------- */
   var NAV = [
     ['index.html', 'Home', 'home'], ['teams.html', 'Teams', 'teams'], ['players.html', 'Players', 'players'], ['recruiting.html', 'Recruiting', 'recruiting'],
-    ['commits.html', 'Commits', 'commits'], ['training.html', 'Training', 'training'], ['about.html', 'About', 'about']
+    ['training.html', 'Training', 'training'], ['store.html', 'Store', 'store'], ['photos.html', 'Photos', 'photos'], ['about.html', 'About', 'about']
   ];
-  var here = { team: 'teams', player: 'players', leadership: 'about', facility: 'training' }[page] || page;
+  var here = { team: 'teams', player: 'players', leadership: 'about', facility: 'training', camps: 'training', commits: 'recruiting' }[page] || page;
   var FOOT = [
-    ['The club', [['about.html', 'About'], ['leadership.html', 'Leadership'], ['coaches.html', 'Coaches by region'], ['teams.html', 'Teams'], ['schedule.html', 'Team schedules'], ['news.html', 'News']]],
+    ['The club', [['about.html', 'About'], ['leadership.html', 'Leadership'], ['coaches.html', 'Coaches by region'], ['teams.html', 'Teams'], ['schedule.html', 'Team schedules'], ['photos.html', 'Photos'], ['news.html', 'News']]],
     ['Players', [['players.html', 'Player board'], ['recruiting.html', 'Recruiting'], ['commits.html', 'College commitments'], ['join.html', 'Join us'], ['app.html', 'AF app'], ['contact.html', 'Contact']]],
-    ['Training and gear', [['facility.html', 'Facility'], ['training.html', 'Instructors and training'], ['training.html#camps', 'Camps and clinics'], ['partners.html', 'Partners'], [A.club.fanWear, 'Fan wear store', 1], [A.club.teamStore, 'Team apparel store', 1]]]
+    ['Training and gear', [['facility.html', 'Facility'], ['training.html', 'Instructors and training'], ['camps.html', 'Camps and clinics'], ['store.html', 'Team store'], ['partners.html', 'Partners']]]
   ];
   var SOC = [[A.club.instagram, 'Instagram'], [A.club.facebook, 'Facebook'], [A.club.twitter, 'X']];
   function flink(n) { return '<a href="' + n[0] + '"' + (n[2] ? ' target="_blank" rel="noopener"' : '') + '>' + n[1] + '</a>'; }
   function header() {
     var links = NAV.slice(1).map(function (n) { return '<a href="' + n[0] + '"' + (n[2] === here ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('');
-    var sheetList = NAV.concat([['join.html', 'Join us', 'join'], ['coaches.html', 'Coaches', 'coaches'], ['schedule.html', 'Schedules', 'schedule'], ['contact.html', 'Contact', 'contact']]), sheetHrefs = sheetList.map(function (n) { return n[0]; });
+    var sheetList = NAV.concat([['commits.html', 'Commits', 'commits'], ['camps.html', 'Camps and clinics', 'camps'], ['join.html', 'Join us', 'join'], ['coaches.html', 'Coaches', 'coaches'], ['schedule.html', 'Schedules', 'schedule'], ['contact.html', 'Contact', 'contact']]), sheetHrefs = sheetList.map(function (n) { return n[0]; });
     var sheet = sheetList.map(function (n, i) { return '<a class="sheet__link" href="' + n[0] + '"' + (n[2] === here ? ' aria-current="page"' : '') + '><span>' + ('0' + (i + 1)).slice(-2) + '</span>' + n[1] + '</a>'; }).join('');
     var logo = '<img src="img/logo.webp" width="300" height="348" alt="">';
     return '<a class="skip" href="#main">Skip to content</a>' +
@@ -107,9 +112,9 @@
       '<span class="trow__age" aria-hidden="true">' + t.age.replace('U', '') + '<i>U</i></span>' +
       '<span class="trow__txt"><span class="trow__name">' + esc(nm) + '</span>' +
       '<span class="trow__coach">' + (c ? 'Coach <b>' + esc(c) + '</b> / ' : '') + esc(REG[t.reg].name) + (t.roster.length ? ' / ' + t.roster.length + ' players' : '') + '</span></span>' +
-      (t.photo ? '<span class="trow__pic"><img src="' + t.photo.replace('.webp', '-sm.webp') + '" loading="lazy" alt=""></span>' : '') +
-      '<span class="trow__go">' + I.arrow + '</span></a>';
+      (t.photo ? '<span class="trow__pic"><img src="' + t.photo.replace('.webp', '-sm.webp') + '" loading="lazy" alt=""></span>' : '<span class="trow__pic trow__pic--logo"><img src="img/' + (BADGE[t.lvl] || 'logo') + '.webp" loading="lazy" alt=""></span>') + '</a>';
   }
+  var BADGE = { National: 'badge-national', Platinum: 'badge-platinum', Premier: 'badge-premier' };
   function starBtn(p) {
     var on = shortlist().indexOf(p.id) > -1;
     return '<button type="button" class="star" data-star="' + p.id + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Remove ' : 'Save ') + esc(p.name) + (on ? ' from my list' : ' to my list') + '">' + I.star + '</button>';
@@ -128,9 +133,11 @@
       (c.phone || c.email ? '<div class="st__c">' + (c.phone ? '<a href="tel:' + c.phone.replace(/\D/g, '') + '">' + c.phone + '</a>' : '') + (c.email ? '<a href="mailto:' + c.email + '">' + c.email + '</a>' : '') + '</div>' : '') + '</div></div>';
   }
   function eventRow(e) {
-    if (e[2] === 'Location') e[2] = '';
-    return '<div class="ev"><div class="ev__date">' + esc(e[0]) + '</div><div><h3>' + esc(e[1]) + '</h3>' +
-      (e[2] || e[3] ? '<div class="ev__place">' + esc([e[3], e[2]].filter(Boolean).join(', ')) + (e[2] ? ' / <a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e[2]) + '" target="_blank" rel="noopener">Map</a>' : '') + '</div>' : '') + '</div></div>';
+    var place = e[2] === 'Location' ? '' : e[2];
+    var date = e[5] ? '<div class="ev__date"><i>' + MON[e[5]] + '</i><b>' + e[6] + '</b></div>' : '<div class="ev__date ev__date--raw">' + esc(e[0]) + '</div>';
+    return '<div class="ev">' + date + '<div>' + (e[5] ? '<div class="ev__when">' + esc(e[0]) + (e[3] ? ' / ' + esc(e[3]) : '') + '</div>' : '') + '<h3>' + esc(e[1]) + '</h3>' +
+      (place ? '<div class="ev__place">' + esc(place) + ' / <a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place) + '" target="_blank" rel="noopener">Map</a></div>' : '') + '</div>' +
+      (e[4] ? '<img class="ev__logo" src="img/ev/' + e[4] + '.webp" loading="lazy" alt="">' : '') + '</div>';
   }
   function levels() {
     return '<div class="season">' + A.levels.map(function (s) { return '<div class="season__row"><span class="season__n" aria-hidden="true">' + s.n + '</span><div><h3>' + esc(s.name) + '</h3><div class="season__when">' + esc(s.when) + '</div></div><p>' + esc(s.text) + '</p></div>'; }).join('') + '</div>';
@@ -149,11 +156,19 @@
       '<a class="btn" href="join.html">Join us ' + I.arrow + '</a></div>' +
       '<figure class="cta__pic"><img src="img/clinic.webp" width="1024" height="769" loading="lazy" alt="Players from many teams at an American Freedom clinic"></figure></div></section>';
   }
-  function regionTiles(cur, base) {
-    return '<div class="regs">' + A.regions.map(function (r) {
-      return '<a class="reg" href="' + base + (cur === r.id ? '' : '?r=' + r.id) + '"' + (cur === r.id ? ' aria-current="true"' : '') + '><span class="reg__st">' + esc(r.st) + '</span><b>' + esc(r.name) + '</b><span>' + r.teams.length + (r.teams.length === 1 ? ' team' : ' teams') + '</span></a>';
-    }).join('') + '</div>';
+  function regTile(r, href, on) {
+    var pic = REGPIC[r.id];
+    return '<a class="reg" href="' + href + '"' + (on ? ' aria-current="true"' : '') + '><span class="reg__pic"><img src="' + pic + '" loading="lazy" alt=""></span>' +
+      '<span class="reg__txt"><span class="reg__st">' + esc(r.st) + '</span><b>' + esc(r.name) + '</b><span>' + r.teams.length + (r.teams.length === 1 ? ' team' : ' teams') + '</span></span></a>';
   }
+  function regionTiles(cur, base) {
+    return '<div class="regs">' + A.regions.map(function (r) { return regTile(r, base + (cur === r.id ? '' : '?r=' + r.id), cur === r.id); }).join('') + '</div>';
+  }
+  function pcard(pic, tag, title, text, list, btn) {
+    return '<div class="pcard"><div class="pcard__pic"><img src="' + pic + '" loading="lazy" alt="">' + (tag ? '<span class="tag tag--red">' + esc(tag) + '</span>' : '') + '</div><div class="pcard__b"><h3>' + esc(title) + '</h3><p>' + esc(text) + '</p>' +
+      (list ? '<ul>' + list.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>' : '') + (btn || '') + '</div></div>';
+  }
+  var PROGPIC = { 'private': ph(6308), camps: 'img/clinic.webp', clinics: ph(6301), rentals: ph(6417) };
 
   /* ---------- pages ---------- */
   var P = {};
@@ -165,7 +180,7 @@
       '<h1 class="disp">The right fit <span class="wm">for every player.</span></h1>' +
       '<p class="hero__sub">A national-level program that sticks with its players, develops them, and helps each one get recruited to the school that fits her.</p>' +
       '<div class="hero__cta"><a class="btn btn--ink" href="teams.html">Find a team ' + I.arrow + '</a><a class="btn" href="join.html">Join us</a></div></div>' +
-      '<figure class="hero__pic"><img src="img/hero.webp" width="1800" height="900" fetchpriority="high" alt="The 16U American Freedom National team"><figcaption>16U AF National</figcaption></figure>' +
+      '<div class="collage"><figure class="shot"><img src="' + ph(6299) + '" fetchpriority="high" alt="An American Freedom pitcher in her delivery"></figure><figure class="shot"><img src="' + ph(12764, 1) + '" alt="Players with hands in, seen from above"></figure><figure class="shot"><img src="' + ph(6308, 1) + '" alt="An American Freedom hitter at the plate"></figure></div>' +
       '</div><span class="stripes" aria-hidden="true"></span></section>' +
 
       '<section class="facts"><div class="wrap facts__in">' +
@@ -174,7 +189,8 @@
       '<div class="fact"><b>300<i>plus</i></b><span>Players committed since 2006</span></div>' +
       '<div class="fact"><b>100<i>plus</i></b><span>To NCAA Division I programs</span></div></div></section>' +
 
-      '<nav class="ql" aria-label="Shortcuts"><div class="wrap ql__in"><a href="teams.html"><b>Teams</b><span>Rosters by region and age</span></a><a href="join.html"><b>Join us</b><span>Players, coaches, teams</span></a><a href="players.html"><b>Player board</b><span>For college coaches</span></a><a href="app.html"><b>AF app</b><span>Registration and payments</span></a></div></nav>' +
+      '<nav class="ql" aria-label="Shortcuts"><div class="wrap ql__in"><a href="teams.html"><b>Teams</b><span>Rosters by region and age</span></a><a href="join.html"><b>Join us</b><span>Players, coaches, teams</span></a><a href="players.html"><b>Player board</b><span>For college coaches</span></a><a href="store.html"><b>Team store</b><span>Fan wear and gear</span></a></div></nav>' +
+      '<div class="ribbon" aria-label="Photos"><div class="ribbon__in">' + [8536, 13458, 6305, 6300, 8534, 11134, 6425, 12209, 8531, 13072].map(function (i) { return '<img src="' + ph(i, 1) + '" loading="lazy" alt="">'; }).join('') + '</div></div>' +
 
       '<section class="sec"><div class="wrap recruit"><div><p class="kicker">For college coaches</p>' +
       '<h2 class="disp">Find your next <span class="wm">recruit.</span></h2>' +
@@ -184,6 +200,7 @@
       '<ol class="lineup" aria-label="Recent college commitments">' + latest.map(function (c, i) { return '<li><a href="commits.html"><span class="lineup__n">' + (i + 1) + '</span><span class="lineup__name">' + esc(c[1]) + '<i>' + esc(c[2]) + '</i></span><span class="lineup__pos">' + esc(c[3] || '') + '<i>' + c[0] + '</i></span></a></li>'; }).join('') + '</ol>' +
       '</div></section>' +
 
+      '<section class="pano"><img src="' + ph(11937) + '" loading="lazy" alt="Hundreds of American Freedom players and coaches in one photo"><div class="pano__txt"><h2 class="disp">One club. <span class="wm wm--onink">' + TEAMS.length + ' teams.</span></h2><p>From 8U to 18U, in ' + STATES.join(', ') + '. Every team wears the same letters and plays for the same thing.</p></div></section>' +
       '<section class="sec sec--soft"><div class="wrap"><div class="sec__head"><h2 class="disp">Pick your region</h2><p>' + TEAMS.length + ' teams in ' + A.regions.length + ' regions. Choose one for its teams, coaches and regional director.</p></div>' +
       regionTiles('', 'teams.html') + '</div></section>' +
 
@@ -197,6 +214,10 @@
       '<section class="sec sec--soft"><div class="wrap split split--rev"><div class="prose"><p class="kicker">Home base / McKinney, Texas</p><h2 class="disp" style="font-size:clamp(28px,7.4vw,54px);margin:12px 0 16px">Train where the club trains.</h2>' +
       '<p>' + esc(A.facility.text[0]) + '</p><div class="hero__cta"><a class="btn btn--ink" href="facility.html">See the facility ' + I.arrow + '</a><a class="btn" href="training.html">Instructors and camps</a></div></div>' +
       '<figure class="frame"><img src="img/facility.webp" width="1323" height="744" loading="lazy" alt="INPOWERiQ Performance Center at night with a Welcome American Freedom sign"><figcaption>INPOWERiQ Performance Center</figcaption></figure></div></section>' +
+      '<section class="sec"><div class="wrap"><div class="sec__head"><p class="kicker">Open to every player</p><h2 class="disp">Lessons, camps <span class="wm">and clinics.</span></h2></div><div class="pcards pcards--4">' +
+      A.programs.map(function (g) { return pcard(PROGPIC[g.id], g.kicker, g.name, g.text.split('. ')[0] + '.', null, '<a class="more" href="' + (g.id === 'rentals' ? 'facility.html#rentals' : g.id === 'private' ? 'training.html' : 'camps.html') + '">Learn more ' + I.arrow + '</a>'); }).join('') + '</div></div></section>' +
+      '<section class="sec sec--ink"><div class="wrap split"><div><p class="kicker">Team store</p><h2 class="disp" style="font-size:clamp(28px,7.4vw,54px);margin:12px 0 16px">Wear the <span class="wm">letters.</span></h2><p class="lead" style="color:#c5d3e0">Hoodies, tees, hats and bags for players, parents and fans.</p><div class="hero__cta"><a class="btn btn--red" href="store.html">Shop the store ' + I.arrow + '</a></div></div>' +
+      '<div class="shop" style="grid-template-columns:1fr 1fr">' + STORE.slice(0, 2).map(function (x) { return '<a class="item" href="store.html" style="text-decoration:none;color:var(--ink)"><span class="item__pic"><img src="img/store/' + x.id + '.webp" loading="lazy" alt="' + esc(x.name) + '"></span><span class="item__b"><b>' + esc(x.name) + '</b><span class="item__p">$' + x.price + '</span></span></a>'; }).join('') + '</div></div></section>' +
       joinCta();
   };
 
@@ -208,7 +229,7 @@
     var groups = AGES.map(function (a) { var g = list.filter(function (t) { return t.age === a; }); return g.length ? '<h2 class="agehead">' + a + ' <span>' + g.length + (g.length === 1 ? ' team' : ' teams') + '</span></h2><div class="trows">' + g.map(teamRow).join('') + '</div>' : ''; }).join('');
     return pageHead('Teams', TEAMS.length + ' teams in ' + A.regions.length + ' regions, ' + esc(A.club.ages) + '. Pick a region or an age group, then a team for its roster, coaches and schedule.') +
       '<section class="sec sec--tight"><div class="wrap">' +
-      '<div class="regs">' + A.regions.map(function (x) { return '<a class="reg" href="' + q(r === x.id ? '' : x.id, age) + '"' + (r === x.id ? ' aria-current="true"' : '') + '><span class="reg__st">' + esc(x.st) + '</span><b>' + esc(x.name) + '</b><span>' + x.teams.length + (x.teams.length === 1 ? ' team' : ' teams') + '</span></a>'; }).join('') + '</div>' +
+      '<div class="regs">' + A.regions.map(function (x) { return regTile(x, q(r === x.id ? '' : x.id, age), r === x.id); }).join('') + '</div>' +
       '<div class="chips" role="group" aria-label="Age group"><a class="chip" href="' + q(r, '') + '"' + (!age ? ' aria-current="true"' : '') + '>All ages</a>' + AGES.filter(function (a) { return TEAMS.some(function (t) { return t.age === a; }); }).map(function (a) { return '<a class="chip" href="' + q(r, a) + '"' + (age === a ? ' aria-current="true"' : '') + '>' + a + '</a>'; }).join('') + '</div>' +
       (dir ? '<div class="staff mt">' + staffRow(dir.name, 'Regional Director, ' + REG[r].name, dir) + '</div>' : '') +
       '<div class="mt" style="margin-top:34px">' + (groups || '<div class="empty"><h3>No teams here yet</h3><p>Try another region or age group.</p></div>') + '</div>' +
@@ -227,7 +248,11 @@
       '<div class="nums"><div><b>' + (t.roster.length || 'TBA') + '</b><span>Players</span></div><div><b>' + (yrs.length ? (yrs[0] === yrs[yrs.length - 1] ? yrs[0] : yrs[0] + ' to ' + String(yrs[yrs.length - 1]).slice(2)) : 'TBA') + '</b><span>Grad classes</span></div><div><b>' + (t.events.length || 'TBA') + '</b><span>Events posted</span></div><div><b>' + com + '</b><span>Committed</span></div></div>' +
       (staff ? '<div class="staff">' + staff + '</div>' : '') +
       '<div class="sheetbox" id="roster"><div class="sheetbox__top"><h3>Roster</h3>' + (t.roster.length ? '<button type="button" data-print class="noprint">Print roster</button>' : '') + '</div>' +
-      (t.roster.length ? '<div class="tblwrap"><table class="tbl"><thead><tr>' + cols.map(function (c) { return '<th>' + c[1] + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      (t.roster.length ? '<div class="rt">' + t.roster.map(function (p) {
+        var inner = '<span class="rt__n"><b>' + esc(p.n || '') + '</b><i>' + esc(p.pos || '') + '</i></span><span class="rt__t"><b>' + esc(p.name) + '</b><span>' + esc([p.grad ? 'Class of ' + p.grad : (p.by ? 'Born ' + p.by : ''), p.home || p.hs].filter(Boolean).join(' / ')) + '</span>' + (p.commit ? '<em>' + esc(p.commit) + '</em>' : '') + '</span>';
+        return p.board ? '<a href="player.html?p=' + p.id + '">' + inner + '</a>' : '<div class="rt__c">' + inner + '</div>';
+      }).join('') + '</div>' : '') +
+      (t.roster.length ? '<div class="tblwrap printonly"><table class="tbl"><thead><tr>' + cols.map(function (c) { return '<th>' + c[1] + '</th>'; }).join('') + '</tr></thead><tbody>' +
         t.roster.map(function (p) { return '<tr>' + cols.map(function (c) { return '<td>' + (c[0] === 'name' ? (p.board ? '<a href="player.html?p=' + p.id + '">' + esc(p.name) + '</a>' : esc(p.name)) : esc(p[c[0]] || '')) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' :
         '<p style="padding:18px 16px" class="mute">This team has not posted its roster yet.</p>') + '</div>' +
       '<h2 class="agehead" style="margin-top:44px">' + esc(t.evLabel ? t.evLabel.replace(/\s+/g, ' ') : 'Schedule') + '</h2>' +
@@ -278,12 +303,20 @@
       '</div><div class="wrap"><div class="pn2 noprint"><a href="player.html?p=' + prev.id + '">' + I.back + '<span><i>Previous</i>' + esc(prev.name) + '</span></a><a href="player.html?p=' + next.id + '"><span><i>Next</i>' + esc(next.name) + '</span>' + I.arrow + '</a></div></div></section>';
   };
 
+  function bigEvents() {
+    var m = {};
+    TEAMS.forEach(function (t) { var seen = {}; t.events.forEach(function (e) {
+      var k = e[1].toLowerCase().replace(/20\d\d|[^a-z ]/g, '').replace(/\b(the|usssa|pgf|af|american freedom)\b/g, '').replace(/\s+/g, ' ').trim(); if (k.length < 5 || seen[k]) return; seen[k] = 1;
+      if (!m[k]) m[k] = { name: e[1], n: 0, logo: '' }; m[k].n++; if (!m[k].logo && e[4] && !/circle|premier|af-featured|af-logo|download|chatgpt|img-/.test(e[4])) m[k].logo = e[4];
+    }); });
+    return Object.keys(m).map(function (k) { return m[k]; }).filter(function (b) { return b.n >= 3; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 12);
+  }
   P.schedule = function () {
     var r = REG[qs.get('r')] ? qs.get('r') : '';
     var list = TEAMS.filter(function (t) { return (!r || t.reg === r) && t.events.length; });
     var none = TEAMS.filter(function (t) { return (!r || t.reg === r) && !t.events.length; });
     return pageHead('Team <span class="wm">schedules</span>', 'Where each American Freedom team plays, as posted by its coach. Pick a region, then open a team.') +
-      '<section class="sec sec--tight"><div class="wrap">' + regionTiles(r, 'schedule.html') +
+      '<section class="sec sec--tight"><div class="wrap">' + (r ? '' : '<h2 class="grouphead">Where American Freedom shows up</h2><div class="bigev" style="margin-bottom:40px">' + bigEvents().map(function (b) { return '<div>' + (b.logo ? '<img src="img/ev/' + b.logo + '.webp" loading="lazy" alt="">' : '<img src="img/logo.webp" alt="">') + '<b>' + esc(b.name) + '</b><span>' + b.n + ' AF teams</span></div>'; }).join('') + '</div><h2 class="grouphead">By region and team</h2>') + regionTiles(r, 'schedule.html') +
       '<div class="faq" style="margin-top:30px">' + list.map(function (t, i) {
         return '<details' + (r && i === 0 ? ' open' : '') + '><summary>' + esc(t.name) + ' <span class="mute" style="font-weight:400">/ ' + esc(REG[t.reg].name) + ' / ' + t.events.length + ' events</span></summary><div style="padding:0 16px 16px"><div class="evs">' + t.events.map(eventRow).join('') + '</div><p class="mt"><a class="more" href="team.html?t=' + t.id + '">Team page and roster ' + I.arrow + '</a></p></div></details>';
       }).join('') + '</div>' +
@@ -322,8 +355,9 @@
   P.about = function () {
     return pageHead('The American Freedom <span class="wm">way</span>', 'Founded in ' + A.club.founded + ' as a single 12U team. Today: ' + TEAMS.length + ' teams in ' + A.regions.length + ' regions across ' + STATES.join(', ') + '.') +
       '<section class="sec sec--tight"><div class="wrap split"><div class="prose"><p class="lead">' + esc(A.way[0]) + '</p><p class="quote">' + esc(A.club.principle) + '</p>' + paras(A.way.slice(1)) + '</div>' +
-      '<div class="side"><figure class="frame"><img src="img/clinic.webp" width="1024" height="769" alt="Players from many teams at an American Freedom clinic"><figcaption>An American Freedom clinic</figcaption></figure>' +
+      '<div class="side"><figure class="frame"><img src="' + ph(6300) + '" alt="An American Freedom team with a National Champions banner"><figcaption>National champions</figcaption></figure>' +
       A.pillars.map(function (p) { return '<div class="card"><h3>' + esc(p[0]) + '</h3><p>' + esc(p[1]) + '</p></div>'; }).join('') + '</div></div></section>' +
+      '<section class="pano"><img src="' + ph(11937) + '" loading="lazy" alt="Hundreds of American Freedom players and coaches in one photo"></section>' +
       '<section class="sec sec--ink"><div class="wrap"><div class="sec__head"><p class="kicker">How the club is built</p><h2 class="disp">Three levels in <span class="wm">every age group.</span></h2><p>American Freedom offers playing opportunities in the 8U through 18U age divisions. Teams are open to all players and the goal is to find the right team fit for each player.</p></div>' + levels() + '</div></section>' +
       '<section class="sec"><div class="wrap split"><div class="prose"><p class="kicker">The record</p><h2 class="disp" style="font-size:clamp(26px,6.6vw,44px);margin:12px 0 16px">Our model works.</h2>' + paras(A.record) + '<p><a class="more" href="commits.html">See the college commitments ' + I.arrow + '</a></p></div>' +
       '<div class="prose"><p class="kicker">Growth</p><h2 class="disp" style="font-size:clamp(26px,6.6vw,44px);margin:12px 0 16px">Quality over quantity.</h2>' + paras(A.growth) + '</div></div></section>' +
@@ -373,21 +407,68 @@
       '<div class="split" style="margin-top:40px"><div class="prose">' + paras(f.text) + '<div class="hero__cta"><a class="btn btn--ink" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(f.name + ' ' + f.address) + '" target="_blank" rel="noopener">Directions ' + I.arrow + '</a><a class="btn" href="' + f.ig + '" target="_blank" rel="noopener">INPOWERiQ on Instagram</a></div></div>' +
       '<div class="side"><div class="card"><h3>What is inside</h3><ul>' + f.has.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul></div>' +
       '<div class="card" id="rentals"><span class="kicker">' + esc(rent.kicker) + '</span><h3>' + esc(rent.name) + '</h3><p>' + esc(rent.text) + '</p><ul>' + rent.list.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul><a class="more" href="contact.html">Ask about team rental hours ' + I.arrow + '</a></div></div></div>' +
+      '<div class="strip" style="margin-top:40px">' + shot(6417, 'Indoor batting cages', 1) + shot(6301, 'Players and coaches on the indoor turf', 1) + shot(11048, 'A team on the indoor turf', 1) + shot(7212, 'A full clinic group indoors', 1) + '</div>' +
       '</div></section>' +
       '<section class="sec sec--ink"><div class="wrap"><div class="sec__head"><h2 class="disp">Train with <span class="wm">our instructors.</span></h2><p>Private lessons, camps and college exposure clinics, open to players from every organization.</p></div><a class="btn btn--red" href="training.html">Instructors and training ' + I.arrow + '</a></div></section>';
   };
 
   P.training = function () {
-    return pageHead('Training', 'Private lessons, camps and college exposure clinics with American Freedom instructors. Open to players from every organization.') +
-      '<section class="sec sec--tight"><div class="wrap"><h2 class="grouphead">Instructors</h2>' + A.instructors.map(function (x) {
+    return '<section class="bighero"><img src="' + ph(8536) + '" alt="An American Freedom pitcher in her windup"><div class="bighero__t"><p class="kicker" style="color:var(--sky)">Open to players from every organization</p><h1 class="disp">Training</h1><p>Private lessons, camps and college exposure clinics with American Freedom instructors.</p></div></section>' +
+      '<section class="sec sec--tight"><div class="wrap"><div class="pcards pcards--4">' + A.programs.map(function (g) {
+        return pcard(PROGPIC[g.id], g.kicker, g.name, g.text, g.list, '<a class="btn btn--sm btn--ink" href="' + (g.id === 'rentals' ? 'contact.html' : g.id === 'private' ? '#instructors' : 'camps.html') + '">' + (g.id === 'rentals' ? 'Ask about hours' : g.id === 'private' ? 'Meet the instructors' : 'Dates and sign up') + '</a>');
+      }).join('') + '</div></div></section>' +
+      '<section class="sec sec--soft" id="instructors"><div class="wrap"><div class="sec__head"><h2 class="disp">Instructors</h2></div>' + A.instructors.map(function (x) {
         return '<div class="ins"><img src="' + x.photo + '" loading="lazy" alt="' + esc(x.name) + '"><div><h3>' + esc(x.name) + '</h3><span class="kicker">' + esc(x.role) + '</span><p>' + esc(x.lead) + '</p>' +
           '<details><summary>More about ' + esc(x.name.split(' ')[0]) + '</summary>' + paras(x.more) + '</details>' +
           '<p class="mt"><a class="btn btn--sm btn--ink" href="tel:' + x.phone.replace(/\D/g, '') + '">Call ' + x.phone + ' for lessons</a></p></div></div>';
       }).join('') + '</div></section>' +
-      '<section class="sec sec--soft"><div class="wrap"><div class="sec__head"><h2 class="disp">Programs</h2><p>In 2009, when large individual player clinics open to every team were virtually unknown in Texas, American Freedom founded the American Freedom Softball Camps to help all players on all travel clubs develop their skills and gain college exposure.</p></div>' +
-      '<div class="cards cards--2">' + A.programs.map(function (g) { return '<div class="card" id="' + g.id + '"><span class="kicker">' + esc(g.kicker) + '</span><h3>' + esc(g.name) + '</h3><p>' + esc(g.text) + '</p><ul>' + g.list.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>' +
-      '<p class="note">Camp and clinic dates are not posted on the current site. In the finished site each date gets its own sign-up page.</p>' +
-      '<div class="hero__cta"><a class="btn btn--ink" href="facility.html">See the facility ' + I.arrow + '</a><a class="btn" href="contact.html">Ask a question</a></div></div></section>';
+      '<section class="sec"><div class="wrap"><div class="sec__head"><h2 class="disp">Where it happens</h2><p>' + esc(A.facility.name) + ', ' + esc(A.facility.address) + '.</p></div><div class="strip">' + shot(6417, 'Indoor batting cages', 1) + shot(6301, 'Players and coaches on the indoor turf', 1) + shot(11048, 'A team on the indoor turf', 1) + shot(6313, 'Bat bags and helmets', 1) + '</div><div class="hero__cta"><a class="btn btn--ink" href="facility.html">See the facility ' + I.arrow + '</a></div></div></section>';
+  };
+
+  P.camps = function () {
+    var camps = A.programs[1], clin = A.programs[2];
+    return '<section class="bighero"><img src="img/clinic.webp" alt="Players from many teams at an American Freedom clinic"><div class="bighero__t"><p class="kicker" style="color:var(--sky)">Since 2009</p><h1 class="disp">Camps and <span class="wm wm--onink">clinics</span></h1><p>20 to 30 college coaches a year. More than 350 players from clubs across the Southwest.</p></div></section>' +
+      '<section class="facts"><div class="wrap facts__in"><div class="fact"><b>2009</b><span>First American Freedom camp</span></div><div class="fact"><b>20<i>to</i>30</b><span>College coaches each year</span></div><div class="fact"><b>350<i>plus</i></b><span>Players from across the Southwest</span></div><div class="fact"><b>3</b><span>Seasons: spring, summer, winter</span></div></div></section>' +
+      '<section class="sec"><div class="wrap"><div class="pcards">' +
+      pcard(ph(6301), clin.kicker, clin.name, clin.text, clin.list, '<a class="btn btn--sm btn--ink" href="#dates">See dates</a>') +
+      pcard(ph(7743), camps.kicker, camps.name, camps.text, camps.list, '<a class="btn btn--sm btn--ink" href="#dates">See dates</a>') + '</div></div></section>' +
+      '<section class="sec sec--soft"><div class="wrap"><div class="sec__head"><h2 class="disp">What a clinic day looks like</h2></div><div class="strip">' + shot(8535, 'Infielder in her ready position', 1) + shot(6305, 'Catcher receiving a pitch', 1) + shot(8530, 'Pitcher mid delivery', 1) + shot(6425, 'Hitter loading her swing', 1) + '</div>' +
+      '<div class="cards mt" style="margin-top:22px"><div class="card"><h3>College exposure</h3><p>Coaches from some of the state\'s best softball programs run stations and watch every player.</p></div><div class="card"><h3>Real numbers</h3><p>Rapsodo and Blast Motion data on your swing and your pitches, so you know what to work on.</p></div><div class="card"><h3>Every club welcome</h3><p>These camps exist to help all players on all travel clubs, especially those not on a top national team yet.</p></div></div></div></section>' +
+      '<section class="sec" id="dates"><div class="wrap split"><div><div class="sec__head"><h2 class="disp">Next dates ' + sample('Sample dates') + '</h2><p>The current site does not list dates, so these three show how sign-up will look.</p></div><div class="dates">' +
+      [['Jan', '16', 'Winter College Exposure Clinic', 'Grad classes 2027 to 2030 / INPOWERiQ, McKinney'], ['Mar', '13', 'Spring Break Skills Camp', 'Ages 8 to 14 / hitting, pitching, catching, fielding'], ['Jun', '10', 'Summer College Exposure Clinic', 'Grad classes 2027 to 2031 / INPOWERiQ, McKinney']].map(function (d) {
+        return '<div class="dt"><div class="ev__date"><i>' + d[0] + '</i><b>' + d[1] + '</b></div><div><b>' + d[2] + '</b><span>' + d[3] + '</span></div><a class="btn btn--sm btn--ink" href="#signup" data-camp="' + d[2] + '">Sign up</a></div>'; }).join('') + '</div></div>' +
+      '<div class="blk blk--ink" id="signup"><div class="blk__top"><h2>Save a spot</h2>' + sample() + '</div><form class="form" data-sample novalidate>' + select('kC', 'Which one', ['Winter College Exposure Clinic', 'Spring Break Skills Camp', 'Summer College Exposure Clinic']) +
+      '<div class="two">' + field('kN', 'Player name', 'text', 1) + field('kG', 'Graduation year', 'text', 0, ' inputmode="numeric"') + '</div><div class="two">' + field('kP', 'Positions', 'text') + field('kT', 'Current team', 'text') + '</div><div class="two">' + field('kE', 'Parent email', 'email', 1) + field('kPh', 'Parent phone', 'tel') + '</div>' +
+      '<div><button class="btn btn--red" type="submit">Save my spot</button></div>' + okMsg() + '</form></div></div></section>';
+  };
+
+  var STORE = [
+    { id: 'hoodie', name: 'Navy logo hoodie', price: 55, note: 'Midweight fleece, youth and adult', sizes: ['YM', 'YL', 'S', 'M', 'L', 'XL'], tag: 'Best seller' },
+    { id: 'tee-red', name: 'Red game day tee', price: 28, note: 'Soft performance fabric', sizes: ['YM', 'YL', 'S', 'M', 'L', 'XL'] },
+    { id: 'quarterzip', name: 'Coaches quarter zip', price: 62, note: 'Lightweight pullover', sizes: ['S', 'M', 'L', 'XL', '2XL'] },
+    { id: 'hat', name: 'Navy trucker hat', price: 30, note: 'Snapback, one size', sizes: [] },
+    { id: 'tee-sky', name: 'Sky blue fan tee', price: 26, note: 'Matches the Sunday uniforms', sizes: ['YM', 'YL', 'S', 'M', 'L', 'XL'], tag: 'New' },
+    { id: 'bag', name: 'Bat backpack', price: 85, note: 'Two bat sleeves, helmet clip', sizes: [] },
+    { id: 'crew', name: 'Softball mom crewneck', price: 48, note: 'Heather gray fleece', sizes: ['S', 'M', 'L', 'XL'] },
+    { id: 'tumbler', name: '30 oz tumbler', price: 32, note: 'Stainless, keeps ice all tournament', sizes: [] }
+  ];
+  P.store = function () {
+    return pageHead('Team <span class="wm">store</span>', 'American Freedom gear for players, parents and fans. ' + sample('Sample items and prices')) +
+      '<section class="sec sec--tight"><div class="wrap"><div class="shop">' + STORE.map(function (x) {
+        return '<div class="item"><div class="item__pic"><img src="img/store/' + x.id + '.webp" loading="lazy" alt="' + esc(x.name) + '">' + (x.tag ? '<span class="tag tag--red">' + x.tag + '</span>' : '') + '</div><div class="item__b"><b>' + esc(x.name) + '</b><span>' + esc(x.note) + '</span><span class="item__p">$' + x.price + '</span>' +
+          (x.sizes.length ? '<div class="sizes" role="group" aria-label="Size">' + x.sizes.map(function (z, i) { return '<button type="button" aria-pressed="' + (i === 2 ? 'true' : 'false') + '">' + z + '</button>'; }).join('') + '</div>' : '') +
+          '<button type="button" class="btn btn--ink" data-add="' + x.id + '">Add to cart</button></div></div>';
+      }).join('') + '</div><div class="cartbar" id="cartbar" hidden><span id="cartTxt"></span><button type="button" class="btn" id="cartGo">Check out</button></div>' +
+      '<p class="form__ok" id="cartMsg" role="status" style="margin-top:14px">This is a sample store, so nothing was ordered. On the real site checkout runs through the club\'s own payment account or its app.</p>' +
+      '<div class="pgrid" style="margin-top:44px"><div class="blk"><h2>The stores they use today</h2><p>Until the new store is live, orders still go through the club\'s current stores.</p><div class="hero__cta"><a class="btn btn--sm" href="' + A.club.fanWear + '" target="_blank" rel="noopener">Fan wear store</a><a class="btn btn--sm" href="' + A.club.teamStore + '" target="_blank" rel="noopener">Team apparel store</a></div></div>' +
+      '<div class="blk blk--ink"><h2>Team orders</h2><p>Uniforms and equipment for a whole team go through ' + esc(A.teamOrders.name) + ', ' + esc(A.teamOrders.role) + ', <a href="tel:' + A.teamOrders.phone.replace(/\D/g, '') + '">' + A.teamOrders.phone + '</a>.</p><a class="btn" href="partners.html">Official partners ' + I.arrow + '</a></div></div>' +
+      '</div></section>';
+  };
+
+  P.photos = function () {
+    return pageHead('Photos', 'American Freedom teams from Texas, Colorado, Missouri and Nevada. Tap a photo to see it full size.') +
+      '<section class="sec sec--tight"><div class="wrap"><div class="gal">' + GALLERY.map(function (id, i) { return '<button type="button" data-lb="' + i + '" aria-label="Open photo ' + (i + 1) + '"><img src="' + ph(id, 1) + '" loading="' + (i < 6 ? 'eager' : 'lazy') + '" alt=""></button>'; }).join('') + '</div></div></section>' +
+      '<dialog class="lb" id="lb"><div class="lb__in"><div class="lb__bar"><span id="lbN"></span><button type="button" id="lbX">Close</button></div><div class="lb__mid"><img id="lbImg" alt=""></div><div class="lb__nav"><button type="button" id="lbP">Previous</button><button type="button" id="lbNx">Next</button></div></div></dialog>';
   };
 
   P.partners = function () {
@@ -468,6 +549,33 @@
   });
   var jw = document.getElementById('jW');
   if (jw) jw.addEventListener('change', function () { document.querySelectorAll('[data-for]').forEach(function (el) { el.hidden = el.dataset.for !== jw.value; }); });
+
+  /* store (sample cart) */
+  var cart = [];
+  document.addEventListener('click', function (ev) {
+    var sz = ev.target.closest('.sizes button');
+    if (sz) { sz.parentNode.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === sz)); }); return; }
+    var add = ev.target.closest('[data-add]');
+    if (add) {
+      var it = STORE.filter(function (x) { return x.id === add.dataset.add; })[0]; cart.push(it); add.textContent = 'Added';
+      var bar = document.getElementById('cartbar'); bar.hidden = false;
+      document.getElementById('cartTxt').textContent = cart.length + (cart.length === 1 ? ' item' : ' items') + ' / $' + cart.reduce(function (a, x) { return a + x.price; }, 0);
+      return;
+    }
+    if (ev.target.closest('#cartGo')) { document.getElementById('cartMsg').classList.add('on'); document.getElementById('cartMsg').scrollIntoView({ block: 'center' }); return; }
+    var cb = ev.target.closest('[data-camp]'); if (cb) { var kc = document.getElementById('kC'); if (kc) kc.value = cb.dataset.camp; }
+  });
+
+  /* photo gallery */
+  var lb = document.getElementById('lb');
+  if (lb) {
+    var li = 0, lshow = function (i) { li = (i + GALLERY.length) % GALLERY.length; document.getElementById('lbImg').src = ph(GALLERY[li]); document.getElementById('lbN').textContent = (li + 1) + ' of ' + GALLERY.length; };
+    document.addEventListener('click', function (ev) { var b = ev.target.closest('[data-lb]'); if (b) { lshow(+b.dataset.lb); lb.showModal(); } });
+    document.getElementById('lbX').addEventListener('click', function () { lb.close(); });
+    document.getElementById('lbP').addEventListener('click', function () { lshow(li - 1); });
+    document.getElementById('lbNx').addEventListener('click', function () { lshow(li + 1); });
+    lb.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') lshow(li + 1); if (e.key === 'ArrowLeft') lshow(li - 1); });
+  }
 
   /* player board */
   if (page === 'players') {
