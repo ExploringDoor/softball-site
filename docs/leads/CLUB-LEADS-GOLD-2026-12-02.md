@@ -51,7 +51,7 @@ Most of these do not post their dues. Fees are shown where they are posted.
 - How they sign up: SportsEngine registration forms ('2026-27 Gem City Throwbacks Commitment - Fee Payment' form behind the Player Fees menu; tryout pre-register form). No fee amount shown on the form's first page.
 - Text:
 
-> Hey Johnny, this is Adam. I build websites for travel baseball and softball clubs. I was on your site. Their College Corner page is just a photo slideshow from a 2018 scout day, nothing about any current player. I just built one for a travel club on Long Island where every team has its own page and every player has a recruiting page a college coach can open. Want me to throw together a free sample for you guys? No pressure.
+> Hey Johnny, this is Adam. I build websites for travel baseball and softball clubs. I was on your site. Your College Corner page is just a photo slideshow from a 2018 scout day, nothing about any current player. I just built one for a travel club on Long Island where every team has its own page and every player has a recruiting page a college coach can open. Want me to throw together a free sample for you guys? No pressure.
 
 ### 5. E1 Prospects Fastpitch Softball Organization (Coachella Valley, CA)
 - Site: https://www.e1prospects.com/
@@ -84,7 +84,7 @@ Most of these do not post their dues. Fees are shown where they are posted.
 - How they sign up: Nothing online that works: Register Online and Forms menu items link to '#'. Families have to call or message a coach.
 - Text:
 
-> Hey Scott, this is Adam. I build websites for travel baseball and softball clubs. I was on your site. Every coach bio on their Our Staff page is the template filler line 'A small river named Duden flows by their place...' I just built one for a travel club on Long Island where every team has its own page and every player has a recruiting page a college coach can open. Want me to throw together a free sample for you guys? No pressure.
+> Hey Scott, this is Adam. I build websites for travel baseball and softball clubs. I was on your site. Every coach bio on your Our Staff page is the template filler line 'A small river named Duden flows by their place...' I just built one for a travel club on Long Island where every team has its own page and every player has a recruiting page a college coach can open. Want me to throw together a free sample for you guys? No pressure.
 
 ### 8. Clearwater Lady Bombers (Clearwater, FL)
 - Site: https://clearwaterladybombers.com/
@@ -183,7 +183,7 @@ Most of these do not post their dues. Fees are shown where they are posted.
 - How they sign up: Jersey Watch tryout registration form (Register for Tryouts / Tryout Registration).
 - Text:
 
-> Hey Lou, this is Adam. I build websites for travel baseball clubs. I was on your site. Click their 17U Christin team and it says 'There aren't any athletes on this roster yet.' Same for 16U Gipson and 15U Theiss. I just built one for a travel club on Long Island where every team has its own page and every player has a recruiting page a college coach can open. Want me to throw together a free sample for you guys? No pressure.
+> Hey Lou, this is Adam. I build websites for travel baseball clubs. I was on your site. Click your 17U Christin team and it says 'There aren't any athletes on this roster yet.' Same for 16U Gipson and 15U Theiss. I just built one for a travel club on Long Island where every team has its own page and every player has a recruiting page a college coach can open. Want me to throw together a free sample for you guys? No pressure.
 
 ### 17. Living Legends Baseball Club (Santa Clara, CA)
 - Site: https://www.livinglegendsbaseball.com/
@@ -413,7 +413,7 @@ Most of these do not post their dues. Fees are shown where they are posted.
 - Read first: The number is from their Facebook Intro, beside his personal email, not labeled as a cell.
 - Text:
 
-> Hey Jeff, this is Adam. I build websites for travel baseball clubs. I was on your site. They just posted that 18U Austin Clouse committed, but the 18U roster their site links to is just a list of names, no grad year or position. I just built one for a travel club on Long Island where every team has its own page and every player has a recruiting page a college coach can open. Want me to throw together a free sample for you guys? No pressure.
+> Hey Jeff, this is Adam. I build websites for travel baseball clubs. I was on your site. You just posted that 18U Austin Clouse committed, but the 18U roster your site links to is just a list of names, no grad year or position. I just built one for a travel club on Long Island where every team has its own page and every player has a recruiting page a college coach can open. Want me to throw together a free sample for you guys? No pressure.
 
 ### 36. O Dawgs Baseball (O Dawgs Athletics) (Opelika, AL)
 - Site: http://odawgsbaseball.com/
@@ -497,7 +497,7 @@ Most of these do not post their dues. Fees are shown where they are posted.
 - Read first: Email only. The club says it keeps travel ball affordable, so it is probably a low-fee volunteer club.
 - Email:
 
-> Hey Jamie, this is Adam. I build websites for travel softball clubs. I was on your site. Their Teams page is just a list of managers' names and emails, no rosters, with a '2023-2024 Team Banners' section. I just built one for a travel softball club on Long Island where every team has its own page and every girl has a recruiting page a college coach can open. Want me to throw together a free sample for you guys? No pressure.
+> Hey Jamie, this is Adam. I build websites for travel softball clubs. I was on your site. Your Teams page is just a list of managers' names and emails, no rosters, with a '2023-2024 Team Banners' section. I just built one for a travel softball club on Long Island where every team has its own page and every girl has a recruiting page a college coach can open. Want me to throw together a free sample for you guys? No pressure.
 
 ### 43. Rhode Island Thunder (RI Thunder Gold, Lotti) (Plainville, MA, RI / MA)
 - Site: https://www.rhodeislandthunder.com/
