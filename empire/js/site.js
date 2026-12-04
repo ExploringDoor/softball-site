@@ -522,7 +522,7 @@
       ['register.html', 'Season registration', 'Five short steps, uniform sizes, signed agreements and a payment plan.', 'Finish it, then open the coach desk to see it land.'],
       ['family.html', 'My family', 'Next game, what is owed and the forms checklist for one player.', 'Pick Kaitlyn Lozano.'],
       ['scores.html', 'Scores and schedule', 'Every Empire final from GameChanger with a box score, and what is coming up next.', 'Pick one team, then open a Box score.'],
-      ['tournament.html?e=f2&a=16U', 'Tournament brackets', 'Pool standings, every pool game and the bracket for each tournament, in Empire colors.', 'Scroll to the bracket and follow the gold line.'],
+      ['tournament.html?e=u418149&a=14U', 'Tournament brackets', 'Real fall results: pool standings, every game and the bracket for each tournament, in Empire colors.', 'Scroll to the bracket and follow the gold line.'],
       ['weekend.html?e=e3', 'Weekend sheet', 'Arrive by time, jersey, field, directions and a bring list for a tournament.', 'Tick a few items on the bring list.'],
       ['rsvp.html', 'Who is coming', 'Going, not going or maybe for each player, with a coach summary.', ''],
       ['volunteer.html', 'Volunteer jobs', 'Families claim jobs and track hours toward a season goal.', ''],
