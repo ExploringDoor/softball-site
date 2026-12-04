@@ -322,7 +322,8 @@
   function clearErr(n) {
     var p = $('e_' + n); if (p) { p.hidden = true; p.textContent = ''; var box = p.closest('.fld, .reg__set'); if (box) box.classList.remove('is-bad'); }
     form.querySelectorAll('[name="' + n + '"]').forEach(function (i) { i.removeAttribute('aria-invalid'); });
-    var a = $('regalert'); if (a && !form.querySelector('[aria-invalid="true"]')) a.hidden = true;
+    var a = $('regalert'), left = form.querySelectorAll('.reg__err:not([hidden])').length;
+    if (a) { if (!left) a.hidden = true; else a.textContent = left === 1 ? 'One thing to fix above.' : left + ' things to fix above.'; }
   }
   function live(n) {
     if ((n === 'div' || n === 'season') && $('regslot')) $('regslot').innerHTML = slotHtml();

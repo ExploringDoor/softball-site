@@ -476,7 +476,7 @@
       }
       if (act === 'phdel') { st.photo[b.getAttribute('data-w')] = null; $('cd_ph_' + b.getAttribute('data-w')).innerHTML = photoInner(b.getAttribute('data-w')); if (b.getAttribute('data-w') === 'title') titlePrev(); else newsPrev(); }
       if (act === 'postdel') delPost(b.getAttribute('data-w'), b.getAttribute('data-id'));
-      if (act === 'bartoggle') { var on = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', String(on)); b.querySelector('span').textContent = on ? 'Bar is on' : 'Bar is off'; msg('cd_bok', ''); barPrev(); }
+      if (act === 'bartoggle') { var on = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', String(on)); b.querySelector('span').textContent = on ? 'Bar is on' : 'Bar is off'; msg('cd_bok', ''); var bf = b.closest('form'); if (bf && clean(bf.elements.text.value, 140)) saveBar(bf); else barPrev(); }
       if (act === 'pl12') add12();
       if (act === 'pview') { st.view = st.view === 'table' ? 'cards' : 'table'; b.textContent = st.view === 'table' ? 'Card view' : 'Table view'; drawPls(); }
       if (act === 'pprint') printSheet();

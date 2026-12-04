@@ -72,7 +72,7 @@
     var acts = fin || live ? '<a class="sb__act" href="https://www.ballertv.com" target="_blank" rel="noopener" aria-label="' + (live ? 'Watch live' : 'Watch the replay') + ' on BallerTV">' + ICON.play + '</a>'
       : '<a class="sb__act" href="' + map(g.venue) + '" target="_blank" rel="noopener" aria-label="Directions to ' + esc(g.venue[0]) + '">' + ICON.pin + '</a><button class="sb__act" type="button" data-gics="' + esc(g.id) + '" aria-label="Add to calendar">' + ICON.cal + '</button>';
     return '<div class="sb__r' + (g.team === myTeam() ? ' sb__r--mine' : '') + (fin ? ' sb__r--fin' : '') + '">' +
-      '<div class="sb__st">' + (opts.day ? '<i>' + DAYS[g.start.getDay()].slice(0, 3) + ', ' + MON[g.start.getMonth()] + ' ' + g.start.getDate() + '</i>' : '') + st + '</div>' +
+      '<div class="sb__st">' + (opts.day ? '<i>' + DAYS[g.start.getDay()].slice(0, 3) + '<br>' + MON[g.start.getMonth()] + ' ' + g.start.getDate() + '</i>' : '') + st + '</div>' +
       '<div class="sb__tm"><a class="sb__line' + (lost ? ' is-lose' : '') + '" href="team.html?t=' + encodeURIComponent(g.team) + '">' + av(g.team) + nm(g.team, g.short) + (fin || live ? '<b class="sb__sc' + (won ? ' is-win' : '') + '">' + g.us + '</b>' : '') + '</a>' +
       '<div class="sb__line' + (won ? ' is-lose' : '') + '">' + avOpp(g.opp) + nm(g.opp) + (fin || live ? '<b class="sb__sc' + (lost ? ' is-win' : '') + '">' + g.them + '</b>' : '') + '</div>' +
       '<div class="sb__meta"><div><span class="sb__where">' + esc(g.venue[0]) + ', Court ' + g.court + '</span><span class="sb__ev">' + esc(g.ev) + '</span></div><div class="sb__acts">' + acts + '</div></div></div></div>';
@@ -105,7 +105,7 @@
     var wk = games().filter(function (g) { return midnight(g.start) >= sat && midnight(g.start) <= sun; });
     var f = featuredGame(''), rest = wk.filter(function (g) { return g !== f && g.status !== 'final'; }).concat(wk.filter(function (g) { return g !== f && g.status === 'final'; }).reverse());
     return '<section class="sec gday"><div class="wrap"><div class="head head--split"><div>' + h.kicker('Game day') + '<h2 class="h2">This <em>weekend</em></h2></div><p class="lede">' + wk.length + ' Empire games on ' + MON[sat.getMonth()] + ' ' + sat.getDate() + ' and ' + sun.getDate() + '. Pick your team on the scores page and it comes first.</p></div>' +
-      featured('') + board(rest.slice(0, 4), { day: 1 }) + '<div class="row gday__cta"><a class="btn" href="scores.html">All scores and schedules ' + h.arrow() + '</a></div><p class="gday__note">Sample games for the demo.</p></div></section>';
+      featured('') + board(rest.slice(0, 3), { day: 1 }) + '<div class="row gday__cta"><a class="btn" href="scores.html">All scores and schedules ' + h.arrow() + '</a></div><p class="gday__note">Sample games for the demo.</p></div></section>';
   };
 
   /* ----- scores page ----- */

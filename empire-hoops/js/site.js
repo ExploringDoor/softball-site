@@ -47,12 +47,40 @@
     return '<footer class="ft"><div class="wrap">' +
       '<div class="ft__top"><a href="index.html" class="ft__brand"><img class="ft__logo" src="img/logo.webp" alt="Empire Athletics" width="669" height="415"></a>' +
       '<div class="ft__contact"><a href="' + D.gym.map + '" target="_blank" rel="noopener">' + D.gym.street + ' ' + D.gym.city + '</a><a href="' + tel(D.office.phone) + '">' + D.office.phone + '</a><a href="' + sms(D.office.text) + '">Text ' + D.office.text + '</a><a href="mailto:' + D.office.email + '">' + D.office.email + '</a>' +
-      '<span class="ft__soc"><a href="' + D.links.instagram + '" target="_blank" rel="noopener">Instagram</a><a href="' + D.links.facebook + '" target="_blank" rel="noopener">Facebook</a><a href="' + D.links.shop + '" target="_blank" rel="noopener">Shop</a><a href="' + D.links.softball + '">Softball</a></span></div></div>' +
+      '<span class="ft__soc"><a href="' + D.links.instagram + '" target="_blank" rel="noopener">Instagram</a><a href="' + D.links.facebook + '" target="_blank" rel="noopener">Facebook</a><a href="' + D.links.shop + '" target="_blank" rel="noopener">Shop</a><a href="' + D.links.softball + '">Softball</a></span>' +
+      '<span class="ft__app"><button type="button" id="ftApp" hidden>Add Empire to your Home Screen</button><span id="ftAppTip" role="status"></span></span></div></div>' +
       '<nav class="ft__links" aria-label="Footer">' + cols.map(function (c) { return '<details class="ft__grp"><summary>' + c[0] + '</summary>' + c[1].map(function (n) { return '<a href="' + n[2] + '">' + n[1] + '</a>'; }).join('') + '</details>'; }).join('') + '</nav>' +
       '<div class="ft__base"><span>&copy; ' + new Date().getFullYear() + ' Empire Youth Athletics, Huntington, New York.</span><span>Sample site built from the club\'s own website, flyers and Instagram. Forms do not send anywhere yet.</span></div></div></footer>';
   }
+  /* a real photo at the top of the main pages: [photo, crop, width, alt] */
+  var TOPS = {
+    tryouts: [8, '50% 30%', 900, 'Two Empire players in black and gold jerseys on the court'],
+    training: [232, '50% 10%', 720, 'A young player works on his dribble with an Empire trainer'],
+    teams: [248, '50% 40%', 960, 'An Empire team huddles up during a game'],
+    clinics: [96, '50% 55%', 640, 'A young Empire player cheers with both arms up'],
+    contact: [162, '50% 55%', 1200, 'Players and coaches on the Empire Athletics floor at Empire Gym'],
+    staff: [62, '50% 30%', 640, 'Empire players bring it in during a huddle'],
+    camps: [255, '50% 20%', 960, 'An Empire camper takes a water break'],
+    girls: [185, '50% 30%', 1200, 'Empire girls players bring it in around a ball'],
+    college: [193, '50% 30%', 720, 'An Empire player rises for a layup in traffic'],
+    titles: [320, '50% 25%', 1200, 'An Empire team celebrates with their coach in front of a The Champ Is Here banner'],
+    news: [120, '50% 45%', 640, 'An Empire player shoots at a Hoop Group event'],
+    history: [161, '50% 5%', 1170, 'Empire players reach down to help a teammate up off the floor'],
+    foundation: [179, '50% 30%', 0, 'An Empire player laughs with his teammates'],
+    partners: [299, '50% 20%', 1200, 'An Empire team and coaches in front of the Hoop Group banner'],
+    recruiting: [217, '50% 30%', 1200, 'An Empire guard drives to the basket'],
+    events: [136, '50% 20%', 640, 'An Empire player gets set on defense'],
+    faq: [213, '50% 20%', 720, 'A smiling Empire player in his jersey'],
+    coaches: [259, '50% 20%', 960, 'An Empire coach draws up a play during a timeout'],
+    register: [137, '50% 30%', 640, 'An Empire guard brings the ball up the court']
+  };
   function top(k, h, lede) {
-    return '<section class="top"><div class="top__court">' + COURT + '</div><div class="wrap" style="position:relative">' + kicker(k) + '<h1>' + h + '</h1>' + (lede ? '<p class="lede">' + lede + '</p>' : '') + '</div></section>';
+    var pg = document.body.getAttribute('data-page'), t = window.EYA_TOP || TOPS[pg], txt = kicker(k) + '<h1>' + h + '</h1>' + (lede ? '<p class="lede">' + lede + '</p>' : '');
+    if (!window.EYA_TOP && pg === 'coaches' && /[?&]c=/.test(location.search)) t = null;
+    if (!t) return '<section class="top"><div class="top__court">' + COURT + '</div><div class="wrap" style="position:relative">' + txt + '</div></section>';
+    var src = 'img/ig/' + t[0] + '.webp', set = '';
+    return '<section class="top top--ph"><div class="wrap top__in"><div class="top__txt">' + txt + '</div>' +
+      '<figure class="top__pic"><img src="' + src + '"' + set + ' alt="' + t[3] + '" width="800" height="600" fetchpriority="high" style="object-position:' + t[1] + '"></figure></div></section>';
   }
 
   /* ---------- live bits ---------- */
@@ -76,7 +104,8 @@
     a = c ? '<a class="now__c" href="clinics.html">' + tag(c.state === 'now' ? 'On the floor now' : 'Starting soon') + '<b>Little Dribblers ' + c.s.n + '</b><span>' + D.dribblers.day + ', ' + D.dribblers.time + (c.state === 'now' ? ', through ' + fmt(c.s.end) : ', starts ' + fmt(c.s.start)) + '</span></a>'
       : '<a class="now__c" href="clinics.html">' + tag('Clinics', true) + '<b>Little Dribblers</b><span>New session dates are on the way.</span></a>';
     return '<div class="now">' + a +
-      '<a class="now__c" href="tryouts.html">' + tag(past ? 'Winter season' : 'Coming up', past) + '<b>Winter tryouts ' + (past ? 'held' : w.label.replace(', 2026', '')) + '</b><span>' + (past ? w.label + ' at Empire Gym. Missed it? Text ' + D.office.text + '.' : 'Boys, 2nd to 8th grade, at Empire Gym.') + '</span></a>' +
+      (past ? '<a class="now__c" href="camps.html">' + tag('Coming up') + '<b>Holiday Boot Camp</b><span>MLK Day, grades 2 to 8 at Empire Gym. Dates go up a few weeks before.</span></a>'
+        : '<a class="now__c" href="tryouts.html">' + tag('Coming up') + '<b>Winter tryouts ' + w.label.replace(', 2026', '') + '</b><span>Boys, 2nd to 8th grade, at Empire Gym.</span></a>') +
       '<a class="now__c" href="tryouts.html#spring">' + tag('Up next') + '<b>Spring tryouts</b><span>Every athlete tries out for Spring. Get on the list for dates.</span></a></div>';
   }
 
@@ -204,19 +233,27 @@
 
   P.tryouts = function () {
     var w = D.winterTryout, past = today() > day(w.date);
+    var rules = function (c) {
+      return '<section class="' + c + '"><div class="wrap"><div class="head">' + kicker('Who tries out, and when') + '<h2 class="h2">The <em>rules</em></h2></div><div class="two">' +
+        '<div class="card"><h3>Boys</h3><ul class="list"><li>Every athlete tries out in the Fall.</li><li>Make the Fall roster and you can play Winter too. It is your choice, not a requirement.</li><li>Every athlete tries out for the Spring travel season.</li></ul></div>' +
+        '<div class="card"><h3>Girls</h3><ul class="list"><li>Grades 4 to 6 play one combined Fall and Winter season, a first for the girls program.</li><li>Grades 7 through high school play a standard Fall season.</li><li>Every athlete tries out for the Spring travel season.</li></ul></div></div>' +
+        '<p class="mute" style="margin-top:18px">Please pre-register online before you come. It keeps check in quick.</p></div></section>';
+    };
+    var winter = function (c) {
+      return '<section class="' + c + '"><div class="wrap"><div class="two" style="align-items:start;gap:40px"><div>' + tag(past ? 'Last tryout, held ' + w.label : 'Coming up', past) + '<h2 class="h2" style="margin:12px 0 8px">Winter <em>tryouts</em></h2><p class="lede">' + w.label + ' at ' + D.gym.name + ', ' + D.gym.street + ' Huntington. Players on a current Fall roster do not need to try out.</p>' +
+        '<div class="slots">' + w.slots.map(function (s) { return '<div class="slot"><b>' + s.who + '</b><span class="t">' + s.time + '</span></div>'; }).join('') + '</div>' +
+        '<div class="price"><b>$' + w.fee + '</b><span>' + w.feeNote + '</span></div>' +
+        '<div class="row">' + (past ? '<a class="btn btn--line" href="' + sms(D.office.text) + '">Missed it? Text ' + D.office.text + '</a>' : '<a class="btn" href="register.html?p=tryout">Register now ' + arrow() + '</a>') + '<a class="btn btn--line" href="' + D.gym.map + '" target="_blank" rel="noopener">Directions</a></div></div>' +
+        '<img class="flyer" src="img/flyer-winter.webp" alt="Empire Youth Athletics Winter Tryouts flyer, November 8th 2026" loading="lazy"></div></div></section>';
+    };
+    var spring = function (c) {
+      return '<section class="' + c + '" id="spring"><div class="wrap"><div class="two" style="gap:40px;align-items:start"><div>' + tag('Up next') + '<h2 class="h2" style="margin:12px 0 14px">Spring <em>tryouts</em></h2><p class="lede">The main travel season. Every athlete tries out for Spring, boys and girls. Dates are not posted yet. Leave your name and we will reach out as soon as they are, or start your registration now.</p><div class="row" style="margin-top:18px"><a class="btn" href="register.html?p=tryout">Start registration ' + arrow() + '</a></div><ul class="list" style="margin-top:18px"><li>Tryout results go out by email, so give us one you check.</li><li>Questions? Text the office at ' + D.office.text + '.</li></ul></div>' +
+        form('spring-tryout', '<div class="f2">' + field('Athlete first name', 'first', 'text', { req: 1 }) + field('Athlete last name', 'last', 'text', { req: 1 }) + '</div><div class="f2">' + field('Boys or girls', 'program', 'select', { req: 1, options: ['Boys', 'Girls'] }) + field('Grade this school year', 'grade', 'select', { req: 1, options: GRADE_OPTS }) + '</div><div class="f2">' + field('Parent email', 'email', 'email', { req: 1, ac: 'email' }) + field('Parent cell', 'phone', 'tel', { ac: 'tel' }) + '</div>', 'Put me on the list', 'You are on the Spring tryout list.') +
+        '</div></div></section>';
+    };
+    var order = past ? [spring, rules, winter] : [rules, winter, spring];
     return top('Tryouts', 'Earn your <em>jersey</em>', 'Tryouts are held for each season. Empire tryouts are not your ordinary tryouts: the gym is full of high energy, uplifting coaches who push every athlete to be the best teammate they can be.') +
-      '<section class="sec"><div class="wrap"><div class="head">' + kicker('Who tries out, and when') + '<h2 class="h2">The <em>rules</em></h2></div><div class="two">' +
-      '<div class="card"><h3>Boys</h3><ul class="list"><li>Every athlete tries out in the Fall.</li><li>Make the Fall roster and you can play Winter too. It is your choice, not a requirement.</li><li>Every athlete tries out for the Spring travel season.</li></ul></div>' +
-      '<div class="card"><h3>Girls</h3><ul class="list"><li>Grades 4 to 6 play one combined Fall and Winter season, a first for the girls program.</li><li>Grades 7 through high school play a standard Fall season.</li><li>Every athlete tries out for the Spring travel season.</li></ul></div></div>' +
-      '<p class="mute" style="margin-top:18px">Please pre-register online before you come. It keeps check in quick.</p></div></section>' +
-      '<section class="sec sec--floor"><div class="wrap"><div class="two" style="align-items:start;gap:40px"><div>' + tag(past ? 'Held ' + w.label : 'Coming up', past) + '<h2 class="h2" style="margin:12px 0 8px">Winter <em>tryouts</em></h2><p class="lede">' + w.label + ' at ' + D.gym.name + ', ' + D.gym.street + ' Huntington. Players on a current Fall roster do not need to try out.</p>' +
-      '<div class="slots">' + w.slots.map(function (s) { return '<div class="slot"><b>' + s.who + '</b><span class="t">' + s.time + '</span></div>'; }).join('') + '</div>' +
-      '<div class="price"><b>$' + w.fee + '</b><span>' + w.feeNote + '</span></div>' +
-      '<div class="row">' + (past ? '<a class="btn" href="' + sms(D.office.text) + '">Missed it? Text ' + D.office.text + '</a>' : '<a class="btn" href="register.html?p=tryout">Register now ' + arrow() + '</a>') + '<a class="btn btn--line" href="' + D.gym.map + '" target="_blank" rel="noopener">Directions</a></div></div>' +
-      '<img class="flyer" src="img/flyer-winter.webp" alt="Empire Youth Athletics Winter Tryouts flyer, November 8th 2026" loading="lazy"></div></div></section>' +
-      '<section class="sec" id="spring"><div class="wrap"><div class="two" style="gap:40px;align-items:start"><div>' + tag('Up next') + '<h2 class="h2" style="margin:12px 0 14px">Spring <em>tryouts</em></h2><p class="lede">Every athlete tries out for Spring, boys and girls. Dates are not posted yet. Leave your name and we will reach out as soon as they are, or start your registration now.</p><div class="row" style="margin-top:18px"><a class="btn" href="register.html?p=tryout">Start registration ' + arrow() + '</a></div><ul class="list" style="margin-top:18px"><li>Tryout results go out by email, so give us one you check.</li></ul></div>' +
-      form('spring-tryout', '<div class="f2">' + field('Athlete first name', 'first', 'text', { req: 1 }) + field('Athlete last name', 'last', 'text', { req: 1 }) + '</div><div class="f2">' + field('Boys or girls', 'program', 'select', { req: 1, options: ['Boys', 'Girls'] }) + field('Grade this school year', 'grade', 'select', { req: 1, options: GRADE_OPTS }) + '</div><div class="f2">' + field('Parent email', 'email', 'email', { req: 1, ac: 'email' }) + field('Parent cell', 'phone', 'tel', { ac: 'tel' }) + '</div>', 'Put me on the list', 'You are on the Spring tryout list.') +
-      '</div></div></section>' + band('Not sure where you fit?', 'Find my team', 'teams.html#find');
+      order.map(function (f, i) { return f(i % 2 ? 'sec sec--floor' : 'sec'); }).join('') + band('Not sure where you fit?', 'Find my team', 'teams.html#find');
   };
 
   P.training = function () {
@@ -289,6 +326,17 @@
   document.addEventListener('click', function (e) { var a = e.target.closest('[data-grade]'); if (!a) return; var c = document.querySelector('[data-pick="gr"] [data-v="' + a.getAttribute('data-grade') + '"]'); if (c) c.click(); });
   var mq = window.matchMedia('(min-width: 600px)'); document.querySelectorAll('.ft__grp').forEach(function (d) { if (mq.matches) d.open = true; });
   X.init.forEach(function (f) { f(page); });
+  (function () {
+    var b = document.getElementById('ftApp'), tip = document.getElementById('ftAppTip'), ask = null;
+    if (!b || window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
+    var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ask = e; b.hidden = false; });
+    if (ios || window.matchMedia('(pointer: coarse)').matches) b.hidden = false;
+    b.addEventListener('click', function () {
+      if (ask) { ask.prompt(); ask = null; return; }
+      tip.textContent = ios ? 'In Safari, tap the Share button, then Add to Home Screen.' : 'Open your browser menu, then tap Add to Home screen or Install app.';
+    });
+  })();
   var menu = document.getElementById('menu');
   document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; if (menu.classList.contains('open')) { menu.classList.remove('open'); document.body.style.overflow = ''; } document.querySelectorAll('details.more[open]').forEach(function (d) { d.open = false; }); });
   document.addEventListener('click', function (e) { document.querySelectorAll('details.more[open]').forEach(function (d) { if (!d.contains(e.target) || e.target.closest('.more__box a')) d.open = false; }); });

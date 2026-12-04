@@ -40,7 +40,7 @@
     var by = {}, order = [];
     o.titles.forEach(function (t) { var s = season(t.date); if (!by[s]) { by[s] = []; order.push(s); } by[s].push(t); });
     var photos = []; o.titles.forEach(function (t) { if (t.p && photos.indexOf(t.p) < 0) photos.push(t.p); });
-    var rank = list.indexOf(o) + 1;
+    if (photos[0]) window.EYA_TOP = [photos[0], '50% 25%', 0, 'Coach ' + esc(o.name) + '\'s team with a trophy'];
     return h.top('Coach', 'Coach <em>' + esc(o.name) + '</em>', o.titles.length + (o.titles.length === 1 ? ' title' : ' titles') + ' posted by the club, across ' + order.length + (order.length === 1 ? ' season' : ' seasons') + ' and ' + Object.keys(o.teams).length + (Object.keys(o.teams).length === 1 ? ' team.' : ' teams.') + (DIRECTOR[o.name] ? ' One of Empire\'s directors.' : '')) +
 
       '<section class="sec"><div class="wrap"><div class="two" style="gap:40px;align-items:start"><div>' + h.kicker('Title by title') +

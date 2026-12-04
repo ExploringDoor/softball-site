@@ -152,7 +152,7 @@
   }
 
   function lGold(v, H) {
-    var S = H > 1500, top = S ? 580 : 340, ph = S ? 800 : 660, by = top + ph + 30, px;
+    var S = H > 1500, top = S ? 560 : 340, ph = S ? 900 : 660, by = top + ph + 30, px;
     ctx.fillStyle = lin(0, 0, W, by, [[0, C.hi], [.5, C.gold], [1, '#b0924a']]); ctx.fillRect(0, 0, W, by);
     ctx.fillStyle = 'rgba(11,10,8,.06)';
     for (var x = -by * .47 - 60; x < W; x += 58) { ctx.beginPath(); ctx.moveTo(x + by * .47, 0); ctx.lineTo(x + by * .47 + 22, 0); ctx.lineTo(x + 22, by); ctx.lineTo(x, by); ctx.closePath(); ctx.fill(); }
@@ -258,7 +258,11 @@
   function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
   function fileName() { return 'empire-champions-' + (slug(st.f.team) || 'team') + (st.size === 'story' ? '-story' : '') + '.png'; }
   function download() {
+    var btn = el.save, was = btn ? btn.innerHTML : '';
+    if (btn) { if (btn.disabled) return; btn.disabled = true; btn.textContent = 'Saving...'; }
+    function done() { if (btn) { btn.disabled = false; btn.innerHTML = was; } }
     cv.toBlob(function (b) {
+      setTimeout(done, 400);
       if (!b) return;
       var a = document.createElement('a'), u = URL.createObjectURL(b);
       a.href = u; a.download = fileName(); document.body.appendChild(a); a.click(); a.remove();

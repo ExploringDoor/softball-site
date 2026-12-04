@@ -36,7 +36,7 @@
     var grade = t.name.match(/^(\d+(st|nd|rd|th) Grade|\d+U)/), older = /^1[3-7]U|^(9|10|11|12)th/.test(t.name);
     var photos = []; [t.p].concat(ts.map(function (x) { return x.p; })).forEach(function (p) { if (p && photos.indexOf(p) < 0) photos.push(p); });
     return '<section class="top teamtop"><div class="top__court">' + h.COURT + '</div><div class="wrap teamtop__in"><div>' + h.kicker(t.season) + '<h1>' + (t.coach ? esc(t.name).replace(t.coach, '<em>' + esc(t.coach) + '</em>') : esc(t.name)) + '</h1><p class="lede">' + esc(t.line) + '</p></div>' +
-      '<figure class="teamtop__pic">' + pic(t.p, t.name + ' team photo') + '</figure></div></section>' +
+      '<figure class="teamtop__pic">' + pic(t.p, t.name) + '</figure></div></section>' +
       '<section class="sec"><div class="wrap"><div class="two" style="gap:28px;align-items:start">' +
       '<div class="card"><h3>About the <em>team</em></h3><ul class="facts">' +
       (t.coach ? '<li><b>Coach</b><span><a href="coaches.html?c=' + encodeURIComponent(t.coach) + '">Coach ' + esc(t.coach) + '</a>' + (coachTitles ? ', ' + coachTitles + (coachTitles === 1 ? ' Empire title' : ' Empire titles') : '') + '</span></li>' : '') +
