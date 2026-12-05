@@ -458,7 +458,7 @@
     setH(H);
     var q = H.qs.get('t') || '', tf = teamList().some(function (x) { return x.k === q; }) ? q : '';
     return H.pageHead('Scores and <span class="wm">schedule</span>', 'Every Empire game in one place: pools, brackets and finals from each tournament, shown in Empire\'s look.', null,
-      '<div class="ph__act"><span class="tag tag--ink">Real fall results</span></div>') +
+      '<div class="ph__act"><span class="tag tag--ink">Real fall results</span><a class="btn btn--sm" href="posts.html?k=final">Make a social post</a></div>') +
       '<section class="sec sec--tight" style="padding-bottom:0"><div class="wrap"><ol class="sk-how"><li><b>1</b><span>Pools, times and brackets come from the tournament\'s own page the moment they post.</span></li><li><b>2</b><span>When a game ends, the final shows here in Empire\'s look.</span></li><li><b>3</b><span>After the game, player stats from the coach\'s GameChanger box score are added.</span></li></ol></div></section>' +
       '<section class="sec sec--tight"><div class="wrap"><div class="schedbar"><div class="fld"><label for="skTeam">Show</label><select id="skTeam">' + teamOpts(tf) + '</select></div></div>' +
       '<div id="skBody">' + scoresHtml(tf) + '</div>' +
@@ -488,7 +488,7 @@
     var bg = d.games.filter(function (g) { return g.kind === 'br'; }), unscored = bg.filter(function (g) { return !g.done; }).length;
     var miss = !unscored ? '' : unscored === bg.length ? ' The host never posted bracket scores for this division, so the bracket shows the matchups only.' : ' The host never posted ' + (unscored === 1 ? 'one bracket score' : unscored + ' of the bracket scores') + ', so ' + (unscored === 1 ? 'that game shows' : 'those games show') + ' without a final.';
     return H.pageHead(esc(e.name) + ' <span class="wm">' + esc(age) + '</span>', esc(e.place) + '. ' + dates(e) + '. ' + esc(d.label) + '.', ['scores.html', 'Scores'],
-      '<div class="ph__act"><span class="tag tag--ink">Final results</span><span class="tag">Real results</span></div>' + chips +
+      '<div class="ph__act"><span class="tag tag--ink">Final results</span><span class="tag">Real results</span><a class="btn btn--sm" href="posts.html?e=' + encodeURIComponent(e.id) + '">Make a social post</a></div>' + chips +
       '<nav class="tn-jump" aria-label="On this page"><a href="#empire">Empire games</a><a href="#pools">Pool standings</a><a href="#bracket">Bracket</a></nav>') +
       '<section class="sec sec--tight"><div class="wrap">' + champ +
       '<div class="tn-uss">' + us + '</div>' +

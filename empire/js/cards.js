@@ -272,5 +272,5 @@
     });
   }
 
-  window.EmpireCards = { STYLES: STYLES, render: render, back: back, commit: commit, story: story, poster: poster, rosterGfx: rosterGfx, share: share, W: W, H: H };
+  window.EmpireCards = { SKY: SKY, STYLES: STYLES, render: render, back: back, commit: commit, story: story, poster: poster, rosterGfx: rosterGfx, share: share, W: W, H: H };
 })();
