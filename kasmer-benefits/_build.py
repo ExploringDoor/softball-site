@@ -1,7 +1,8 @@
-"""Builds the Kasmer Benefits Consulting sample site (plain static HTML).
-Run from anywhere:  python3 kasmer-benefits/_build.py
-Every fact here comes from kasmerbenefits.com (pulled 12/4/2026) or from CMS / Medicare.gov 2026 figures."""
-import os, html
+"""Builds the Kasmer Benefits Consulting sample site (plain static HTML), design 2: "the ring".
+Run:  python3 kasmer-benefits/_build.py
+Every fact comes from kasmerbenefits.com (pulled 12/4/2026) or from CMS / Medicare.gov 2026 figures.
+The segmented ring in his logo is the design motif: portraits sit in it, the Medicare dates tool fills it in."""
+import os, html, math
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PHONE_G = '(610) 246-6768'; TEL_G = '+16102466768'
@@ -15,16 +16,16 @@ TRAVEL_URL = 'https://www.geobluetravelinsurance.com/product_overview.cfm?header
 STATES = [('PA', 'Pennsylvania'), ('NJ', 'New Jersey'), ('DE', 'Delaware'), ('MD', 'Maryland'), ('VA', 'Virginia'),
           ('NY', 'New York'), ('SC', 'South Carolina'), ('FL', 'Florida'), ('MI', 'Michigan'), ('MA', 'Massachusetts')]
 
-NAV = [('index.html', 'Home'), ('medicare.html', 'Medicare'), ('business-benefits.html', 'Business'),
-       ('individual-health.html', 'Individual Health'), ('life-and-long-term-care.html', 'Life Insurance'),
-       ('team.html', 'Our Team'), ('contact.html', 'Contact')]
+NAV = [('medicare.html', 'Medicare'), ('business-benefits.html', 'Business'), ('individual-health.html', 'Individual Health'),
+       ('life-and-long-term-care.html', 'Life and Care'), ('team.html', 'Our Team'), ('contact.html', 'Contact')]
 MED_PAGES = ['medicare.html', 'turning-65.html', 'medicare-costs.html', 'medicare-supplement-plans.html']
 MED_TABS = [('medicare.html', 'Medicare basics'), ('turning-65.html', 'Turning 65'),
             ('medicare-costs.html', '2026 costs'), ('medicare-supplement-plans.html', 'Supplement plans')]
+AC = ' aria-current="page"'
 
-ARROW = '<svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-PHONE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1z" fill="currentColor"/></svg>'
-MAIL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+ARROW = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+PHONE_ICON = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1z" fill="currentColor"/></svg>'
+MAIL_ICON = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
 CHECK = '<svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 DISCLAIM = ('We do not offer every plan available in your area. Any information we provide is limited to those plans we do offer in your area. '
@@ -32,13 +33,40 @@ DISCLAIM = ('We do not offer every plan available in your area. Any information 
             'Not affiliated with or endorsed by the U.S. government or the federal Medicare program.')
 
 
-AC = ' aria-current="page"'
-
-
 def e(s):
     return html.escape(s, quote=True)
 
 
+# ---------------------------------------------------------------- the ring (from the logo)
+def ring(n=8, ro=100, ri=78, gap=5, rot=-90, classes=None, extra_ring=None, cls='ring'):
+    """Segmented ring SVG like the Kasmer logo. classes: css class per segment."""
+    def seg(a0, a1, r_o, r_i, c):
+        a0r, a1r = math.radians(a0), math.radians(a1)
+        large = 1 if (a1 - a0) > 180 else 0
+        p = lambda r, a: (round(110 + r * math.cos(a), 2), round(110 + r * math.sin(a), 2))
+        x1, y1 = p(r_o, a0r); x2, y2 = p(r_o, a1r); x3, y3 = p(r_i, a1r); x4, y4 = p(r_i, a0r)
+        return (f'<path class="{c}" d="M{x1} {y1}A{r_o} {r_o} 0 {large} 1 {x2} {y2}L{x3} {y3}'
+                f'A{r_i} {r_i} 0 {large} 0 {x4} {y4}Z"/>')
+    out = []
+    step = 360 / n
+    for i in range(n):
+        a0 = rot + i * step + gap / 2
+        out.append(seg(a0, a0 + step - gap, ro, ri, (classes or ['s'] * n)[i]))
+    if extra_ring:
+        n2, r2o, r2i, c2 = extra_ring
+        st2 = 360 / n2
+        for i in range(n2):
+            a0 = rot + 22 + i * st2 + gap / 2
+            out.append(seg(a0, a0 + st2 - gap, r2o, r2i, c2))
+    return f'<svg class="{cls}" viewBox="0 0 220 220" aria-hidden="true">{"".join(out)}</svg>'
+
+
+def portrait(img, alt, size_cls='', w=480):
+    r = ring(8, 109, 99, 6, -90, ['s1', 's2', 's1', 's2', 's1', 's2', 's1', 's2'])
+    return f'<div class="port {size_cls}">{r}<img src="img/{img}" alt="{e(alt)}" width="{w}" height="{w}"></div>'
+
+
+# ---------------------------------------------------------------- page shell
 def head(title, desc, page):
     full = title if page == 'index.html' else f'{title} | Kasmer Benefits Consulting'
     return f'''<!doctype html>
@@ -49,12 +77,12 @@ def head(title, desc, page):
 <title>{e(full)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#195586">
+<meta name="theme-color" content="#f6f1e7">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -63,16 +91,13 @@ def head(title, desc, page):
 
 
 def header(page):
-    links = []
-    for href, label in NAV[1:]:
-        cur = page == href or (href == 'medicare.html' and page in MED_PAGES)
-        links.append(f'<a href="{href}"{AC if cur else ""}>{label}</a>')
+    links = ''.join(f'<a href="{h}"{AC if (page == h or (h == "medicare.html" and page in MED_PAGES)) else ""}>{l}</a>' for h, l in NAV)
     return f'''<header class="hdr">
   <div class="wrap hdr-in">
     <a class="brand" href="index.html" aria-label="Kasmer Benefits Consulting home"><img src="img/logo.png" alt="Kasmer Benefits Consulting" width="390" height="92"></a>
-    <nav class="nav" id="nav" aria-label="Main">{''.join(links)}</nav>
+    <nav class="nav" id="nav" aria-label="Main">{links}<a class="nav-call" href="tel:{TEL_G}">{PHONE_ICON}Call Gary {PHONE_G}</a></nav>
     <a class="hdr-call" href="tel:{TEL_G}">{PHONE_ICON}<span>{PHONE_G}</span></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span><b>Menu</b></button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="mb-bars"><i></i><i></i></span>Menu</button>
   </div>
 </header>
 '''
@@ -80,41 +105,46 @@ def header(page):
 
 def medtabs(page):
     t = ''.join(f'<a href="{h}"{AC if h == page else ""}>{l}</a>' for h, l in MED_TABS)
-    return f'<div class="subnav"><div class="wrap subnav-in" role="navigation" aria-label="Medicare pages">{t}</div></div>\n'
+    return f'<div class="subnav"><div class="wrap subnav-in" role="navigation" aria-label="Medicare pages"><span class="subnav-lab">Medicare guide</span>{t}</div></div>\n'
 
 
 def footer():
     states = ', '.join(n for _, n in STATES)
-    links = ''.join(f'<li><a href="{h}">{"Life and Long Term Care" if h.startswith("life") else l}</a></li>' for h, l in NAV[1:])
-    med = ''.join(f'<li><a href="{h}">{l}</a></li>' for h, l in MED_TABS[1:])
+    links = ''.join(f'<li><a href="{h}">{"Life and Long Term Care" if h.startswith("life") else l}</a></li>' for h, l in NAV)
+    med = ''.join(f'<li><a href="{h}">{l}</a></li>' for h, l in MED_TABS)
+    big = ring(8, 104, 70, 5, -90, ['f1', 'f2', 'f1', 'f2', 'f1', 'f2', 'f1', 'f2'], (8, 60, 36, 'f3'), 'ftr-ring')
     return f'''<footer class="ftr">
-  <div class="wrap ftr-grid">
-    <div>
-      <img class="ftr-logo" src="img/logo.png" alt="Kasmer Benefits Consulting" width="390" height="92">
-      <p>Health, Medicare, life and long term care insurance for individuals, families and small businesses. Based in Narberth, Pennsylvania.</p>
-      <p class="ftr-states">Proudly serving clients in {states}.</p>
+  {big}
+  <div class="wrap">
+    <div class="ftr-top">
+      <p class="ftr-kick">Questions are free. Call the people who will actually help you.</p>
+      <a class="ftr-phone" href="tel:{TEL_G}">{PHONE_G}</a>
+      <p class="ftr-sub">Gary Kasmer, Principal &middot; <a href="mailto:{MAIL_G}">{MAIL_G}</a></p>
     </div>
-    <div>
-      <h2>Talk to us</h2>
-      <p><strong>Gary Kasmer</strong>, Principal<br><a href="tel:{TEL_G}">{PHONE_G}</a><br><a href="mailto:{MAIL_G}">{MAIL_G}</a></p>
-      <p><strong>Donna Davis</strong>, Agency Manager<br><a href="tel:{TEL_D}">{PHONE_D}</a><br><a href="mailto:{MAIL_D}">{MAIL_D}</a></p>
-      <p>P.O. Box 821<br>Narberth, PA 19072</p>
+    <div class="ftr-grid">
+      <div>
+        <img class="ftr-logo" src="img/logo.png" alt="Kasmer Benefits Consulting" width="390" height="92">
+        <p>Medicare, health, life and long term care insurance for individuals and small businesses.</p>
+        <p class="ftr-states">Proudly serving clients in {states}.</p>
+      </div>
+      <div>
+        <h2>Talk to us</h2>
+        <p><strong>Gary Kasmer</strong>, Principal<br><a href="tel:{TEL_G}">{PHONE_G}</a></p>
+        <p><strong>Donna Davis</strong>, Agency Manager<br><a href="tel:{TEL_D}">{PHONE_D}</a><br><a href="mailto:{MAIL_D}">{MAIL_D}</a></p>
+        <p>P.O. Box 821<br>Narberth, PA 19072</p>
+      </div>
+      <div><h2>Coverage</h2><ul>{links}</ul></div>
+      <div><h2>Medicare guide</h2><ul>{med}</ul></div>
     </div>
-    <div>
-      <h2>Coverage</h2>
-      <ul>{links}</ul>
-      <h2 class="mt">Medicare help</h2>
-      <ul>{med}</ul>
+    <div class="ftr-legal">
+      <p>{DISCLAIM}</p>
+      <p>&copy; <span data-year>2026</span> Kasmer Benefits Consulting. Medicare figures are the 2026 amounts published by CMS.</p>
     </div>
-  </div>
-  <div class="wrap ftr-legal">
-    <p>{DISCLAIM}</p>
-    <p>&copy; <span data-year>2026</span> Kasmer Benefits Consulting. Medicare figures shown are the 2026 amounts published by CMS.</p>
   </div>
 </footer>
 <div class="callbar" aria-label="Quick contact">
   <a href="tel:{TEL_G}">{PHONE_ICON}<span>Call Gary</span></a>
-  <a href="contact.html">{MAIL_ICON}<span>Send a question</span></a>
+  <a href="contact.html">{MAIL_ICON}<span>Ask a question</span></a>
 </div>
 <script src="js/site.js"></script>
 </body>
@@ -122,11 +152,11 @@ def footer():
 '''
 
 
-def page(fname, title, desc, body, hero_class=''):
+def page(fname, title, desc, body):
     out = head(title, desc, fname) + header(fname)
     if fname in MED_PAGES:
         out += medtabs(fname)
-    out += f'<main id="main"{(" class=" + chr(34) + hero_class + chr(34)) if hero_class else ""}>\n' + body + '\n</main>\n' + footer()
+    out += '<main id="main">\n' + body + '\n</main>\n' + footer()
     with open(os.path.join(ROOT, fname), 'w', encoding='utf-8') as f:
         f.write(out)
     for bad in ('—', '–'):
@@ -134,30 +164,39 @@ def page(fname, title, desc, body, hero_class=''):
     print('wrote', fname, len(out))
 
 
-def pagehead(kicker, h1, lead, img=None, alt=''):
-    pic = f'<div class="ph-img"><img src="img/{img}" alt="{e(alt)}" width="1400" height="933"></div>' if img else ''
-    return f'''<section class="pagehead{' has-img' if img else ''}">
+def pagehead(kicker, h1, lead, side=''):
+    rg = ring(8, 104, 74, 5, -90, ['o1', 'o2', 'o3', 'o2', 'o1', 'o2', 'o3', 'o2'], (8, 64, 42, 'o4'), 'ph-ring')
+    side_html = f'<div class="ph-side">{side}</div>' if side else ''
+    return f'''<section class="ph{" ph-has-side" if side else ""}">
+  {rg}
   <div class="wrap ph-in">
     <div class="ph-txt">
-      <p class="kicker">{kicker}</p>
+      <p class="eyebrow">{kicker}</p>
       <h1>{h1}</h1>
       <p class="lead">{lead}</p>
     </div>
-    {pic}
+    {side_html}
   </div>
 </section>'''
 
 
-def cta(title='Get started with a benefits review today.', sub='Tell us what you have now and what is changing. We will lay out your options in plain English and help you choose.'):
+def sechead(num, title, sub=''):
+    s = f'<p>{sub}</p>' if sub else ''
+    return f'<div class="sh"><span class="sh-n">{num}</span><div><h2>{title}</h2>{s}</div></div>'
+
+
+def cta(title='Get started with a benefits review.', sub='Tell us what you have now and what is changing. We lay out your options in plain English and help you choose.'):
+    rg = ring(8, 104, 74, 5, -90, ['c1', 'c2', 'c1', 'c2', 'c1', 'c2', 'c1', 'c2'], None, 'cta-ring')
     return f'''<section class="cta">
   <div class="wrap cta-in">
-    <div>
+    {rg}
+    <div class="cta-txt">
       <h2>{title}</h2>
       <p>{sub}</p>
     </div>
     <div class="cta-btns">
-      <a class="btn btn-light" href="tel:{TEL_G}">{PHONE_ICON}Call {PHONE_G}</a>
-      <a class="btn btn-ghost" href="contact.html">Send us a question{ARROW}</a>
+      <a class="btn btn-gold" href="tel:{TEL_G}">{PHONE_ICON}Call {PHONE_G}</a>
+      <a class="btn btn-ghost" href="contact.html">Send a question{ARROW}</a>
     </div>
   </div>
 </section>'''
@@ -165,7 +204,7 @@ def cta(title='Get started with a benefits review today.', sub='Tell us what you
 
 def faq(items):
     return '<div class="faq">' + ''.join(
-        f'<details><summary>{q}</summary><div class="faq-a">{a}</div></details>' for q, a in items) + '</div>'
+        f'<details><summary><span>{q}</span><i aria-hidden="true"></i></summary><div class="faq-a">{a}</div></details>' for q, a in items) + '</div>'
 
 
 def ticks(items):
@@ -174,153 +213,185 @@ def ticks(items):
 
 # ---------------------------------------------------------------- testimonials (verbatim from his site)
 QUOTES = [
-    ('LD', 'Bucks County, Pennsylvania', 'Retired surgeon and healthcare executive', [
-        "I'm a retired surgeon and C-suite healthcare exec. Even with that background, navigating my own healthcare coverage in retirement was challenging. They made it super simple. A couple of years ago, I was migrating from COBRA to paying for my own coverage. With little effort on my part, they helped me enroll in a plan that has worked flawlessly for my family for the last couple of years.",
-        "I reached out to them again recently as I'm approaching Medicare age and they again made selecting the right supplement and drug coverage effortless. They also had good MA options if that's what you want or need.",
-        "Their service is impeccable with a greatly appreciated personal touch: friendly, instant responses, and they do a lot of the heavy lifting for you.",
-        "I'm very picky with who I trust with anything related to health care. These guys are top notch. So much so that I recommended my son to them and he had a similar experience. Look no further for your health insurance needs."]),
-    ('Rosemarie', 'Clifton Heights, PA', '', [
-        "I can't say enough good things about Gary Kasmer and his team. I only wish I knew of his service decades ago. Most of my life, I had to go through the confusion of deciding on health care benefits for myself. Since I have been working with Gary, I no longer have to stress over my health care. He listens to what you need and then gives options and recommendations for you to choose. Gary is knowledgeable and trustworthy and his customer service is 5 star!"]),
-    ('Jane', 'Berwyn, PA', '', [
-        'So thankful that I was able to work with Gary and Donna at Kasmer Benefits. I was overwhelmed by the barrage of emails and mail regarding Medicare that I was receiving daily and consequently "glazed over". Gary was so incredibly informative and simplified the process. I am all set! and would highly recommend anyone who is heading for that "golden" birthday of 65 to give them a call!']),
-    ('Nancy', 'Narberth, PA', '', [
-        "As my husband and I faced the older folks' health insurance morass, we knew we needed help. Gary, with great patience and kindness, led us through to the other side. His careful listening to our individual needs combined with his comprehensive knowledge of the different 65+ programs and marketplace resulted in the perfect plans for each of us. We have recommended Gary's service to friends, without any reservation."]),
+    ('LD', 'Bucks County, PA', 'Retired surgeon and healthcare executive',
+     "Even with that background, navigating my own healthcare coverage in retirement was challenging. They made it super simple.",
+     ["I'm a retired surgeon and C-suite healthcare exec. Even with that background, navigating my own healthcare coverage in retirement was challenging. They made it super simple. A couple of years ago, I was migrating from COBRA to paying for my own coverage. With little effort on my part, they helped me enroll in a plan that has worked flawlessly for my family for the last couple of years.",
+      "I reached out to them again recently as I'm approaching Medicare age and they again made selecting the right supplement and drug coverage effortless. They also had good MA options if that's what you want or need.",
+      "Their service is impeccable with a greatly appreciated personal touch: friendly, instant responses, and they do a lot of the heavy lifting for you.",
+      "I'm very picky with who I trust with anything related to health care. These guys are top notch. So much so that I recommended my son to them and he had a similar experience. Look no further for your health insurance needs."]),
+    ('Rosemarie', 'Clifton Heights, PA', '',
+     'I only wish I knew of his service decades ago.',
+     ["I can't say enough good things about Gary Kasmer and his team. I only wish I knew of his service decades ago. Most of my life, I had to go through the confusion of deciding on health care benefits for myself. Since I have been working with Gary, I no longer have to stress over my health care. He listens to what you need and then gives options and recommendations for you to choose. Gary is knowledgeable and trustworthy and his customer service is 5 star!"]),
+    ('Jane', 'Berwyn, PA', '',
+     'I would highly recommend anyone who is heading for that "golden" birthday of 65 to give them a call!',
+     ['So thankful that I was able to work with Gary and Donna at Kasmer Benefits. I was overwhelmed by the barrage of emails and mail regarding Medicare that I was receiving daily and consequently "glazed over". Gary was so incredibly informative and simplified the process. I am all set! and would highly recommend anyone who is heading for that "golden" birthday of 65 to give them a call!']),
+    ('Nancy', 'Narberth, PA', '',
+     'Gary, with great patience and kindness, led us through to the other side.',
+     ["As my husband and I faced the older folks' health insurance morass, we knew we needed help. Gary, with great patience and kindness, led us through to the other side. His careful listening to our individual needs combined with his comprehensive knowledge of the different 65+ programs and marketplace resulted in the perfect plans for each of us. We have recommended Gary's service to friends, without any reservation."]),
 ]
 
 
-def quote_card(q, big=False):
-    who, where, role, paras = q
-    body = ''.join(f'<p>{e(p)}</p>' for p in paras)
-    r = f'<span>{e(role)}</span>' if role else ''
-    return f'<figure class="quote{" quote-big" if big else ""}"><blockquote>{body}</blockquote><figcaption><strong>{e(who)}</strong>{r}<span>{e(where)}</span></figcaption></figure>'
+def voices():
+    tabs = ''.join(f'<button type="button" class="vt" data-v="{i}" aria-pressed="{"true" if i == 0 else "false"}"><strong>{e(q[0])}</strong><span>{e(q[1])}</span></button>' for i, q in enumerate(QUOTES))
+    panes = ''
+    for i, (w, pl, role, pull, paras) in enumerate(QUOTES):
+        body = ''.join(f'<p>{e(p)}</p>' for p in paras)
+        hid = '' if i == 0 else ' hidden'
+        rl = f' &middot; {e(role)}' if role else ''
+        panes += f'''<figure class="vp" data-v="{i}"{hid}>
+  <blockquote class="vp-pull">&ldquo;{e(pull)}&rdquo;</blockquote>
+  <figcaption><strong>{e(w)}</strong>{rl} &middot; {e(pl)}</figcaption>
+  <details class="vp-more"><summary>Read the full review</summary><div>{body}</div></details>
+</figure>'''
+    return f'<div class="voices"><div class="vp-wrap">{panes}</div><div class="vtabs" role="group" aria-label="Choose a review">{tabs}</div></div>'
 
 
 TEAM = [
-    ('gary', 'Gary Kasmer', 'Principal', 480, 640, MAIL_G, PHONE_G, TEL_G,
+    ('gary', 'Gary Kasmer', 'Principal', MAIL_G, PHONE_G, TEL_G, 480,
      "With two decades in the benefits industry, Gary is a trusted resource for businesses and individuals. Raised in Springfield, Delaware County, he values hard work, integrity, and helping others. Gary is committed to understanding his clients' needs and providing exceptional service. An avid basketball fan and advocate for the homeless, he leads a grassroots organization to clothe and feed those in need in Philadelphia. Gary lives in Narberth with his wife, Kate, their three children, and two dogs."),
-    ('donna', 'Donna Davis', 'Agency Manager', 700, 1049, MAIL_D, PHONE_D, TEL_D,
+    ('donna', 'Donna Davis', 'Agency Manager', MAIL_D, PHONE_D, TEL_D, 480,
      "Growing up in Northeast Philadelphia, Donna was instilled with a strong work ethic that shaped her career in sales and customer service. She joined the team in 2021, bringing years of experience along with a passion for helping others. Donna and her husband raised their two daughters in Narberth, where family life was made complete with their Labradoodle."),
-    ('nancy', 'Nancy Rosefeldt', 'Associate', 190, 283, None, None, None,
+    ('nancy', 'Nancy Rosefeldt', 'Associate', None, None, None, 190,
      "Nancy joined the team in April 2026. She contributes over a decade of experience from commercial real estate, including operations management, accounting and financial reporting. A lifelong resident of the Philadelphia area, Nancy manages a busy household with three children and two dogs and remains highly active in her community, volunteering for her children's school PTO and coaching youth sports teams."),
 ]
 
+# ---------------------------------------------------------------- the Medicare dates tool (signature piece)
+MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+
+def dates_tool():
+    opts = '<option value="">Month</option>' + ''.join(f'<option value="{i}">{m}</option>' for i, m in enumerate(MONTHS))
+    return f'''<div class="dt" id="dates-tool">
+  <div class="dt-dial">
+    <svg class="dial" id="dial" viewBox="0 0 220 220" role="img" aria-label="Your Medicare sign up window"></svg>
+    <div class="dial-mid" id="dial-mid"><b>7</b><span>month window</span></div>
+  </div>
+  <div class="dt-body">
+    <form class="dt-form" id="dt-form" onsubmit="return false">
+      <p class="dt-q">When is your birthday?</p>
+      <div class="dt-row">
+        <label><span class="sr">Birth month</span><select id="bm">{opts}</select></label>
+        <label><span class="sr">Birth day</span><input id="bd" inputmode="numeric" maxlength="2" placeholder="Day" autocomplete="off"></label>
+        <label><span class="sr">Birth year</span><input id="by" inputmode="numeric" maxlength="4" placeholder="Year" autocomplete="off"></label>
+      </div>
+    </form>
+    <ol class="dt-list" id="dt-list" aria-live="polite">
+      <li class="k1"><b>Sign up window opens</b><span>3 months before your 65th birthday month</span></li>
+      <li class="k2"><b>Coverage can start</b><span>The 1st of your birthday month</span></li>
+      <li class="k3"><b>Supplement protection</b><span>6 months with no health questions</span></li>
+      <li class="k4"><b>Sign up window closes</b><span>3 months after your birthday month</span></li>
+    </ol>
+    <p class="dt-note" id="dt-note">Nothing you type here is saved or sent anywhere.</p>
+    <a class="btn btn-gold dt-send" id="dt-send" href="contact.html" hidden>{MAIL_ICON}Send my dates to Gary</a>
+  </div>
+</div>'''
+
+
 # ================================================================= HOME
-SERVICES = [
-    ('medicare.html', 'medicare.webp', 'Turning 65 couple out for a walk', 'Medicare', 'Turning 65, retiring, or rethinking your plan. Supplements, Advantage and drug plans compared side by side.'),
-    ('business-benefits.html', 'business.webp', 'Small business team meeting', 'Business benefits', 'Medical, dental, life and disability for small businesses, with a real review before every renewal.'),
-    ('individual-health.html', 'individual.webp', 'Family walking together in the city', 'Individual health', 'Coming off COBRA, self employed, or between jobs. Marketplace and private plans, dental and vision too.'),
-    ('life-and-long-term-care.html', 'life.webp', 'Advisor reviewing a life insurance policy with a client', 'Life and long term care', 'Term, whole life and final expense policies, plus traditional long term care coverage.'),
+MOMENTS = [
+    ('turning-65.html', 'I am turning 65', 'Get your dates, skip the penalties, and choose between a supplement and Advantage without the mail pile.'),
+    ('business-benefits.html', 'I run a small business', 'Medical, dental, life and disability for your team, with a real review before every renewal.'),
+    ('individual-health.html', 'I am leaving a job or on COBRA', 'Your own plan, a Pennie marketplace plan, or something to bridge you to Medicare.'),
+    ('life-and-long-term-care.html', 'I want to protect my family', 'Term, whole life and final expense policies, plus traditional long term care.'),
 ]
+moments = ''.join(f'<a class="mo" href="{h}"><span class="mo-n">0{i + 1}</span><span class="mo-t">{t}</span><span class="mo-d">{d}</span><span class="mo-a">{ARROW}</span></a>' for i, (h, t, d) in enumerate(MOMENTS))
 
-svc_cards = ''.join(f'''<a class="svc" href="{h}">
-  <div class="svc-img"><img src="img/{img}" alt="{e(alt)}" loading="lazy" width="1400" height="933"></div>
-  <div class="svc-txt"><h3>{t}</h3><p>{d}</p><span class="more">Learn more{ARROW}</span></div>
-</a>''' for h, img, alt, t, d in SERVICES)
-
-team_strip = ''.join(f'''<a class="mini" href="team.html#{k}"><img src="img/{k}.webp" alt="{e(n)}" loading="lazy" width="{w}" height="{hh}"><span><strong>{n}</strong>{r}</span></a>''' for k, n, r, w, hh, *_ in TEAM)
+team_ring = ''.join(f'<a class="tm" href="team.html#{k}">{portrait(k + "-sq.webp", n, "port-sm", w)}<strong>{n}</strong><span>{r}</span></a>' for k, n, r, _m, _p, _t, w, _b in TEAM)
 
 home = f'''<section class="hero">
   <div class="wrap hero-in">
     <div class="hero-txt">
-      <p class="kicker">Narberth, PA &middot; Nearly 20 years in benefits</p>
-      <h1>Benefits consulting with a focus on you.</h1>
-      <p class="lead">Medicare, health, life and long term care insurance for individuals and small businesses. We listen first, lay out your options in plain English, and do the heavy lifting so you can decide with confidence.</p>
+      <p class="eyebrow">Kasmer Benefits Consulting &middot; Narberth, PA</p>
+      <h1>Insurance is confusing.<br><em>We make it simple.</em></h1>
+      <p class="lead">For nearly 20 years, Gary Kasmer and his team have guided individuals and small businesses through Medicare, health, life and long term care coverage. You get clear options, a straight recommendation, and people who do the heavy lifting.</p>
       <div class="hero-btns">
-        <a class="btn btn-primary" href="tel:{TEL_G}">{PHONE_ICON}Call Gary {PHONE_G}</a>
-        <a class="btn btn-line" href="turning-65.html">Turning 65? Start here{ARROW}</a>
+        <a class="btn btn-ink" href="tel:{TEL_G}">{PHONE_ICON}Call Gary {PHONE_G}</a>
+        <a class="btn btn-line" href="#dates">Turning 65? Get your dates{ARROW}</a>
       </div>
-      <ul class="hero-proof">
-        <li>{CHECK}Serving clients in 10 states</li>
-        <li>{CHECK}Pennie Certified Broker</li>
-        <li>{CHECK}Representing the leading carriers</li>
-      </ul>
     </div>
-    <figure class="hero-card">
-      <div class="hero-photo"><img src="img/gary.webp" alt="Gary Kasmer, Principal of Kasmer Benefits Consulting" width="480" height="640"></div>
-      <figcaption>
-        <p class="hc-q">&ldquo;He listens to what you need and then gives options and recommendations for you to choose.&rdquo;</p>
-        <p class="hc-who">Rosemarie, Clifton Heights, PA</p>
-        <p class="hc-name"><strong>Gary Kasmer</strong> Principal</p>
-      </figcaption>
+    <div class="hero-art">
+      {portrait('gary-sq.webp', 'Gary Kasmer, Principal', 'port-xl')}
+      <div class="hero-note"><span class="hn-q">&ldquo;He listens to what you need and then gives options and recommendations.&rdquo;</span><span class="hn-w">Rosemarie, Clifton Heights</span></div>
+      <div class="hero-tag"><strong>Gary Kasmer</strong><span>Principal</span></div>
+    </div>
+  </div>
+  <div class="wrap facts">
+    <div><b>Nearly 20</b><span>years guiding clients</span></div>
+    <div><b>10</b><span>states served, from PA to FL to MI</span></div>
+    <div><b>4</b><span>kinds of coverage, one team</span></div>
+    <div><b>3</b><span>people you will know by name</span></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    {sechead('01', 'Where are you right now?', 'Start with what is going on in your life. Each one leads to a page written for exactly that.')}
+    <div class="moments">{moments}</div>
+  </div>
+</section>
+
+<section class="sec sec-ink" id="dates">
+  <div class="wrap">
+    <div class="sh sh-light"><span class="sh-n">02</span><div><h2>Your Medicare dates, in ten seconds.</h2><p>Type your birthday. The ring fills in with your own sign up window, the day your coverage can start, and the six months when every supplement company has to say yes.</p></div></div>
+    {dates_tool()}
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    {sechead('03', 'In their words', 'Real reviews from Kasmer clients, from Bucks County to the Main Line.')}
+    {voices()}
+  </div>
+</section>
+
+<section class="sec sec-cream">
+  <div class="wrap">
+    {sechead('04', 'How it works', 'The same three steps whether you are one person turning 65 or a company with a renewal on the way.')}
+    <ol class="how">
+      <li><b>We listen.</b><p>Your doctors, your prescriptions, your budget, what worked and what did not. For a business, your people and your renewal.</p></li>
+      <li><b>We compare.</b><p>We represent the leading carriers, so you see real options side by side, along with the one we would pick and why.</p></li>
+      <li><b>We stay.</b><p>We handle the paperwork, then we are still here at renewal, at the next birthday, and when a bill does not look right.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap money">
+    <div class="money-txt">
+      <span class="sh-n">05</span>
+      <h2>The 2026 Part B premium is <span class="hl">$202.90</span> a month. Unless it isn&rsquo;t.</h2>
+      <p>If your income two years ago was over $109,000, or $218,000 for a couple, Medicare adds a surcharge that can push Part B as high as $689.90 a month per person. Most people find out from their first bill. Find out now.</p>
+      <div class="hero-btns"><a class="btn btn-ink" href="medicare-costs.html">Check your 2026 premium{ARROW}</a><a class="btn btn-line" href="medicare-supplement-plans.html">Compare supplement plans{ARROW}</a></div>
+    </div>
+    <figure class="money-bars">
+      <div class="bars">
+        <div style="--h:29%"><span>$202.90</span></div><div style="--h:41%"><span>$284.10</span></div><div style="--h:59%"><span>$405.80</span></div>
+        <div style="--h:76%"><span>$527.50</span></div><div style="--h:94%"><span>$649.20</span></div><div style="--h:100%"><span>$689.90</span></div>
+      </div>
+      <figcaption>2026 Part B premium per month, by income bracket, lowest to highest</figcaption>
     </figure>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>What can we help you with?</h2>
-      <p>Pick the one closest to where you are. Every page ends with a real person to call.</p>
-    </div>
-    <div class="svc-grid">{svc_cards}</div>
-  </div>
-</section>
-
-<section class="band band-sky">
-  <div class="wrap t65">
-    <div>
-      <p class="kicker">Turning 65 this year or next</p>
-      <h2>The Medicare mail is about to start. Here is the short version.</h2>
-      <p>Your sign up window opens three months before the month you turn 65 and closes three months after it. Miss it and some penalties last for life. Pick a supplement in your first six months on Part B and no insurer can turn you down for your health.</p>
-      <div class="t65-btns">
-        <a class="btn btn-primary" href="turning-65.html">See the month by month checklist{ARROW}</a>
-        <a class="btn btn-line" href="medicare-costs.html">Check your 2026 premium{ARROW}</a>
-      </div>
-    </div>
-    <ol class="t65-steps">
-      <li><b>3 months before</b><span>Window opens. Sign up for Parts A and B.</span></li>
-      <li><b>Birthday month</b><span>Coverage can start the 1st if you signed up early.</span></li>
-      <li><b>First 6 months on Part B</b><span>Best time to buy a supplement. No health questions.</span></li>
-      <li><b>3 months after</b><span>Window closes.</span></li>
-    </ol>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>How working with us goes</h2>
-      <p>The same three steps whether you are one person turning 65 or a company with a renewal on the way.</p>
-    </div>
-    <ol class="steps">
-      <li><span class="n">1</span><h3>We listen</h3><p>Your doctors, your prescriptions, your budget, what worked and what did not. For a business, your people and your renewal.</p></li>
-      <li><span class="n">2</span><h3>We compare</h3><p>We represent the leading carriers, so we put real options side by side and tell you which one we would pick and why.</p></li>
-      <li><span class="n">3</span><h3>We stay</h3><p>We handle the paperwork, then we are still here at renewal, at the next birthday, and when a claim does not look right.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="band band-paper">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>What our clients say</h2>
-      <p>In their own words, from Bucks County to the Main Line.</p>
-    </div>
-    <div class="quotes">
-      {quote_card(QUOTES[0], big=True)}
-      <div class="quotes-col">{''.join(quote_card(q) for q in QUOTES[1:])}</div>
-    </div>
-  </div>
-</section>
-
-<section class="band">
+<section class="sec sec-cream">
   <div class="wrap team-band">
     <div>
-      <h2>A small team you will get to know</h2>
-      <p>Gary, Donna and Nancy are all from the Philadelphia area. You deal with the same people when you enroll, when you renew, and when you have a question.</p>
+      <span class="sh-n">06</span>
+      <h2>A small team. You will know them by name.</h2>
+      <p>Gary, Donna and Nancy are all from the Philadelphia area. The same people help you enroll, renew and sort out questions, year after year.</p>
       <a class="btn btn-line" href="team.html">Meet the team{ARROW}</a>
     </div>
-    <div class="minis">{team_strip}</div>
+    <div class="tms">{team_ring}</div>
   </div>
 </section>
 
-<section class="band band-tight">
+<section class="sec sec-tight">
   <div class="wrap trust">
-    <div class="trust-states">
-      <h2>Proudly serving clients in</h2>
+    <div>
+      <p class="trust-lab">Proudly serving clients in</p>
       <ul class="chips">{''.join(f'<li title="{n}">{a}</li>' for a, n in STATES)}</ul>
     </div>
-    <div class="trust-badges">
+    <div class="trust-b">
       <img src="img/pennie.png" alt="Pennie Certified Broker" width="600" height="104" loading="lazy">
       <p>Member, Delaware County Chamber of Commerce</p>
     </div>
@@ -329,76 +400,76 @@ home = f'''<section class="hero">
 {cta()}'''
 
 page('index.html', 'Kasmer Benefits Consulting | Medicare, Health and Life Insurance, Narberth PA',
-     'Kasmer Benefits Consulting in Narberth, PA helps individuals and small businesses with Medicare, health, life and long term care insurance. Call Gary Kasmer at (610) 246-6768.',
-     home, 'home')
+     'Kasmer Benefits Consulting in Narberth, PA helps individuals and small businesses with Medicare, health, life and long term care insurance. Call Gary Kasmer at (610) 246-6768.', home)
 
 # ================================================================= MEDICARE BASICS
-parts = [
-    ('A', 'Hospital insurance', ['Inpatient hospital stays', 'Skilled nursing facility care', 'Hospice', 'Premium free for most people with a work history']),
-    ('B', 'Medical insurance', ['Doctors and other providers', 'Outpatient care', 'Durable medical equipment', 'Monthly premium billed by Medicare, based on income']),
-    ('D', 'Prescription drugs', ['Covers prescriptions and many recommended shots and vaccines', 'Sold by private insurers that follow Medicare rules', 'Extra premium for higher incomes']),
+PARTS = [
+    ('A', 'Hospital', ['Inpatient hospital stays', 'Skilled nursing facility care', 'Hospice', 'Premium free for most people with a work history']),
+    ('B', 'Medical', ['Doctors and other providers', 'Outpatient care', 'Durable medical equipment', 'Monthly premium billed by Medicare, based on income']),
+    ('C', 'Advantage', ['An all in one alternative to Original Medicare', 'Bundles A, B and usually D', 'Uses a network', 'Most plans add vision and hearing']),
+    ('D', 'Drugs', ['Prescriptions, plus many recommended shots and vaccines', 'Sold by private insurers that follow Medicare rules', 'Extra premium for higher incomes']),
 ]
-part_cards = ''.join(f'<div class="part"><span class="part-l">Part {l}</span><h3>{t}</h3>{ticks(b)}</div>' for l, t, b in parts)
+parts = ''.join(f'<div class="part"><div class="part-l">{l}</div><p class="part-k">Part {l}</p><h3>{t}</h3>{ticks(b)}</div>' for l, t, b in PARTS)
 
-medicare = pagehead('Medicare', 'We cut through the confusion.',
-                    'Medicare has four parts, two main paths, and a stack of mail that starts arriving a few months before your 65th birthday. Here is how it fits together, and how we help you pick.',
-                    'medicare.webp', 'Couple in their sixties out for a walk') + f'''
-<section class="band">
+medicare = pagehead('Medicare guide', 'We cut through<br><em>the confusion.</em>',
+                    'Medicare has four parts, two main paths, and a stack of mail that starts arriving months before your 65th birthday. Here is how it fits together, and how we help you choose.') + f'''
+<section class="sec">
   <div class="wrap">
-    <div class="sec-head"><h2>The parts of Medicare</h2><p>Original Medicare is Parts A and B, run by the government. Part D and the plans below are sold by private insurers.</p></div>
-    <div class="parts">{part_cards}</div>
-    <p class="note"><a href="medicare-costs.html">See what Parts A, B and D cost in 2026{ARROW}</a></p>
+    {sechead('01', 'The four parts, at a glance', 'Parts A and B are Original Medicare, run by the government. Parts C and D are sold by private insurers.')}
+    <div class="parts">{parts}</div>
+    <p class="more-link"><a href="medicare-costs.html">See what each part costs in 2026{ARROW}</a></p>
   </div>
 </section>
 
-<section class="band band-paper">
+<section class="sec sec-cream">
   <div class="wrap">
-    <div class="sec-head"><h2>The two paths</h2><p>Almost everyone ends up choosing one of these. Neither is right for everyone, which is why we ask about your doctors, travel and budget first.</p></div>
+    {sechead('02', 'Two paths. Pick one.', 'Almost everyone ends up on one of these. Neither is right for everyone, which is why we ask about your doctors, travel and budget first.')}
     <div class="paths">
       <div class="path">
-        <p class="kicker">Path 1</p>
-        <h3>Original Medicare + a Supplement + a drug plan</h3>
+        <p class="path-k">Path one</p>
+        <h3>Original Medicare <span>+</span> a Supplement <span>+</span> a drug plan</h3>
         {ticks(['A Medicare Supplement (Medigap) helps pay your out of pocket costs, like the 20% Part B coinsurance', 'See any doctor in the country who takes Medicare, no referrals', 'A higher monthly premium, but very few surprise bills', 'Add a separate Part D drug plan'])}
-        <div class="path-links"><a class="btn btn-line" href="medicare-supplement-plans.html">Compare supplement plans{ARROW}</a><a class="btn btn-line" href="{RX_URL}" target="_blank" rel="noopener">Prescription plans in your area{ARROW}</a></div>
+        <div class="links"><a href="medicare-supplement-plans.html">Compare supplement plans{ARROW}</a><a href="{RX_URL}" target="_blank" rel="noopener">Prescription plans in your area{ARROW}</a></div>
       </div>
+      <div class="path-or" aria-hidden="true">or</div>
       <div class="path">
-        <p class="kicker">Path 2</p>
-        <h3>Medicare Advantage (Part C)</h3>
-        {ticks(['An all in one alternative to Original Medicare', 'Bundles Parts A, B and usually D', 'Uses a network of doctors and hospitals', 'Most plans add extras like vision and hearing', 'Often a lower premium, with copays when you use care'])}
-        <div class="path-links"><a class="btn btn-line" href="{MA_URL}" target="_blank" rel="noopener">Advantage plans in your area{ARROW}</a></div>
+        <p class="path-k">Path two</p>
+        <h3>Medicare Advantage <span>(Part C)</span></h3>
+        {ticks(['An all in one alternative to Original Medicare', 'Bundles Parts A, B and usually D', 'Uses a network of doctors and hospitals', 'Most plans offer extras like vision and hearing', 'Often a lower premium, with copays when you use care'])}
+        <div class="links"><a href="{MA_URL}" target="_blank" rel="noopener">Advantage plans in your area{ARROW}</a></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band">
+<section class="sec">
   <div class="wrap">
-    <div class="sec-head"><h2>Dates that matter every year</h2></div>
-    <div class="dates">
-      <div class="date"><b>Your Initial Enrollment Period</b><span>7 months: the 3 months before your 65th birthday month, that month, and the 3 after.</span></div>
-      <div class="date"><b>October 15 to December 7</b><span>Annual Enrollment. Change Advantage or drug plans for January 1.</span></div>
-      <div class="date"><b>January 1 to March 31</b><span>Advantage Open Enrollment. If you are in an Advantage plan, you can switch plans or go back to Original Medicare once.</span></div>
-      <div class="date"><b>Your first 6 months on Part B</b><span>Medigap Open Enrollment. Buy any supplement sold in your state with no health questions.</span></div>
+    {sechead('03', 'Dates that matter every year')}
+    <div class="cal">
+      <div class="cal-i"><b>Around your 65th</b><span>A 7 month Initial Enrollment Period around your birthday month.</span><a href="turning-65.html">Get your dates{ARROW}</a></div>
+      <div class="cal-i"><b>Oct 15 to Dec 7</b><span>Annual Enrollment. Change Advantage or drug plans for January 1.</span></div>
+      <div class="cal-i"><b>Jan 1 to Mar 31</b><span>Advantage Open Enrollment. Switch Advantage plans or go back to Original Medicare, once.</span></div>
+      <div class="cal-i"><b>First 6 months on Part B</b><span>Medigap Open Enrollment. Any supplement sold in your state, no health questions.</span></div>
     </div>
   </div>
 </section>
 
-<section class="band band-sky">
+<section class="sec sec-cream">
   <div class="wrap">
-    <div class="sec-head"><h2>Signing up for Medicare</h2><p>You enroll in Parts A and B through Social Security. If you already collect Social Security benefits, you are usually signed up automatically. We walk you through it either way.</p></div>
+    {sechead('04', 'Signing up for Medicare', 'You enroll in Parts A and B through Social Security. If you already collect Social Security benefits, you are usually signed up automatically. We walk you through it either way.')}
     <div class="ways">
-      <a class="way" href="https://www.ssa.gov/medicare" target="_blank" rel="noopener"><b>Online</b><span>SocialSecurity.gov</span>{ARROW}</a>
-      <a class="way" href="tel:+18007721213"><b>By phone</b><span>1-800-772-1213 (TTY 1-800-325-0778)</span>{ARROW}</a>
-      <a class="way" href="https://secure.ssa.gov/ICON/main.jsp" target="_blank" rel="noopener"><b>In person</b><span>Find your local Social Security office</span>{ARROW}</a>
+      <a class="way" href="https://www.ssa.gov/medicare" target="_blank" rel="noopener"><span>Online</span><b>SocialSecurity.gov</b>{ARROW}</a>
+      <a class="way" href="tel:+18007721213"><span>By phone</span><b>1-800-772-1213</b><small>TTY 1-800-325-0778</small>{ARROW}</a>
+      <a class="way" href="https://secure.ssa.gov/ICON/main.jsp" target="_blank" rel="noopener"><span>In person</span><b>Find your local office</b>{ARROW}</a>
     </div>
   </div>
 </section>
 
-<section class="band">
+<section class="sec">
   <div class="wrap narrow">
-    <div class="sec-head"><h2>Common questions</h2></div>
+    {sechead('05', 'Common questions')}
     {faq([
-        ('Does it cost anything to work with you on Medicare?', '<p>Call us and ask. We will explain exactly how we are paid before you decide anything, and the plan premium is the same whether you enroll through us or on your own.</p>'),
+        ('Does it cost anything to work with you on Medicare?', '<p>Call us and ask. We will explain exactly how we are paid before you decide anything, and a plan&rsquo;s premium is the same whether you enroll through us or on your own.</p>'),
         ('I am still working at 65. Do I need Part B?', '<p>Maybe not. If you have coverage through a current employer with 20 or more employees, you can often delay Part B without a penalty and sign up later in a Special Enrollment Period. COBRA and retiree coverage do not count for this, which catches a lot of people. Call us before you decide.</p>'),
         ('Can I change my plan later?', '<p>Advantage and drug plans can be changed every fall from October 15 to December 7. A supplement can be changed any time, but after your first six months on Part B most insurers can ask health questions, so the first choice matters.</p>'),
         ('Do you help my spouse too?', '<p>Yes. Spouses often turn 65 at different times and end up on different plans. We map out both of you at once.</p>'),
@@ -409,35 +480,43 @@ medicare = pagehead('Medicare', 'We cut through the confusion.',
 page('medicare.html', 'Medicare Help', 'Medicare explained in plain English by Kasmer Benefits Consulting: Parts A, B, C and D, supplements versus Advantage, key dates, and how to enroll.', medicare)
 
 # ================================================================= TURNING 65
-t65_steps = [
-    ('6 months before your 65th birthday', 'Get organized', ['List your doctors, prescriptions and pharmacy', 'Find out if your employer plan has 20 or more employees', 'Give us a call so we can map out your dates']),
-    ('3 months before your birthday month', 'Your sign up window opens', ['Sign up for Parts A and B with Social Security if you are not already collecting benefits', 'Signing up now means coverage can start the first day of your birthday month', 'Compare supplement, Advantage and drug plans with us']),
-    ('Your birthday month', 'Coverage starts', ['Your Medicare coverage begins on the first of the month', 'Your new supplement or Advantage plan starts', 'Cancel your old individual coverage only once the new one is in place']),
-    ('3 months after your birthday month', 'Your window closes', ['After this, signing up late can mean a gap in coverage and a lifelong penalty', 'Still in your first six months on Part B: you can still buy any supplement with no health questions']),
+T65 = [
+    ('6 months before', 'Get organized', ['List your doctors, prescriptions and pharmacy', 'Find out if your employer plan has 20 or more employees', 'Give us a call so we can map out your dates']),
+    ('3 months before', 'Your window opens', ['Sign up for Parts A and B with Social Security, unless you already collect benefits', 'Signing up now means coverage can start the first day of your birthday month', 'Compare supplement, Advantage and drug plans with us']),
+    ('Birthday month', 'Coverage starts', ['Your Medicare coverage begins on the first of the month', 'Your new supplement or Advantage plan starts', 'Cancel old individual coverage only once the new plan is in place']),
+    ('3 months after', 'Your window closes', ['After this, signing up late can mean a gap and a lifelong penalty', 'Still in your first six months on Part B? You can still buy any supplement with no health questions']),
 ]
-t65_html = ''.join(f'''<li class="tl-item"><div class="tl-when">{w}</div><div class="tl-body"><h3>{t}</h3>{ticks(b)}</div></li>''' for w, t, b in t65_steps)
+t65 = ''.join(f'<li><div class="tl-when">{w}</div><div class="tl-card"><h3>{t}</h3>{ticks(b)}</div></li>' for w, t, b in T65)
 
-turning = pagehead('Turning 65', 'Turning 65 without the headache.',
-                   'Jane from Berwyn put it best: the barrage of Medicare mail made her eyes glaze over. Here is everything that actually matters, in order.') + f'''
-<section class="band">
-  <div class="wrap narrow">
-    <ol class="timeline">{t65_html}</ol>
+turning = pagehead('Turning 65', 'The golden birthday,<br><em>without the headache.</em>',
+                   'Jane from Berwyn said the barrage of Medicare mail made her eyes glaze over. Here is everything that actually matters, in order, starting with your own dates.') + f'''
+<section class="sec sec-ink">
+  <div class="wrap">
+    <div class="sh sh-light"><span class="sh-n">01</span><div><h2>Your dates</h2><p>Type your birthday and the ring fills in.</p></div></div>
+    {dates_tool()}
   </div>
 </section>
 
-<section class="band band-paper">
+<section class="sec">
   <div class="wrap">
-    <div class="sec-head"><h2>The mistakes we see most</h2><p>Each of these is easy to avoid with one phone call before your birthday.</p></div>
+    {sechead('02', 'Month by month')}
+    <ol class="tl">{t65}</ol>
+  </div>
+</section>
+
+<section class="sec sec-cream">
+  <div class="wrap">
+    {sechead('03', 'Four mistakes we see every year', 'Each one is easy to avoid with one phone call before your birthday.')}
     <div class="warns">
-      <div class="warn"><h3>Missing the Part B window</h3><p>The Part B late penalty is 10% for each full 12 months you could have had it and did not. It is added to your premium for as long as you have Part B.</p></div>
-      <div class="warn"><h3>Going without drug coverage</h3><p>Go 63 days or more without Part D or other creditable drug coverage and a penalty of 1% of the national base premium per month is added for life.</p></div>
-      <div class="warn"><h3>Counting on COBRA</h3><p>COBRA does not count as current employer coverage for Medicare. Waiting on COBRA to sign up for Part B can cost you a penalty and a gap.</p></div>
-      <div class="warn"><h3>Waiting on a supplement</h3><p>Your first six months on Part B are the only time every insurer must sell you a supplement at its standard rate, regardless of health.</p></div>
+      <div class="warn"><span>1</span><h3>Missing the Part B window</h3><p>The late penalty is 10% for each full 12 months you could have had Part B and did not, added to your premium for as long as you have it.</p></div>
+      <div class="warn"><span>2</span><h3>Going without drug coverage</h3><p>Go 63 days or more without Part D or other creditable drug coverage and a penalty of 1% of the national base premium per month is added for life.</p></div>
+      <div class="warn"><span>3</span><h3>Counting on COBRA</h3><p>COBRA does not count as current employer coverage for Medicare. Waiting on COBRA to sign up for Part B can mean a penalty and a gap.</p></div>
+      <div class="warn"><span>4</span><h3>Waiting on a supplement</h3><p>Your first six months on Part B are the only time every insurer must sell you a supplement at its standard rate, regardless of health.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band">
+<section class="sec">
   <div class="wrap split">
     <div>
       <h2>Still working at 65?</h2>
@@ -445,17 +524,17 @@ turning = pagehead('Turning 65', 'Turning 65 without the headache.',
       <p>Smaller employers are different. With fewer than 20 employees, Medicare usually pays first, so you need Part B at 65.</p>
     </div>
     <div>
-      <h2>Retiring and on COBRA now?</h2>
-      <p>One of our clients, a retired surgeon, came to us moving from COBRA to his own coverage, then came back when he approached Medicare age. If that is where you are, call before your COBRA runs out. The order you do things in matters.</p>
-      <a class="btn btn-line" href="individual-health.html">Coverage before 65{ARROW}</a>
+      <h2>Retiring and on COBRA?</h2>
+      <p>One client, a retired surgeon, came to us moving from COBRA to his own coverage, then came back as he approached Medicare age. If that is where you are, call before your COBRA runs out. The order you do things in matters.</p>
+      <p class="more-link"><a href="individual-health.html">Coverage before 65{ARROW}</a></p>
     </div>
   </div>
 </section>
-{cta('Turning 65 soon? Give Gary a call.', 'We will set up your timeline, check your doctors and prescriptions, and make sure nothing falls through the cracks.')}'''
-page('turning-65.html', 'Turning 65: Medicare Checklist', 'A month by month Medicare checklist for turning 65, from Kasmer Benefits Consulting in Narberth, PA. Enrollment windows, penalties to avoid, and what to do if you are still working.', turning)
+{cta('Turning 65 soon? Give Gary a call.', 'We set up your timeline, check your doctors and prescriptions, and make sure nothing falls through the cracks.')}'''
+page('turning-65.html', 'Turning 65: Your Medicare Dates and Checklist', 'Type your birthday and see your own Medicare sign up dates, plus a month by month checklist for turning 65. Kasmer Benefits Consulting, Narberth PA.', turning)
 
 # ================================================================= COSTS 2026
-B_ROWS = [  # single max, joint max, irmaa B, total B, irmaa D
+B_ROWS = [
     ('$109,000 or less', '$218,000 or less', '$0.00', '$202.90', '$0.00'),
     ('Above $109,000 up to $137,000', 'Above $218,000 up to $274,000', '$81.20', '$284.10', '$14.50'),
     ('Above $137,000 up to $171,000', 'Above $274,000 up to $342,000', '$202.90', '$405.80', '$37.50'),
@@ -463,64 +542,61 @@ B_ROWS = [  # single max, joint max, irmaa B, total B, irmaa D
     ('Above $205,000, under $500,000', 'Above $410,000, under $750,000', '$446.30', '$649.20', '$83.30'),
     ('$500,000 or more', '$750,000 or more', '$487.00', '$689.90', '$91.00'),
 ]
-rows = ''.join(f'<tr data-row="{i}"><td>{a}</td><td>{b}</td><td>{c}</td><td class="tot">{d}</td><td>{f}</td></tr>' for i, (a, b, c, d, f) in enumerate(B_ROWS))
+rows = ''.join(f'<tr><td data-l="Individual return">{a}</td><td data-l="Joint return">{b}</td><td data-l="Part B surcharge">{c}</td><td class="tot" data-l="Total Part B">{d}</td><td data-l="Part D surcharge">{f}</td></tr>' for a, b, c, d, f in B_ROWS)
 
-costs = pagehead('2026 Medicare costs', 'What Medicare costs in 2026.',
-                 'The standard numbers, plus the income based surcharge (called IRMAA) that catches a lot of people by surprise. Enter your income below to see your monthly premium.') + f'''
-<section class="band">
+costs = pagehead('2026 Medicare costs', 'What Medicare<br><em>really costs in 2026.</em>',
+                 'The standard numbers, plus the income based surcharge, called IRMAA, that surprises a lot of people on their first bill. Enter your income below to see yours.') + f'''
+<section class="sec sec-tight">
   <div class="wrap">
     <div class="stats">
-      <div class="stat"><b>$202.90</b><span>Standard Part B premium per month</span></div>
-      <div class="stat"><b>$283</b><span>Part B yearly deductible</span></div>
-      <div class="stat"><b>$1,736</b><span>Part A hospital deductible per benefit period</span></div>
-      <div class="stat"><b>$0</b><span>Part A premium for most people with 10 years of work</span></div>
+      <div><b>$202.90</b><span>Standard Part B premium, per month</span></div>
+      <div><b>$283</b><span>Part B deductible, per year</span></div>
+      <div><b>$1,736</b><span>Part A hospital deductible, per benefit period</span></div>
+      <div><b>$0</b><span>Part A premium for most people with 10 years of work</span></div>
     </div>
   </div>
 </section>
 
-<section class="band band-sky" id="calc">
+<section class="sec sec-ink" id="calc">
   <div class="wrap calc">
     <div class="calc-intro">
-      <h2>Find your 2026 premium</h2>
-      <p>Medicare looks at your tax return from two years earlier. For 2026 that is your <strong>2024</strong> modified adjusted gross income.</p>
+      <div class="sh sh-light"><span class="sh-n">01</span><div><h2>Find your 2026 premium</h2></div></div>
+      <p>Medicare looks at your tax return from two years earlier. For 2026, that is your <strong>2024</strong> modified adjusted gross income.</p>
       <p class="small">Married and filing separately? The brackets are different. Call us and we will run it for you.</p>
     </div>
     <form class="calc-box" id="irmaa" onsubmit="return false">
       <fieldset>
         <legend>How did you file in 2024?</legend>
-        <label class="radio"><input type="radio" name="fs" value="single" checked><span>Single</span></label>
-        <label class="radio"><input type="radio" name="fs" value="joint"><span>Married, filing jointly</span></label>
+        <div class="seg"><label><input type="radio" name="fs" value="single" checked><span>Single</span></label><label><input type="radio" name="fs" value="joint"><span>Married, filing jointly</span></label></div>
       </fieldset>
       <label class="fld"><span>Modified adjusted gross income for 2024</span>
-        <span class="money"><b>$</b><input id="magi" inputmode="numeric" autocomplete="off" placeholder="e.g. 150,000"></span>
+        <span class="money-in"><b>$</b><input id="magi" inputmode="numeric" autocomplete="off" placeholder="150,000"></span>
       </label>
-      <div class="calc-out" id="calc-out" aria-live="polite">
-        <p class="calc-empty">Enter your income to see your Part B premium and any Part D surcharge.</p>
-      </div>
+      <div class="calc-out" id="calc-out" aria-live="polite"><p class="calc-empty">Enter your income to see your Part B premium and any Part D surcharge.</p></div>
     </form>
   </div>
 </section>
 
-<section class="band">
+<section class="sec">
   <div class="wrap">
-    <div class="sec-head"><h2>2026 Part B and Part D income brackets</h2><p>Monthly amounts per person. The Part D amount is added on top of your drug plan's own premium.</p></div>
+    {sechead('02', 'The 2026 brackets', 'Monthly amounts, per person. The Part D surcharge is added on top of your drug plan&rsquo;s own premium.')}
     <div class="tbl-wrap">
       <table class="tbl irmaa-tbl">
         <thead><tr><th>Individual tax return</th><th>Joint tax return</th><th>Part B surcharge</th><th>Total Part B premium</th><th>Part D surcharge</th></tr></thead>
         <tbody>{rows}</tbody>
       </table>
     </div>
-    <p class="src">Source: Centers for Medicare and Medicaid Services, 2026 Medicare Parts B and D premiums. Amounts are per person, per month.</p>
+    <p class="src">Source: Centers for Medicare and Medicaid Services, 2026 Medicare Parts B and D premiums.</p>
   </div>
 </section>
 
-<section class="band band-paper">
+<section class="sec sec-cream">
   <div class="wrap narrow">
-    <div class="sec-head"><h2>Questions about IRMAA</h2></div>
+    {sechead('03', 'Questions about IRMAA')}
     {faq([
-        ('My income dropped since 2024. Do I still have to pay the higher amount?', '<p>Not always. If your income went down because of a life changing event like retirement, a reduction in work hours, the death of a spouse, divorce, or the loss of a pension, you can ask Social Security to use a more recent year with form SSA-44. We can help you with it.</p>'),
+        ('My income dropped since 2024. Do I still pay the higher amount?', '<p>Not always. If your income went down because of a life changing event like retirement, fewer work hours, the death of a spouse, divorce, or the loss of a pension, you can ask Social Security to use a more recent year with form SSA-44. We can help you with it.</p>'),
         ('Is the surcharge per couple or per person?', '<p>Per person. If you file jointly and both of you are on Medicare, each of you pays the amount in the table.</p>'),
-        ('Does the Part D surcharge apply to Medicare Advantage?', '<p>Yes, if your Advantage plan includes drug coverage. The Part D surcharge is billed by Medicare, separately from your plan premium.</p>'),
+        ('Does the Part D surcharge apply to Medicare Advantage?', '<p>Yes, if your Advantage plan includes drug coverage. It is billed by Medicare, separately from your plan premium.</p>'),
     ])}
   </div>
 </section>
@@ -543,22 +619,21 @@ GRID = [
 ]
 
 
-def cell(v):
+def cell(v, p):
     if v == 'Y':
-        return '<td class="y"><span class="yes" aria-label="Yes">Yes</span></td>'
+        return f'<td class="y" data-p="{p}"><span class="v">Yes</span></td>'
     if v == 'Y***':
-        return '<td class="y"><span class="yes" aria-label="Yes, with copays">Yes</span><sup>***</sup></td>'
+        return f'<td class="y" data-p="{p}"><span class="v">Yes</span><sup>***</sup></td>'
     if v == 'N':
-        return '<td class="n"><span class="no">No</span></td>'
+        return f'<td class="n" data-p="{p}"><span class="v">No</span></td>'
     if v == '':
-        return '<td class="na">&middot;</td>'
-    return f'<td class="p"><span class="pct">{v}</span></td>'
+        return f'<td class="na" data-p="{p}"><span class="v">&middot;</span></td>'
+    return f'<td class="p" data-p="{p}"><span class="v">{v}</span></td>'
 
 
-thead = '<tr><th scope="col">What it pays</th>' + ''.join(f'<th scope="col" data-p="{p}"><button type="button" data-plan="{p}">Plan {p}{"*" if p in "FG" else ""}</button></th>' for p in PLANS) + '</tr>'
-tbody = ''.join('<tr><th scope="row">' + lab + '</th>' + ''.join(cell(v).replace('<td', f'<td data-p="{PLANS[i]}"', 1) for i, v in enumerate(vals)) + '</tr>' for lab, vals in GRID)
+thead = '<tr><th scope="col">What it pays</th>' + ''.join(f'<th scope="col" data-p="{p}"><button type="button" data-plan="{p}">{p}{"*" if p in "FG" else ""}</button></th>' for p in PLANS) + '</tr>'
+tbody = ''.join('<tr><th scope="row">' + lab + '</th>' + ''.join(cell(v, PLANS[i]) for i, v in enumerate(vals)) + '</tr>' for lab, vals in GRID)
 chips = ''.join(f'<button type="button" class="pchip" data-plan="{p}">{p}</button>' for p in PLANS)
-
 PLAN_NOTES = {
     'A': 'The basic plan. Covers the core benefits only.',
     'B': 'Adds the Part A hospital deductible to Plan A.',
@@ -573,13 +648,12 @@ PLAN_NOTES = {
 }
 plan_js = '{' + ','.join(f'"{k}":"{e(v)}"' for k, v in PLAN_NOTES.items()) + '}'
 
-medigap = pagehead('Medicare Supplement plans', 'Compare Medicare Supplement plans.',
+medigap = pagehead('Medicare Supplement plans', 'Same letter,<br><em>same benefits.</em>',
                    'Every Medigap plan with the same letter pays the same benefits no matter which company sells it. The price is what changes, and that is where we come in. Tap a plan to see what it covers.') + f'''
-<section class="band">
+<section class="sec">
   <div class="wrap">
     <div class="pick">
-      <p class="pick-lab">Choose a plan</p>
-      <div class="pchips" role="group" aria-label="Choose a plan">{chips}</div>
+      <div class="pick-top"><p class="pick-lab">Choose a plan</p><div class="pchips" role="group" aria-label="Choose a plan">{chips}</div></div>
       <p class="pick-note" id="plan-note" aria-live="polite">Plans G and N are the two most people new to Medicare end up comparing. Tap either one.</p>
       <div class="plan-list" id="plan-list" aria-live="polite"></div>
     </div>
@@ -599,135 +673,143 @@ medigap = pagehead('Medicare Supplement plans', 'Compare Medicare Supplement pla
   </div>
 </section>
 
-<section class="band band-paper">
+<section class="sec sec-cream">
   <div class="wrap split">
     <div>
-      <h2>Same plan letter, different price</h2>
+      <h2>So why do prices differ?</h2>
       <p>A Plan G from one insurer pays exactly the same benefits as a Plan G from another. What differs is the monthly premium, how the insurer raises rates over time, and household discounts. We compare the carriers we represent and show you the trade offs.</p>
     </div>
     <div>
       <h2>Timing is everything</h2>
       <p>Your Medigap Open Enrollment Period is the six months starting the month you are both 65 and enrolled in Part B. During it, no insurer can turn you down or charge you more because of your health. After it, most can.</p>
-      <a class="btn btn-line" href="turning-65.html">See the turning 65 checklist{ARROW}</a>
+      <p class="more-link"><a href="turning-65.html">Get your own dates{ARROW}</a></p>
     </div>
   </div>
 </section>
-{cta('Want quotes for Plan G and Plan N?', 'Give us your ZIP code and birth date and we will send you real prices from the carriers we represent.')}
+{cta('Want quotes for Plan G and Plan N?', 'Give us your ZIP code and birth date and we will send real prices from the carriers we represent.')}
 <script>window.PLAN_NOTES={plan_js};</script>'''
 page('medicare-supplement-plans.html', 'Medicare Supplement Plans Compared (2026)', 'Compare 2026 Medicare Supplement (Medigap) Plans A through N side by side, including Plan G and Plan N. Kasmer Benefits Consulting, Narberth PA.', medigap)
 
-# ================================================================= BUSINESS
-business = pagehead('Business benefits', 'Benefits your team will actually use.',
+
+# ================================================================= SERVICE PAGES
+def photo_side(img, alt):
+    return f'<div class="ph-photo"><img src="img/{img}" alt="{e(alt)}" width="1400" height="933"></div>'
+
+
+business = pagehead('Business benefits', 'Benefits your team<br><em>will actually use.</em>',
                     'Let us help you make informed decisions and provide your employees with the coverage they deserve. We represent the leading carriers and work for you, not for any one of them.',
-                    'business.webp', 'Small business team in a meeting') + f'''
-<section class="band">
+                    photo_side('business.webp', 'Small business team in a meeting')) + f'''
+<section class="sec">
   <div class="wrap">
-    <div class="sec-head"><h2>Coverage we set up for businesses</h2></div>
-    <div class="prods">
-      <div class="prod"><h3>Medical</h3><p>Group health plans from the leading carriers, with options at different price points so you can set your contribution.</p></div>
-      <div class="prod"><h3>Dental</h3><p>Stand alone group dental plans, a benefit employees use and appreciate.</p></div>
-      <div class="prod"><h3>Life</h3><p>Group life insurance, plus options for owners, key employees and executives.</p></div>
-      <div class="prod"><h3>Disability</h3><p>Short and long term disability to protect paychecks when someone cannot work.</p></div>
+    {sechead('01', 'What we set up for businesses')}
+    <div class="tiles">
+      <div class="tile"><b>Medical</b><p>Group health plans from the leading carriers, with options at different price points so you can set your contribution.</p></div>
+      <div class="tile"><b>Dental</b><p>Stand alone group dental plans, a benefit employees use and appreciate.</p></div>
+      <div class="tile"><b>Life</b><p>Group life insurance, plus programs for owners, key employees and executives.</p></div>
+      <div class="tile"><b>Disability</b><p>Disability coverage that protects paychecks when someone cannot work.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band band-paper">
+<section class="sec sec-cream">
   <div class="wrap split">
     <div>
-      <p class="kicker">Before you renew</p>
-      <h2>An in depth benefits review</h2>
-      <p>A comprehensive needs assessment of what you offer today and what it is costing you. We look at:</p>
-      {ticks(['Your current plans, renewal increase and claims picture', 'What your employees actually use, and what they ask for', 'How you split the cost with employees', 'Side by side options from the carriers we represent', 'Dental, life and disability you could add or improve'])}
+      <span class="sh-n">02</span>
+      <h2>An in depth review before you renew</h2>
+      <p>A comprehensive needs assessment of what you offer today and what it costs you. We look at:</p>
+      {ticks(['Your current plans and your renewal increase', 'What your employees actually use, and what they ask for', 'How you split the cost with employees', 'Side by side options from the carriers we represent', 'Dental, life and disability you could add or improve'])}
     </div>
     <div>
-      <p class="kicker">All year long</p>
-      <h2>Ongoing support and guidance</h2>
-      <p>Personal, accurate and fast service after the plan is in place. That means:</p>
+      <span class="sh-n">03</span>
+      <h2>Ongoing support, all year</h2>
+      <p>Personal, accurate and fast service after the plan is in place:</p>
       {ticks(['Help adding new hires and handling life changes', 'A real person when an employee has a claim problem', 'Owners and employees turning 65 get Medicare help from the same team', 'A check in before every renewal, not just a new bill'])}
     </div>
   </div>
 </section>
 
-<section class="band">
+<section class="sec">
   <div class="wrap narrow">
-    <div class="sec-head"><h2>Common questions from owners</h2></div>
+    {sechead('04', 'Questions owners ask')}
     {faq([
         ('Our renewal just came in high. Is it too late to shop?', '<p>Usually not. Send us the renewal and your current plan summary and we will tell you quickly what is possible before your deadline.</p>'),
         ('We are a very small business. Is this worth it for us?', '<p>Yes. Small groups often have the fewest people to help them sort out plan choices, which is exactly why we do it.</p>'),
-        ('Can you help an employee who is turning 65?', '<p>Yes. Medicare is a big part of what we do, so your older employees can get straight answers about whether to stay on your plan or move to Medicare.</p>'),
+        ('Can you help an employee who is turning 65?', '<p>Yes. Medicare is a big part of what we do, so your older employees get straight answers about whether to stay on your plan or move to Medicare.</p>'),
     ])}
   </div>
 </section>
 {cta('Have a renewal coming up?', 'Send it over. We will review it and show you your options before the deadline.')}'''
 page('business-benefits.html', 'Small Business Employee Benefits', 'Group medical, dental, life and disability insurance for small businesses, with an in depth benefits review and ongoing support. Kasmer Benefits Consulting, Narberth PA.', business)
 
-# ================================================================= INDIVIDUAL
-individual = pagehead('Individual health insurance', 'Health coverage for you and your family.',
-                      'Let us help you find the right health and dental insurance, whether you need coverage for a few months or for the long term.',
-                      'individual.webp', 'Family walking together in the city') + f'''
-<section class="band">
+ld = QUOTES[0]
+individual = pagehead('Individual health insurance', 'Coverage of your own,<br><em>without the gap.</em>',
+                      'Let us help you find the right health and dental insurance, whether you need it for a few months or for the long term.',
+                      photo_side('individual.webp', 'Family walking together in the city')) + f'''
+<section class="sec">
   <div class="wrap">
-    <div class="sec-head"><h2>Who we usually help</h2></div>
-    <div class="prods">
-      <div class="prod"><h3>Coming off COBRA</h3><p>COBRA is expensive and it ends. We help you move to your own plan without a gap.</p></div>
-      <div class="prod"><h3>Self employed</h3><p>Business owners, contractors and freelancers who need a plan of their own.</p></div>
-      <div class="prod"><h3>Retiring before 65</h3><p>Coverage that bridges the years between your last job and Medicare.</p></div>
-      <div class="prod"><h3>Families</h3><p>Plans for you, your spouse and kids, with the doctors you already use.</p></div>
+    {sechead('01', 'Who we usually help')}
+    <div class="tiles">
+      <div class="tile"><b>Coming off COBRA</b><p>COBRA is expensive and it ends. We help you move to your own plan without a gap.</p></div>
+      <div class="tile"><b>Self employed</b><p>Business owners, contractors and freelancers who need a plan of their own.</p></div>
+      <div class="tile"><b>Retiring before 65</b><p>Coverage that bridges the years between your last job and Medicare.</p></div>
+      <div class="tile"><b>Families</b><p>Plans for you, your spouse and kids, with the doctors you already use.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band band-paper">
+<section class="sec sec-cream">
   <div class="wrap split">
     <div>
-      <h2>Marketplace (ACA) plans</h2>
-      <p>Medical and dental plans through the Health Insurance Marketplace, including Pennie, Pennsylvania's official marketplace. Depending on your income you may qualify for financial help that lowers your premium. As a Pennie Certified Broker, we can enroll you and help with the paperwork.</p>
+      <span class="sh-n">02</span>
+      <h2>Marketplace plans through Pennie</h2>
+      <p>Medical and dental plans through the Health Insurance Marketplace, including Pennie, Pennsylvania&rsquo;s official marketplace. Depending on your income you may qualify for financial help that lowers your premium. As a Pennie Certified Broker, we can enroll you and help with the paperwork.</p>
       <img class="pennie" src="img/pennie.png" alt="Pennie Certified Broker" width="600" height="104" loading="lazy">
     </div>
     <div>
+      <span class="sh-n">03</span>
       <h2>Private plans and extras</h2>
-      {ticks(['Medical plans', 'Dental plans', 'Vision plans', 'Hospital indemnity plans that pay you cash during a hospital stay', 'Travel medical insurance for trips abroad'])}
-      <div class="path-links">
-        <a class="btn btn-line" href="{DENTAL_URL}" target="_blank" rel="noopener">Dental and vision quotes{ARROW}</a>
-        <a class="btn btn-line" href="{TRAVEL_URL}" target="_blank" rel="noopener">Travel insurance quotes{ARROW}</a>
-      </div>
+      {ticks(['Medical plans', 'Dental and vision plans', 'Hospital indemnity plans that pay you cash during a hospital stay', 'Travel medical insurance for trips abroad'])}
+      <div class="links"><a href="{DENTAL_URL}" target="_blank" rel="noopener">Dental and vision quotes{ARROW}</a><a href="{TRAVEL_URL}" target="_blank" rel="noopener">Travel insurance quotes{ARROW}</a></div>
     </div>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap narrow">
-    {quote_card(QUOTES[0][:3] + (QUOTES[0][3][:1],), big=True)}
+<section class="sec">
+  <div class="wrap">
+    <figure class="bigq">
+      <blockquote>&ldquo;{e(ld[4][0])}&rdquo;</blockquote>
+      <figcaption><strong>{ld[0]}</strong> &middot; {ld[2]} &middot; {ld[1]}</figcaption>
+    </figure>
   </div>
 </section>
 {cta('Need coverage of your own?', 'Tell us who needs coverage and which doctors you want to keep. We will do the rest.')}'''
 page('individual-health.html', 'Individual and Family Health Insurance', 'Individual and family health, dental, vision and travel insurance, including Pennie marketplace plans. Kasmer Benefits Consulting is a Pennie Certified Broker in Narberth, PA.', individual)
 
-# ================================================================= LIFE + LTC
-life = pagehead('Life and long term care', 'Peace of mind for the people you love.',
+life = pagehead('Life and long term care', 'Peace of mind<br><em>for the people you love.</em>',
                 'Everyone deserves a secure financial future. Life and long term care insurance can give you and your family financial peace of mind.',
-                'life.webp', 'Advisor reviewing a life insurance policy with a client') + f'''
-<section class="band">
+                photo_side('life.webp', 'Advisor reviewing a life insurance policy with a client')) + f'''
+<section class="sec">
   <div class="wrap">
-    <div class="sec-head"><h2>Life insurance</h2><p>Three kinds, for three different jobs.</p></div>
-    <div class="prods prods-3">
-      <div class="prod"><h3>Term life</h3><p>Coverage for a set number of years, like until the mortgage is paid or the kids are through school. The most coverage for the lowest price.</p></div>
-      <div class="prod"><h3>Whole life</h3><p>Permanent coverage that lasts your whole life, with level premiums and cash value that builds over time.</p></div>
-      <div class="prod"><h3>Final expense</h3><p>A smaller permanent policy meant to cover funeral costs and final bills, so your family is not left with them.</p></div>
+    {sechead('01', 'Life insurance, three ways', 'Three kinds of policy, for three different jobs.')}
+    <div class="tiles tiles-3">
+      <div class="tile"><b>Term life</b><p>Coverage for a set number of years, like until the mortgage is paid or the kids are through school. The most coverage for the lowest price.</p></div>
+      <div class="tile"><b>Whole life</b><p>Permanent coverage that lasts your whole life, with level premiums and cash value that builds over time.</p></div>
+      <div class="tile"><b>Final expense</b><p>A smaller permanent policy meant to cover funeral costs and final bills, so your family is not left with them.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band band-paper">
+<section class="sec sec-cream">
   <div class="wrap split">
     <div>
+      <span class="sh-n">02</span>
       <h2>Long term care insurance</h2>
       <p>Medicare does not pay for most long term care, like help at home with daily activities or an extended stay in assisted living. A traditional long term care policy helps pay for that care and protects your savings.</p>
-      <p>Premiums are based on your age and health when you apply, so the best time to look at it is usually in your 50s or early 60s.</p>
+      <p>Premiums are based on your age and health when you apply, so the best time to look is usually in your 50s or early 60s.</p>
     </div>
     <div>
-      <h2>Questions we will help you answer</h2>
+      <span class="sh-n">03</span>
+      <h2>Questions we help you answer</h2>
       {ticks(['How much coverage do I actually need?', 'How long do I need it to last?', 'What would long term care cost where I live?', 'How does this fit with what I already have through work?'])}
     </div>
   </div>
@@ -737,55 +819,48 @@ page('life-and-long-term-care.html', 'Life and Long Term Care Insurance', 'Term 
 
 # ================================================================= TEAM
 cards = []
-for k, n, r, w, hh, mail, ph, tel, bio in TEAM:
+for i, (k, n, r, mail, ph, tel, w, bio) in enumerate(TEAM):
     contact = ''
     if mail:
         contact = f'<p class="person-c"><a href="tel:{tel}">{PHONE_ICON}{ph}</a><a href="mailto:{mail}">{MAIL_ICON}{mail}</a></p>'
-    cards.append(f'''<article class="person" id="{k}">
-  <div class="person-img"><img src="img/{k}.webp" alt="{e(n)}" width="{w}" height="{hh}" loading="lazy"></div>
-  <div class="person-txt"><p class="kicker">{r}</p><h2>{n}</h2><p>{e(bio)}</p>{contact}</div>
+    flip = ' person-flip' if i % 2 else ''
+    cards.append(f'''<article class="person{flip}" id="{k}">
+  {portrait(k + "-sq.webp", n, "port-lg" + (" port-lowres" if w < 300 else ""), w)}
+  <div class="person-txt"><p class="eyebrow">{r}</p><h2>{n}</h2><p>{e(bio)}</p>{contact}</div>
 </article>''')
-team = pagehead('Our team', 'The people who pick up the phone.',
-                'A small team from right here in the Philadelphia area. When you work with us, you work with us, year after year.') + f'''
-<section class="band">
+team = pagehead('Our team', 'The people who<br><em>pick up the phone.</em>',
+                'A small team from right here in the Philadelphia area. When you work with Kasmer Benefits, you work with the same people year after year.') + f'''
+<section class="sec">
   <div class="wrap people">{''.join(cards)}</div>
 </section>
 {cta()}'''
 page('team.html', 'Our Team', 'Meet Gary Kasmer, Donna Davis and Nancy Rosefeldt of Kasmer Benefits Consulting in Narberth, PA.', team)
 
 # ================================================================= CONTACT
-opts = ['Medicare / turning 65', 'Medicare Supplement quote', 'Business benefits', 'Individual or family health', 'Life insurance', 'Long term care', 'Something else']
-contact = pagehead('Contact us', 'Let\'s talk.',
-                   'Call, email or send a question below. Gary or Donna will get back to you personally.') + f'''
-<section class="band">
+opts = ['Medicare or turning 65', 'Medicare Supplement quote', 'Business benefits', 'Individual or family health', 'Life insurance', 'Long term care', 'Something else']
+contact = pagehead('Contact us', 'Let&rsquo;s talk.',
+                   'Call, email, or send a question below. Gary or Donna will get back to you personally.') + f'''
+<section class="sec">
   <div class="wrap contact">
     <div class="contact-people">
-      <div class="cperson">
-        <img src="img/gary.webp" alt="Gary Kasmer" width="480" height="640">
-        <div><h2>Gary Kasmer</h2><p class="kicker">Principal</p>
-        <a class="cline" href="tel:{TEL_G}">{PHONE_ICON}{PHONE_G}</a>
-        <a class="cline" href="mailto:{MAIL_G}">{MAIL_ICON}{MAIL_G}</a></div>
-      </div>
-      <div class="cperson">
-        <img src="img/donna.webp" alt="Donna Davis" width="700" height="1049">
-        <div><h2>Donna Davis</h2><p class="kicker">Agency Manager</p>
-        <a class="cline" href="tel:{TEL_D}">{PHONE_ICON}{PHONE_D}</a>
-        <a class="cline" href="mailto:{MAIL_D}">{MAIL_ICON}{MAIL_D}</a></div>
-      </div>
-      <div class="cmail"><h2>Mailing address</h2><p>Kasmer Benefits Consulting<br>P.O. Box 821<br>Narberth, PA 19072</p></div>
+      <div class="cperson">{portrait('gary-sq.webp', 'Gary Kasmer', 'port-xs')}<div><h2>Gary Kasmer</h2><p class="eyebrow">Principal</p>
+        <a class="cline" href="tel:{TEL_G}">{PHONE_ICON}{PHONE_G}</a><a class="cline" href="mailto:{MAIL_G}">{MAIL_ICON}{MAIL_G}</a></div></div>
+      <div class="cperson">{portrait('donna-sq.webp', 'Donna Davis', 'port-xs')}<div><h2>Donna Davis</h2><p class="eyebrow">Agency Manager</p>
+        <a class="cline" href="tel:{TEL_D}">{PHONE_ICON}{PHONE_D}</a><a class="cline" href="mailto:{MAIL_D}">{MAIL_ICON}{MAIL_D}</a></div></div>
+      <div class="cmail"><p class="eyebrow">Mailing address</p><p>Kasmer Benefits Consulting<br>P.O. Box 821<br>Narberth, PA 19072</p></div>
     </div>
     <form class="cform" id="cform" novalidate>
       <h2>Send us a question</h2>
-      <p class="small">Tell us a little about what you need. This opens an email to Gary with everything filled in.</p>
+      <p class="small">This opens an email to Gary with everything filled in.</p>
       <label class="fld"><span>Your name</span><input name="name" autocomplete="name" required></label>
       <div class="two">
         <label class="fld"><span>Phone</span><input name="phone" type="tel" autocomplete="tel"></label>
         <label class="fld"><span>Email</span><input name="email" type="email" autocomplete="email"></label>
       </div>
       <label class="fld"><span>What can we help with?</span><select name="topic">{''.join(f'<option>{o}</option>' for o in opts)}</select></label>
-      <label class="fld"><span>Anything we should know? (optional)</span><textarea name="msg" rows="4" placeholder="For example: I turn 65 in June and I am still on my wife's plan at work."></textarea></label>
+      <label class="fld"><span>Anything we should know? (optional)</span><textarea name="msg" rows="4" placeholder="For example: I turn 65 in June and I am still on my wife&rsquo;s plan at work."></textarea></label>
       <p class="form-err" id="form-err" role="alert"></p>
-      <button class="btn btn-primary" type="submit">Write the email{ARROW}</button>
+      <button class="btn btn-ink" type="submit">Write the email{ARROW}</button>
       <p class="small">Please do not include Social Security or Medicare numbers in email.</p>
     </form>
   </div>
