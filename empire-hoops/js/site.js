@@ -3,10 +3,10 @@
   var D = window.EYA, page = document.body.getAttribute('data-page') || 'home', app = document.getElementById('app');
   var NAV = [['scores', 'Scores', 'scores.html'], ['teams', 'Teams', 'teams.html'], ['tryouts', 'Tryouts', 'tryouts.html'], ['training', 'Training', 'training.html'], ['college', 'College', 'college.html'], ['titles', 'Titles', 'titles.html']];
   var GROUPS = [
-    ['Play', [['register', 'Register', 'register.html'], ['camps', 'Camps', 'camps.html'], ['clinics', 'Little Dribblers + clinics', 'clinics.html'], ['book', 'Book training', 'book.html'], ['girls', 'Girls program', 'girls.html'], ['faq', 'Parent FAQ', 'faq.html']]],
+    ['Play', [['register', 'Register', 'register.html'], ['gyms', 'Gyms and practices', 'gyms.html'], ['camps', 'Camps', 'camps.html'], ['clinics', 'Little Dribblers + clinics', 'clinics.html'], ['book', 'Book training', 'book.html'], ['girls', 'Girls program', 'girls.html'], ['faq', 'Parent FAQ', 'faq.html']]],
     ['Empire', [['news', 'News', 'news.html'], ['coaches', 'Coaches', 'coaches.html'], ['events', 'Calendar', 'events.html'], ['photos', 'Photos', 'photos.html'], ['history', 'Our story', 'history.html'], ['staff', 'Staff', 'staff.html'], ['partners', 'Partners + leagues', 'partners.html']]],
     ['Give', [['foundation', 'Foundation', 'foundation.html'], ['shootathon', 'Shoot-a-Thon', 'shootathon.html']]],
-    ['Tools', [['cards', 'Player card maker', 'cards.html'], ['champ', 'Champion post maker', 'champ.html'], ['profile', 'Recruiting profile', 'profile.html'], ['recruiting', 'For college coaches', 'recruiting.html'], ['coach', 'Coach desk', 'coach.html']]],
+    ['Tools', [['cards', 'Player card maker', 'cards.html'], ['champ', 'Champion post maker', 'champ.html'], ['profile', 'Recruiting profile', 'profile.html'], ['recruiting', 'For college coaches', 'recruiting.html'], ['coach', 'Coach desk', 'coach.html'], ['office', 'Front office', 'office.html']]],
     ['Reach us', [['contact', 'Contact', 'contact.html'], ['search', 'Search', 'search.html']]]
   ];
   var MORE = [].concat.apply([], GROUPS.map(function (g) { return g[1]; }));
@@ -72,7 +72,8 @@
     events: [136, '50% 20%', 640, 'An Empire player gets set on defense'],
     faq: [213, '50% 20%', 720, 'A smiling Empire player in his jersey'],
     coaches: [259, '50% 20%', 960, 'An Empire coach draws up a play during a timeout'],
-    register: [137, '50% 30%', 640, 'An Empire guard brings the ball up the court']
+    register: [137, '50% 30%', 640, 'An Empire guard brings the ball up the court'],
+    gyms: [305, '50% 55%', 1200, 'Empire players, coaches and families on the Empire Athletics floor at Empire Gym']
   };
   function top(k, h, lede) {
     var pg = document.body.getAttribute('data-page'), t = window.EYA_TOP || TOPS[pg], txt = kicker(k) + '<h1>' + h + '</h1>' + (lede ? '<p class="lede">' + lede + '</p>' : '');

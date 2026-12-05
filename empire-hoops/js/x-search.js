@@ -7,6 +7,8 @@
     ['Teams', 'teams.html', 'travel teams seasons fall winter spring summer practice nassau suffolk boys girls'],
     ['Tryouts', 'tryouts.html', 'tryouts winter spring summer fee 30 practice jersey register'],
     ['Register', 'register.html', 'register sign up tryout little dribblers boot camp uniform sizes'],
+    ['Gyms and practices', 'gyms.html', 'gyms gym practice practices location locations directions where court closed moved empire gym nassau suffolk'],
+    ['Look up my sign up', 'register.html#lookup', 'look up sign up registration confirmation code waitlist status paid'],
     ['Training', 'training.html', 'training individual small group rates 80 60 50 coach questionnaire performance tykei'],
     ['Book a training session', 'book.html', 'book training schedule time slot request'],
     ['Camps and boot camps', 'camps.html', 'camp summer boot camp columbus veterans mlk presidents night school d-league portledge'],
@@ -29,7 +31,8 @@
     ['Partners and leagues', 'partners.html', 'partners hofstra hoop group ballercam ballertv store bsn'],
     ['Staff', 'staff.html', 'staff directors raiti klein pursoo greene'],
     ['Contact', 'contact.html', 'contact phone text email address directions'],
-    ['Coach desk', 'coach.html', 'coach desk inbox post title news announcement evaluation tryout night']
+    ['Coach desk', 'coach.html', 'coach desk inbox post title news announcement evaluation tryout night'],
+    ['Front office', 'office.html', 'front office directors sign ups registrations waitlist spots check in gyms practice schedule']
   ];
   function coachNames() {
     var s = {}; D.titles.forEach(function (t) { t.team.replace(/^(\d+(st|nd|rd|th) Grade|\d+U|Team)\s*/, '').replace(/\s+(Black|Gold)$/, '').split('/').forEach(function (n) { n = n.trim(); if (n && !/^(Girls|teams)$/.test(n)) s[n] = (s[n] || 0) + 1; }); });

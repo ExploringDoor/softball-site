@@ -14,14 +14,14 @@
   var NAMES = { program: 'Program', athlete: 'Athlete', home: 'Home', uniform: 'Uniform', family: 'Parent', agree: 'Agreements', review: 'Review', pay: 'Payment' };
   var FIELDS = {
     program: { tryout: ['season'], dribblers: ['sess'], bootcamp: ['days'] },
-    athlete: { tryout: ['first', 'last', 'bday', 'div'], dribblers: ['first', 'last', 'bday', 'dgrade', 'rev'], bootcamp: ['first', 'last', 'bgrade'] },
+    athlete: { tryout: ['first', 'last', 'bday', 'div', 'area'], dribblers: ['first', 'last', 'bday', 'dgrade', 'rev'], bootcamp: ['first', 'last', 'bgrade'] },
     home: ['street', 'line2', 'city', 'state', 'zip'],
     uniform: ['uni', 'uninum', 'jersey', 'shorts'],
     family: ['pname', 'email', 'email2', 'phone'],
     agree: ['media', 'risk', 'initials', 'notes'],
     pay: ['pay']
   };
-  var KEEP = ['pname', 'email', 'email2', 'phone', 'street', 'line2', 'city', 'state', 'zip', 'initials', 'season', 'sess', 'days'];
+  var KEEP = ['pname', 'email', 'email2', 'phone', 'street', 'line2', 'city', 'state', 'zip', 'initials', 'season', 'sess', 'days', 'area'];
   var PAY = { card: 'Card', apple: 'Apple Pay', google: 'Google Pay', later: 'Pay later at the gym' };
   var WK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -39,7 +39,7 @@
   function str(v) { return String(v == null ? '' : v).trim(); }
   function digits(s) { var x = String(s || '').replace(/\D/g, ''); return x.length === 11 && x.charAt(0) === '1' ? x.slice(1) : x; }
   function $(id) { return document.getElementById(id); }
-  function flow() { return FLOWS[S.p] || FLOWS.tryout; }
+  function flow() { var f = FLOWS[S.p] || FLOWS.tryout; return H && waitlisted() ? f.filter(function (k) { return k !== 'pay'; }) : f; }
   function fieldsFor(step) { var f = FIELDS[step]; return !f ? [] : Array.isArray(f) ? f : (f[S.p] || []); }
   function age(b) { var d = /^\d{4}-\d{2}-\d{2}$/.test(b) ? H.day(b) : null, t = H.today(); if (!d || isNaN(d)) return null; var a = t.getFullYear() - d.getFullYear(); if (t.getMonth() < d.getMonth() || (t.getMonth() === d.getMonth() && t.getDate() < d.getDate())) a--; return a; }
 
@@ -75,6 +75,7 @@
   function chosenSess() { var c = S.d.sess || []; return D.dribblers.sessions.filter(function (s) { return c.indexOf(s.n) >= 0 && sessState(s) !== 'done'; }); }
   function nthMonday(y, m, n) { var first = new Date(y, m, 1).getDay(); return new Date(y, m, 1 + ((8 - first) % 7) + (n - 1) * 7); }
   function holidays() {
+    if (OPS()) return OPS().holidays();
     var t = H.today(), y = t.getFullYear(), out = [];
     [['mlk', 'MLK Day', function (yy) { return nthMonday(yy, 0, 3); }], ['pres', 'Presidents\' Day', function (yy) { return nthMonday(yy, 1, 3); }],
       ['col', 'Columbus Day', function (yy) { return nthMonday(yy, 9, 2); }], ['vet', 'Veterans Day', function (yy) { return new Date(yy, 10, 11); }]].forEach(function (x) {
@@ -84,12 +85,20 @@
     return out.sort(function (a, b) { return a.iso < b.iso ? -1 : 1; });
   }
   function chosenDays() { var c = S.d.days || []; return holidays().filter(function (x) { return c.indexOf(x.id) >= 0; }); }
+  /* spots, waitlists and closed programs come from the Front Office (js/x-ops.js) */
+  function OPS() { return window.EYA_OPS; }
+  function spot(pid) { var o = OPS(); return o ? o.program(pid) : null; }
+  function spotTag(pid) { var p = spot(pid); if (!p) return H.tag('Open'); return p.state === 'closed' ? H.tag('Closed', true) : p.state === 'waitlist' ? H.tag('Full, join the waitlist') : p.state === 'full' ? H.tag('Full', true) : H.tag(p.left <= 10 ? 'Only ' + p.left + (p.left === 1 ? ' spot' : ' spots') + ' left' : p.left + ' spots left'); }
+  function spotOff(pid) { var p = spot(pid); return !!p && (p.state === 'closed' || p.state === 'full'); }
+  function chosenIds() { var s = S.p === 'tryout' ? season() : null; return S.p === 'tryout' ? (s ? ['tryout-' + s.id] : []) : S.p === 'dribblers' ? chosenSess().map(function (x) { return 'dribblers-' + x.n; }) : S.p === 'bootcamp' ? chosenDays().map(function (x) { return 'bootcamp-' + x.id; }) : []; }
+  function waitIds() { return chosenIds().filter(function (id) { var p = spot(id); return p && p.state === 'waitlist'; }); }
+  function waitlisted() { var c = chosenIds(), w = waitIds(); return c.length > 0 && w.length === c.length; }
   function total() {
     if (S.p === 'tryout') { var s = season(); return s ? s.fee : D.winterTryout.fee; }
     if (S.p === 'dribblers') return D.dribblers.price * chosenSess().length;
     return 0;
   }
-  function totalText() { return S.p === 'bootcamp' ? 'Pay later' : S.p === 'dribblers' && !chosenSess().length ? '' : money(total()); }
+  function totalText() { return waitlisted() ? '$0 now' : S.p === 'bootcamp' ? 'Pay later' : S.p === 'dribblers' && !chosenSess().length ? '' : money(total()); }
   function what() {
     if (S.p === 'tryout') { var s = season(); return s ? s.name + (s.date ? ', ' + s.when : ', date to come') : ''; }
     if (S.p === 'dribblers') return chosenSess().map(function (s) { return 'Session ' + s.n; }).join(', ');
@@ -140,21 +149,21 @@
     if (S.p === 'tryout') {
       var list = seasons(), w = list[0], sp = list[1];
       return opts('season', 'radio', list.map(function (s) {
-        var t = s.closed ? H.tag('Held', true) : s.date ? H.tag('Open') : H.tag('Taking sign ups');
-        return { v: s.id, off: s.closed, html: ob(s.name, (s.closed ? 'Held ' : '') + s.when + '. ' + s.who, t, money(s.fee)) };
+        var pid = 'tryout-' + s.id, has = !s.closed && spot(pid), t = s.closed ? H.tag('Held', true) : has ? spotTag(pid) : s.date ? H.tag('Open') : H.tag('Taking sign ups');
+        return { v: s.id, off: s.closed || spotOff(pid), html: ob(s.name, (s.closed ? 'Held ' : '') + s.when + '. ' + s.who, t, money(s.fee)) };
       }), { legend: 'Which tryout?' }) +
         (w.closed ? '<p class="reg__hint">Missed Winter? <a href="' + H.sms(D.office.text) + '">Text ' + D.office.text + '</a>. Players on a Fall roster do not need to try out for Winter.</p>' : '') +
         (!sp.date ? '<p class="reg__hint">Every athlete tries out for Spring. Dates usually go up in late January and we email them to you. The ' + money(sp.fee) + ' fee here is the Winter fee, shown as a sample.</p>' : '');
     }
     if (S.p === 'dribblers') {
       return opts('sess', 'checkbox', L.sessions.map(function (s) {
-        var st = sessState(s), t = H.tag(st === 'done' ? 'Finished' : st === 'now' ? 'Started ' + H.fmt(s.start).replace(/, \d{4}$/, '') : 'Open', st === 'done');
-        return { v: s.n, off: st === 'done', html: ob('Session ' + s.n, H.fmt(s.start) + ' to ' + H.fmt(s.end), t, money(L.price)) };
+        var st = sessState(s), pid = 'dribblers-' + s.n, t = st === 'done' ? H.tag('Finished', true) : spotTag(pid);
+        return { v: s.n, off: st === 'done' || spotOff(pid), html: ob('Session ' + s.n, H.fmt(s.start) + ' to ' + H.fmt(s.end) + (st === 'now' ? ', started ' + H.fmt(s.start).replace(/, \d{4}$/, '') : ''), t, money(L.price)) };
       }), { legend: 'Which sessions?', hint: 'Pick one or more. ' + money(L.price) + ' each, reversible included. ' + L.day + ', ' + L.time + ' at ' + D.gym.name + '.' }) +
         '<p class="reg__hint">Sessions include built in breaks and holidays. Exact dates are sent when you register.</p>';
     }
     if (S.p === 'bootcamp') {
-      return opts('days', 'checkbox', holidays().map(function (x) { return { v: x.id, html: ob(x.name, longDay(x.iso)) }; }),
+      return opts('days', 'checkbox', holidays().map(function (x) { var pid = 'bootcamp-' + x.id; return { v: x.id, off: spotOff(pid), html: ob(x.name, longDay(x.iso), spotTag(pid)) }; }),
         { legend: 'Which days?', hint: 'Grades 2 to 8, split by age, at ' + D.gym.name + '. Times go up on Instagram a few weeks before each camp. Pick the days you want and the office will hold a spot.' });
     }
     return '';
@@ -163,7 +172,8 @@
     var t = H.today(), mm = ' min="' + (t.getFullYear() - 20) + '-01-01" max="' + iso(t) + '"';
     var who = S.p === 'tryout' ? 'Who is <em>trying out?</em>' : S.p === 'dribblers' ? 'Who is <em>dribbling?</em>' : 'Who is <em>coming?</em>';
     var out = head(who, '') + '<div class="f2">' + fld('Athlete first name', 'first', 'text', { req: 1, attrs: ' autocapitalize="words" autocomplete="off"' }) + fld('Athlete last name', 'last', 'text', { req: 1, attrs: ' autocapitalize="words" autocomplete="off"' }) + '</div>';
-    if (S.p === 'tryout') out += '<div class="f2">' + fld('Birthday', 'bday', 'date', { req: 1, attrs: mm }) + fld('Age division', 'div', 'select', { req: 1, options: divisions(season()), hint: 'The grade your athlete is in this school year.' }) + '</div><div id="regslot" aria-live="polite">' + slotHtml() + '</div>';
+    if (S.p === 'tryout') out += '<div class="f2">' + fld('Birthday', 'bday', 'date', { req: 1, attrs: mm }) + fld('Age division', 'div', 'select', { req: 1, options: divisions(season()), hint: 'The grade your athlete is in this school year.' }) + '</div><div id="regslot" aria-live="polite">' + slotHtml() + '</div>' +
+      opts('area', 'radio', ['Nassau', 'Suffolk', 'Either'].map(function (a) { return { v: a, html: ob(a === 'Either' ? 'Either one works' : a + ' County') }; }), { legend: 'Where would practices work best? Optional', hint: 'Empire teams practice in Nassau and Suffolk. This helps the office place teams.', kind: 'area' });
     if (S.p === 'dribblers') out += '<div class="f2">' + fld('Birthday', 'bday', 'date', { req: 1, attrs: mm }) + fld('Grade', 'dgrade', 'select', { req: 1, options: ['Kindergarten', '1st grade', '2nd grade'] }) + '</div>' +
       opts('rev', 'radio', SIZES.map(function (z) { return { v: z, html: z }; }), { legend: 'Reversible size', kind: 'size' }) + '<p class="reg__hint">Y is youth, A is adult. YM is youth medium, AXL is adult extra large.</p>';
     if (S.p === 'bootcamp') out += fld('Grade this school year', 'bgrade', 'select', { req: 1, options: ['2nd grade', '3rd grade', '4th grade', '5th grade', '6th grade', '7th grade', '8th grade'] });
@@ -213,6 +223,7 @@
       groups.filter(function (g) { return F.indexOf(g[0]) >= 0; }).map(function (g) {
         return '<div class="rv"><div class="rv__h"><h3>' + g[1] + '</h3><button class="btn btn--line btn--sm" type="button" data-go="' + F.indexOf(g[0]) + '" aria-label="Edit ' + g[1] + '">Edit</button></div><ul class="facts">' + rvRows(g[0]).map(fact).join('') + '</ul></div>';
       }).join('') +
+      (waitlisted() ? '<p class="reg__wl">This one is full, so you are joining the waitlist. No charge until a spot opens, and the office emails you when one does.</p>' : '') +
       '<div class="reg__total"><span>' + (S.p === 'bootcamp' ? 'Fee' : 'Total') + '</span><b>' + totalText() + '</b></div>';
   };
   function rvRows(k) {
@@ -226,7 +237,7 @@
     if (k === 'athlete') {
       r.push(['Name', esc(str(d.first) + ' ' + str(d.last))]);
       if (S.p !== 'bootcamp' && age(d.bday) !== null) r.push(['Birthday', H.fmt(d.bday)]);
-      if (S.p === 'tryout') r.push(['Division', esc(d.div)]);
+      if (S.p === 'tryout') { r.push(['Division', esc(d.div)]); if (d.area) r.push(['Practice area', esc(d.area)]); }
       if (S.p === 'dribblers') r.push(['Grade', esc(d.dgrade)], ['Reversible', esc(d.rev)]);
       if (S.p === 'bootcamp') r.push(['Grade', esc(d.bgrade)]);
     }
@@ -259,7 +270,7 @@
   function goLabel() {
     var F = flow(), k = F[S.step];
     if (k === 'pay') return S.d.pay === 'later' ? 'Finish sign up' : 'Pay ' + totalText() + ' and finish';
-    if (k === 'review') return S.p === 'bootcamp' ? 'Request my spot' : 'Go to payment';
+    if (k === 'review') return waitlisted() ? 'Join the waitlist' : S.p === 'bootcamp' ? 'Request my spot' : 'Go to payment';
     if (ret && S.step < F.indexOf('review')) return 'Back to review';
     return 'Next: ' + NAMES[F[S.step + 1]];
   }
@@ -345,6 +356,7 @@
       else if (S.p === 'tryout') { if (!season()) e.season = 'Pick a tryout.'; }
       else if (S.p === 'dribblers') { if (!chosenSess().length) e.sess = 'Pick at least one session.'; }
       else if (!chosenDays().length) e.days = 'Pick at least one day.';
+      if (!Object.keys(e).length && waitIds().length && !waitlisted()) e[S.p === 'dribblers' ? 'sess' : 'days'] = 'One of these is full. Sign up for the open ones now, then come back and join the waitlist for the full one on its own.';
     }
     if (k === 'athlete') {
       need('first', 'Add the athlete\'s first name.'); need('last', 'Add the athlete\'s last name.');
@@ -427,20 +439,22 @@
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([L.join('\r\n')], { type: 'text/calendar' })); a.download = ev.file; document.body.appendChild(a); a.click(); a.remove();
   }
   function finish() {
-    var P = progs()[S.p], at = new Date().toISOString(), code = makeCode(), tot = total();
+    var P = progs()[S.p], at = new Date().toISOString(), code = makeCode(), tot = total(), wl = waitlisted();
     var rec = { code: code, at: at, program: S.p, programName: P.name, what: what(), total: tot, pay: tot ? S.d.pay : 'none', payLabel: tot ? PAY[S.d.pay] + (S.d.pay === 'later' ? '' : ' (sample, not charged)') : 'No fee', sample: true };
     flow().forEach(function (k) { fieldsFor(k).forEach(function (n) { var v = S.d[n]; if (v != null && v !== '' && !(Array.isArray(v) && !v.length)) rec[n] = typeof v === 'string' ? v.trim() : v; }); });
     if (rec.uni !== 'have') delete rec.uninum;
     if (rec.state) rec.state = rec.state.toUpperCase();
     if (rec.initials) rec.initials = rec.initials.toUpperCase();
     if (S.p === 'dribblers') rec.sess = chosenSess().map(function (s) { return s.n; });
-    if (S.p === 'bootcamp') rec.days = chosenDays().map(function (x) { return x.name + ' ' + x.iso; });
+    if (S.p === 'bootcamp') { rec.days = chosenDays().map(function (x) { return x.name + ' ' + x.iso; }); rec.dayIds = chosenDays().map(function (x) { return x.id; }); }
+    rec.status = wl ? 'waitlist' : 'confirmed';
+    if (wl) { rec.pay = 'none'; rec.payLabel = 'Waitlist: no charge until a spot opens'; rec.paid = false; } else rec.paid = !!tot && S.d.pay !== 'later';
     var regs = get(REGS, []); if (!Array.isArray(regs)) regs = []; regs.push(rec); put(REGS, regs);
     var box = get(INBOX, []); if (!Array.isArray(box)) box = [];
     var short = { kind: 'registration', at: at, first: rec.first, last: rec.last, program: P.name };
     short[S.p === 'tryout' ? 'season' : S.p === 'dribblers' ? 'session' : 'days'] = rec.what;
     short.grade = rec.div || rec.dgrade || rec.bgrade || ''; short.parent = rec.pname; short.email = rec.email; short.phone = rec.phone;
-    short.total = tot ? money(tot) : (S.p === 'bootcamp' ? 'Pay when the date is confirmed' : 'No fee'); if (tot) short.pay = rec.payLabel; short.code = code; if (rec.notes) short.notes = rec.notes;
+    short.total = wl ? 'Waitlist, no charge yet' : tot ? money(tot) : (S.p === 'bootcamp' ? 'Pay when the date is confirmed' : 'No fee'); if (tot) short.pay = rec.payLabel; short.code = code; if (rec.notes) short.notes = rec.notes;
     box.push(short); put(INBOX, box);
     del(KEY); savedAt = null;
     lastRec = rec; lastEv = calEvent(rec);
@@ -450,23 +464,24 @@
     toTop('always');
   }
   function doneHtml(rec, ev) {
-    var camp = rec.program === 'bootcamp', s = season(), sl = rec.program === 'tryout' ? slotFor(s, rec.div) : null, rows = [], next;
+    var camp = rec.program === 'bootcamp', wl = rec.status === 'waitlist', s = season(), sl = rec.program === 'tryout' ? slotFor(s, rec.div) : null, rows = [], next;
     rows.push(['Program', esc(rec.programName)]);
     if (rec.what) rows.push([rec.program === 'tryout' ? 'Tryout' : rec.program === 'dribblers' ? 'Sessions' : 'Days', esc(rec.what)]);
     rows.push(['Athlete', esc(rec.first + ' ' + rec.last)]);
     if (sl) rows.push(['Time', sl.time]);
     rows.push(['Where', D.gym.name + ', ' + D.gym.street + ' Huntington']);
-    rows.push([camp ? 'Fee' : 'Total', rec.total ? money(rec.total) + ', ' + esc(rec.payLabel) : (camp ? 'Set per camp, paid when the date is confirmed' : 'No fee')]);
+    rows.push([camp ? 'Fee' : 'Total', wl ? 'No charge until a spot opens' : rec.total ? money(rec.total) + ', ' + esc(rec.payLabel) : (camp ? 'Set per camp, paid when the date is confirmed' : 'No fee')]);
     rows.push(['Email', esc(rec.email)]);
     if (rec.program === 'tryout') next = ev ? 'Check in at ' + D.gym.name + ' on ' + longDay(ev.date) + '. Tryout results come by email.' : 'Spring dates are not posted yet. We will email them to ' + esc(rec.email) + ' the day they go up.';
     else if (rec.program === 'dribblers') next = ev ? 'First Saturday: ' + longDay(ev.date) + ', ' + D.dribblers.time + '. Exact session dates come by email.' : 'Exact session dates come by email.';
     else next = 'The office will email times and details to ' + esc(rec.email) + ' when the dates go up.';
-    return '<div class="reg__done" id="regdonebox" tabindex="-1">' + H.tag(camp ? 'Spot requested' : 'Signed up') +
-      '<h2 class="reg__h">' + (camp ? 'Spot <em>requested</em>' : 'You\'re <em>signed up</em>') + ', ' + esc(rec.first) + '.</h2>' +
+    if (wl) { var pos = OPS() ? OPS().waitPos(rec) : 0; next = (pos ? 'Number ' + pos + ' in line. ' : '') + 'We email ' + esc(rec.email) + ' the moment a spot opens. No charge until then.'; }
+    return '<div class="reg__done" id="regdonebox" tabindex="-1">' + H.tag(wl ? 'On the waitlist' : camp ? 'Spot requested' : 'Signed up') +
+      '<h2 class="reg__h">' + (wl ? 'You\'re on the <em>waitlist</em>' : camp ? 'Spot <em>requested</em>' : 'You\'re <em>signed up</em>') + ', ' + esc(rec.first) + '.</h2>' +
       '<div class="reg__code"><span>Confirmation code</span><b>' + rec.code + '</b></div>' +
       '<p class="reg__next">' + next + '</p>' +
       '<ul class="facts">' + rows.map(fact).join('') + '</ul>' +
-      '<div class="row">' + (ev ? '<button class="btn" type="button" data-cal>' + ev.label + ' ' + H.arrow() + '</button>' : '') + '<button class="btn btn--line" type="button" data-again>Sign up another child</button></div>' +
+      '<div class="row">' + (ev && !wl ? '<button class="btn" type="button" data-cal>' + ev.label + ' ' + H.arrow() + '</button>' : '') + '<button class="btn btn--line" type="button" data-again>Sign up another child</button></div>' +
       '<p class="form__note">Sample site: nothing was sent and no payment was taken. On the real site a confirmation email goes to ' + esc(rec.email) + '.</p></div>';
   }
 
@@ -480,9 +495,34 @@
       '<section class="sec reg-sec"><div class="wrap reg"><div class="reg__main" id="regmain"><div id="regnote"></div><div id="regprog"></div>' +
       '<form class="form reg__form" id="regf" novalidate></form><div id="regdone" hidden></div><p class="reg__saved" id="regsaved"></p></div>' +
       '<aside class="reg__side" id="regside" aria-label="Your sign up"></aside></div></section>' +
+      '<section class="sec sec--floor" id="lookup"><div class="wrap two" style="gap:40px;align-items:start"><div>' + H.kicker('Already signed up?') + '<h2 class="h2">Look up your <em>sign up</em></h2><p class="lede" style="margin-top:14px">Type the confirmation code and the parent email you used. See your spot or place on the waitlist, what you owe, and your team once it is posted.</p></div>' +
+      '<form class="reglook" id="reglook" novalidate><div class="f2"><div class="fld"><label for="rl_code">Confirmation code</label><input id="rl_code" name="code" placeholder="EMP-XXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>' +
+      '<div class="fld"><label for="rl_email">Parent email</label><input id="rl_email" name="email" type="email" inputmode="email" autocapitalize="off" spellcheck="false" autocomplete="email"></div></div>' +
+      '<div class="row"><button class="btn" type="submit">Look it up ' + H.arrow() + '</button></div><div id="reglookout" aria-live="polite"></div></form></div></section>' +
       H.band('Questions before you sign up?', 'Contact the office', 'contact.html');
   };
 
+  function lookupHtml(r) {
+    var o = OPS(), wl = r.status === 'waitlist', off = r.status === 'cancelled', owe = o.owed(r), rows = [];
+    rows.push(['Athlete', esc((r.first || '') + ' ' + (r.last || ''))], ['Program', esc(r.programName + (r.what ? ', ' + r.what : ''))]);
+    rows.push(['Payment', off ? 'None' : wl ? 'No charge until a spot opens' : !r.total ? 'No fee' : o.isPaid(r) ? 'Paid ' + money(r.total) : 'Owes ' + money(owe) + ', pay at check in']);
+    if (r.program === 'tryout' && !off) rows.push(['Team', r.team ? esc(r.team) : 'Teams go out by email after tryouts']);
+    if (r.checkIn) rows.push(['Tryout number', '#' + r.checkIn.num]);
+    if (r.area) rows.push(['Practice area', esc(r.area)]);
+    return '<div class="reglook__card">' + H.tag(off ? 'Cancelled' : wl ? 'Waitlist, number ' + o.waitPos(r) + ' in line' : 'Spot confirmed', off) + '<ul class="facts">' + rows.map(fact).join('') + '</ul><p class="reg__sample">Sample: the real site keeps this in your family account and emails every change.</p></div>';
+  }
+  X.init.push(function (page) {
+    if (page !== 'register') return;
+    var f = $('reglook'); if (!f || !OPS()) return;
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var c = str(f.elements.code.value).toUpperCase().replace(/\s+/g, ''), em = str(f.elements.email.value).toLowerCase(), out = $('reglookout');
+      if (!/^EMP-?[A-Z0-9]{5}$/.test(c) || !EM.test(em)) { out.innerHTML = '<p class="reg__err">Type the code from your confirmation, like EMP-7KQ2D, and your email.</p>'; return; }
+      if (c.indexOf('EMP-') !== 0) c = 'EMP-' + c.slice(3);
+      var r = OPS().regs().filter(function (x) { return x.code === c && String(x.email || '').toLowerCase() === em; })[0];
+      out.innerHTML = r ? lookupHtml(r) : '<p class="reg__err">No sign up matches that code and email on this device. Check the code in your confirmation, or text the office at ' + D.office.text + '.</p>';
+    });
+  });
   X.init.push(function (page) {
     if (page !== 'register') return;
     H = window.EYA_H; D = H.D; form = $('regf'); if (!form) return;
