@@ -18,9 +18,10 @@ STATES = [('PA', 'Pennsylvania'), ('NJ', 'New Jersey'), ('DE', 'Delaware'), ('MD
 
 NAV = [('medicare.html', 'Medicare'), ('business-benefits.html', 'Business'), ('individual-health.html', 'Individual Health'),
        ('life-and-long-term-care.html', 'Life and Care'), ('team.html', 'Our Team'), ('contact.html', 'Contact')]
-MED_PAGES = ['medicare.html', 'which-path.html', 'turning-65.html', 'medicare-costs.html', 'medicare-supplement-plans.html', 'medicare-glossary.html']
+MED_PAGES = ['medicare.html', 'which-path.html', 'turning-65.html', 'medicare-costs.html', 'medicare-supplement-plans.html', 'my-medicines.html', 'medicare-glossary.html']
 MED_TABS = [('medicare.html', 'Medicare basics'), ('which-path.html', 'Which path fits me?'), ('turning-65.html', 'Turning 65'),
-            ('medicare-costs.html', '2026 costs'), ('medicare-supplement-plans.html', 'Supplement plans'), ('medicare-glossary.html', 'Glossary')]
+            ('medicare-costs.html', '2026 costs'), ('medicare-supplement-plans.html', 'Supplement plans'), ('my-medicines.html', 'My medicine list'),
+            ('medicare-glossary.html', 'Glossary')]
 SITE = 'https://kasmer-benefits.vercel.app'  # planned address, used for the text message preview picture
 JSONLD = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"InsuranceAgency","name":"Kasmer Benefits Consulting",'
           '"telephone":"+1-610-246-6768","email":"Gary@kasmerbenefits.com","address":{"@type":"PostalAddress","postOfficeBoxNumber":"821",'
@@ -115,6 +116,7 @@ def header(page):
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="mb-bars"><i></i><i></i></span>Menu</button>
   </div>
 </header>
+<div class="season" id="season" hidden></div>
 '''
 
 
@@ -367,7 +369,7 @@ home = f'''<section class="hero">
   <div class="wrap">
     {sechead('04', 'How it works', 'The same three steps whether you are one person turning 65 or a company with a renewal on the way.')}
     <ol class="how">
-      <li><b>We listen.</b><p>Your doctors, your prescriptions, your budget, what worked and what did not. For a business, your people and your renewal.</p></li>
+      <li><b>We listen.</b><p>Your doctors, your prescriptions, your budget, what worked and what did not. For a business, your people and your renewal.</p><a class="how-link" href="my-medicines.html">Start your medicine list{ARROW}</a></li>
       <li><b>We compare.</b><p>We represent the leading carriers, so you see real options side by side, along with the one we would pick and why.</p></li>
       <li><b>We stay.</b><p>We handle the paperwork, then we are still here at renewal, at the next birthday, and when a bill does not look right.</p></li>
     </ol>
@@ -501,7 +503,7 @@ page('medicare.html', 'Medicare Help', 'Medicare explained in plain English by K
 
 # ================================================================= TURNING 65
 T65 = [
-    ('6 months before', 'Get organized', ['List your doctors, prescriptions and pharmacy', 'Find out if your employer plan has 20 or more employees', 'Give us a call so we can map out your dates']),
+    ('6 months before', 'Get organized', ['<a href="my-medicines.html">List your doctors, prescriptions and pharmacy</a>', 'Find out if your employer plan has 20 or more employees', 'Give us a call so we can map out your dates']),
     ('3 months before', 'Your window opens', ['Sign up for Parts A and B with Social Security, unless you already collect benefits', 'Signing up now means coverage can start the first day of your birthday month', 'Compare supplement, Advantage and drug plans with us']),
     ('Birthday month', 'Coverage starts', ['Your Medicare coverage begins on the first of the month', 'Your new supplement or Advantage plan starts', 'Cancel old individual coverage only once the new plan is in place']),
     ('3 months after', 'Your window closes', ['After this, signing up late can mean a gap and a lifelong penalty', 'Still in your first six months on Part B? You can still buy any supplement with no health questions']),
@@ -548,6 +550,25 @@ turning = pagehead('Turning 65', 'The golden birthday,<br><em>without the headac
       <p>One client, a retired surgeon, came to us moving from COBRA to his own coverage, then came back as he approached Medicare age. If that is where you are, call before your COBRA runs out. The order you do things in matters.</p>
       <p class="more-link"><a href="individual-health.html">Coverage before 65{ARROW}</a></p>
     </div>
+  </div>
+</section>
+<section class="sec sec-ink" id="penalty">
+  <div class="wrap calc">
+    <div class="calc-intro">
+      <div class="sh sh-light"><span class="sh-n">04</span><div><h2>What would waiting cost?</h2></div></div>
+      <p>Medicare late penalties are not a one time fee. They are added to your premium every month, for as long as you have that coverage. Move the numbers to see the 2026 cost.</p>
+      <p class="small">Months only count when you had neither the Medicare coverage nor qualifying coverage from a current job. Not sure if yours counted? Call us before you guess.</p>
+    </div>
+    <form class="calc-box" id="pen" onsubmit="return false">
+      <div class="fld"><span>Months without Part B after you could have had it</span>
+        <div class="step"><button type="button" data-step="b" data-d="-1" aria-label="One month fewer for Part B">&minus;</button><input id="pen-b" inputmode="numeric" value="0" aria-label="Months late for Part B"><button type="button" data-step="b" data-d="1" aria-label="One month more for Part B">+</button></div>
+      </div>
+      <div class="fld"><span>Months without Part D or other drug coverage</span>
+        <div class="step"><button type="button" data-step="d" data-d="-1" aria-label="One month fewer for Part D">&minus;</button><input id="pen-d" inputmode="numeric" value="0" aria-label="Months without drug coverage"><button type="button" data-step="d" data-d="1" aria-label="One month more for Part D">+</button></div>
+      </div>
+      <div class="calc-out" id="pen-out" aria-live="polite"><p class="calc-empty">Add months above to see what a late penalty would add to your premium.</p></div>
+      <p class="src">Part B: 10% of the standard premium ($202.90) for each full 12 months late. Part D: 1% of the national base premium ($38.99 in 2026) for each month. Medicare rounds both to the nearest dime, and the amounts change each year with the premiums.</p>
+    </form>
   </div>
 </section>
 {cta('Turning 65 soon? Give Gary a call.', 'We set up your timeline, check your doctors and prescriptions, and make sure nothing falls through the cracks.')}'''
@@ -949,6 +970,66 @@ path = pagehead('Which path fits me?', 'Supplement or Advantage?<br><em>Six ques
 </section>
 {cta('Want a real answer for your county?', 'Bring your doctors and prescriptions. We will show you the actual plans side by side.')}'''
 page('which-path.html', 'Supplement or Medicare Advantage? Six Questions', 'Answer six questions to see whether a Medicare Supplement or Medicare Advantage fits you better, with the reasons spelled out. Kasmer Benefits Consulting, Narberth PA.', path)
+
+# ================================================================= MY MEDICINE LIST (review prep)
+med = pagehead('My medicine list', 'Your medicines,<br><em>all in one place.</em>',
+               'The right drug plan depends on what you actually take. Fill this in once, then send it to Gary or print it for your review. Your list stays on this phone or computer until you choose to send it.') + f"""
+<section class="sec">
+  <div class="wrap ml">
+    <form class="ml-form" id="ml" onsubmit="return false" autocomplete="off">
+      <fieldset class="ml-box">
+        <legend><span class="q-n">1</span>Your prescriptions</legend>
+        <p class="small">The name and strength are printed on the bottle, for example Lisinopril 10 mg.</p>
+        <div class="ml-rows" id="ml-meds"></div>
+        <button type="button" class="ml-add" data-add="meds">+ Add another medicine</button>
+      </fieldset>
+      <fieldset class="ml-box">
+        <legend><span class="q-n">2</span>Your doctors</legend>
+        <p class="small">So we can check that they take the plan, especially for Medicare Advantage networks.</p>
+        <div class="ml-rows" id="ml-docs"></div>
+        <button type="button" class="ml-add" data-add="docs">+ Add another doctor</button>
+      </fieldset>
+      <fieldset class="ml-box">
+        <legend><span class="q-n">3</span>Pharmacy and you</legend>
+        <div class="two">
+          <label class="fld"><span>Your pharmacy</span><input data-k="pharmacy" placeholder="Name and town"></label>
+          <label class="fld"><span>Your ZIP code</span><input data-k="zip" inputmode="numeric" maxlength="5" placeholder="19072"></label>
+        </div>
+        <div class="two">
+          <label class="fld"><span>Your name</span><input data-k="name" autocomplete="name"></label>
+          <label class="fld"><span>Best phone number</span><input data-k="phone" type="tel" autocomplete="tel"></label>
+        </div>
+        <p class="small">Please do not include Social Security or Medicare numbers.</p>
+      </fieldset>
+    </form>
+    <aside class="ml-side">
+      <div class="quiz-card ml-card">
+        <p class="qr-k">Your list</p>
+        <div class="ml-count"><div><b id="ml-n-meds">0</b><span id="ml-l-meds">medicines</span></div><div><b id="ml-n-docs">0</b><span id="ml-l-docs">doctors</span></div></div>
+        <p class="qr-s" id="ml-saved">Saved on this device only. Nothing is sent until you press the button.</p>
+        <div class="qr-btns">
+          <a class="btn btn-gold" id="ml-send" href="mailto:{MAIL_G}">{MAIL_ICON}Email my list to Gary</a>
+          <button class="btn btn-line" type="button" id="ml-print">Print my list</button>
+          <button class="ml-clear" type="button" id="ml-clear">Start over</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="sec sec-cream ml-why">
+  <div class="wrap">
+    {sechead('04', 'Why we ask for your list', 'Two drug plans with the same premium can cost you very different amounts. Your list is how we tell them apart.')}
+    <div class="warns">
+      <div class="warn"><span>1</span><h3>Every plan has its own drug list</h3><p>Each Part D and Advantage plan has a <a href="medicare-glossary.html#formulary">formulary</a>, the list of drugs it covers, and its own price tiers.</p></div>
+      <div class="warn"><span>2</span><h3>The lowest premium is not always the lowest cost</h3><p>What you pay at the pharmacy counts too. We price your own prescriptions in each plan so you see the full year.</p></div>
+      <div class="warn"><span>3</span><h3>Drug lists change every year</h3><p>A plan that covered your medicine this year may not next year. Check your list each fall, during Annual Enrollment, October 15 to December 7.</p></div>
+      <div class="warn"><span>4</span><h3>Networks matter</h3><p>Most Advantage plans use a network of doctors. Your doctor list lets us check that the people you see are in it.</p></div>
+    </div>
+  </div>
+</section>
+{cta('Rather just talk it through?', 'Call Gary and read him your bottles. We will build the list together.')}"""
+page('my-medicines.html', 'My Medicine List for a Medicare Plan Review', 'Make a list of your prescriptions, doctors and pharmacy, then email it to Gary Kasmer or print it for your Medicare plan review. Kasmer Benefits Consulting, Narberth PA.', med)
 
 # ================================================================= GLOSSARY
 GLOSS = [

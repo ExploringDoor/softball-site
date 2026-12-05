@@ -236,6 +236,110 @@
     });
   }
 
+  // ---------------------------------------------------------------- season strip: shows only during Medicare enrollment periods
+  var season = document.getElementById('season');
+  if (season) {
+    var now = new Date(), yr = now.getFullYear(), day = new Date(yr, now.getMonth(), now.getDate());
+    var aepEnd = new Date(yr, 11, 7), left = Math.round((aepEnd - day) / 864e5), txt = '';
+    var call = ' <a href="tel:+16102466768">Call Gary (610) 246-6768</a>';
+    if (day >= new Date(yr, 9, 15) && day <= aepEnd)
+      txt = '<b>Annual Enrollment ends December 7' + (left === 0 ? ', today.' : left === 1 ? ', tomorrow.' : '. ' + left + ' days left.') + '</b> <span>Last chance to change your Advantage or drug plan for January 1.</span>' + call;
+    else if (day >= new Date(yr, 9, 1) && day < new Date(yr, 9, 15))
+      txt = '<b>Annual Enrollment opens October 15.</b> <span>Next year&rsquo;s plans are out. Have us check yours against <a href="my-medicines.html">your medicine list</a>.</span>' + call;
+    else if (day <= new Date(yr, 2, 31))
+      txt = '<b>Medicare Advantage Open Enrollment runs through March 31.</b> <span>Not happy with your Advantage plan? You can switch once, or go back to Original Medicare.</span>' + call;
+    if (txt) { season.innerHTML = '<div class="wrap season-in">' + txt + '</div>'; season.hidden = false; }
+  }
+
+  // ---------------------------------------------------------------- late penalty calculator (2026)
+  var pen = document.getElementById('pen');
+  if (pen) {
+    var pb = document.getElementById('pen-b'), pd = document.getElementById('pen-d'), pout = document.getElementById('pen-out');
+    var dime = function (v) { return Math.round(v * 10) / 10; };
+    var cash = function (v) { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    var clean = function (x) { var n = parseInt(String(x.value).replace(/\D/g, ''), 10); n = isNaN(n) ? 0 : Math.min(n, 240); x.value = n; return n; };
+    var calcPen = function () {
+      var mb = clean(pb), md = clean(pd);
+      if (!mb && !md) { pout.innerHTML = '<p class="calc-empty">Add months above to see what a late penalty would add to your premium.</p>'; return; }
+      var yrs = Math.floor(mb / 12), b = dime(202.90 * 0.10 * yrs), d = md >= 3 ? dime(38.99 * 0.01 * md) : 0;
+      var bNote = !mb ? 'No Part B penalty.' : yrs ? yrs * 10 + '% for ' + yrs + ' full year' + (yrs > 1 ? 's' : '') + ' late' : 'Under 12 months late, so no Part B penalty yet';
+      var dNote = !md ? 'No Part D penalty.' : md < 3 ? 'A gap under 63 days in a row has no penalty' : md + '% of the base premium';
+      var tot = (b + d) * 12;
+      pout.innerHTML = '<div class="res">' +
+        '<div><b>+' + cash(b) + '</b><span>Part B penalty, per month. ' + bNote + '</span></div>' +
+        '<div><b>+' + cash(d) + '</b><span>Part D penalty, per month. ' + dNote + '</span></div>' +
+        '<p class="res-note">' + (tot ? 'That is <strong>' + cash(tot) + ' a year</strong> on top of your normal premiums, every year you have the coverage. One call before your birthday avoids it. <a href="tel:+16102466768">Call Gary.</a>'
+          : 'No penalty at these numbers. Keep it that way: call us before any coverage ends.') + '</p></div>';
+    };
+    pen.querySelectorAll('[data-step]').forEach(function (b) {
+      b.addEventListener('click', function () { var x = b.dataset.step === 'b' ? pb : pd; x.value = Math.max(0, clean(x) + +b.dataset.d); calcPen(); });
+    });
+    [pb, pd].forEach(function (x) { x.addEventListener('input', calcPen); x.addEventListener('focus', function () { if (x.value === '0') x.value = ''; }); x.addEventListener('blur', calcPen); });
+  }
+
+  // ---------------------------------------------------------------- my medicine list: kept on this device, sent only by the person
+  var ml = document.getElementById('ml');
+  if (ml) {
+    var KEY = 'kasmer-medicine-list', state = { meds: [], docs: [], pharmacy: '', zip: '', name: '', phone: '' };
+    try { var got = JSON.parse(localStorage.getItem(KEY) || 'null'); if (got && got.meds) state = got; } catch (er) { }
+    var FIELDS = {
+      meds: [['name', 'Medicine', 'For example: Lisinopril'], ['dose', 'Strength', '10 mg'], ['often', 'How often', 'Once a day']],
+      docs: [['name', 'Doctor or practice', 'For example: Dr. Patel'], ['kind', 'What kind', 'Family doctor']]
+    };
+    var escA = function (t) { return String(t || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); };
+    var filled = function (r) { return Object.keys(r).some(function (k) { return String(r[k]).trim(); }); };
+    var save = function () { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (er) { } };
+    var drawRows = function (kind) {
+      var box = document.getElementById('ml-' + kind), rows = state[kind];
+      while (rows.length < (kind === 'meds' ? 3 : 2)) rows.push({});
+      box.innerHTML = rows.map(function (r, i) {
+        return '<div class="ml-row ml-' + kind + '" data-i="' + i + '"><span class="ml-i">' + (i + 1) + '</span>' + FIELDS[kind].map(function (f) {
+          return '<label class="fld"><span>' + f[1] + '</span><input data-f="' + f[0] + '" value="' + escA(r[f[0]]) + '"' + (i ? '' : ' placeholder="' + f[2] + '"') + '></label>';
+        }).join('') + '<button type="button" class="ml-x" aria-label="Remove row ' + (i + 1) + '">&times;</button></div>';
+      }).join('');
+    };
+    var send = document.getElementById('ml-send');
+    var summary = function () {
+      var meds = state.meds.filter(filled), docs = state.docs.filter(filled);
+      document.getElementById('ml-n-meds').textContent = meds.length;
+      document.getElementById('ml-n-docs').textContent = docs.length;
+      document.getElementById('ml-l-meds').textContent = meds.length === 1 ? 'medicine' : 'medicines';
+      document.getElementById('ml-l-docs').textContent = docs.length === 1 ? 'doctor' : 'doctors';
+      var t = function (s) { return String(s || '').trim(); };
+      var body = 'Hi Gary,\n\nHere is my medicine list for a plan review.\n\nPRESCRIPTIONS\n' +
+        (meds.length ? meds.map(function (m, i) { return (i + 1) + '. ' + [t(m.name), t(m.dose), t(m.often)].filter(Boolean).join(', '); }).join('\n') : 'None listed') +
+        '\n\nDOCTORS\n' + (docs.length ? docs.map(function (d, i) { return (i + 1) + '. ' + [t(d.name), t(d.kind)].filter(Boolean).join(', '); }).join('\n') : 'None listed') +
+        '\n\nPharmacy: ' + (t(state.pharmacy) || 'not given') + '\nZIP code: ' + (t(state.zip) || 'not given') +
+        '\n\nName: ' + t(state.name) + '\nPhone: ' + t(state.phone) + '\n';
+      send.href = 'mailto:Gary@kasmerbenefits.com?subject=' + encodeURIComponent('My medicine list' + (t(state.name) ? ' from ' + t(state.name) : '')) + '&body=' + encodeURIComponent(body);
+    };
+    ml.querySelectorAll('[data-k]').forEach(function (x) { x.value = state[x.dataset.k] || ''; });
+    drawRows('meds'); drawRows('docs'); summary();
+    ml.addEventListener('input', function (ev) {
+      var x = ev.target, row = x.closest('.ml-row');
+      if (x.dataset.k) state[x.dataset.k] = x.value;
+      else if (row) state[row.classList.contains('ml-meds') ? 'meds' : 'docs'][+row.dataset.i][x.dataset.f] = x.value;
+      save(); summary();
+    });
+    ml.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button'); if (!b) return;
+      if (b.dataset.add) {
+        state[b.dataset.add].push({}); drawRows(b.dataset.add); save();
+        var ins = document.getElementById('ml-' + b.dataset.add).querySelectorAll('.ml-row:last-child input'); if (ins[0]) ins[0].focus();
+      } else if (b.classList.contains('ml-x')) {
+        var row = b.closest('.ml-row'), kind = row.classList.contains('ml-meds') ? 'meds' : 'docs';
+        state[kind].splice(+row.dataset.i, 1); drawRows(kind); save(); summary();
+      }
+    });
+    document.getElementById('ml-print').addEventListener('click', function () { window.print(); });
+    document.getElementById('ml-clear').addEventListener('click', function () {
+      if (!confirm('Clear your whole list from this device?')) return;
+      state = { meds: [], docs: [], pharmacy: '', zip: '', name: '', phone: '' };
+      ml.querySelectorAll('[data-k]').forEach(function (x) { x.value = ''; });
+      drawRows('meds'); drawRows('docs'); save(); summary();
+    });
+  }
+
   // ---------------------------------------------------------------- contact form: writes the email, stores nothing
   var f = document.getElementById('cform');
   if (f) f.addEventListener('submit', function (ev) {
