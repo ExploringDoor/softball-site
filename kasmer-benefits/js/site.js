@@ -43,13 +43,14 @@
     var bm = document.getElementById('bm'), bd = document.getElementById('bd'), by = document.getElementById('by');
     var list = document.getElementById('dt-list'), mid = document.getElementById('dial-mid');
     var note = document.getElementById('dt-note'), send = document.getElementById('dt-send');
+    var btns = document.getElementById('dt-btns'), calBtn = document.getElementById('dt-cal'), calEvents = [];
     var base = list.innerHTML, baseMid = mid.innerHTML, baseNote = note.innerHTML;
     var fmt = function (d) { return MON[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear(); };
     var run = function () {
       [bd, by].forEach(function (x) { x.value = x.value.replace(/\D/g, ''); });
       var m = bm.value === '' ? -1 : +bm.value, d = +bd.value, y = +by.value;
       var ok = m >= 0 && d >= 1 && d <= 31 && y >= 1900 && y <= 2100 && by.value.length === 4;
-      if (!ok) { list.innerHTML = base; list.classList.remove('filled'); mid.innerHTML = baseMid; note.innerHTML = baseNote; send.hidden = true; draw(rel); return; }
+      if (!ok) { list.innerHTML = base; list.classList.remove('filled'); mid.innerHTML = baseMid; note.innerHTML = baseNote; btns.hidden = true; draw(rel); return; }
       // Medicare counts you as 65 the day before your birthday, so a birthday on the 1st moves everything up a month
       var em = m, ey = y + 65;
       if (d === 1) { em -= 1; if (em < 0) { em = 11; ey -= 1; } }
@@ -68,6 +69,7 @@
       var today = new Date(), msg;
       if (close < today) msg = '<strong>Your first window has passed.</strong> You may still qualify for a Special Enrollment Period, and you can change plans every fall. Call us and we will sort out your options.';
       else if (open > new Date(today.getFullYear() + 3, today.getMonth(), 1)) msg = '<strong>You have time.</strong> Bookmark this page, or send your dates to Gary and we will reach out before your window opens.';
+      else if (open <= today) msg = '<strong>Your window is open right now.</strong> Sign up with Social Security before ' + fmt(close) + ', and call us so your supplement or Advantage plan lines up.';
       else msg = '<strong>Your window is coming up.</strong> Supplement protection assumes your Part B starts ' + MON[cover.getMonth()] + ' ' + cover.getFullYear() + '. If you are still working, your dates may be different.';
       if (d === 1) msg += ' Born on the 1st? Medicare counts you as 65 a month early, so your dates move up a month.';
       note.innerHTML = msg;
@@ -76,9 +78,86 @@
         '\nSupplement protection: ' + MON[cover.getMonth()] + ' ' + cover.getFullYear() + ' to ' + MON[gapEnd.getMonth()] + ' ' + gapEnd.getFullYear() +
         '\nSign up window closes: ' + fmt(close) + '\n\nCould you help me plan this out?\n\nName:\nPhone:\n';
       send.href = 'mailto:Gary@kasmerbenefits.com?subject=' + encodeURIComponent('My Medicare dates') + '&body=' + encodeURIComponent(body);
-      send.hidden = false;
+      btns.hidden = false;
+      calEvents = [['Medicare sign up window opens', open, 'Sign up for Parts A and B with Social Security. Questions: Gary Kasmer (610) 246-6768'],
+        ['Medicare coverage can start', cover, 'Your Medicare and any new supplement or Advantage plan can start today if you signed up early.'],
+        ['Medicare sign up window closes', close, 'Last day of your Initial Enrollment Period. Call Gary Kasmer (610) 246-6768 if you have not signed up.'],
+        ['Medigap protection ends', gapEnd, 'Last day you can buy any Medicare Supplement with no health questions (if your Part B started ' + MON[cover.getMonth()] + ' ' + cover.getFullYear() + ').']];
     };
     [bm, bd, by].forEach(function (x) { x.addEventListener('input', run); x.addEventListener('change', run); });
+    // calendar file: all day events the person can add to their phone or computer calendar
+    calBtn.addEventListener('click', function () {
+      if (!calEvents.length) return;
+      var ymd = function (d) { return d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2); };
+      var stamp = ymd(new Date()) + 'T000000Z';
+      var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kasmer Benefits Consulting//Medicare dates//EN', 'CALSCALE:GREGORIAN'];
+      calEvents.forEach(function (ev, i) {
+        var next = new Date(ev[1].getFullYear(), ev[1].getMonth(), ev[1].getDate() + 1);
+        lines.push('BEGIN:VEVENT', 'UID:kasmer-medicare-' + i + '-' + ymd(ev[1]) + '@kasmerbenefits.com', 'DTSTAMP:' + stamp,
+          'DTSTART;VALUE=DATE:' + ymd(ev[1]), 'DTEND;VALUE=DATE:' + ymd(next), 'SUMMARY:' + ev[0], 'DESCRIPTION:' + ev[2],
+          'BEGIN:VALARM', 'TRIGGER:-P7D', 'ACTION:DISPLAY', 'DESCRIPTION:' + ev[0] + ' in one week', 'END:VALARM', 'END:VEVENT');
+      });
+      lines.push('END:VCALENDAR');
+      var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'my-medicare-dates.ics';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    });
+  }
+
+  // ---------------------------------------------------------------- which path finder
+  var quiz = document.getElementById('quiz');
+  if (quiz) {
+    var segs = document.querySelectorAll('.qring .qs'), qout = document.getElementById('quiz-out');
+    var qbtns = document.getElementById('qr-btns'), qsend = document.getElementById('qr-send'), qnext = document.getElementById('qr-next');
+    var qcount = document.getElementById('q-count'), fsets = quiz.querySelectorAll('.q');
+    var esc = function (t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
+    var score = function () {
+      var m = 0, a = 0, n = 0, reasons = [], timing = '', answers = [];
+      fsets.forEach(function (fs, i) {
+        var c = fs.querySelector('input:checked');
+        fs.classList.toggle('done', !!c);
+        segs[i].setAttribute('class', 'qs' + (c ? ' on' : ''));
+        if (!c) return;
+        n++; m += +c.dataset.m; a += +c.dataset.a;
+        answers.push((i + 1) + '. ' + fs.querySelector('legend').textContent.replace(/^\d+/, '') + ' ' + c.nextElementSibling.textContent);
+        if (c.dataset.s === 't') timing = c.dataset.r;
+        else if (c.dataset.r) reasons.push([c.dataset.s, c.dataset.r]);
+      });
+      qcount.textContent = n;
+      if (n < 3) {
+        qout.innerHTML = '<p class="qr-k">Your result</p><h3 class="qr-t">' + (n ? 'Keep going. ' + (6 - n) + ' to go.' : 'Answer the questions to see which path fits.') + '</h3><p class="qr-s">Nothing you choose here is saved or sent anywhere.</p>';
+        qbtns.hidden = true; return;
+      }
+      var lean = m - a >= 2 ? 'm' : a - m >= 2 ? 'a' : 'c';
+      var title = lean === 'm' ? 'You are leaning toward Original Medicare with a Supplement.' : lean === 'a' ? 'You are leaning toward Medicare Advantage.' : 'It is a close call. Both paths could work for you.';
+      segs.forEach(function (sg) { if (sg.getAttribute('class').indexOf('on') > -1 && lean !== 'c') sg.setAttribute('class', 'qs on-m'); });
+      var li = reasons.map(function (r) { return '<li>' + esc(r[1]) + '</li>'; }).join('');
+      if (timing) li += '<li class="t">' + esc(timing) + '</li>';
+      qout.innerHTML = '<p class="qr-k">' + (n < 6 ? 'So far' : 'Your result') + '</p><h3 class="qr-t">' + title + '</h3>' + (li ? '<ul class="qr-list">' + li + '</ul>' : '') +
+        '<p class="qr-s">A starting point, not a recommendation. Gary will check real plans for your county.</p>';
+      qnext.href = lean === 'a' ? 'medicare.html#paths' : 'medicare-supplement-plans.html';
+      qnext.innerHTML = (lean === 'a' ? 'Learn about Advantage plans' : 'Compare supplement plans') + ' <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      var body = 'Hi Gary,\n\nI used the Which path fits me? questions on your website.\n\nResult: ' + title + '\n\nMy answers:\n' + answers.join('\n') + '\n\nCould you help me look at real plans?\n\nName:\nPhone:\nZIP code:\n';
+      qsend.href = 'mailto:Gary@kasmerbenefits.com?subject=' + encodeURIComponent('Supplement or Advantage?') + '&body=' + encodeURIComponent(body);
+      qbtns.hidden = false;
+    };
+    quiz.addEventListener('change', score);
+  }
+
+  // ---------------------------------------------------------------- glossary search
+  var glq = document.getElementById('gl-q');
+  if (glq) {
+    var items = document.querySelectorAll('.gl'), none = document.getElementById('gl-none');
+    glq.addEventListener('input', function () {
+      var t = glq.value.trim().toLowerCase(), shown = 0;
+      items.forEach(function (it) {
+        var hit = !t || it.dataset.t.indexOf(t) > -1 || it.querySelector('dd').textContent.toLowerCase().indexOf(t) > -1;
+        it.hidden = !hit; if (hit) shown++;
+      });
+      none.hidden = shown > 0;
+    });
   }
 
   // ---------------------------------------------------------------- reviews switcher

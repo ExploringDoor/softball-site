@@ -18,14 +18,20 @@ STATES = [('PA', 'Pennsylvania'), ('NJ', 'New Jersey'), ('DE', 'Delaware'), ('MD
 
 NAV = [('medicare.html', 'Medicare'), ('business-benefits.html', 'Business'), ('individual-health.html', 'Individual Health'),
        ('life-and-long-term-care.html', 'Life and Care'), ('team.html', 'Our Team'), ('contact.html', 'Contact')]
-MED_PAGES = ['medicare.html', 'turning-65.html', 'medicare-costs.html', 'medicare-supplement-plans.html']
-MED_TABS = [('medicare.html', 'Medicare basics'), ('turning-65.html', 'Turning 65'),
-            ('medicare-costs.html', '2026 costs'), ('medicare-supplement-plans.html', 'Supplement plans')]
+MED_PAGES = ['medicare.html', 'which-path.html', 'turning-65.html', 'medicare-costs.html', 'medicare-supplement-plans.html', 'medicare-glossary.html']
+MED_TABS = [('medicare.html', 'Medicare basics'), ('which-path.html', 'Which path fits me?'), ('turning-65.html', 'Turning 65'),
+            ('medicare-costs.html', '2026 costs'), ('medicare-supplement-plans.html', 'Supplement plans'), ('medicare-glossary.html', 'Glossary')]
+SITE = 'https://kasmer-benefits.vercel.app'  # planned address, used for the text message preview picture
+JSONLD = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"InsuranceAgency","name":"Kasmer Benefits Consulting",'
+          '"telephone":"+1-610-246-6768","email":"Gary@kasmerbenefits.com","address":{"@type":"PostalAddress","postOfficeBoxNumber":"821",'
+          '"addressLocality":"Narberth","addressRegion":"PA","postalCode":"19072","addressCountry":"US"},'
+          '"areaServed":["PA","NJ","DE","MD","VA","NY","SC","FL","MI","MA"],"founder":{"@type":"Person","name":"Gary Kasmer"}}</script>')
 AC = ' aria-current="page"'
 
 ARROW = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 PHONE_ICON = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1z" fill="currentColor"/></svg>'
 MAIL_ICON = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+CAL_ICON = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
 CHECK = '<svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 DISCLAIM = ('We do not offer every plan available in your area. Any information we provide is limited to those plans we do offer in your area. '
@@ -84,6 +90,15 @@ def head(title, desc, page):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kasmer Benefits Consulting">
+<meta property="og:title" content="{e(full)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{SITE}/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{JSONLD if page == "index.html" else ""}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -282,7 +297,10 @@ def dates_tool():
       <li class="k4"><b>Sign up window closes</b><span>3 months after your birthday month</span></li>
     </ol>
     <p class="dt-note" id="dt-note">Nothing you type here is saved or sent anywhere.</p>
-    <a class="btn btn-gold dt-send" id="dt-send" href="contact.html" hidden>{MAIL_ICON}Send my dates to Gary</a>
+    <div class="dt-btns" id="dt-btns" hidden>
+      <a class="btn btn-gold dt-send" id="dt-send" href="contact.html">{MAIL_ICON}Send my dates to Gary</a>
+      <button class="btn btn-ghost dt-cal" id="dt-cal" type="button">{CAL_ICON}Add to my calendar</button>
+    </div>
   </div>
 </div>'''
 
@@ -290,6 +308,7 @@ def dates_tool():
 # ================================================================= HOME
 MOMENTS = [
     ('turning-65.html', 'I am turning 65', 'Get your dates, skip the penalties, and choose between a supplement and Advantage without the mail pile.'),
+    ('which-path.html', 'Supplement or Advantage?', 'Six quick questions point you toward a Supplement or Medicare Advantage, with the reasons spelled out.'),
     ('business-benefits.html', 'I run a small business', 'Medical, dental, life and disability for your team, with a real review before every renewal.'),
     ('individual-health.html', 'I am leaving a job or on COBRA', 'Your own plan, a Pennie marketplace plan, or something to bridge you to Medicare.'),
     ('life-and-long-term-care.html', 'I want to protect my family', 'Term, whole life and final expense policies, plus traditional long term care.'),
@@ -424,7 +443,7 @@ medicare = pagehead('Medicare guide', 'We cut through<br><em>the confusion.</em>
 <section class="sec sec-cream">
   <div class="wrap">
     {sechead('02', 'Two paths. Pick one.', 'Almost everyone ends up on one of these. Neither is right for everyone, which is why we ask about your doctors, travel and budget first.')}
-    <div class="paths">
+    <div class="paths" id="paths">
       <div class="path">
         <p class="path-k">Path one</p>
         <h3>Original Medicare <span>+</span> a Supplement <span>+</span> a drug plan</h3>
@@ -439,6 +458,7 @@ medicare = pagehead('Medicare guide', 'We cut through<br><em>the confusion.</em>
         <div class="links"><a href="{MA_URL}" target="_blank" rel="noopener">Advantage plans in your area{ARROW}</a></div>
       </div>
     </div>
+    <p class="more-link"><a href="which-path.html">Not sure which one fits? Answer six questions{ARROW}</a></p>
   </div>
 </section>
 
@@ -866,3 +886,116 @@ contact = pagehead('Contact us', 'Let&rsquo;s talk.',
   </div>
 </section>'''
 page('contact.html', 'Contact Us', 'Contact Kasmer Benefits Consulting. Gary Kasmer (610) 246-6768, Donna Davis (610) 674-0023, P.O. Box 821, Narberth PA 19072.', contact)
+
+# ================================================================= WHICH PATH (Supplement or Advantage finder)
+# Each option: (label, medigap points, advantage points, reason or '', side of reason)
+QUIZ = [
+    ('How important is seeing any doctor or hospital you want, with no network?', [
+        ('Very important. I have doctors I will not give up.', 2, 0, 'You want to keep specific doctors. Original Medicare with a Supplement works with any provider in the country who takes Medicare.', 'm'),
+        ('Somewhat. I could switch if I had to.', 0, 0, '', ''),
+        ('Not very. I am fine with a network.', 0, 1, 'You are comfortable with a network, which is how most Advantage plans keep premiums low.', 'a')]),
+    ('Do you travel, or live part of the year in another state?', [
+        ('Yes, regularly', 2, 0, 'You travel. Advantage networks are usually local, while a Supplement goes with you anywhere in the U.S.', 'm'),
+        ('Now and then', 1, 0, '', ''),
+        ('Rarely', 0, 1, '', '')]),
+    ('Which would you rather have?', [
+        ('A higher monthly premium, but very few bills when I use care', 2, 0, 'You prefer predictable costs. With a Supplement such as Plan G, most bills after the yearly Part B deductible are covered.', 'm'),
+        ('A lower monthly premium, and copays when I use care', 0, 2, 'You prefer a lower premium. Many Advantage plans have low premiums, with copays and a yearly limit on what you pay.', 'a')]),
+    ('How do you feel about referrals, or getting approval before some services?', [
+        ('I would rather avoid them', 1, 0, 'You would rather avoid referrals and prior approval, which many Advantage plans use. Original Medicare does not require referrals.', 'm'),
+        ('I do not mind', 0, 1, '', '')]),
+    ('Do you want dental, vision or hearing benefits bundled in?', [
+        ('Yes, that matters to me', 0, 1, 'You want extras bundled. Most Advantage plans include some dental, vision or hearing coverage. With a Supplement you would add separate plans.', 'a'),
+        ('Not important, or I will buy them separately', 0, 0, '', '')]),
+    ('Are you in your first 6 months of having Part B?', [
+        ('Yes, or my Part B has not started yet', 0, 0, 'Good timing. You are in, or before, your Medigap Open Enrollment Period, so any Supplement sold in your state must accept you regardless of health.', 't'),
+        ('No, I have had Part B longer', 0, 0, 'Outside your first six months on Part B, most Supplement companies can ask health questions. Gary can tell you which carriers may still accept you.', 't'),
+        ('Not sure', 0, 0, 'Not sure when your Part B started? It decides how easy a Supplement is to get. Use the birthday tool, or call us and we will check.', 't')]),
+]
+
+
+def quiz_html():
+    qs = ''
+    for i, (q, opts) in enumerate(QUIZ):
+        os_ = ''.join(f'<label class="qo"><input type="radio" name="q{i}" value="{j}" data-m="{m}" data-a="{a}" data-r="{e(r)}" data-s="{sd}"><span>{e(t)}</span></label>' for j, (t, m, a, r, sd) in enumerate(opts))
+        qs += f'<fieldset class="q" id="q{i}"><legend><span class="q-n">{i + 1}</span>{e(q)}</legend><div class="qos">{os_}</div></fieldset>'
+    rg = ring(6, 108, 82, 6, -90, ['qs'] * 6, None, 'qring')
+    return f'''<div class="quiz">
+  <form class="quiz-qs" id="quiz" onsubmit="return false">{qs}</form>
+  <aside class="quiz-side">
+    <div class="quiz-card" id="quiz-card">
+      <div class="qdial">{rg}<div class="qdial-mid"><b id="q-count">0</b><span>of 6 answered</span></div></div>
+      <div id="quiz-out" aria-live="polite">
+        <p class="qr-k">Your result</p>
+        <h3 class="qr-t">Answer the questions to see which path fits.</h3>
+        <p class="qr-s">Nothing you choose here is saved or sent anywhere.</p>
+      </div>
+      <div class="qr-btns" id="qr-btns" hidden>
+        <a class="btn btn-gold" id="qr-send" href="contact.html">{MAIL_ICON}Send my answers to Gary</a>
+        <a class="btn btn-line" id="qr-next" href="medicare-supplement-plans.html">Compare supplement plans{ARROW}</a>
+      </div>
+    </div>
+  </aside>
+</div>'''
+
+
+path = pagehead('Which path fits me?', 'Supplement or Advantage?<br><em>Six questions.</em>',
+                'The biggest Medicare decision is which path to take. Answer six quick questions and see which one fits how you live, with the reasons spelled out. Then let Gary check real plans for your county.') + f'''
+<section class="sec">
+  <div class="wrap">
+    {quiz_html()}
+    <p class="src">This is a starting point, not a recommendation. Plans, premiums and networks vary by county and change every year. Call us before you decide.</p>
+  </div>
+</section>
+{cta('Want a real answer for your county?', 'Bring your doctors and prescriptions. We will show you the actual plans side by side.')}'''
+page('which-path.html', 'Supplement or Medicare Advantage? Six Questions', 'Answer six questions to see whether a Medicare Supplement or Medicare Advantage fits you better, with the reasons spelled out. Kasmer Benefits Consulting, Narberth PA.', path)
+
+# ================================================================= GLOSSARY
+GLOSS = [
+    ('Annual Enrollment Period', 'October 15 to December 7 each year. You can join, switch or drop a Medicare Advantage or Part D drug plan, with changes starting January 1.'),
+    ('Benefit period', 'How Part A measures a hospital stay. It starts the day you are admitted and ends once you have gone 60 days in a row without inpatient hospital or skilled nursing care. The Part A deductible ($1,736 in 2026) applies to each benefit period.'),
+    ('COBRA', 'A federal law that lets you keep a former employer&rsquo;s group health plan for a limited time, usually paying the full cost yourself. COBRA does not count as current employer coverage for delaying Medicare Part B.'),
+    ('Coinsurance', 'Your share of a cost, as a percentage. Under Part B you usually pay 20% of the Medicare approved amount after the deductible.'),
+    ('Copayment', 'A set dollar amount you pay for a service, like $20 for a doctor visit.'),
+    ('Creditable coverage', 'Drug coverage, often from an employer, that is expected to pay at least as much as standard Medicare drug coverage. Having it lets you delay Part D without a late penalty.'),
+    ('Deductible', 'What you pay for covered care before your plan starts to pay. In 2026 the Part B deductible is $283 a year.'),
+    ('Excess charges', 'Doctors who do not accept Medicare&rsquo;s approved amount as full payment can bill up to 15% more. Medigap Plans F and G cover these charges.'),
+    ('Extra Help', 'A Medicare program that helps people with limited income and resources pay Part D premiums, deductibles and copays.'),
+    ('Formulary', 'The list of prescription drugs a Part D or Advantage plan covers. It can change each year, so it is worth checking every fall.'),
+    ('Guaranteed issue rights', 'Situations where a Medigap company must sell you a policy and cannot charge more for health, such as when an Advantage plan leaves your area.'),
+    ('HMO and PPO', 'Two common Advantage plan types. An HMO usually requires in network doctors and referrals. A PPO lets you go out of network, usually at a higher cost.'),
+    ('Initial Enrollment Period', 'Your first chance to sign up for Medicare: the 7 months around your 65th birthday month. <a href="turning-65.html">Get your dates.</a>'),
+    ('IRMAA', 'Income Related Monthly Adjustment Amount. A surcharge on Part B and Part D premiums for people with higher incomes, based on your tax return from two years earlier. <a href="medicare-costs.html">Check yours.</a>'),
+    ('Medicare Advantage (Part C)', 'Plans from private insurers that replace Original Medicare. Most bundle Parts A, B and D, use networks, and include extras like vision and hearing.'),
+    ('Medicare approved amount', 'The amount Medicare sets for a covered service. Doctors who accept assignment take it as full payment.'),
+    ('Medigap (Medicare Supplement)', 'Private insurance that helps pay the costs Original Medicare leaves behind, like the 20% coinsurance. Plans are standardized by letter. <a href="medicare-supplement-plans.html">Compare them.</a>'),
+    ('Medigap Open Enrollment Period', 'The 6 months starting the month you are 65 or older and enrolled in Part B. During it, any Medigap company must sell you a policy at its standard rate, regardless of health.'),
+    ('Original Medicare', 'Part A (hospital) and Part B (medical), run by the federal government. You can see any provider in the country who accepts Medicare.'),
+    ('Out of pocket limit', 'The most you pay in a year for covered services before the plan pays 100%. Advantage plans have one for Part A and B services. Original Medicare alone does not.'),
+    ('Part A', 'Hospital insurance: inpatient stays, skilled nursing care, hospice and some home health care. Premium free for most people with 10 years of work.'),
+    ('Part B', 'Medical insurance: doctors, outpatient care, tests and equipment. The standard 2026 premium is $202.90 a month.'),
+    ('Part D', 'Prescription drug coverage, sold by private insurers. Available as a stand alone plan or inside most Advantage plans.'),
+    ('Pennie', 'Pennsylvania&rsquo;s official health insurance marketplace for people under 65 who buy their own coverage. Kasmer Benefits is a Pennie Certified Broker.'),
+    ('Premium', 'What you pay each month to have coverage, whether or not you use care.'),
+    ('Prior authorization', 'Approval a plan requires before it covers certain services or drugs. Common in Advantage and Part D plans.'),
+    ('Special Enrollment Period', 'A window outside the usual dates when a life event, like losing employer coverage or moving, lets you sign up or change plans.'),
+]
+gl = ''.join(f'<div class="gl" id="{re_id}" data-t="{e(t.lower())}"><dt>{t}</dt><dd>{d}</dd></div>' for t, d, re_id in
+             [(t, d, ''.join(c if c.isalnum() else '-' for c in t.lower()).strip('-')) for t, d in GLOSS])
+glossary = pagehead('Medicare glossary', 'Medicare words,<br><em>in plain English.</em>',
+                    'IRMAA, Medigap, creditable coverage. The mail is full of terms nobody explains. Here they are, short and simple. Type a word to find it.') + f'''
+<section class="sec">
+  <div class="wrap narrow">
+    <label class="gl-search"><span class="sr">Search the glossary</span><input id="gl-q" type="search" placeholder="Search, for example: deductible" autocomplete="off"></label>
+    <p class="gl-none" id="gl-none" hidden>No match. Call Gary at {PHONE_G} and ask. That is what we are here for.</p>
+    <dl class="gls" id="gls">{gl}</dl>
+  </div>
+</section>
+{cta('Still confused? That is normal.', 'Call us and we will explain it in two minutes, for your situation.')}'''
+page('medicare-glossary.html', 'Medicare Glossary in Plain English', 'Medicare terms explained in plain English: IRMAA, Medigap, coinsurance, creditable coverage, enrollment periods and more. From Kasmer Benefits Consulting, Narberth PA.', glossary)
+
+# ================================================================= 404
+nf = pagehead('Page not found', 'That page<br><em>is not here.</em>',
+              f'It may have moved when the site was rebuilt. Try the Medicare guide, or call Gary at {PHONE_G}.') + f'''
+<section class="sec sec-tight"><div class="wrap"><div class="hero-btns"><a class="btn btn-ink" href="index.html">Go to the home page{ARROW}</a><a class="btn btn-line" href="medicare.html">Medicare guide{ARROW}</a></div></div></section>'''
+page('404.html', 'Page not found', 'Page not found.', nf)
