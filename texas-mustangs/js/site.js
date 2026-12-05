@@ -38,8 +38,19 @@
     return m ? '<a href="team.html?t=' + m.id + '">' + esc(label) + '</a>' : '<span>' + esc(label) + '</span>';
   }
   function weekTitle(w) { return w.t.length ? w.t.map(esc).join(' <i>and</i> ') : 'Weekend results'; }
-  var PLAYERS = [D.sample.player];
-  function player(id) { return PLAYERS.filter(function (p) { return p.id === id; })[0]; }
+  /* players: built from the high school teams' public Five Tool rosters. A player listed on two teams gets one page. */
+  function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  var PLAYERS = [], PMAP = {};
+  HS.forEach(function (t) {
+    (D.rosters[t.id] || []).forEach(function (r) {
+      var id = slug(r[1]), p = PMAP[id];
+      if (!p) { p = PMAP[id] = { id: id, name: r[1], grad: r[2], pos: [r[3], r[4]].filter(Boolean).join(' / '), teams: [] }; PLAYERS.push(p); }
+      p.teams.push({ id: t.id, num: r[0] });
+    });
+  });
+  function player(id) { return PMAP[id]; }
+  function roster(t) { return (D.rosters[t.id] || []).map(function (r) { return { p: PMAP[slug(r[1])], num: r[0] }; }); }
+  var GRADS = PLAYERS.map(function (p) { return p.grad; }).filter(function (g, i, a) { return g && a.indexOf(g) === i; }).sort();
   function shortlist() { return sget('mustangs_list') || []; }
 
   /* The club motifs: a low Hill Country ridge under blue sections, and a baseball seam as the small divider. */
@@ -82,7 +93,8 @@
   function sh(kicker, title, more) { return '<div class="sh"><div><p class="kick">' + kicker + '</p><h2>' + title + '</h2>' + seam() + '</div>' + (more ? '<a class="more" href="' + more[0] + '">' + more[1] + '</a>' : '') + '</div>'; }
   function teamCard(t) {
     var w = wins(t), f = finishes(t).length, ev = (D.fivetool[t.id] || []).length;
-    var note = t.g === 'youth' ? (w ? w + (w === 1 ? ' tournament title' : ' tournament titles') + ' this fall' : f ? 'Runner-up finish this fall' : 'Fall 2026 team') : 'Five Tool ' + t.div + ' division' + (ev ? ' &middot; ' + ev + (ev === 1 ? ' event' : ' events') : '');
+    var n = (D.rosters[t.id] || []).length;
+    var note = t.g === 'youth' ? (w ? w + (w === 1 ? ' tournament title' : ' tournament titles') + ' this fall' : f ? 'Runner-up finish this fall' : 'Fall 2026 team') : 'Five Tool ' + t.div + ' division' + (ev ? ' &middot; ' + ev + (ev === 1 ? ' event' : ' events') : '') + (n ? ' &middot; ' + n + ' players' : '');
     return '<a class="tc" href="team.html?t=' + t.id + '"><span class="tc__age">' + badge(t) + '</span><span class="tc__body"><b>' + esc(tname(t)) + '</b><span>' + note + '</span></span><span class="tc__go" aria-hidden="true">Team page</span></a>';
   }
   function field(id, label, type, req, opt) { return '<div class="fld"><label for="' + id + '">' + label + (req ? '' : ' <small>optional</small>') + '</label><input id="' + id + '" name="' + id + '" type="' + (type || 'text') + '"' + (req ? ' required' : '') + (opt || '') + '></div>'; }
@@ -166,14 +178,18 @@
     document.title = name + ' | Texas Mustangs Baseball';
     var coachLine = t.head ? esc(t.head) : t.coach ? 'Coach ' + esc(t.coach) : 'Posts here';
     var facts = '<div class="stf"><div><span>Head coach</span><b>' + coachLine + '</b></div><div><span>' + (hs ? 'Five Tool division' : 'Level') + '</span><b>' + (hs ? t.div : (t.level || D.levels[t.age])) + '</b></div><div><span>Seasons</span><b>' + prog.seasons.map(function (s) { return s[0].replace(' season', ''); }).join(' and ') + '</b></div></div>';
-    var rosterHtml = '<div class="ros"><div class="ros__h"><span>#</span><span>Player</span><span>Pos</span><span>B/T</span><span>' + (hs ? 'Class' : 'Age') + '</span></div>' +
-      '<div class="ros__empty"><img src="img/club/horse-blue.webp" width="900" height="493" alt="" loading="lazy"><div><b>Roster posts here</b><span>The club has not posted the ' + esc(name) + ' roster online. When the coach adds players, each one shows here with number, position and ' + (hs ? 'grad year, and gets a recruiting page a college coach can open.' : 'bats and throws.') + '</span>' + (hs ? '<a class="more" href="player.html?p=sample-player">See a sample player page</a>' : '') + '</div></div></div>';
+    var ros = roster(t);
+    var rosterHtml = ros.length ? '<div class="ros"><div class="ros__h ros__h--hs"><span>#</span><span>Player</span><span>Pos</span><span>Class</span></div>' +
+      ros.map(function (r) { return '<a class="ros__r" href="player.html?p=' + r.p.id + '"><span class="ros__n">' + esc(r.num) + '</span><b>' + esc(r.p.name) + '</b><span>' + esc(r.p.pos) + '</span><span>' + esc(r.p.grad) + '</span></a>'; }).join('') +
+      '</div><p class="fine">' + ros.length + ' players as listed on the team\'s public Five Tool page. Tap a name for his recruiting page.</p>' :
+      '<div class="ros"><div class="ros__h"><span>#</span><span>Player</span><span>Pos</span><span>B/T</span><span>' + (hs ? 'Class' : 'Age') + '</span></div>' +
+      '<div class="ros__empty"><img src="img/club/horse-blue.webp" width="900" height="493" alt="" loading="lazy"><div><b>Roster posts here</b><span>The club has not posted the ' + esc(name) + ' roster online. When the coach adds players, each one shows here with number, position and ' + (hs ? 'grad year, and gets a recruiting page a college coach can open.' : 'bats and throws.') + '</span></div></div></div>';
     var finHtml = fin.length ? '<div class="fin">' + fin.map(function (f) { return '<div class="fin__r' + (f.place === 'Champions' ? ' fin__r--c' : '') + '"><b>' + f.place + '</b><span>' + (f.t.length ? f.t.map(esc).join(' and ') + ' weekend' : 'Weekend results post') + '</span></div>'; }).join('') + '</div><p class="fine">From the club\'s weekly results posts on Facebook. Each post covers one weekend.</p>' :
       '<div class="empty"><div><b>Results post here</b><span>Tournament finishes for ' + esc(name) + ' show on this page as the club posts them.</span></div></div>';
     var evHtml = ev.length ? '<div class="evs">' + ev.map(function (e) { var a = e[0].split('-'); return '<div class="ev"><span class="ev__date"><b>' + MONTH[+a[1] - 1].slice(0, 3) + '</b><i>' + (+a[2]) + '</i><em>' + a[0] + '</em></span><span class="ev__body"><b>' + esc(e[1]) + '</b><span>Played in the ' + esc(e[2]) + ' division</span></span></div>'; }).join('') + '</div><p class="fine">From this team\'s public Five Tool page. 2027 events post here when the club sets them.</p>' :
       '<div class="empty"><div><b>2027 schedule posts here</b><span>' + (hs ? 'Summer season runs late May to July. Tournament dates show here when the club sets them.' : 'Spring season runs late February to May, with a tournament schedule tailored to each team.') + '</span></div></div>';
     return '<section class="ph ph--team"><div class="wrap th"><span class="th__age">' + badge(t) + '</span><div><p class="kick kick--light"><a href="teams.html">Teams</a> / ' + (hs ? 'High school' : 'Youth') + '</p><h1>' + esc(name) + '</h1>' + facts + '</div></div>' + ridge() + '</section>' +
-      '<section class="sec"><div class="wrap">' + sh(hs ? 'Summer 2027' : 'Spring 2027', 'Roster', hs ? ['players.html', 'Recruiting board'] : null) + rosterHtml + '</div></section>' +
+      '<section class="sec"><div class="wrap">' + sh(hs ? esc(name) : 'Spring 2027', 'Roster', hs ? ['players.html?t=' + t.id, 'Recruiting board'] : null) + rosterHtml + '</div></section>' +
       (hs ? '<section class="sec sec--stone"><div class="wrap">' + sh('Where they have played', 'Events') + evHtml + '</div></section>' : '') +
       ((!hs || fin.length) ? '<section class="sec' + (hs ? '' : ' sec--stone') + '"><div class="wrap">' + sh('Fall 2026', 'Tournament finishes', ['results.html', 'All results']) + finHtml + '</div></section>' : '') +
       (!hs ? '<section class="sec"><div class="wrap">' + sh('Spring 2027', 'Schedule') + evHtml + '</div></section>' : '') +
@@ -182,43 +198,47 @@
 
   P.players = function () {
     return pageHead('For college coaches', 'Recruiting board', 'Every high school Mustang gets a page a coach can open, save and share.') +
-      '<section class="sec"><div class="wrap"><p class="note">' + sample('Sample') + ' The club does not post rosters online, so this board shows one made-up player to show how it works. Real players appear here once the club adds them.</p>' +
-      '<div class="flt"><div class="fld"><label for="fq">Search name, school or position</label><input id="fq" type="search" autocomplete="off"></div>' +
+      '<section class="sec"><div class="wrap"><p class="note">' + PLAYERS.length + ' players on ' + HS.length + ' high school teams, as listed on each team\'s public Five Tool page. Tap a name for his page, or the star to save him to your list on this device.</p>' +
+      '<div class="flt"><div class="fld"><label for="fq">Search name, number or position</label><input id="fq" type="search" autocomplete="off"></div>' +
       '<div class="fld"><label for="ft">Team</label><select id="ft"><option value="">All high school teams</option>' + HS.map(function (t) { return '<option value="' + t.id + '">' + esc(tname(t)) + '</option>'; }).join('') + '</select></div>' +
-      '<div class="fld"><label for="fg">Grad year</label><select id="fg"><option value="">Any</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option></select></div>' +
+      '<div class="fld"><label for="fg">Grad year</label><select id="fg"><option value="">Any</option>' + GRADS.map(function (g) { return '<option>' + g + '</option>'; }).join('') + '</select></div>' +
       '<label class="chk"><input type="checkbox" id="fs"> My list only</label></div>' +
       '<p class="fine" id="count"></p><div id="board"></div></div></section>' +
-      '<section class="sec sec--stone"><div class="wrap two two--top"><div>' + sh('High school teams', 'What college coaches get') + ticks(['One page per player: grad year, position, bats and throws, school', 'The four numbers the club records at tryouts: laser timed 60, field velo, exit velocity and pitching velocity', 'A star to save players to your own list on this device', 'One contact for every player: Trent Reynolds']) + '<a class="more" href="college.html">College Mustangs</a></div><div><p class="kick">Want to see a player?</p><h3 class="h3big">One text reaches the club</h3><p>Trent can connect you with any player, his coach and his family.</p>' + contactCard() + '</div></div></section>';
+      '<section class="sec sec--stone"><div class="wrap two two--top"><div>' + sh('High school teams', 'What college coaches get') + ticks(['One page per player: number, grad year, position and every Mustangs team he plays on', 'Room for the four numbers the club records at tryouts: laser timed 60, field velo, exit velocity and pitching velocity','A star to save players to your own list on this device', 'One contact for every player: Trent Reynolds']) + '<a class="more" href="college.html">College Mustangs</a></div><div><p class="kick">Want to see a player?</p><h3 class="h3big">One text reaches the club</h3><p>Trent can connect you with any player, his coach and his family.</p>' + contactCard() + '</div></div></section>';
   };
   function starBtn(p) { var on = shortlist().indexOf(p.id) > -1; return '<button class="star' + (on ? ' on' : '') + '" data-star="' + p.id + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Remove from' : 'Add to') + ' my list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button>'; }
   function boardRender() {
     var s = (document.getElementById('fq').value || '').toLowerCase().trim(), tid = document.getElementById('ft').value, g = document.getElementById('fg').value, mine = document.getElementById('fs').checked, list = shortlist();
-    var total = 0, html = '', filtered = s || g || mine;
+    var seen = {}, html = '', filtered = s || g || mine;
     HS.filter(function (t) { return !tid || t.id === tid; }).sort(function (a, b) { return b.age - a.age; }).forEach(function (t) {
-      var ros = PLAYERS.filter(function (p) {
-        if (p.team !== t.id) return false; if (g && p.grad !== g) return false; if (mine && list.indexOf(p.id) < 0) return false;
-        return !s || [p.name, p.school, p.pos, p.num].join(' ').toLowerCase().indexOf(s) > -1;
+      var ros = roster(t).filter(function (r) {
+        var p = r.p; if (g && p.grad !== g) return false; if (mine && list.indexOf(p.id) < 0) return false;
+        return !s || [p.name, p.pos, r.num].join(' ').toLowerCase().indexOf(s) > -1;
       });
-      total += ros.length;
+      ros.forEach(function (r) { seen[r.p.id] = 1; });
       if (!ros.length && filtered) return;
-      html += '<div class="bt"><div class="bt__h"><a href="team.html?t=' + t.id + '"><b>' + esc(tname(t)) + '</b></a><span>' + (t.head ? 'Head coach ' + esc(t.head) : t.coach ? 'Coach ' + esc(t.coach) : 'Texas Mustangs') + '</span></div>' +
-        (ros.length ? ros.map(function (p) { return '<div class="br"><a class="br__main" href="player.html?p=' + p.id + '"><span class="br__num">' + esc(p.num) + '</span><span class="br__who"><b>' + esc(p.name) + ' ' + sample() + '</b><span>' + ['Class of ' + p.grad, p.pos, 'B/T ' + p.bt, p.school].map(esc).join(' &middot; ') + '</span></span></a>' + starBtn(p) + '</div>'; }).join('') : '<div class="br br--empty">Roster posts here</div>') + '</div>';
+      html += '<div class="bt"><div class="bt__h"><a href="team.html?t=' + t.id + '"><b>' + esc(tname(t)) + '</b></a><span>' + (t.head ? 'Head coach ' + esc(t.head) : 'Five Tool ' + t.div + ' division') + '</span></div>' +
+        (ros.length ? ros.map(function (r) { var p = r.p; return '<div class="br"><a class="br__main" href="player.html?p=' + p.id + '"><span class="br__num">' + esc(r.num) + '</span><span class="br__who"><b>' + esc(p.name) + '</b><span>' + [p.grad ? 'Class of ' + p.grad : '', p.pos].filter(Boolean).map(esc).join(' &middot; ') + '</span></span></a>' + starBtn(p) + '</div>'; }).join('') : '<div class="br br--empty">Roster posts here</div>') + '</div>';
     });
+    var total = Object.keys(seen).length;
     document.getElementById('board').innerHTML = html || '<div class="empty"><div><b>No players match</b><span>Clear a filter to see more.</span></div></div>';
-    document.getElementById('count').textContent = total + (total === 1 ? ' player' : ' players') + (mine ? ' on my list' : '') + ' shown';
+    document.getElementById('count').textContent = total + (total === 1 ? ' player' : ' players') + (mine ? ' on my list' : '') + ' shown.' + (tid ? '' : ' A player listed on two teams shows under both.');
   }
 
   P.player = function () {
-    var p = player(q.get('p')) || PLAYERS[0], t = team(p.team), ev = D.fivetool[t.id] || [];
+    var p = player(q.get('p')) || PLAYERS[0], t = team(p.teams[0].id), num = p.teams[0].num, ev = D.fivetool[t.id] || [];
     document.title = p.name + ', ' + tname(t) + ' | Texas Mustangs Baseball';
-    var facts = [['Team', 'Texas Mustangs ' + tname(t)], ['Grad year', p.grad], ['Position', p.pos], ['Bats / throws', p.bt], ['Height / weight', p.ht + ', ' + p.wt + ' lb'], ['High school', p.school], ['Number', '#' + p.num]];
-    return '<section class="ph ph--player"><div class="wrap pl"><span class="pl__num">' + esc(p.num) + '</span><div class="pl__who"><p class="kick kick--light"><a href="players.html">Recruiting board</a> / <a href="team.html?t=' + t.id + '">' + esc(tname(t)) + '</a></p><h1>' + esc(p.name) + '</h1>' +
-      '<p class="pl__line">' + [p.pos, 'Class of ' + p.grad, p.school].map(esc).join(' &middot; ') + '</p>' +
+    var tlink = function (x) { return '<a href="team.html?t=' + x.id + '">' + esc(tname(team(x.id))) + '</a> <small>#' + esc(x.num) + '</small>'; };
+    var facts = [['Team', tlink(p.teams[0])]].concat(p.teams.length > 1 ? [['Also listed on', p.teams.slice(1).map(tlink).join('<br>')]] : [])
+      .concat([['Number', '#' + esc(num)]]).concat(p.grad ? [['Grad year', esc(p.grad)]] : []).concat(p.pos ? [['Position', esc(p.pos)]] : []);
+    var MS = ['60 yard (laser)', 'Field velo', 'Exit velocity', 'Pitching velocity'];
+    return '<section class="ph ph--player"><div class="wrap pl"><span class="pl__num">' + esc(num) + '</span><div class="pl__who"><p class="kick kick--light"><a href="players.html">Recruiting board</a> / <a href="team.html?t=' + t.id + '">' + esc(tname(t)) + '</a></p><h1>' + esc(p.name) + '</h1>' +
+      '<p class="pl__line">' + [p.pos, p.grad ? 'Class of ' + p.grad : ''].filter(Boolean).map(esc).join(' &middot; ') + '</p>' +
       '<div class="row">' + starBtn(p) + '<button class="btn btn--white btn--sm" id="share">Copy link to this page</button><button class="btn btn--line btn--sm" onclick="window.print()">Print</button></div></div></div>' + ridge() + '</section>' +
-      '<section class="sec"><div class="wrap"><p class="note note--box">' + sample('Sample player') + ' This player is made up. Every name, number and measurement on this page is a sample to show what a Mustangs recruiting page looks like. No real player is shown.</p>' +
-      '<div class="two two--top"><div>' + sh('Texas Mustangs', 'Player details') + '<dl class="facts">' + facts.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + ' ' + (f[0] === 'Team' ? '' : sample()) + '</dd></div>'; }).join('') + '</dl></div>' +
-      '<div>' + sh('Tryout day numbers', 'Measurables') + '<div class="msr">' + p.measures.map(function (m) { return '<div><b>' + esc(m[1]) + '</b><span>' + esc(m[0]) + '</span>' + sample() + '</div>'; }).join('') + '</div><p class="fine">These are the four numbers the Mustangs record for new high school players at tryouts: laser time 60, field velo, exit velocity and pitching velocity.</p>' +
-      '<div class="slots"><h3>Also on a player page</h3><ul><li><b>Video</b><span>A link to game or workout video</span></li><li><b>Academics</b><span>Shown only if the family chooses to share</span></li><li><b>Recruiting profiles</b><span>Five Tool, Perfect Game and others link here</span></li></ul></div></div></div></div></section>' +
+      '<section class="sec"><div class="wrap"><p class="note">Name, number, grad year and position as listed on the team\'s public Five Tool page. Measurables, video and school post here when the club and the family add them.</p>' +
+      '<div class="two two--top"><div>' + sh('Texas Mustangs', 'Player details') + '<dl class="facts">' + facts.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>'; }).join('') + '</dl></div>' +
+      '<div>' + sh('Tryout day numbers', 'Measurables') + '<div class="msr msr--open">' + MS.map(function (m) { return '<div><b>Posts here</b><span>' + m + '</span></div>'; }).join('') + '</div><p class="fine">These are the four numbers the Mustangs record for new high school players at tryouts: laser time 60, field velo, exit velocity and pitching velocity.</p>' +
+      '<div class="slots"><h3>Also on a player page</h3><ul><li><b>Video</b><span>A link to game or workout video</span></li><li><b>School and academics</b><span>Shown only if the family chooses to share</span></li><li><b>Recruiting profiles</b><span>Five Tool, Perfect Game and others link here</span></li></ul></div></div></div></div></section>' +
       '<section class="sec sec--stone"><div class="wrap two two--top"><div>' + sh('Where to watch', esc(tname(t)) + ' events') + (ev.length ? '<div class="evs">' + ev.slice(0, 4).map(function (e) { var a = e[0].split('-'); return '<div class="ev"><span class="ev__date"><b>' + MONTH[+a[1] - 1].slice(0, 3) + '</b><i>' + (+a[2]) + '</i><em>' + a[0] + '</em></span><span class="ev__body"><b>' + esc(e[1]) + '</b><span>Played in the ' + esc(e[2]) + ' division</span></span></div>'; }).join('') + '</div><p class="fine">Real events from the team\'s public Five Tool page. 2027 dates post here.</p>' : '') + '</div>' +
       '<div><p class="kick">To recruit a Mustang</p><h3 class="h3big">Contact the club</h3><p>Trent Reynolds can connect you with the player, his coach and his family.</p>' + contactCard() + '</div></div></section>' +
       '<section class="sec"><div class="wrap narrow"><p class="kick">Players and parents</p><h2>Request an update</h2>' + seam() + '<p>New number, new position, new video? Send it in and the club reviews it before it posts.</p>' +
@@ -353,7 +373,7 @@
     var b = e.target.closest('[data-star]'); if (!b) return; e.preventDefault();
     var id = b.getAttribute('data-star'), l = shortlist(), i = l.indexOf(id);
     if (i > -1) l.splice(i, 1); else l.push(id); sset('mustangs_list', l);
-    b.classList.toggle('on', i < 0); b.setAttribute('aria-pressed', i < 0);
+    [].forEach.call(document.querySelectorAll('[data-star="' + id + '"]'), function (s) { s.classList.toggle('on', i < 0); s.setAttribute('aria-pressed', i < 0); s.setAttribute('aria-label', (i < 0 ? 'Remove from' : 'Add to') + ' my list'); });
     if (page === 'players' && document.getElementById('fs').checked) boardRender();
   });
 
