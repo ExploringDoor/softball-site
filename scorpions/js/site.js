@@ -206,8 +206,13 @@
 
   P.camps = function () {
     return hero('Camps and clinics', 'Winter clinics now. Nine weeks of summer camp in Spring and Katy.', 'Training') +
-      sec('', '<div class="split split--top"><div>' + eyebrow('Winter clinics') + '<h2>Registration is open</h2><p>Built for serious players who want to work on mechanics, mental approach and measurable performance. Limited spots in all clinics.</p><div class="clin">' + D.clinics.map(function (c) { return '<div><h3>' + c.name + '</h3><p>' + c.note + '</p></div>'; }).join('') + '</div><a class="btn btn--red" href="' + C.realSite + 'winter-summer-camps/" target="_blank" rel="noopener">Register on the club\'s site</a></div><div>' + pic('img/gfx/7294156.webp', 900, 563, 'Winter Infield Youth Clinic and Advanced Winter Infield Clinic flyers', '', 'img/gfx/7294156.webp') + pic('img/gfx/7238631.webp', 900, 557, 'Advanced Winter Hitting, Catching and Pitching Clinic flyers', '', 'img/gfx/7238631.webp') + '</div></div>') +
-      sec('sec--bone', '<div class="split split--top"><div>' + eyebrow('Summer camps') + '<h2>Nine weeks of baseball and fun</h2><ul class="ticks">' + D.campFacts.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div><div>' + pic('img/gfx/7220192.webp', 900, 954, 'Summer Baseball Camp 2026 dates for Spring and Katy', '', 'img/gfx/7220192.webp') + '<p class="cap">Last summer\'s flyer. 2027 weeks post when registration opens in March.</p></div></div><div class="mason">' + D.campPhotos.map(function (g) { return pic('img/camps/' + g[0] + '.webp', g[1], g[2], 'Scorpions summer camp', '', 'img/camps/' + g[0] + '.webp'); }).join('') + '</div>') + tryCta();
+      sec('', '<div class="split split--top"><div>' + eyebrow('Winter clinics') + '<h2>Registration is open</h2><p>Built for serious players who want to work on mechanics, mental approach and measurable performance. Limited spots in all clinics.</p><div class="clin">' + D.clinics.map(function (c) { return '<div><h3>' + c.name + '</h3><p>' + c.note + '</p></div>'; }).join('') + '</div><a class="btn btn--red" href="#signup">Sign up for a clinic</a></div><div>' + pic('img/gfx/7294156.webp', 900, 563, 'Winter Infield Youth Clinic and Advanced Winter Infield Clinic flyers', '', 'img/gfx/7294156.webp') + pic('img/gfx/7238631.webp', 900, 557, 'Advanced Winter Hitting, Catching and Pitching Clinic flyers', '', 'img/gfx/7238631.webp') + '</div></div>') +
+      sec('sec--coal2', '<div class="hd2">' + eyebrow('Clinic sign up') + '<h2>Sign up in under a minute</h2><p>Pick your player\'s age, tap the clinics you want and see the total before you check out.</p></div>' +
+        '<form class="form form--card sample-form csu" id="clinicForm"><div class="csu__step"><b>1</b><span>Player\'s age group</span></div><div class="seg" role="radiogroup" aria-label="Age group">' + D.clinicAges.map(function (a, i) { return '<label><input type="radio" name="c_age" value="' + i + '"' + (i === 1 ? ' checked' : '') + '><span>' + a + '</span></label>'; }).join('') + '</div>' +
+        '<div class="csu__step"><b>2</b><span>Tap the clinics you want</span></div><div class="copts">' + D.clinicPlans.map(function (c) { return '<label class="copt" data-id="' + c.id + '"><input type="checkbox" name="c_pick" value="' + c.id + '"><span class="copt__tick" aria-hidden="true"></span><span class="copt__b"><b>' + c.name + '</b><i class="copt__t"></i><span class="copt__w">' + c.when + '</span><span class="copt__l">Led by ' + c.led + '</span></span><span class="copt__p">' + (c.packs.length > 1 ? '<select name="c_pack_' + c.id + '" aria-label="' + c.name + ' sessions">' + c.packs.map(function (p, j) { return '<option value="' + j + '">' + p[0] + ', $' + p[1] + '</option>'; }).join('') + '</select>' : '<em>$' + c.packs[0][1] + '</em><small>' + c.packs[0][0] + '</small>') + '</span><span class="copt__no">For ' + D.clinicAges[c.ages[0]].split(' to ')[0] + ' to ' + D.clinicAges[c.ages[c.ages.length - 1]].split(' to ')[1] + ' only</span></label>'; }).join('') + '</div>' +
+        '<div class="csu__step"><b>3</b><span>Player and parent</span></div><div class="two">' + field('c_player', 'Player name', 'text', 'required') + field('c_parent', 'Parent name', 'text', 'required') + '</div><div class="two">' + field('c_phone', 'Mobile', 'tel', 'required') + field('c_email', 'Email', 'email', 'required') + '</div><label class="chk"><input type="checkbox" required> <span>I agree to the Scorpions clinic waiver.</span></label>' +
+        '<div class="csu__sum" aria-live="polite"><div id="csuList"><p class="fine">Tap a clinic above to add it.</p></div><div class="csu__tot"><span>Total</span><b id="csuTot">$0</b></div></div><p class="csu__err" id="csuErr" hidden>Pick at least one clinic.</p><button class="btn btn--red" type="submit">Sign up and pay</button>' + formNote() + '<p class="fine">Clinics, prices, dates and coaches are from the club\'s winter 2026 flyers. On the live site, parents pay right here and get a confirmation text, and the club sees every sign up in one list.</p></form>', 'signup') +
+      sec('sec--bone', '<div class="split split--top"><div>' + eyebrow('Summer camps') + '<h2>Nine weeks of baseball and fun</h2><ul class="ticks">' + D.campFacts.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul><form class="form form--card sample-form"><h3>Get a text when summer camp opens</h3>' + field('s_name', 'Parent name', 'text', 'required') + field('s_phone', 'Mobile', 'tel', 'required') + '<div class="two">' + select('s_loc', 'Location', ['Spring', 'Katy (Scorpions Ranch)']) + select('s_day', 'Camp day', ['Baseball Only', 'Full Day']) + '</div><button class="btn btn--red" type="submit">Text me in March</button>' + formNote() + '</form></div><div>' + pic('img/gfx/7220192.webp', 900, 954, 'Summer Baseball Camp 2026 dates for Spring and Katy', '', 'img/gfx/7220192.webp') + '<p class="cap">Last summer\'s flyer. 2027 weeks post when registration opens in March.</p></div></div><div class="mason">' + D.campPhotos.map(function (g) { return pic('img/camps/' + g[0] + '.webp', g[1], g[2], 'Scorpions summer camp', '', 'img/camps/' + g[0] + '.webp'); }).join('') + '</div>') + tryCta();
   };
 
   P.photos = function () {
@@ -239,6 +244,36 @@
   /* menu */
   var mb = document.getElementById('menuBtn'), sheet = document.getElementById('sheet');
   mb.addEventListener('click', function () { var o = sheet.hidden; sheet.hidden = !o; mb.setAttribute('aria-expanded', o); mb.querySelector('em').textContent = o ? 'Close' : 'Menu'; document.documentElement.classList.toggle('noscroll', o); });
+
+  /* clinic sign up: age group, picks, packs, running total */
+  var cf = document.getElementById('clinicForm');
+  if (cf) {
+    var money = function (n) { return '$' + n.toLocaleString('en-US'); };
+    var plan = function (id) { return D.clinicPlans.filter(function (c) { return c.id === id; })[0]; };
+    var calc = function () {
+      var age = +cf.querySelector('input[name=c_age]:checked').value, picked = [], rows = [], total = 0;
+      Array.prototype.forEach.call(cf.querySelectorAll('.copt'), function (el) {
+        var c = plan(el.getAttribute('data-id')), ok = c.ages.indexOf(age) > -1, box = el.querySelector('input');
+        el.classList.toggle('is-off', !ok); box.disabled = !ok; if (!ok) box.checked = false;
+        el.querySelector('.copt__t').textContent = ok ? c.times[age] : '';
+        if (box.checked) picked.push(c);
+      });
+      var ids = picked.map(function (c) { return c.id; }), combo = D.clinicCombo, pack = function (c) { var sl = cf.querySelector('select[name=c_pack_' + c.id + ']'); return sl ? +sl.value : 0; };
+      var both = combo.ids.every(function (i) { return ids.indexOf(i) > -1; }) && pack(plan(combo.ids[0])) === pack(plan(combo.ids[1]));
+      if (both) {
+        var p = combo.packs[pack(plan(combo.ids[0]))];
+        rows.push([combo.name, p[0], p[1]]); total += p[1];
+        picked = picked.filter(function (c) { return combo.ids.indexOf(c.id) < 0; });
+      }
+      picked.forEach(function (c) { var p = c.packs[pack(c)]; rows.push([c.name, p[0], p[1]]); total += p[1]; });
+      document.getElementById('csuList').innerHTML = rows.length ? rows.map(function (r) { return '<div class="csu__row"><span>' + r[0] + ' <small>' + r[1] + '</small></span><b>' + money(r[2]) + '</b></div>'; }).join('') + (both ? '<p class="fine">Hitting and Catching together is the club\'s bundle price.</p>' : '') : '<p class="fine">Tap a clinic above to add it.</p>';
+      document.getElementById('csuTot').textContent = money(total);
+      if (rows.length) document.getElementById('csuErr').hidden = true;
+    };
+    cf.addEventListener('change', calc);
+    cf.addEventListener('submit', function (e) { if (!cf.querySelector('input[name=c_pick]:checked')) { e.preventDefault(); e.stopImmediatePropagation(); document.getElementById('csuErr').hidden = false; cf.querySelector('.copts').scrollIntoView({ block: 'center' }); } });
+    calc();
+  }
 
   /* sample forms */
   Array.prototype.forEach.call(document.querySelectorAll('.sample-form'), function (f) {

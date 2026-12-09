@@ -209,7 +209,7 @@ window.SCORP = {
   news: [
     { tag: 'Weather update, December 3', title: 'Rainouts rescheduled', text: 'Youth Infield Clinic was rained out and is rescheduled for Tuesday, December 22. High school infield position practice was rained out and is rescheduled for Monday, December 21.' },
     { tag: 'Tryouts', title: '2027 tryouts: youth 6U to 14U and High School Summer Showcase', text: 'Register for a priority evaluation and we will reach out within 72 hours to set up a workout, or come to an open tryout: December 5 in Spring, December 8 at Katy RAC.', img: '7162830', w: 900, h: 559, link: ['tryouts.html', 'Tryout times'] },
-    { tag: 'Clinics', title: 'Winter infield, hitting, catching and pitching clinics are open', text: 'Built for serious players. Limited spots in all clinics. Pricing at checkout has been adjusted for the remaining three weeks.', img: '7294156', w: 900, h: 563, link: ['camps.html', 'Camps and clinics'] },
+    { tag: 'Clinics', title: 'Winter infield, hitting, catching and pitching clinics are open', text: 'Built for serious players. Limited spots in all clinics. Pricing at checkout has been adjusted for the remaining three weeks.', img: '7294156', w: 900, h: 563, link: ['camps.html#signup', 'Sign up for a clinic'] },
     { tag: 'Recruiting', title: 'First day of the 2027 contact period: two full scholarship commits', text: 'Congratulations Landon Martinez (Stanford University) and Owen Eastwood (University of Arizona).', img: '7095278', w: 900, h: 642, link: ['commits.html', 'All commits'] },
     { tag: 'Honors', title: 'Six Scorpions in the All-Texas Top 50', text: '2025 Best of PG/PBR: Mason Daerr, Cooper Mitchamore, Billy Cole III, Landon Martinez, Ben Garrett and Owen Eastwood.', img: '7167755', w: 900, h: 691 },
     { tag: 'Honors', title: '2026 Perfect Game Rawlings Texas Region All High School teams', text: 'Twelve Scorpions named across the Underclass and Senior teams.', img: '7210551', w: 900, h: 900 },
@@ -226,6 +226,16 @@ window.SCORP = {
     { name: 'Advanced Catching', note: 'Receiving and framing, footwork and transfers to lower pop times, controlling the run game, pitch calling and leading the staff.' },
     { name: 'Advanced Hitting', note: 'For Major level, JV or Varsity players. Sequencing and attack angles for exit velo, repeatable swing paths, count-specific plate approach.' }
   ],
+  /* REAL: the club's four winter clinic flyers (img/gfx/7294156, 7238631) */
+  clinicAges: ['6U to 8U', '9U to 12U', '13U to High School'],
+  clinicPlans: [
+    { id: 'yinf', name: 'Youth Infield Clinic', ages: [0, 1], when: 'Dec 1 to Dec 17, Tuesdays and Thursdays', times: ['6:00 to 7:30 PM', '6:00 to 7:30 PM', ''], led: 'Scorpions staff and varsity high school players', packs: [['6 sessions', 229]] },
+    { id: 'ainf', name: 'Advanced Infield Clinic', ages: [2], when: 'Nov 30 to Dec 16, Mondays and Wednesdays', times: ['', '', '6:00 to 8:00 PM'], led: 'Trevor Werner (Royals), Landon Martinez (Stanford), Issac Robles (Rice), Bo Carroway (Baylor), Jake Barron (McLennan)', packs: [['6 sessions', 359]] },
+    { id: 'hit', name: 'Advanced Hitting', ages: [1, 2], when: 'Nov 16 to Dec 16, Mondays and Wednesdays, Rothwood facility', times: ['', '6:00 to 7:15 PM', '7:20 to 8:35 PM'], led: 'Christian Caudle (Cardinals) and Vince Moore (Padres)', packs: [['4 sessions', 229], ['8 sessions', 399]] },
+    { id: 'cat', name: 'Advanced Catching', ages: [1, 2], when: 'Nov 16 to Dec 16, Mondays and Wednesdays, Rothwood facility', times: ['', '7:20 to 8:35 PM', '6:00 to 7:15 PM'], led: 'Christian Caudle (Cardinals) and Vince Moore (Padres)', packs: [['4 sessions', 229], ['8 sessions', 399]] },
+    { id: 'pit', name: 'Advanced Pitching', ages: [1, 2], when: 'Nov 16 to Dec 16, Mondays and Wednesdays, Rothwood facility', times: ['', '7:20 to 8:35 PM', '6:00 to 7:15 PM'], led: 'Andrew Huskey (Stephen F. Austin) and Michael Lopez (Central Oklahoma)', packs: [['4 sessions', 229], ['8 sessions', 399]] }
+  ],
+  clinicCombo: { ids: ['hit', 'cat'], name: 'Hitting and Catching together', packs: [['4 sessions', 399], ['8 sessions', 599]] },
   campFacts: [
     'Summer Camps 2027: registration opens March 2027',
     'Held at the Training Facility in Spring and Scorpions Ranch in Katy',
