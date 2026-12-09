@@ -236,18 +236,28 @@
     });
   }
 
-  // ---------------------------------------------------------------- season strip: shows only during Medicare enrollment periods
+  // ---------------------------------------------------------------- season strip: shows only during enrollment periods
   var season = document.getElementById('season');
   if (season) {
     var now = new Date(), yr = now.getFullYear(), day = new Date(yr, now.getMonth(), now.getDate());
-    var aepEnd = new Date(yr, 11, 7), left = Math.round((aepEnd - day) / 864e5), txt = '';
-    var call = ' <a href="tel:+16102466768">Call Gary (610) 246-6768</a>';
+    var daysTo = function (d) { return Math.round((d - day) / 864e5); };
+    var left = function (d) { var n = daysTo(d); return n === 0 ? ', today.' : n === 1 ? ', tomorrow.' : '. ' + n + ' days left.'; };
+    var callG = ' <a href="tel:+16102466768">Call Gary (610) 246-6768</a>', med = '', pen = '';
+    var aepEnd = new Date(yr, 11, 7);
     if (day >= new Date(yr, 9, 15) && day <= aepEnd)
-      txt = '<b>Annual Enrollment ends December 7' + (left === 0 ? ', today.' : left === 1 ? ', tomorrow.' : '. ' + left + ' days left.') + '</b> <span>Last chance to change your Advantage or drug plan for January 1.</span>' + call;
+      med = '<b>Medicare Annual Enrollment ends December 7' + left(aepEnd) + '</b> <span>Last chance to change your Advantage or drug plan for January 1.</span>' + callG;
     else if (day >= new Date(yr, 9, 1) && day < new Date(yr, 9, 15))
-      txt = '<b>Annual Enrollment opens October 15.</b> <span>Next year&rsquo;s plans are out. Have us check yours against <a href="my-medicines.html">your medicine list</a>.</span>' + call;
+      med = '<b>Medicare Annual Enrollment opens October 15.</b> <span>Next year&rsquo;s plans are out. Have us check yours against <a href="my-medicines.html">your medicine list</a>.</span>' + callG;
     else if (day <= new Date(yr, 2, 31))
-      txt = '<b>Medicare Advantage Open Enrollment runs through March 31.</b> <span>Not happy with your Advantage plan? You can switch once, or go back to Original Medicare.</span>' + call;
+      med = '<b>Medicare Advantage Open Enrollment runs through March 31.</b> <span>Not happy with your Advantage plan? You can switch once, or go back to Original Medicare.</span>' + callG;
+    // Pennie (PA marketplace) dates for 2027 coverage: Nov 1 2026 to Jan 15 2027, enroll by Dec 15 for a January 1 start
+    var pJan = new Date(2026, 11, 15), pEnd = new Date(2027, 0, 15);
+    if (day >= new Date(2026, 10, 1) && day <= pJan)
+      pen = '<b>Pennie: sign up by December 15 for coverage on January 1' + left(pJan) + '</b> <span>We are a Pennie Certified Broker and can enroll you.</span>' + callG;
+    else if (day > pJan && day <= pEnd)
+      pen = '<b>Pennie open enrollment ends January 15' + left(pEnd) + '</b> <span>Sign up now for coverage starting February 1.</span>' + callG;
+    var onMed = !!document.querySelector('.subnav');
+    var txt = onMed ? (med || pen) : (pen || med);
     if (txt) { season.innerHTML = '<div class="wrap season-in">' + txt + '</div>'; season.hidden = false; }
   }
 
@@ -338,6 +348,66 @@
       ml.querySelectorAll('[data-k]').forEach(function (x) { x.value = ''; });
       drawRows('meds'); drawRows('docs'); save(); summary();
     });
+  }
+
+  // ---------------------------------------------------------------- money inputs: add commas as people type
+  var num = function (x) { var v = parseFloat(String(x.value).replace(/[^0-9.]/g, '')); return isNaN(v) ? 0 : v; };
+  document.querySelectorAll('[data-money]').forEach(function (x) {
+    x.addEventListener('input', function () { var d = x.value.replace(/[^0-9]/g, ''); x.value = d ? Number(d).toLocaleString('en-US') : ''; });
+  });
+  var whole = function (v) { return '$' + Math.round(v).toLocaleString('en-US'); };
+
+  // ---------------------------------------------------------------- life insurance need
+  var nf = document.getElementById('need-f');
+  if (nf) {
+    var g = function (id) { return document.getElementById(id); };
+    var nout = g('need-out'), nbtns = g('need-btns'), nsend = g('need-send');
+    var needGo = function () {
+      g('n-yrs').value = g('n-yrs').value.replace(/\D/g, '');
+      var inc = num(g('n-inc')) * Math.min(num(g('n-yrs')), 60);
+      var parts = [['Income', inc], ['Mortgage', num(g('n-mort'))], ['Other debts', num(g('n-debt'))], ['College', num(g('n-coll'))], ['Final expenses', num(g('n-fin'))]];
+      var need = parts.reduce(function (a, p) { return a + p[1]; }, 0), have = num(g('n-have')) + num(g('n-save')), gap = Math.max(0, need - have);
+      if (!need) { nout.innerHTML = '<p class="calc-empty">Fill in a few numbers to see a starting point.</p>'; nbtns.hidden = true; return; }
+      var bar = parts.filter(function (p) { return p[1] > 0; }).map(function (p, i) {
+        return '<i class="nb nb' + i + '" style="flex:' + p[1] + '" title="' + p[0] + '"></i>';
+      }).join('');
+      var key = parts.filter(function (p) { return p[1] > 0; }).map(function (p, i) { return '<li><i class="nb nb' + i + '"></i>' + p[0] + ' <b>' + whole(p[1]) + '</b></li>'; }).join('');
+      nout.innerHTML = '<div class="need-res"><span>Your family would need about</span><b>' + whole(need) + '</b>' +
+        '<div class="nbar">' + bar + '</div><ul class="nkey">' + key + '</ul>' +
+        '<p class="res-note">' + (have ? 'Minus the ' + whole(have) + ' you already have, that leaves a gap of <strong>' + whole(gap) + '</strong>.' : 'You have not entered any coverage or savings yet, so the gap is the full amount.') +
+        (gap ? ' This is a starting point. Gary can show you what a policy that size would cost, and for how long you need it.' : ' Your current coverage looks like it covers these numbers. Gary can double check the details.') + '</p></div>';
+      var body = 'Hi Gary,\n\nI used the life insurance calculator on your website.\n\n' + parts.filter(function (p) { return p[1] > 0; }).map(function (p) { return p[0] + ': ' + whole(p[1]); }).join('\n') +
+        '\nTotal need: ' + whole(need) + '\nCoverage and savings I have: ' + whole(have) + '\nGap: ' + whole(gap) + '\n\nCould you show me some options?\n\nName:\nPhone:\n';
+      nsend.href = 'mailto:Gary@kasmerbenefits.com?subject=' + encodeURIComponent('Life insurance question') + '&body=' + encodeURIComponent(body);
+      nbtns.hidden = false;
+    };
+    nf.addEventListener('input', needGo);
+  }
+
+  // ---------------------------------------------------------------- business headcount rules
+  var hc = document.getElementById('hc');
+  if (hc) {
+    var ft = document.getElementById('hc-ft'), pt = document.getElementById('hc-pt'), hout = document.getElementById('hc-out');
+    var hcGo = function () {
+      var f = parseInt(ft.value.replace(/\D/g, ''), 10) || 0, h = parseInt(pt.value.replace(/\D/g, ''), 10) || 0;
+      ft.value = f;
+      var fte = f + Math.floor(h / 120);
+      if (!f && !h) { hout.innerHTML = '<p class="calc-empty">Add your team to see which rules apply.</p>'; return; }
+      var row = function (on, t, d) { return '<li class="' + (on ? 'on' : '') + '"><b>' + t + '</b><span>' + d + '</span></li>'; };
+      var cob = fte >= 20 ? row(1, 'Federal COBRA applies', 'Employees who leave can usually keep your group plan for up to 18 months, paying the cost themselves.')
+        : fte >= 2 ? row(1, 'Pennsylvania mini COBRA applies', 'For an insured plan in PA with 2 to 19 employees, people who leave can usually keep coverage for up to 9 months.')
+          : row(0, 'COBRA usually does not apply', 'Continuation rules generally start at 2 employees.');
+      hout.innerHTML = '<div class="hc-res"><p class="hc-n"><b>' + fte + '</b><span>full time equivalent employee' + (fte === 1 ? '' : 's') + (h ? ' (' + f + ' full time, plus ' + Math.floor(h / 120) + ' from part time hours)' : '') + '</span></p><ul class="hc-list">' +
+        (fte >= 50 ? row(1, 'You are an ACA large employer', 'With 50 or more, you must offer affordable coverage to full time employees or you may owe an IRS penalty, and you file yearly coverage forms with the IRS.')
+          : row(0, 'Not an ACA large employer', 'Under 50, offering health coverage is your choice. Many small businesses still do, to hire and keep good people.')) +
+        cob +
+        (fte >= 20 ? row(1, 'Your plan pays first at 65', 'Employees over 65 on your plan can often delay Part B without a penalty.')
+          : row(1, 'Medicare pays first at 65', 'With under 20 employees, people over 65 usually need Part B, and your plan pays second.')) +
+        '</ul><p class="res-note">Want to see what a plan would cost for a team your size? <a href="contact.html">Ask us for a quote.</a></p></div>';
+    };
+    hc.querySelectorAll('[data-hc]').forEach(function (b) { b.addEventListener('click', function () { ft.value = Math.max(0, (parseInt(ft.value, 10) || 0) + +b.dataset.hc); hcGo(); }); });
+    ft.addEventListener('focus', function () { if (ft.value === '0') ft.value = ''; });
+    [ft, pt].forEach(function (x) { x.addEventListener('input', hcGo); });
   }
 
   // ---------------------------------------------------------------- contact form: writes the email, stores nothing

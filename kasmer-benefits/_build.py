@@ -769,9 +769,25 @@ business = pagehead('Business benefits', 'Benefits your team<br><em>will actuall
   </div>
 </section>
 
+<section class="sec sec-ink" id="rules">
+  <div class="wrap calc">
+    <div class="calc-intro">
+      <div class="sh sh-light"><span class="sh-n">04</span><div><h2>Which rules apply to my business?</h2></div></div>
+      <p>Your headcount decides which health insurance laws apply to you: the Affordable Care Act employer rules, COBRA, and whether Medicare or your plan pays first for employees over 65. Count your people and see.</p>
+      <p class="small">A quick guide, not legal or tax advice. The official counts use averages from the prior year, and your accountant has the final word.</p>
+    </div>
+    <form class="calc-box" id="hc" onsubmit="return false">
+      <div class="fld"><span>Full time employees (30 or more hours a week)</span>
+        <div class="step"><button type="button" data-hc="-1" aria-label="One fewer full time employee">&minus;</button><input id="hc-ft" inputmode="numeric" value="0" aria-label="Full time employees"><button type="button" data-hc="1" aria-label="One more full time employee">+</button></div>
+      </div>
+      <label class="fld"><span>Part time hours, all part timers added together, per month</span><input id="hc-pt" inputmode="numeric" autocomplete="off" placeholder="For example: 240"></label>
+      <div class="calc-out" id="hc-out" aria-live="polite"><p class="calc-empty">Add your team to see which rules apply.</p></div>
+    </form>
+  </div>
+</section>
 <section class="sec">
   <div class="wrap narrow">
-    {sechead('04', 'Questions owners ask')}
+    {sechead('05', 'Questions owners ask')}
     {faq([
         ('Our renewal just came in high. Is it too late to shop?', '<p>Usually not. Send us the renewal and your current plan summary and we will tell you quickly what is possible before your deadline.</p>'),
         ('We are a very small business. Is this worth it for us?', '<p>Yes. Small groups often have the fewest people to help them sort out plan choices, which is exactly why we do it.</p>'),
@@ -840,16 +856,35 @@ life = pagehead('Life and long term care', 'Peace of mind<br><em>for the people 
   </div>
 </section>
 
+<section class="sec sec-ink" id="need">
+  <div class="wrap calc">
+    <div class="calc-intro">
+      <div class="sh sh-light"><span class="sh-n">02</span><div><h2>How much life insurance do I need?</h2></div></div>
+      <p>A simple way to get a starting number: add up what your family would need to cover, then subtract what you already have. Leave anything that does not apply blank.</p>
+      <p class="small">Nothing you type here is saved or sent anywhere unless you press the button.</p>
+    </div>
+    <form class="calc-box" id="need-f" onsubmit="return false">
+      <p class="calc-h">What your family would need</p>
+      <div class="two"><label class="fld"><span>Yearly income to replace</span><span class="money-in money-sm"><b>$</b><input id="n-inc" data-money inputmode="numeric" autocomplete="off" placeholder=""></span></label><label class="fld"><span>For how many years?</span><input id="n-yrs" inputmode="numeric" maxlength="2" autocomplete="off"></label></div>
+      <div class="two"><label class="fld"><span>Mortgage balance</span><span class="money-in money-sm"><b>$</b><input id="n-mort" data-money inputmode="numeric" autocomplete="off" placeholder=""></span></label><label class="fld"><span>Other debts</span><span class="money-in money-sm"><b>$</b><input id="n-debt" data-money inputmode="numeric" autocomplete="off" placeholder=""></span></label></div>
+      <div class="two"><label class="fld"><span>College to pay for</span><span class="money-in money-sm"><b>$</b><input id="n-coll" data-money inputmode="numeric" autocomplete="off" placeholder=""></span></label><label class="fld"><span>Final expenses</span><span class="money-in money-sm"><b>$</b><input id="n-fin" data-money inputmode="numeric" autocomplete="off" placeholder=""></span></label></div>
+      <p class="calc-h">What you already have</p>
+      <div class="two"><label class="fld"><span>Life insurance, including work</span><span class="money-in money-sm"><b>$</b><input id="n-have" data-money inputmode="numeric" autocomplete="off" placeholder=""></span></label><label class="fld"><span>Savings your family could use</span><span class="money-in money-sm"><b>$</b><input id="n-save" data-money inputmode="numeric" autocomplete="off" placeholder=""></span></label></div>
+      <div class="calc-out" id="need-out" aria-live="polite"><p class="calc-empty">Fill in a few numbers to see a starting point.</p></div>
+      <div class="qr-btns need-btns" id="need-btns" hidden><a class="btn btn-ink" id="need-send" href="contact.html">{MAIL_ICON}Send my numbers to Gary</a></div>
+    </form>
+  </div>
+</section>
 <section class="sec sec-cream">
   <div class="wrap split">
     <div>
-      <span class="sh-n">02</span>
+      <span class="sh-n">03</span>
       <h2>Long term care insurance</h2>
       <p>Medicare does not pay for most long term care, like help at home with daily activities or an extended stay in assisted living. A traditional long term care policy helps pay for that care and protects your savings.</p>
       <p>Premiums are based on your age and health when you apply, so the best time to look is usually in your 50s or early 60s.</p>
     </div>
     <div>
-      <span class="sh-n">03</span>
+      <span class="sh-n">04</span>
       <h2>Questions we help you answer</h2>
       {ticks(['How much coverage do I actually need?', 'How long do I need it to last?', 'What would long term care cost where I live?', 'How does this fit with what I already have through work?'])}
     </div>
