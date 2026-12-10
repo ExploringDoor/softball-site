@@ -127,36 +127,24 @@ def medtabs(page):
 
 def footer():
     states = ', '.join(n for _, n in STATES)
-    links = ''.join(f'<li><a href="{h}">{"Life and Long Term Care" if h.startswith("life") else l}</a></li>' for h, l in NAV)
-    med = ''.join(f'<li><a href="{h}">{l}</a></li>' for h, l in MED_TABS)
-    big = ring(8, 104, 70, 5, -90, ['f1', 'f2', 'f1', 'f2', 'f1', 'f2', 'f1', 'f2'], (8, 60, 36, 'f3'), 'ftr-ring')
+    links = ''.join(f'<a href="{h}">{l}</a>' for h, l in NAV)
     return f'''<footer class="ftr">
-  {big}
   <div class="wrap">
-    <div class="ftr-top">
-      <p class="ftr-kick">Questions are free. Call the people who will actually help you.</p>
-      <a class="ftr-phone" href="tel:{TEL_G}">{PHONE_G}</a>
-      <p class="ftr-sub">Gary Kasmer, Principal &middot; <a href="mailto:{MAIL_G}">{MAIL_G}</a></p>
-    </div>
-    <div class="ftr-grid">
-      <div>
+    <div class="ftr-row">
+      <div class="ftr-brand">
         <img class="ftr-logo" src="img/logo-rev.png" alt="Kasmer Benefits Consulting" width="390" height="92" loading="lazy">
-        <p>Medicare, health, life and long term care insurance for individuals and small businesses.</p>
-        <p class="ftr-states">Proudly serving clients in {states}.</p>
-        <ul class="ftr-creds"><li>Pennie Certified Broker</li><li>Member, Delaware County Chamber of Commerce</li></ul>
+        <p class="ftr-creds">Pennie Certified Broker &middot; Member, Delaware County Chamber of Commerce</p>
       </div>
-      <div>
-        <h2>Talk to us</h2>
-        <p><strong>Gary Kasmer</strong>, Principal<br><a href="tel:{TEL_G}">{PHONE_G}</a></p>
-        <p><strong>Donna Davis</strong>, Agency Manager<br><a href="tel:{TEL_D}">{PHONE_D}</a><br><a href="mailto:{MAIL_D}">{MAIL_D}</a></p>
-        <p>P.O. Box 821<br>Narberth, PA 19072</p>
+      <div class="ftr-contact">
+        <p><strong>Gary Kasmer</strong> <a href="tel:{TEL_G}">{PHONE_G}</a></p>
+        <p><strong>Donna Davis</strong> <a href="tel:{TEL_D}">{PHONE_D}</a></p>
+        <p>P.O. Box 821, Narberth, PA 19072</p>
       </div>
-      <div><h2>Coverage</h2><ul>{links}</ul></div>
-      <div><h2>Medicare guide</h2><ul>{med}</ul></div>
     </div>
+    <nav class="ftr-links" aria-label="Footer">{links}<a href="medicare-glossary.html">Glossary</a></nav>
     <div class="ftr-legal">
       <p>{DISCLAIM}</p>
-      <p>&copy; <span data-year>2026</span> Kasmer Benefits Consulting. Medicare figures are the 2026 amounts published by CMS.</p>
+      <p>&copy; <span data-year>2026</span> Kasmer Benefits Consulting. Serving {states}. Medicare figures are the 2026 amounts published by CMS.</p>
     </div>
   </div>
 </footer>
