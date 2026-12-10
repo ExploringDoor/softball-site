@@ -8,6 +8,16 @@
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
+  // header tightens after the first scroll (two thresholds so it never flickers)
+  var hdr = document.querySelector('.hdr');
+  if (hdr) {
+    var onS = function () {
+      var y = window.scrollY || 0;
+      if (y > 60) hdr.classList.add('scrolled'); else if (y < 10) hdr.classList.remove('scrolled');
+    };
+    window.addEventListener('scroll', onS, { passive: true }); onS();
+  }
+
   // ---------------------------------------------------------------- Medicare dates dial
   var dial = document.getElementById('dial');
   if (dial) {

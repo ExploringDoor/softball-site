@@ -140,9 +140,10 @@ def footer():
     </div>
     <div class="ftr-grid">
       <div>
-        <img class="ftr-logo" src="img/logo.png" alt="Kasmer Benefits Consulting" width="390" height="92">
+        <img class="ftr-logo" src="img/logo-rev.png" alt="Kasmer Benefits Consulting" width="390" height="92" loading="lazy">
         <p>Medicare, health, life and long term care insurance for individuals and small businesses.</p>
         <p class="ftr-states">Proudly serving clients in {states}.</p>
+        <ul class="ftr-creds"><li>Pennie Certified Broker</li><li>Member, Delaware County Chamber of Commerce</li></ul>
       </div>
       <div>
         <h2>Talk to us</h2>
@@ -173,6 +174,19 @@ def page(fname, title, desc, body):
     out = head(title, desc, fname) + header(fname)
     if fname in MED_PAGES:
         out += medtabs(fname)
+    pager = ''
+    hs = [h for h, _ in MED_TABS]
+    if fname in hs:
+        i = hs.index(fname); n = len(MED_TABS)
+        pv, nx = MED_TABS[(i - 1) % n], MED_TABS[(i + 1) % n]
+        prev_html = f'<a class="gp gp-prev" href="{pv[0]}"><span class="gp-k">Previous</span><span class="gp-t">{pv[1]}</span></a>' if i > 0 else '<span></span>'
+        next_html = f'<a class="gp gp-next" href="{nx[0]}"><span class="gp-k">Next in the guide</span><span class="gp-t">{nx[1]}{ARROW}</span></a>' if i < n - 1 else ''
+        pager = f'<nav class="gpager wrap" aria-label="Medicare guide">{prev_html}{next_html}</nav>'
+    if pager and '<section class="cta' in body:
+        k = body.rfind('<section class="cta')
+        body = body[:k] + pager + '\n' + body[k:]
+    elif pager:
+        body += pager
     out += '<main id="main">\n' + body + '\n</main>\n' + footer()
     with open(os.path.join(ROOT, fname), 'w', encoding='utf-8') as f:
         f.write(out)
@@ -322,7 +336,7 @@ team_ring = ''.join(f'<a class="tm" href="team.html#{k}">{portrait(k + "-sq.webp
 home = f'''<section class="hero">
   <div class="wrap hero-in">
     <div class="hero-txt">
-      <p class="eyebrow">Kasmer Benefits Consulting &middot; Narberth, PA</p>
+      <p class="eyebrow"><span class="hide-sm">Kasmer Benefits Consulting &middot; </span>Narberth, PA</p>
       <h1>Insurance is confusing.<br><em>We make it simple.</em></h1>
       <p class="lead">For nearly 20 years, Gary Kasmer and his team have guided individuals and small businesses through Medicare, health, life and long term care coverage. You get clear options, a straight recommendation, and people who do the heavy lifting.</p>
       <div class="hero-btns">
