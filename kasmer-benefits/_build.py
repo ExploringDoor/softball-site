@@ -100,6 +100,8 @@ def head(title, desc, page):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 {JSONLD if page == "index.html" else ""}
+<script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
