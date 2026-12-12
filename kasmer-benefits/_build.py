@@ -201,6 +201,10 @@ def pagehead(kicker, h1, lead, side=''):
 </section>'''
 
 
+def photo_side(img, alt):
+    return f'<div class="ph-photo"><img src="img/{img}" alt="{e(alt)}" width="1400" height="933"></div>'
+
+
 def sechead(num, title, sub=''):
     s = f'<p>{sub}</p>' if sub else ''
     return f'<div class="sh"><span class="sh-n">{num}</span><div><h2>{title}</h2>{s}</div></div>'
@@ -348,6 +352,15 @@ home = f'''<section class="hero">
   </div>
 </section>
 
+<section class="band">
+  <div class="wrap">
+    <a class="band-card" href="turning-65.html">
+      <img src="img/medicare.webp" alt="Couple in their sixties jogging in a park" width="1400" height="933" loading="lazy">
+      <span class="band-txt"><span class="band-k">Turning 65 this year?</span><span class="band-t">See your Medicare dates and what to do each month{ARROW}</span></span>
+    </a>
+  </div>
+</section>
+
 <section class="sec">
   <div class="wrap">
     {sechead('01', 'Where are you right now?', 'Start with what is going on in your life. Each one leads to a page written for exactly that.')}
@@ -437,7 +450,8 @@ PARTS = [
 parts = ''.join(f'<div class="part"><div class="part-l">{l}</div><p class="part-k">Part {l}</p><h3>{t}</h3>{ticks(b)}</div>' for l, t, b in PARTS)
 
 medicare = pagehead('Medicare guide', 'We cut through<br><em>the confusion.</em>',
-                    'Medicare has four parts, two main paths, and a stack of mail that starts arriving months before your 65th birthday. Here is how it fits together, and how we help you choose.') + f'''
+                    'Medicare has four parts, two main paths, and a stack of mail that starts arriving months before your 65th birthday. Here is how it fits together, and how we help you choose.',
+                    photo_side('medicare.webp', 'Couple in their sixties jogging in a park')) + f'''
 <section class="sec">
   <div class="wrap">
     {sechead('01', 'The four parts, at a glance', 'Parts A and B are Original Medicare, run by the government. Parts C and D are sold by private insurers.')}
@@ -737,8 +751,6 @@ page('medicare-supplement-plans.html', 'Medicare Supplement Plans Compared (2026
 
 
 # ================================================================= SERVICE PAGES
-def photo_side(img, alt):
-    return f'<div class="ph-photo"><img src="img/{img}" alt="{e(alt)}" width="1400" height="933"></div>'
 
 
 business = pagehead('Business benefits', 'Benefits your team<br><em>will actually use.</em>',
