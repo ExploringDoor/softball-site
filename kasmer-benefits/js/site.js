@@ -18,6 +18,81 @@
     window.addEventListener('scroll', onS, { passive: true }); onS();
   }
 
+  // ---------------------------------------------------------------- site search
+  var sb = document.querySelector('.srch-btn'), sp = document.getElementById('srch');
+  if (sb && sp && window.KSEARCH) {
+    var sq = document.getElementById('srch-q'), sr = document.getElementById('srch-r');
+    var hay = window.KSEARCH.map(function (r) { return (r[0] + ' ' + r[3] + ' ' + r[2]).toLowerCase(); });
+    var runS = function () {
+      var words = sq.value.toLowerCase().split(/\s+/).filter(Boolean);
+      sr.innerHTML = '';
+      if (!words.length) return;
+      var hits = [];
+      window.KSEARCH.forEach(function (r, i) {
+        if (!words.every(function (w) { return hay[i].indexOf(w) > -1; })) return;
+        var t = r[0].toLowerCase(), score = 0;
+        words.forEach(function (w) { if (t.indexOf(w) === 0) score += 3; else if (t.indexOf(w) > -1) score += 2; });
+        hits.push([score, i]);
+      });
+      hits.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
+      if (!hits.length) { var n = document.createElement('li'); n.className = 'none'; n.textContent = 'No match. Call Gary at (610) 246-6768 and ask.'; sr.appendChild(n); return; }
+      hits.slice(0, 8).forEach(function (h) {
+        var r = window.KSEARCH[h[1]], li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('b'), sp2 = document.createElement('span');
+        a.href = r[1]; b.textContent = r[0]; sp2.textContent = r[2]; a.appendChild(b); a.appendChild(sp2); li.appendChild(a); sr.appendChild(li);
+      });
+    };
+    sb.addEventListener('click', function () {
+      var open = sp.hidden; sp.hidden = !open; sb.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) { if (nav) { nav.classList.remove('open'); if (btn) btn.setAttribute('aria-expanded', 'false'); } sq.focus(); }
+    });
+    sq.addEventListener('input', runS);
+    sq.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { sp.hidden = true; sb.setAttribute('aria-expanded', 'false'); sb.focus(); } });
+    sr.addEventListener('click', function (ev) { if (ev.target.closest('a')) { sp.hidden = true; sb.setAttribute('aria-expanded', 'false'); } });
+    if (btn) btn.addEventListener('click', function () { sp.hidden = true; sb.setAttribute('aria-expanded', 'false'); });
+  }
+
+  // open a letter or glossary card when the address points at it
+  var openHash = function () {
+    var id = location.hash.slice(1); if (!id) return;
+    var el = document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  };
+  openHash(); window.addEventListener('hashchange', openHash);
+
+  // ---------------------------------------------------------------- text this page to a friend
+  document.querySelectorAll('[data-share]').forEach(function (b) {
+    var label = b.textContent;
+    b.addEventListener('click', function () {
+      var url = location.href.split('#')[0], title = document.title;
+      if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
+      if (/Android|iPhone|iPad/i.test(navigator.userAgent)) { location.href = 'sms:?&body=' + encodeURIComponent(title + ' ' + url); return; }
+      var done = function () { b.textContent = 'Link copied. Paste it into a text.'; setTimeout(function () { b.textContent = label; }, 3500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copy this link', url); });
+      else window.prompt('Copy this link', url);
+    });
+  });
+
+  // ---------------------------------------------------------------- the Medicare year wheel
+  var yr = document.getElementById('yr');
+  if (yr) {
+    var ys = yr.querySelectorAll('.yr-s'), yp = yr.querySelectorAll('.yr-p'), ym = document.getElementById('yr-m'), yn = document.getElementById('yr-n');
+    var nowM = new Date().getMonth();
+    var pickM = function (i) {
+      ys.forEach(function (g) { g.classList.toggle('on', +g.getAttribute('data-m') === i); });
+      yp.forEach(function (d) { d.hidden = +d.getAttribute('data-m') !== i; });
+      ym.textContent = ys[i].getAttribute('aria-label'); yn.textContent = i === nowM ? 'this month' : '';
+    };
+    ys.forEach(function (g) {
+      var i = +g.getAttribute('data-m');
+      g.addEventListener('click', function () { pickM(i); });
+      g.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pickM(i); } });
+    });
+    pickM(nowM);
+  }
+
+  var cp = document.getElementById('chk-print');
+  if (cp) cp.addEventListener('click', function () { window.print(); });
+
   // ---------------------------------------------------------------- Medicare dates dial
   var dial = document.getElementById('dial');
   if (dial) {

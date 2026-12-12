@@ -18,16 +18,19 @@ STATES = [('PA', 'Pennsylvania'), ('NJ', 'New Jersey'), ('DE', 'Delaware'), ('MD
 
 NAV = [('medicare.html', 'Medicare'), ('business-benefits.html', 'Business'), ('individual-health.html', 'Individual Health'),
        ('life-and-long-term-care.html', 'Life and Care'), ('team.html', 'Our Team'), ('contact.html', 'Contact')]
-MED_PAGES = ['medicare.html', 'which-path.html', 'turning-65.html', 'medicare-costs.html', 'medicare-supplement-plans.html', 'my-medicines.html', 'medicare-glossary.html']
-MED_TABS = [('medicare.html', 'Medicare basics'), ('which-path.html', 'Which path fits me?'), ('turning-65.html', 'Turning 65'),
-            ('medicare-costs.html', '2026 costs'), ('medicare-supplement-plans.html', 'Supplement plans'), ('my-medicines.html', 'My medicine list'),
+MED_TABS = [('medicare.html', 'Basics'), ('which-path.html', 'Which path?'), ('turning-65.html', 'Turning 65'),
+            ('working-past-65.html', 'Still working?'), ('medicare-costs.html', '2026 costs'), ('medicare-supplement-plans.html', 'Supplement plans'),
+            ('my-medicines.html', 'Medicine list'), ('medicare-mail.html', 'Mail decoder'), ('helping-a-parent.html', 'Helping a parent'),
             ('medicare-glossary.html', 'Glossary')]
+MED_PAGES = [h for h, _ in MED_TABS]
 SITE = 'https://kasmer-benefits.vercel.app'  # planned address, used for the text message preview picture
 JSONLD = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"InsuranceAgency","name":"Kasmer Benefits Consulting",'
           '"telephone":"+1-610-246-6768","email":"Gary@kasmerbenefits.com","address":{"@type":"PostalAddress","postOfficeBoxNumber":"821",'
           '"addressLocality":"Narberth","addressRegion":"PA","postalCode":"19072","addressCountry":"US"},'
           '"areaServed":["PA","NJ","DE","MD","VA","NY","SC","FL","MI","MA"],"founder":{"@type":"Person","name":"Gary Kasmer"}}</script>')
 AC = ' aria-current="page"'
+SEARCH = []
+SEARCH_ICON = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
 
 ARROW = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 PHONE_ICON = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1z" fill="currentColor"/></svg>'
@@ -114,9 +117,11 @@ def header(page):
   <div class="wrap hdr-in">
     <a class="brand" href="index.html" aria-label="Kasmer Benefits Consulting home"><img src="img/logo.png" alt="Kasmer Benefits Consulting" width="390" height="92"></a>
     <nav class="nav" id="nav" aria-label="Main">{links}<a class="nav-call" href="tel:{TEL_G}">{PHONE_ICON}Call Gary {PHONE_G}</a></nav>
+    <button class="srch-btn" type="button" aria-expanded="false" aria-controls="srch" aria-label="Search the site">{SEARCH_ICON}</button>
     <a class="hdr-call" href="tel:{TEL_G}">{PHONE_ICON}<span>{PHONE_G}</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="mb-bars"><i></i><i></i></span>Menu</button>
   </div>
+  <div class="srch" id="srch" hidden><div class="wrap srch-in"><input id="srch-q" type="search" placeholder="Search, for example: IRMAA" autocomplete="off" aria-label="Search the site"><ul id="srch-r"></ul></div></div>
 </header>
 <div class="season" id="season" hidden></div>
 '''
@@ -154,6 +159,7 @@ def footer():
   <a href="tel:{TEL_G}">{PHONE_ICON}<span>Call Gary</span></a>
   <a href="contact.html">{MAIL_ICON}<span>Ask a question</span></a>
 </div>
+<script src="js/search-index.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>
@@ -178,6 +184,8 @@ def page(fname, title, desc, body):
     elif pager:
         body += pager
     out += '<main id="main">\n' + body + '\n</main>\n' + footer()
+    if fname != '404.html':
+        SEARCH.append([title.split(' | ')[0], fname, desc, ''])
     with open(os.path.join(ROOT, fname), 'w', encoding='utf-8') as f:
         f.write(out)
     for bad in ('—', '–'):
@@ -222,6 +230,7 @@ def cta(title='Get started with a benefits review.', sub='Tell us what you have 
     <div class="cta-btns">
       <a class="btn btn-gold" href="tel:{TEL_G}">{PHONE_ICON}Call {PHONE_G}</a>
       <a class="btn btn-ghost" href="contact.html">Send a question{ARROW}</a>
+      <button class="share" type="button" data-share>Text this page to a friend</button>
     </div>
   </div>
 </section>'''
@@ -234,6 +243,37 @@ def faq(items):
 
 def ticks(items):
     return '<ul class="ticks">' + ''.join(f'<li>{CHECK}<span>{i}</span></li>' for i in items) + '</ul>'
+
+
+YEAR = [
+    ('January', 'oep', ['Plan choices made in the fall start January 1', '<b>Advantage Open Enrollment</b> opens January 1. If you are in an Advantage plan you can switch once, or go back to Original Medicare', '<b>General Enrollment</b> opens for people who missed signing up for Part A or B. Coverage starts the month after you sign up', 'Pennie open enrollment ends January 15']),
+    ('February', 'oep', ['Advantage Open Enrollment continues', 'General Enrollment for Parts A and B continues']),
+    ('March', 'oep', ['Advantage Open Enrollment ends March 31', 'General Enrollment for Parts A and B ends March 31']),
+    ('April', 'q', None), ('May', 'q', None), ('June', 'q', None), ('July', 'q', None), ('August', 'q', None),
+    ('September', 'mail', ['Your plan mails its <a href="medicare-mail.html#letter-anoc">Annual Notice of Change</a> by September 30', 'The Medicare &amp; You handbook arrives', 'A good month to update <a href="my-medicines.html">your medicine list</a>']),
+    ('October', 'aep', ['Next year&rsquo;s plans can be compared starting October 1', '<b>Annual Enrollment</b> opens October 15. Join, switch or drop an Advantage or drug plan for January 1', 'Job plans send the <a href="medicare-mail.html#letter-creditable">creditable coverage notice</a> before October 15']),
+    ('November', 'aep', ['Annual Enrollment runs all month', 'Pennie open enrollment opens November 1, for people under 65 buying their own plan']),
+    ('December', 'aep', ['<b>Annual Enrollment ends December 7</b>', 'Pennie: sign up by December 15 for coverage on January 1', 'Social Security mails next year&rsquo;s benefit and premium notice']),
+]
+QUIET = ['No general sign up window this month', 'You can still enroll if you are <a href="turning-65.html">turning 65</a>, with a 7 month window around your birthday', 'Leaving a job plan or moving out of your plan&rsquo;s area opens a <a href="medicare-glossary.html#special-enrollment-period">Special Enrollment Period</a>', 'A supplement can be applied for in any month']
+
+
+def year_wheel():
+    segs = []
+    for i, (m, c, _) in enumerate(YEAR):
+        a0 = -90 + i * 30 + 1.5; a1 = a0 + 27
+        r0, r1 = math.radians(a0), math.radians(a1)
+        P = lambda r, a: (round(110 + r * math.cos(a), 2), round(110 + r * math.sin(a), 2))
+        x1, y1 = P(106, r0); x2, y2 = P(106, r1); x3, y3 = P(66, r1); x4, y4 = P(66, r0)
+        tx, ty = P(86, math.radians(a0 + 13.5))
+        segs.append(f'<g class="yr-s y-{c}" data-m="{i}" tabindex="0" role="button" aria-label="{m}"><path d="M{x1} {y1}A106 106 0 0 1 {x2} {y2}L{x3} {y3}A66 66 0 0 0 {x4} {y4}Z"/><text x="{tx}" y="{ty}">{m[:3].upper()}</text></g>')
+    panels = ''.join(f'<div class="yr-p" data-m="{i}" hidden><h3>{m}</h3>{ticks(items or QUIET)}</div>' for i, (m, _c, items) in enumerate(YEAR))
+    return f'''<div class="yr" id="yr">
+      <div class="yr-dial"><svg viewBox="0 0 220 220" role="group" aria-label="The Medicare year, tap a month">{"".join(segs)}</svg><div class="yr-mid"><b id="yr-m">Tap</b><span id="yr-n">a month</span></div></div>
+      <div class="yr-side">{panels}
+        <ul class="yr-key"><li><i class="k-oep"></i>Advantage Open Enrollment</li><li><i class="k-aep"></i>Annual Enrollment</li><li><i class="k-mail"></i>Plan notices arrive</li></ul>
+      </div>
+    </div>'''
 
 
 # ---------------------------------------------------------------- testimonials (verbatim from his site)
@@ -319,6 +359,8 @@ def dates_tool():
 MOMENTS = [
     ('turning-65.html', 'I am turning 65', 'Get your dates, skip the penalties, and choose between a supplement and Advantage without the mail pile.'),
     ('which-path.html', 'Supplement or Advantage?', 'Six quick questions point you toward a Supplement or Medicare Advantage, with the reasons spelled out.'),
+    ('working-past-65.html', 'I am still working at 65', 'Whether you can wait on Part B, what your employer&rsquo;s size changes, and the traps around COBRA and health savings accounts.'),
+    ('helping-a-parent.html', 'I am helping a parent', 'What to gather, how to get permission to speak for them, and the dates worth putting on your calendar.'),
     ('business-benefits.html', 'I run a small business', 'Medical, dental, life and disability for your team, with a real review before every renewal.'),
     ('individual-health.html', 'I am leaving a job or on COBRA', 'Your own plan, a Pennie marketplace plan, or something to bridge you to Medicare.'),
     ('life-and-long-term-care.html', 'I want to protect my family', 'Term, whole life and final expense policies, plus traditional long term care.'),
@@ -386,7 +428,7 @@ home = f'''<section class="hero">
   <div class="wrap">
     {sechead('04', 'How it works', 'The same three steps whether you are one person turning 65 or a company with a renewal on the way.')}
     <ol class="how">
-      <li><b>We listen.</b><p>Your doctors, your prescriptions, your budget, what worked and what did not. For a business, your people and your renewal.</p><a class="how-link" href="my-medicines.html">Start your medicine list{ARROW}</a></li>
+      <li><b>We listen.</b><p>Your doctors, your prescriptions, your budget, what worked and what did not. For a business, your people and your renewal.</p><a class="how-link" href="my-medicines.html">Start your medicine list{ARROW}</a><a class="how-link" href="first-meeting.html">What to bring{ARROW}</a></li>
       <li><b>We compare.</b><p>We represent the leading carriers, so you see real options side by side, along with the one we would pick and why.</p></li>
       <li><b>We stay.</b><p>We handle the paperwork, then we are still here at renewal, at the next birthday, and when a bill does not look right.</p></li>
     </ol>
@@ -494,9 +536,16 @@ medicare = pagehead('Medicare guide', 'We cut through<br><em>the confusion.</em>
   </div>
 </section>
 
+<section class="sec" id="year">
+  <div class="wrap">
+    {sechead('04', 'The Medicare year, month by month', 'Tap any month to see which windows are open and what shows up in the mail.')}
+    {year_wheel()}
+  </div>
+</section>
+
 <section class="sec sec-cream">
   <div class="wrap">
-    {sechead('04', 'Signing up for Medicare', 'You enroll in Parts A and B through Social Security. If you already collect Social Security benefits, you are usually signed up automatically. We walk you through it either way.')}
+    {sechead('05', 'Signing up for Medicare', 'You enroll in Parts A and B through Social Security. If you already collect Social Security benefits, you are usually signed up automatically. We walk you through it either way.')}
     <div class="ways">
       <a class="way" href="https://www.ssa.gov/medicare" target="_blank" rel="noopener"><span>Online</span><b>SocialSecurity.gov</b>{ARROW}</a>
       <a class="way" href="tel:+18007721213"><span>By phone</span><b>1-800-772-1213</b><small>TTY 1-800-325-0778</small>{ARROW}</a>
@@ -507,7 +556,7 @@ medicare = pagehead('Medicare guide', 'We cut through<br><em>the confusion.</em>
 
 <section class="sec">
   <div class="wrap narrow">
-    {sechead('05', 'Common questions')}
+    {sechead('06', 'Common questions')}
     {faq([
         ('Does it cost anything to work with you on Medicare?', '<p>Call us and ask. We will explain exactly how we are paid before you decide anything, and a plan&rsquo;s premium is the same whether you enroll through us or on your own.</p>'),
         ('I am still working at 65. Do I need Part B?', '<p>Maybe not. If you have coverage through a current employer with 20 or more employees, you can often delay Part B without a penalty and sign up later in a Special Enrollment Period. COBRA and retiree coverage do not count for this, which catches a lot of people. Call us before you decide.</p>'),
@@ -939,6 +988,7 @@ contact = pagehead('Contact us', 'Let&rsquo;s talk.',
         <a class="cline" href="tel:{TEL_G}">{PHONE_ICON}{PHONE_G}</a><a class="cline" href="mailto:{MAIL_G}">{MAIL_ICON}{MAIL_G}</a></div></div>
       <div class="cperson">{portrait('donna-sq.webp', 'Donna Davis', 'port-xs')}<div><h2>Donna Davis</h2><p class="eyebrow">Agency Manager</p>
         <a class="cline" href="tel:{TEL_D}">{PHONE_ICON}{PHONE_D}</a><a class="cline" href="mailto:{MAIL_D}">{MAIL_ICON}{MAIL_D}</a></div></div>
+      <p><a class="how-link" href="first-meeting.html">What to bring to your first meeting{ARROW}</a></p>
       <div class="cmail"><p class="eyebrow">Mailing address</p><p>Kasmer Benefits Consulting<br>P.O. Box 821<br>Narberth, PA 19072</p></div>
     </div>
     <form class="cform" id="cform" novalidate>
@@ -1082,6 +1132,206 @@ med = pagehead('My medicine list', 'Your medicines,<br><em>all in one place.</em
 {cta('Rather just talk it through?', 'Call Gary and read him your bottles. We will build the list together.')}"""
 page('my-medicines.html', 'My Medicine List for a Medicare Plan Review', 'Make a list of your prescriptions, doctors and pharmacy, then email it to Gary Kasmer or print it for your Medicare plan review. Kasmer Benefits Consulting, Narberth PA.', med)
 
+# ================================================================= MAIL DECODER
+MAIL = [
+    ('welcome', 'Welcome to Medicare packet and your card', 'Medicare', 'About 3 months before you turn 65, if you already collect Social Security', 'Decide', 'act',
+     'Your red, white and blue Medicare card and a booklet. If you already get Social Security benefits, you are signed up for Parts A and B automatically and this is how you find out.',
+     'Keep the card somewhere safe. If you are still covered by a job plan, you may be able to turn Part B down for now, and the instructions come with the card. <a href="working-past-65.html">Read the still working guide</a> first. No packet? If you do not collect Social Security yet, nothing comes in the mail and you sign up yourself. <a href="turning-65.html">Get your dates</a>.'),
+    ('handbook', 'Medicare &amp; You handbook', 'Medicare', 'Every fall, usually late September', 'Keep it', 'keep',
+     'The official yearly guide to Medicare. It lists what is covered and the plans sold in your area for the coming year.',
+     'Nothing to do. Keep it as a reference. It is long, so call us if you would rather have the short version.'),
+    ('anoc', 'Annual Notice of Change', 'Your Advantage or drug plan', 'By September 30', 'Review', 'rev',
+     'Your plan telling you what changes on January 1: the premium, copays, the drug list and the network of doctors.',
+     'Read it. Check that your medicines and doctors are still covered. If you do not like what changed, you can switch plans during Annual Enrollment, October 15 to December 7. Bring it to us and we will go through it with you.'),
+    ('eoc', 'Evidence of Coverage', 'Your Advantage or drug plan', 'By October 15, on paper or as a notice telling you where to find it', 'Keep it', 'keep',
+     'The full rulebook for your plan for the coming year: everything it covers, what you pay, and how to appeal a decision.',
+     'Nothing to do. Keep it so you can look things up during the year.'),
+    ('nonrenewal', 'Plan Non-Renewal Notice', 'Your Advantage or drug plan', 'Early October', 'Act on it', 'act',
+     'Your plan will not be offered in your area next year.',
+     'You need to pick a new plan so your coverage continues on January 1. The notice lists your options and deadlines. You may also have <a href="medicare-glossary.html#guaranteed-issue-rights">guaranteed issue rights</a> to buy a supplement. Call us as soon as it arrives.'),
+    ('irmaa', 'Higher premium notice (IRMAA)', 'Social Security', 'Late in the year, or when you first sign up', 'Review', 'rev',
+     'Social Security looked at your tax return from two years ago and decided you will pay more than the standard premium for Part B and Part D.',
+     'If your income has dropped since then because of a life changing event, such as retirement, the death of a spouse or a divorce, you can ask Social Security to use your newer income with Form SSA-44. <a href="medicare-costs.html">See the 2026 income brackets</a>.'),
+    ('cola', 'Social Security benefit notice', 'Social Security', 'December', 'Keep it', 'keep',
+     'Shows your Social Security benefit for the coming year and the Medicare premium that will be taken out of it.',
+     'Nothing to do. Keep it with your tax papers.'),
+    ('bill', 'Medicare Premium Bill (form CMS-500)', 'Medicare', 'Monthly or every 3 months, if you do not collect Social Security yet', 'A real bill', 'act',
+     'The bill for your Part B premium, and Part A if you pay for it. People who collect Social Security do not get this, because the premium comes out of their check.',
+     'Pay it. Medicare bills are due on the 25th of the month. If a bill marked delinquent goes unpaid you can lose your coverage.'),
+    ('msn', 'Medicare Summary Notice', 'Medicare', 'About twice a year, if you used services on Original Medicare', 'Not a bill', 'nb',
+     'A list of the care you received, what each provider billed, what Medicare paid, and what you may owe the provider.',
+     'Do not pay from this. Check it against your own records and wait for a bill from the provider. If you see care you never received, call the provider, then 1-800-MEDICARE. The deadline to appeal is printed on the notice.'),
+    ('eob', 'Explanation of Benefits', 'Your Advantage or drug plan', 'After you use the plan, often monthly', 'Not a bill', 'nb',
+     'The plan&rsquo;s version of the Medicare Summary Notice: what was billed, what the plan paid, and your share.',
+     'Do not pay from this. Check it, and keep it until the matching bill from the provider or pharmacy is settled.'),
+    ('creditable', 'Notice of Creditable Coverage', 'Your employer or union plan', 'Every year before October 15', 'Keep it', 'keep',
+     'Tells you whether the drug coverage you have through a job is at least as good as Medicare&rsquo;s. If it is, it is called <a href="medicare-glossary.html#creditable-coverage">creditable</a>.',
+     'Keep every one of these. It is your proof that you had coverage, and it is how you avoid the Part D late penalty when you sign up later. <a href="turning-65.html#penalty">See what the penalty costs</a>.'),
+    ('ads', 'Postcards and ads from insurance companies', 'Insurance companies and marketers', 'All year, heaviest in the fall', 'Not from Medicare', 'ad',
+     'Advertising. Some of it is made to look official.',
+     'Nothing to do. Official mail comes from Medicare, Social Security, or a plan you are already in. Medicare will not call you uninvited to sell you something or to ask for your Medicare number.'),
+]
+mail_cards = ''.join(
+    f'<details class="mail" id="letter-{i}"><summary><span class="mail-tag t-{c}">{tag}</span><span class="mail-n">{n}</span>'
+    f'<span class="mail-m">From {frm} &middot; {when}</span><i aria-hidden="true"></i></summary>'
+    f'<div class="mail-b"><h3>What it is</h3><p>{what}</p><h3>What to do</h3><p>{act}</p></div></details>'
+    for i, n, frm, when, tag, c, what, act in MAIL)
+mailpage = pagehead('Mail decoder', 'I got a letter.<br><em>What is it?</em>',
+                    'Medicare, Social Security and your plan all send mail, and most of it looks alike. Tap the one you got to see what it is and whether you need to do anything.') + f'''
+<section class="sec">
+  <div class="wrap narrow">
+    {sechead('01', 'Find your letter', 'The name is usually printed at the top of the first page.')}
+    <ul class="mail-key"><li><span class="mail-tag t-act">Act on it</span>You need to do something</li><li><span class="mail-tag t-rev">Review</span>Read it, you may want to act</li><li><span class="mail-tag t-keep">Keep it</span>File it away</li><li><span class="mail-tag t-nb">Not a bill</span>Do not pay from it</li></ul>
+    <div class="mails">{mail_cards}</div>
+    <p class="small mail-src">Dates and rules come from Medicare.gov, CMS and Social Security. Your own notice always has the exact deadline.</p>
+  </div>
+</section>
+{cta('Got one that is not on the list?', 'Call Gary and read it to him. Two minutes and you will know what it is.')}'''
+page('medicare-mail.html', 'Medicare Mail Decoder: What Is This Letter?', 'What each Medicare, Social Security and plan letter means and whether you need to act: Annual Notice of Change, IRMAA notice, Medicare Summary Notice, creditable coverage and more.', mailpage)
+
+# ================================================================= WORKING PAST 65
+working = pagehead('Still working at 65', 'Still working?<br><em>You may be able to wait.</em>',
+                   'If you have health coverage from a job, yours or your spouse&rsquo;s, you may not need all of Medicare at 65. The answer depends mostly on one number: how many people your employer has.') + f'''
+<section class="sec">
+  <div class="wrap">
+    {sechead('01', 'First, how big is the employer?', 'This decides who pays your bills first, Medicare or the job plan.')}
+    <div class="warns">
+      <div class="warn"><span>20+</span><h3>20 or more employees</h3><p>The job plan pays first. You can usually delay Part B, and its monthly premium, without a late penalty for as long as you or your spouse are still working and covered. Many people take premium free Part A at 65 and wait on Part B.</p></div>
+      <div class="warn"><span>&lt;20</span><h3>Fewer than 20 employees</h3><p>Medicare pays first and the job plan pays second. You may need to sign up for Parts A and B at 65, or the plan may not pay its share. Ask your benefits administrator before your birthday.</p></div>
+    </div>
+    <p class="how-next">Own the business? <a href="business-benefits.html#rules">See which rules apply to your headcount</a>.</p>
+  </div>
+</section>
+
+<section class="sec sec-cream">
+  <div class="wrap">
+    {sechead('02', 'Five things that catch people')}
+    <div class="warns">
+      <div class="warn"><span>1</span><h3>COBRA and retiree plans do not count</h3><p>Only coverage from a current job lets you delay Part B. <a href="medicare-glossary.html#cobra">COBRA</a> and retiree coverage do not, even though they come from an employer.</p></div>
+      <div class="warn"><span>2</span><h3>You get 8 months, starting when the job ends</h3><p>Your Special Enrollment Period for Part B lasts 8 months after the job or the coverage ends, whichever comes first. The clock does not wait for COBRA to run out.</p></div>
+      <div class="warn"><span>3</span><h3>A health savings account stops with Medicare</h3><p>You cannot add money to an HSA for any month you have Medicare, including Part A alone. When you sign up after 65, Part A can go back up to 6 months, so many people stop contributing 6 months ahead. Ask your tax advisor about your own dates.</p></div>
+      <div class="warn"><span>4</span><h3>Your drug coverage has to be creditable</h3><p>If the job plan&rsquo;s drug coverage is not as good as Medicare&rsquo;s, the Part D late penalty grows every month you wait. Keep the <a href="medicare-mail.html#letter-creditable">yearly notice</a> that proves it.</p></div>
+      <div class="warn"><span>5</span><h3>Social Security signs you up automatically</h3><p>If you already collect Social Security at 65, you are enrolled in Parts A and B without asking. If you want to delay Part B, follow the instructions that come with your card.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap split">
+    <div>
+      {sechead('03', 'When you do retire')}
+      {ticks([
+          'Sign up for Part B within 8 months of your last day, sooner if you want no gap',
+          'Social Security asks for two forms: CMS-40B from you and CMS-L564 from your employer',
+          'Join a Part D or Advantage plan within 63 days of losing the job&rsquo;s drug coverage',
+          'Your 6 month supplement window opens the month Part B starts, with no health questions',
+      ])}
+    </div>
+    <div>
+      {sechead('04', 'Tools that help')}
+      <p><a class="how-link" href="index.html#dates">Get your Medicare dates{ARROW}</a></p>
+      <p><a class="how-link" href="turning-65.html#penalty">See what a late penalty would cost{ARROW}</a></p>
+      <p><a class="how-link" href="which-path.html">Supplement or Advantage?{ARROW}</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-cream">
+  <div class="wrap narrow">
+    {sechead('05', 'Common questions')}
+    {faq([
+        ('I am covered by my spouse&rsquo;s job. Does that count?', '<p>Yes. Coverage based on your spouse&rsquo;s current job works the same way as your own. The 20 employee question is about your spouse&rsquo;s employer.</p>'),
+        ('Should I take Part A at 65 anyway?', '<p>Most people pay no premium for Part A, so many take it at 65 even while working. The main reason to wait is a health savings account, because you cannot contribute once you have any part of Medicare.</p>'),
+        ('What if I miss the 8 months?', '<p>You would wait for the General Enrollment Period, January 1 to March 31, and you may owe the Part B late penalty for as long as you have Part B. <a href="turning-65.html#penalty">See what it costs</a>.</p>'),
+    ])}
+    <p class="small mail-src">Rules come from Medicare.gov, CMS and Social Security. Every employer plan is different, so check with your benefits administrator too.</p>
+  </div>
+</section>
+{cta('Not sure which side of the line you are on?', 'Call Gary before your 65th birthday. A ten minute call now is easier than fixing a penalty later.')}'''
+page('working-past-65.html', 'Still Working at 65: Do I Need Medicare Part B?', 'Working past 65 with employer coverage? When you can delay Medicare Part B, the 20 employee rule, COBRA, health savings accounts and the 8 month Special Enrollment Period.', working)
+
+# ================================================================= HELPING A PARENT
+parent = pagehead('Helping a parent', 'Helping Mom or Dad<br><em>with Medicare.</em>',
+                  'A lot of the people who call us are sons and daughters. Here is what to gather, how to get permission to speak for a parent, and the dates worth knowing.') + f'''
+<section class="sec">
+  <div class="wrap split">
+    <div>
+      {sechead('01', 'What to gather first')}
+      {ticks([
+          'Their red, white and blue Medicare card',
+          'Every insurance card they carry: supplement, Advantage or drug plan',
+          'Their prescriptions with the dose, <a href="my-medicines.html">in one list</a>',
+          'Their doctors and the pharmacy they use',
+          'Any recent letters, <a href="medicare-mail.html">decoded here</a>',
+      ])}
+      <p><a class="how-link" href="first-meeting.html">Print the full checklist{ARROW}</a></p>
+    </div>
+    <div>
+      {sechead('02', 'Dates for your calendar')}
+      {ticks([
+          '<b>By September 30:</b> their plan mails the Annual Notice of Change',
+          '<b>October 15 to December 7:</b> Annual Enrollment, the time to switch plans',
+          '<b>January 1 to March 31:</b> one more chance to change an Advantage plan',
+      ])}
+      <p><a class="how-link" href="medicare.html#year">See the whole Medicare year{ARROW}</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-cream">
+  <div class="wrap">
+    {sechead('03', 'Getting permission to speak for them', 'Medicare and insurance companies cannot share a parent&rsquo;s information with you until your parent says so.')}
+    <div class="warns">
+      <div class="warn"><span>1</span><h3>Medicare</h3><p>Your parent fills out form CMS-10106, Authorization to Disclose Personal Health Information. It can be done online from their Medicare.gov account or mailed in. After that, 1-800-MEDICARE can talk with you.</p></div>
+      <div class="warn"><span>2</span><h3>Their plan</h3><p>Each Advantage, drug and supplement company has its own form. Call the member number on the back of the card with your parent on the line and ask for it.</p></div>
+      <div class="warn"><span>3</span><h3>Social Security</h3><p>Social Security has its own process. To manage a parent&rsquo;s benefits you apply to become their representative payee.</p></div>
+      <div class="warn"><span>4</span><h3>A plan review</h3><p>The simplest way to help is to sit in. Your parent can have you at the table or on the phone when they call us.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow">
+    {sechead('04', 'Watch for scams')}
+    {ticks([
+        'Medicare will not call uninvited to sell something or to ask for a Medicare number',
+        'A Medicare number should be guarded like a credit card number',
+        'Read each <a href="medicare-mail.html#letter-msn">Medicare Summary Notice</a> for care your parent never received',
+        'Report anything suspicious to 1-800-MEDICARE (1-800-633-4227)',
+    ])}
+  </div>
+</section>
+{cta('Want to go through it together?', 'Call Gary with your parent, or have them call us and add you to the line.')}'''
+page('helping-a-parent.html', 'Helping a Parent with Medicare', 'How to help a parent with Medicare: what to gather, how to get permission to speak for them (form CMS-10106), the dates that matter, and how to spot scams.', parent)
+
+# ================================================================= FIRST MEETING CHECKLIST
+def checks(items):
+    return '<ul class="chk">' + ''.join(f'<li><label><input type="checkbox"><span>{i}</span></label></li>' for i in items) + '</ul>'
+
+first = pagehead('First meeting checklist', 'What to bring<br><em>to your first meeting.</em>',
+                 'None of this is required. The more of it you have with you, the faster we can show you real options. Tick things off here, or print the page.') + f'''
+<section class="sec">
+  <div class="wrap narrow">
+    <div class="chk-top"><button class="btn btn-ink" type="button" id="chk-print">Print this checklist</button></div>
+    <div class="chk-g">
+      <div class="chk-c"><h2>Medicare</h2>
+        {checks(['Your red, white and blue Medicare card, if you have it', 'Your prescriptions with the dose and how often you take each one', 'Your doctors and your pharmacy', 'Any plan cards you carry now: supplement, Advantage or drug plan', 'Letters from Medicare, Social Security or your plan', 'If you are still working: about how many people your employer has'])}
+        <p class="small"><a href="my-medicines.html">Make your medicine list</a> &middot; <a href="medicare-mail.html">Decode a letter</a> &middot; <a href="working-past-65.html">Still working?</a></p></div>
+      <div class="chk-c"><h2>Individual and family</h2>
+        {checks(['Your current plan card, or your COBRA paperwork', 'The date your current coverage ends', 'Who needs to be covered and their ages', 'A rough idea of household income for the year, which decides whether Pennie can lower your premium'])}</div>
+      <div class="chk-c"><h2>Business</h2>
+        {checks(['A summary of the plans you offer now', 'Your latest renewal letter', 'How many full time and part time employees you have', 'What the business pays toward premiums today'])}
+        <p class="small"><a href="business-benefits.html#rules">See which rules apply to your headcount</a></p></div>
+      <div class="chk-c"><h2>Life and long term care</h2>
+        {checks(['Any policies you already have, with the coverage amounts', 'Your mortgage balance and other large debts', 'Who depends on your income'])}
+        <p class="small"><a href="life-and-long-term-care.html#need">Work out how much you need</a></p></div>
+    </div>
+    <p class="small chk-note">Please bring cards and numbers in person. Do not email Social Security or Medicare numbers.</p>
+  </div>
+</section>
+{cta('Ready when you are.', 'Call Gary or Donna to set up a time.')}'''
+page('first-meeting.html', 'What to Bring to Your First Meeting', 'A printable checklist of what to bring to a first meeting with Kasmer Benefits Consulting for Medicare, individual health, business benefits or life insurance.', first)
+
 # ================================================================= GLOSSARY
 GLOSS = [
     ('Annual Enrollment Period', 'October 15 to December 7 each year. You can join, switch or drop a Medicare Advantage or Part D drug plan, with changes starting January 1.'),
@@ -1131,3 +1381,24 @@ nf = pagehead('Page not found', 'That page<br><em>is not here.</em>',
               f'It may have moved when the site was rebuilt. Try the Medicare guide, or call Gary at {PHONE_G}.') + f'''
 <section class="sec sec-tight"><div class="wrap"><div class="hero-btns"><a class="btn btn-ink" href="index.html">Go to the home page{ARROW}</a><a class="btn btn-line" href="medicare.html">Medicare guide{ARROW}</a></div></div></section>'''
 page('404.html', 'Page not found', 'Page not found.', nf)
+
+# ================================================================= SEARCH INDEX
+import html as _html, json as _json, re as _re
+_txt = lambda x: _re.sub(r'\s+', ' ', _html.unescape(_re.sub(r'<[^>]+>', '', x))).strip()
+for t, d in GLOSS:
+    SEARCH.append([t, 'medicare-glossary.html#' + ''.join(c if c.isalnum() else '-' for c in t.lower()).strip('-'), d, 'glossary'])
+for i, n, frm, when, tag, c, what, act in MAIL:
+    SEARCH.append([n, 'medicare-mail.html#letter-' + i, what, 'letter mail notice ' + frm])
+SEARCH += [
+    ['Medicare dates tool', 'index.html#dates', 'Type your birthday and see your sign up window.', 'birthday initial enrollment period turning 65 calendar'],
+    ['Late penalty calculator', 'turning-65.html#penalty', 'What waiting on Part B or Part D would cost.', 'late enrollment penalty part b part d'],
+    ['IRMAA premium calculator', 'medicare-costs.html', 'Your 2026 Part B and Part D premium by income.', 'irmaa income premium higher bracket'],
+    ['Life insurance need calculator', 'life-and-long-term-care.html#need', 'How much life insurance do I need?', 'life insurance how much coverage'],
+    ['Which rules apply to my business?', 'business-benefits.html#rules', 'COBRA, mini COBRA and large employer rules by headcount.', 'cobra aca employees headcount fte employer'],
+    ['The Medicare year, month by month', 'medicare.html#year', 'Every enrollment window in one wheel.', 'calendar enrollment periods aep oep annual open general'],
+]
+_cut = lambda x: x if len(x) <= 120 else x[:120].rsplit(' ', 1)[0].rstrip(',.;:') + ' ...'
+out = [[_txt(a), u, _cut(_txt(b)), _txt(k)] for a, u, b, k in SEARCH]
+with open(os.path.join(ROOT, 'js', 'search-index.js'), 'w', encoding='utf-8') as f:
+    f.write('window.KSEARCH=' + _json.dumps(out, ensure_ascii=False) + ';\n')
+print('search index', len(out))
