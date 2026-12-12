@@ -8,7 +8,7 @@
 
   function card(t) {
     var n = titlesFor(t.name).length;
-    return '<a class="teamc" href="' + url(t) + '" data-season="' + t.season + '"><div class="teamc__pic">' + pic(t.p, t.name, true) + '</div><div class="teamc__b"><span class="tcard__d">' + t.season + (n ? ' &nbsp;/&nbsp; ' + n + (n === 1 ? ' title' : ' titles') : '') + '</span><h3>' + esc(t.name) + '</h3><p>' + esc(t.line) + '</p><span class="prog__go">Team page &rarr;</span></div></a>';
+    return '<a class="teamc" href="' + url(t) + '" data-season="' + t.season + '"><div class="teamc__pic">' + pic(t.p, t.name, true) + '</div><div class="teamc__b"><span class="tcard__d">' + t.season + (n ? ' &nbsp;/&nbsp; <span style="white-space:nowrap">' + n + (n === 1 ? ' title' : ' titles') + '</span>' : '') + '</span><h3>' + esc(t.name) + '</h3><p>' + esc(t.line) + '</p><span class="prog__go">Team page &rarr;</span></div></a>';
   }
 
   X.home.teamDir = function () {

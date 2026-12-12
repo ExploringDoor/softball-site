@@ -169,7 +169,7 @@
     var t = iso(today());
     return '<ol class="pw">' + occ.map(function (x) {
       var L = loc(x.loc) || { name: 'Gym to be set' }, from = loc(x.p.loc) || {}, u = mapUrl(L), d = day(x.date);
-      var where = x.status === 'moved' ? '<b class="pw__moved">Moved to ' + esc(L.name) + (x.court ? ', ' + esc(x.court) : '') + '</b><span>Was ' + esc(from.name || '') + (x.reason ? '. ' + esc(x.reason) : '') + '</span>'
+      var where = x.status === 'moved' ? '<b class="pw__moved">Moved to ' + esc(L.name) + (x.court ? ', ' + esc(x.court).replace(/ (\d+)$/, '&nbsp;$1') : '') + '</b><span>Was ' + esc(from.name || '') + (x.reason ? '. ' + esc(x.reason) : '') + '</span>'
         : x.status === 'off' ? '<b class="pw__off">Cancelled</b><span>' + esc(from.name || '') + ' is closed' + (x.reason ? '. ' + esc(x.reason) : '') + '</span>'
         : '<b>' + esc(L.name) + '</b><span>' + esc(x.court || L.town || '') + '</span>';
       return '<li class="pw__r pw__r--' + x.status + '"><div class="pw__d"><i>' + (x.date === t ? 'Today' : WS[d.getDay()]) + '</i><b>' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + ' ' + d.getDate() + '</b></div>' +
@@ -253,7 +253,7 @@
     function code() { var A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', s = ''; for (var i = 0; i < 5; i++) s += A.charAt(Math.floor(Math.random() * A.length)); return 'EMP-' + s; }
     function ago(days, i) { return new Date(Date.now() - days * 864e5 - (i % 11) * 36e5).toISOString(); }
     var fams = [], i, n9, add = [], spY = t.getMonth() >= 6 ? t.getFullYear() + 1 : t.getFullYear();
-    for (i = 0; i < 48; i++) { var tw = TW[i % TW.length], last = LN[i], pf = PF[(i * 3) % PF.length]; fams.push({ last: last, pname: pf + ' ' + last, email: pf.toLowerCase() + '.' + last.toLowerCase() + '@example.com', phone: (i % 2 ? '516' : '631') + '-555-01' + String(10 + i).slice(-2), street: (12 + (i * 17) % 190) + ' Sample St', city: tw[0], zip: tw[1] }); }
+    for (i = 0; i < 48; i++) { var tw = TW[i % TW.length], last = LN[i], pf = PF[(i * 3) % PF.length]; fams.push({ last: last, pname: pf + ' ' + last, email: pf.toLowerCase() + '.' + last.toLowerCase() + '@example.com', phone: (i % 2 ? '516' : '631') + '-555-01' + String(10 + i).slice(-2), street: (12 + (i * 17) % 190) + ' ' + ['Maple Ave', 'Oak St', 'Elm Dr', 'Cedar Ln', 'Birch Rd', 'Park Pl', 'Hill St', 'Lake Rd', 'Pine Ct', 'Willow Way'][i % 10], city: tw[0], zip: tw[1] }); }
     function rec(f, first, extra, i) {
       var r = { code: code(), first: first, last: f.last, pname: f.pname, email: f.email, phone: f.phone, street: f.street, city: f.city, state: 'NY', zip: f.zip, media: i % 6 ? 'yes' : 'no', initials: f.pname.charAt(0) + f.last.charAt(0), status: 'confirmed', sample: true, seed: true };
       for (var k in extra) r[k] = extra[k]; return r;
@@ -271,7 +271,7 @@
       var f2 = fams[i], girl = i >= 44, k2 = i < 42 ? kidOf[i] : girl ? KG[i % KG.length] : KB[(i * 7 + 2) % KB.length];
       var d2 = i < 42 ? DIV[CURRENT[i % 7]] : girl ? 'Girls ' + (4 + i % 4) + 'th grade' : 'Boys ' + (3 + i % 5) + (3 + i % 5 === 3 ? 'rd' : 'th') + ' grade';
       var pay = i % 4 === 1 ? 'later' : 'card';
-      add.push(rec(f2, k2, { at: ago(1 + (i * 3) % 20, i), program: 'tryout', programName: 'Travel tryout', season: 'spring', what: 'Spring ' + spY + ' tryout, date to come', div: d2, area: ['Nassau', 'Suffolk', 'Either'][i % 3], uni: 'have', total: 30, pay: pay, payLabel: pay === 'later' ? 'Pay later at the gym' : 'Card (sample, not charged)', paid: pay !== 'later' }, i));
+      add.push(rec(f2, k2, { at: ago(1 + (i * 3) % 20, i), program: 'tryout', programName: 'Travel tryout', season: 'spring', what: 'Spring ' + spY + ' tryout, date to come', div: d2, area: i % 5 === 2 ? 'Either' : (county({ city: f2.city, zip: f2.zip }) || 'Either'), uni: 'have', total: 30, pay: pay, payLabel: pay === 'later' ? 'Pay later at the gym' : 'Card (sample, not charged)', paid: pay !== 'later' }, i));
     }
     /* Little Dribblers: younger brothers and sisters (families 0 to 22), session 02 */
     for (i = 0; i < 23; i++) {
