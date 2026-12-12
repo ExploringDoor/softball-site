@@ -8,6 +8,7 @@
     ['Tryouts', 'tryouts.html', 'tryouts winter spring summer fee 30 practice jersey register'],
     ['Register', 'register.html', 'register sign up tryout little dribblers boot camp uniform sizes'],
     ['Gyms and practices', 'gyms.html', 'gyms gym practice practices location locations directions where court closed moved empire gym nassau suffolk'],
+    ['My family', 'family.html', 'my family account parent sign in balance pay kids sign ups messages practices'],
     ['Look up my sign up', 'register.html#lookup', 'look up sign up registration confirmation code waitlist status paid'],
     ['Training', 'training.html', 'training individual small group rates 80 60 50 coach questionnaire performance tykei'],
     ['Book a training session', 'book.html', 'book training schedule time slot request'],

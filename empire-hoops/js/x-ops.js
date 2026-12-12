@@ -198,7 +198,97 @@
   }
   function teamsWithPractice() { var s = {}; practice().forEach(function (p) { s[p.team] = 1; }); return CURRENT.concat(PROGRAM_ROWS).filter(function (t) { return s[t]; }).concat(Object.keys(s).filter(function (t) { return CURRENT.indexOf(t) < 0 && PROGRAM_ROWS.indexOf(t) < 0; })); }
 
+  /* ---------- families, counties, messages ---------- */
+  var NASSAU_117 = [11709, 11710, 11714, 11732, 11735, 11753, 11756, 11758, 11762, 11765, 11771, 11783, 11791, 11797];
+  var TOWNS = { huntington: 'Suffolk', 'huntington station': 'Suffolk', commack: 'Suffolk', 'dix hills': 'Suffolk', northport: 'Suffolk', smithtown: 'Suffolk', 'east northport': 'Suffolk', melville: 'Suffolk', 'cold spring harbor': 'Suffolk', syosset: 'Nassau', plainview: 'Nassau', massapequa: 'Nassau', hicksville: 'Nassau', 'oyster bay': 'Nassau', bethpage: 'Nassau', jericho: 'Nassau', 'locust valley': 'Nassau', 'garden city': 'Nassau' };
+  function county(r) {
+    var t = String(r.city || '').trim().toLowerCase(); if (TOWNS[t]) return TOWNS[t];
+    var z = parseInt(String(r.zip || '').slice(0, 5), 10); if (!z) return '';
+    if (z >= 11000 && z < 11700) return 'Nassau'; if (z >= 11800 && z < 11900) return 'Nassau'; if (z >= 11900 && z < 12000) return 'Suffolk';
+    if (z >= 11700 && z < 11800) return NASSAU_117.indexOf(z) >= 0 ? 'Nassau' : 'Suffolk';
+    return z >= 10000 && z < 11000 ? 'New York City' : 'Other';
+  }
+  /* one family per parent email: every kid and every sign up */
+  function families(list) {
+    var by = {}, out = [];
+    (list || regs()).forEach(function (r) {
+      var k = String(r.email || '').toLowerCase() || ('code:' + r.code);
+      var f = by[k]; if (!f) { f = by[k] = { key: k, email: r.email || '', pname: r.pname || '', phone: r.phone || '', city: r.city || '', zip: r.zip || '', regs: [], kids: {} }; out.push(f); }
+      f.regs.push(r); var kid = String((r.first || '') + ' ' + (r.last || '')).trim() || 'Athlete'; (f.kids[kid] = f.kids[kid] || []).push(r);
+      if (!f.phone && r.phone) f.phone = r.phone; if (!f.city && r.city) { f.city = r.city; f.zip = r.zip; }
+    });
+    return out;
+  }
+  function familyOf(email) { var e = String(email || '').toLowerCase(); return families().filter(function (f) { return f.key === e; })[0] || null; }
+  function teamsAt(locId, ds) { var w = day(ds).getDay(), t = {}; practice().forEach(function (p) { if (p.loc === locId && p.days.indexOf(w) >= 0) t[p.team] = 1; }); return Object.keys(t); }
+  /* who a message goes to */
+  function audience(id) {
+    var R = regs().filter(function (r) { return r.status !== 'cancelled'; }), pick = [], label = '', p = id.split(':');
+    if (id === 'all') { pick = R; label = 'Every family signed up'; }
+    else if (p[0] === 'prog') { pick = R.filter(function (r) { return regHas(r, p[1]); }); var pr = program(p[1]); label = pr ? pr.name : 'Program'; }
+    else if (p[0] === 'team') { pick = R.filter(function (r) { return r.team === p[1]; }); label = p[1] + ' families'; }
+    else if (p[0] === 'gym') {
+      var ds = p[2] || iso(today()), tm = teamsAt(p[1], ds), L = loc(p[1]) || { name: 'the gym' };
+      pick = R.filter(function (r) { return (r.team && tm.indexOf(r.team) >= 0 && (r.program === 'team' || r.status === 'confirmed' || !r.status)) || (tm.indexOf('Little Dribblers') >= 0 && r.program === 'dribblers' && r.status !== 'waitlist'); });
+      label = 'Practicing at ' + L.name + ', ' + niceDay(ds);
+    }
+    else if (id === 'owes') { pick = R.filter(function (r) { return owed(r) > 0; }); label = 'Families who owe money'; }
+    else if (id === 'wait') { pick = R.filter(function (r) { return r.status === 'waitlist'; }); label = 'Families on a waitlist'; }
+    var fams = families(pick);
+    return { id: id, label: label, fams: fams, codes: pick.map(function (r) { return r.code; }) };
+  }
+  function msgs() { var m = get('eh_msgs', []); return Array.isArray(m) ? m : []; }
+  function sendMsg(o) { var m = msgs(); o.id = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); o.at = new Date().toISOString(); m.push(o); put('eh_msgs', m); return o; }
+
+  /* ---------- sample families for the demo: made up names, example.com emails, 555 numbers, flagged seed ---------- */
+  function seedDemo() {
+    var R = regs(), t = today();
+    var KB = ['Liam', 'Noah', 'Mason', 'Ethan', 'Logan', 'Lucas', 'Aiden', 'Jack', 'Ryan', 'Owen', 'Dylan', 'Caleb', 'Nolan', 'Gavin', 'Evan', 'Luke', 'Chase', 'Tyler', 'Brody', 'Cole', 'Julian', 'Matteo', 'Declan', 'Wyatt', 'Miles', 'Henry', 'Leo', 'Jace'];
+    var KG = ['Ava', 'Mia', 'Emma', 'Sofia', 'Olivia', 'Chloe', 'Ella', 'Grace', 'Riley', 'Nora', 'Leah', 'Maya'];
+    var LN = ['Russo', 'Murphy', 'Kelly', 'Romano', 'Walsh', 'Rivera', 'Brennan', 'Costa', 'Morales', 'Ortiz', 'Sullivan', 'Esposito', 'Burke', 'Marino', 'Gallo', 'Reilly', 'Doyle', 'Vega', 'Santos', 'Hayes', 'Lynch', 'Moran', 'Ferraro', 'Quinn', 'Conte', 'Delgado', 'Keane', 'Navarro', 'Barrett', 'Caruso', 'Dolan', 'Fischer', 'Grady', 'Hogan', 'Kaplan', 'Lombardi', 'Mahoney', 'Nash', 'Pagano', 'Rhodes', 'Shea', 'Tierney', 'Valente', 'Whelan', 'Abrams', 'Bianco', 'Cullen', 'Duffy'];
+    var PF = ['Jen', 'Mike', 'Dana', 'Chris', 'Lauren', 'Steve', 'Nicole', 'Anthony', 'Kristen', 'Joe', 'Maria', 'Dan', 'Erin', 'Rob', 'Tara', 'Greg', 'Amy', 'Paul', 'Kate', 'Sean'];
+    var TW = [['Huntington', '11743'], ['Commack', '11725'], ['Syosset', '11791'], ['Plainview', '11803'], ['Dix Hills', '11746'], ['Northport', '11768'], ['Massapequa', '11758'], ['Smithtown', '11787'], ['Huntington', '11743'], ['Jericho', '11753']];
+    var SZ = ['YM', 'YL', 'AS', 'AM', 'AL'], DIV = { '4th Grade Boyd': 'Boys 4th grade', '5th Grade Serrano': 'Boys 5th grade', '11U Sosa': 'Boys 5th grade', '7th Grade Greene': 'Boys 7th grade', '8th Grade Altenord': 'Boys 8th grade', '16U Klein': 'Boys high school', '16U Serrano': 'Boys high school' };
+    var GN = { 'Boys 4th grade': 4, 'Boys 5th grade': 5, 'Boys 7th grade': 7, 'Boys 8th grade': 8, 'Boys high school': 10 };
+    function code() { var A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', s = ''; for (var i = 0; i < 5; i++) s += A.charAt(Math.floor(Math.random() * A.length)); return 'EMP-' + s; }
+    function ago(days, i) { return new Date(Date.now() - days * 864e5 - (i % 11) * 36e5).toISOString(); }
+    var fams = [], i, n9, add = [], spY = t.getMonth() >= 6 ? t.getFullYear() + 1 : t.getFullYear();
+    for (i = 0; i < 48; i++) { var tw = TW[i % TW.length], last = LN[i], pf = PF[(i * 3) % PF.length]; fams.push({ last: last, pname: pf + ' ' + last, email: pf.toLowerCase() + '.' + last.toLowerCase() + '@example.com', phone: (i % 2 ? '516' : '631') + '-555-01' + String(10 + i).slice(-2), street: (12 + (i * 17) % 190) + ' Sample St', city: tw[0], zip: tw[1] }); }
+    function rec(f, first, extra, i) {
+      var r = { code: code(), first: first, last: f.last, pname: f.pname, email: f.email, phone: f.phone, street: f.street, city: f.city, state: 'NY', zip: f.zip, media: i % 6 ? 'yes' : 'no', initials: f.pname.charAt(0) + f.last.charAt(0), status: 'confirmed', sample: true, seed: true };
+      for (var k in extra) r[k] = extra[k]; return r;
+    }
+    /* winter team rosters: 6 per current team (families 0 to 41) */
+    var kidOf = {};
+    for (i = 0; i < 42; i++) {
+      var team = CURRENT[i % 7], d = DIV[team], kid = KB[(i + Math.floor(i / 28) * 3) % KB.length], f = fams[i]; kidOf[i] = kid;
+      var by = 2021 - (GN[d] || 6);
+      add.push(rec(f, kid, { at: ago(75 + i % 20, i), program: 'team', programName: 'Winter team', what: team, team: team, div: d, bday: by + '-0' + (1 + i % 9) + '-1' + (i % 9), uni: i % 4 ? 'have' : 'need', jersey: SZ[(i + 1) % 5], shorts: SZ[(i + 1) % 5], uninum: String(2 + (i * 7) % 40), total: 0, pay: 'none', payLabel: 'Season fee handled by the office' }, i));
+    }
+    /* Spring tryout: most current players plus new families 42 to 47 */
+    for (i = 0; i < 48; i++) {
+      if (i < 42 && i % 7 === 6) continue;
+      var f2 = fams[i], girl = i >= 44, k2 = i < 42 ? kidOf[i] : girl ? KG[i % KG.length] : KB[(i * 7 + 2) % KB.length];
+      var d2 = i < 42 ? DIV[CURRENT[i % 7]] : girl ? 'Girls ' + (4 + i % 4) + 'th grade' : 'Boys ' + (3 + i % 5) + (3 + i % 5 === 3 ? 'rd' : 'th') + ' grade';
+      var pay = i % 4 === 1 ? 'later' : 'card';
+      add.push(rec(f2, k2, { at: ago(1 + (i * 3) % 20, i), program: 'tryout', programName: 'Travel tryout', season: 'spring', what: 'Spring ' + spY + ' tryout, date to come', div: d2, area: ['Nassau', 'Suffolk', 'Either'][i % 3], uni: 'have', total: 30, pay: pay, payLabel: pay === 'later' ? 'Pay later at the gym' : 'Card (sample, not charged)', paid: pay !== 'later' }, i));
+    }
+    /* Little Dribblers: younger brothers and sisters (families 0 to 22), session 02 */
+    for (i = 0; i < 23; i++) {
+      var f3 = fams[i], k3 = i % 3 ? KG[(i * 5) % KG.length] : KB[(i * 11 + 7) % KB.length], wl = i >= 20, pay3 = i % 3 === 2 ? 'later' : 'card';
+      if (k3 === kidOf[i]) k3 = KB[(i * 11 + 8) % KB.length];
+      add.push(rec(f3, k3, { at: ago(wl ? 2 + i % 3 : 9 + i % 12, i), program: 'dribblers', programName: 'Little Dribblers', sess: ['02'], what: 'Session 02', dgrade: ['Kindergarten', '1st grade', '2nd grade'][i % 3], bday: (2021 - i % 3) + '-0' + (1 + i % 9) + '-2' + (i % 8), rev: ['YXS', 'YS', 'YM'][i % 3], total: 300, pay: wl ? 'none' : pay3, payLabel: wl ? 'Waitlist: no charge until a spot opens' : pay3 === 'later' ? 'Pay later at the gym' : 'Card (sample, not charged)', paid: !wl && pay3 !== 'later', status: wl ? 'waitlist' : 'confirmed' }, i));
+    }
+    /* MLK boot camp: 9 current players */
+    var mlk = holidays()[0];
+    for (i = 7, n9 = 0; i < 42 && n9 < 9; i++) if (i % 7 < 5) { n9++; add.push(rec(fams[i], kidOf[i], { at: ago(1 + i % 5, i), program: 'bootcamp', programName: 'Holiday boot camp', days: [mlk.name + ' ' + mlk.iso], dayIds: [mlk.id], what: mlk.name, bgrade: DIV[CURRENT[i % 7]].replace(/^Boys /, '').replace('high school', '8th grade'), total: 0, pay: 'none', payLabel: 'No fee' }, i)); }
+    var set = progSet(); if (!set['dribblers-02']) { set['dribblers-02'] = { cap: 20, open: true, wait: true }; saveProgSet(set); }
+    saveRegs(R.concat(add));
+    return add.length;
+  }
+
   window.EYA_OPS = {
+    county: county, families: families, familyOf: familyOf, teamsAt: teamsAt, audience: audience, msgs: msgs, sendMsg: sendMsg, seedDemo: seedDemo,
     esc: esc, PIN: PIN, myTeam: myTeam, setMyTeam: setMyTeam, weekList: weekList, icsFor: icsFor, saveIcs: saveIcs, teamsWithPractice: teamsWithPractice,
     WK: WK, WS: WS, KINDS: KINDS, CURRENT: CURRENT, PROGRAM_ROWS: PROGRAM_ROWS,
     iso: iso, day: day, today: today, addDays: addDays, mins: mins, clock: clock, span: span, niceDay: niceDay, mapUrl: mapUrl,

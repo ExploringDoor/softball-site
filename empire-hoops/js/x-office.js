@@ -10,12 +10,13 @@
   function O() { return window.EYA_OPS; }
 
   var CODE = '2018', SIGN = 'eh_office', TABK = 'eh_office_tab';
-  var TABS = [['overview', 'Overview'], ['signups', 'Sign ups'], ['programs', 'Programs'], ['checkin', 'Tryout check in'], ['gyms', 'Gyms'], ['practices', 'Practice times']];
-  var GROUPS = [['all', 'All'], ['tryout', 'Tryouts'], ['dribblers', 'Little Dribblers'], ['bootcamp', 'Boot camps']];
+  var TABS = [['overview', 'Overview'], ['signups', 'Sign ups'], ['messages', 'Messages'], ['programs', 'Programs'], ['checkin', 'Tryout check in'], ['gyms', 'Gyms'], ['practices', 'Practice times']];
+  var GROUPS = [['all', 'All'], ['team', 'Winter teams'], ['tryout', 'Tryouts'], ['dribblers', 'Little Dribblers'], ['bootcamp', 'Boot camps']];
   var STATUS = [['all', 'All'], ['unpaid', 'Owes money'], ['paid', 'Paid'], ['waitlist', 'Waitlist'], ['cancelled', 'Cancelled']];
   var AREAS = ['Nassau', 'Suffolk', 'Either'];
   var DIVS = ['2nd', '3rd', '4th', '5th', '6th', '7th', '8th'].map(function (g) { return 'Boys ' + g + ' grade'; }).concat(['4th', '5th', '6th', '7th', '8th'].map(function (g) { return 'Girls ' + g + ' grade'; })).concat(['Girls high school']);
-  var st = { tab: 'overview', grp: 'all', status: 'all', q: '', open: '', ck: 'tryout-spring', ckq: '', gymEdit: '', gymClose: '', pGym: 'empire', pEdit: '', pAdd: false, force: false };
+  var st = { tab: 'overview', grp: 'all', status: 'all', q: '', open: '', ck: 'tryout-spring', ckq: '', gymEdit: '', gymClose: '', pGym: 'empire', pEdit: '', pAdd: false, force: false, msg: { aud: 'all', ch: 'text', tpl: '', text: '', subj: 'Empire Basketball' } };
+  var TPL = [['closed', 'Gym closed', 'Empire: {gym} is closed today. Practice is cancelled. Questions? Text {text}.'], ['moved', 'Practice moved', 'Empire: today\'s practice moves to another gym. Same time. Directions are on the Gyms page of the Empire site.'], ['tryout', 'Tryout reminder', 'Empire: Spring tryouts are coming up at Empire Gym, 423 Park Ave. Your time slot comes by email.'], ['pay', 'Payment reminder', 'Empire: you have a balance due. Pay in My family on the Empire site, or at the gym.'], ['spot', 'Spot opened', 'Empire: a spot opened up. Open My family on the Empire site to claim it in the next 24 hours.'], ['blank', 'Write my own', '']];
   var undo = null, toastT = null;
 
   /* ---------- helpers ---------- */
@@ -91,7 +92,8 @@
   }
   function panel() {
     var el = $('of_panel'); if (!el) return;
-    el.innerHTML = ({ overview: vOverview, signups: vSignups, programs: vPrograms, checkin: vCheckin, gyms: vGyms, practices: vPractices }[st.tab] || vOverview)();
+    el.innerHTML = ({ overview: vOverview, signups: vSignups, messages: vMessages, programs: vPrograms, checkin: vCheckin, gyms: vGyms, practices: vPractices }[st.tab] || vOverview)();
+    if (st.tab === 'messages') msgPrev();
     if (st.tab === 'gyms' && st.gymClose) closePrev();
     if (st.tab === 'practices') pracCheck();
   }
@@ -123,7 +125,21 @@
       (needs.length ? '<div class="of-box"><h3 class="of-h3">Needs a look</h3><ul class="of-needs">' + needs.map(function (n) { return '<li><span>' + esc(n[0]) + '</span><button class="btn btn--line btn--sm" type="button" data-tab="' + n[1] + '">' + n[2] + '</button></li>'; }).join('') + '</ul></div>' : '<div class="of-box of-box--ok"><h3 class="of-h3">All clear</h3><p class="mute" style="margin:0">Nobody waiting on an open spot, no double booked courts.</p></div>') +
       '<div class="of-two"><div class="of-box"><h3 class="of-h3">Programs</h3>' + P.map(progLine).join('') + '<button class="btn btn--line btn--sm" type="button" data-tab="programs" style="margin-top:14px">Manage spots</button></div>' +
       '<div class="of-box"><h3 class="of-h3">Today at the gyms</h3><div class="of-gst">' + o.locs().filter(function (l) { return l.kind === 'home' || l.kind === 'practice'; }).map(function (l) { var s = o.gymStatus(l.id); return '<div><b>' + esc(l.name) + '</b>' + pill(s.k === 'open' ? 'ok' : s.k === 'off' ? 'bad' : 'warn', s.label) + '</div>'; }).join('') + '</div>' +
-      o.weekList(occ, { team: 1, none: 'No practices today.' }) + '<button class="btn btn--line btn--sm" type="button" data-tab="gyms" style="margin-top:14px">Close or move a gym</button></div></div>';
+      o.weekList(occ, { team: 1, none: 'No practices today.' }) + '<button class="btn btn--line btn--sm" type="button" data-tab="gyms" style="margin-top:14px">Close or move a gym</button></div></div>' + whereLive();
+  }
+  function whereLive() {
+    var o = O(), live = o.regs().filter(function (r) { return r.status !== 'cancelled'; }), F = o.families(live); if (!F.length) return '';
+    var c = {}, towns = {}, area = { Nassau: 0, Suffolk: 0, Either: 0 }, asked = 0;
+    F.forEach(function (f) { var k = o.county({ city: f.city, zip: f.zip }) || 'Not given'; c[k] = (c[k] || 0) + 1; if (f.city) towns[f.city] = (towns[f.city] || 0) + 1; });
+    live.forEach(function (r) { if (r.area && area[r.area] != null) { area[r.area]++; asked++; } });
+    var n = F.length, na = c.Nassau || 0, su = c.Suffolk || 0, other = n - na - su, pn = Math.round(na / n * 100), ps = Math.round(su / n * 100);
+    var top = Object.keys(towns).sort(function (a, b) { return towns[b] - towns[a]; }).slice(0, 6);
+    var practices = {}; o.practice().forEach(function (p) { var L = o.loc(p.loc); var k = L && /nassau/i.test(L.name + ' ' + L.town) ? 'Nassau' : L && /suffolk|huntington/i.test(L.name + ' ' + L.town) ? 'Suffolk' : ''; if (k) practices[k] = (practices[k] || 0) + p.days.length; });
+    return '<div class="of-box"><h3 class="of-h3">Where families live</h3>' +
+      '<div class="of-split" role="img" aria-label="' + na + ' families in Nassau, ' + su + ' in Suffolk"><i style="width:' + pn + '%"><b>Nassau ' + pn + '%</b></i><i style="width:' + ps + '%"><b>Suffolk ' + ps + '%</b></i></div>' +
+      '<p class="of-pl__s" style="margin-top:8px">' + plural(n, 'family', 'families') + ': ' + na + ' in Nassau, ' + su + ' in Suffolk' + (other > 0 ? ', ' + other + ' elsewhere or not given' : '') + '. Weekly practices: ' + (practices.Nassau || 0) + ' in Nassau gyms, ' + (practices.Suffolk || 0) + ' in Suffolk gyms (Empire Gym counts as Suffolk).</p>' +
+      (top.length ? '<div class="of-towns">' + top.map(function (t) { return '<span><b>' + towns[t] + '</b>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
+      (asked ? '<p class="of-pl__s" style="margin-top:12px">Asked on the tryout sign up, practices work best in: <b>Nassau ' + area.Nassau + '</b>, <b>Suffolk ' + area.Suffolk + '</b>, <b>either ' + area.Either + '</b>.</p>' : '') + '</div>';
   }
   function progLine(p) {
     var pct = Math.min(100, Math.round(p.taken / p.cap * 100));
@@ -148,7 +164,7 @@
     var o = O(), out = [];
     if (r.status === 'cancelled') out.push(pill('mute', 'Cancelled'));
     else if (r.status === 'waitlist') out.push(pill('warn', 'Waitlist #' + o.waitPos(r)));
-    if (r.status !== 'cancelled') out.push(!r.total ? pill('mute', 'No fee') : o.isPaid(r) ? pill('ok', 'Paid ' + money(r.total)) : r.status === 'waitlist' ? pill('mute', money(r.total) + ' when placed') : pill('warn', 'Owes ' + money(r.total)));
+    if (r.status !== 'cancelled' && r.program !== 'team') out.push(!r.total ? pill('mute', 'No fee') : o.isPaid(r) ? pill('ok', 'Paid ' + money(r.total)) : r.status === 'waitlist' ? pill('mute', money(r.total) + ' when placed') : pill('warn', 'Owes ' + money(r.total)));
     if (r.checkIn) out.push(pill('gold', '#' + r.checkIn.num + ' checked in'));
     if (r.team) out.push(pill('gold', esc(r.team)));
     return out.join('');
@@ -215,43 +231,47 @@
   function editReg(code, fn) { var R = O().regs(); R.forEach(function (r) { if (r.code === code) fn(r); }); O().saveRegs(R); }
 
   /* sample families: made up names, example.com emails, 555 numbers; flagged seed so they can be removed */
-  function seed() {
-    var o = O(), R = o.regs(), K = ['Liam', 'Noah', 'Mason', 'Ethan', 'Logan', 'Lucas', 'Aiden', 'Jack', 'Ryan', 'Owen', 'Dylan', 'Caleb', 'Nolan', 'Gavin', 'Evan', 'Luke', 'Chase', 'Tyler', 'Brody', 'Cole', 'Julian', 'Matteo', 'Declan', 'Wyatt'];
-    var G = ['Ava', 'Mia', 'Emma', 'Sofia', 'Olivia', 'Chloe', 'Ella', 'Grace', 'Riley', 'Nora', 'Leah', 'Maya'];
-    var L = ['Russo', 'Murphy', 'Kelly', 'Romano', 'Walsh', 'Rivera', 'Brennan', 'Costa', 'Morales', 'Ortiz', 'Sullivan', 'Esposito', 'Burke', 'Marino', 'Gallo', 'Reilly', 'Doyle', 'Vega', 'Santos', 'Hayes', 'Lynch', 'Moran', 'Ferraro', 'Quinn', 'Conte', 'Delgado', 'Keane', 'Navarro'];
-    var PF = ['Jen', 'Mike', 'Dana', 'Chris', 'Lauren', 'Steve', 'Nicole', 'Anthony', 'Kristen', 'Joe', 'Maria', 'Dan', 'Erin', 'Rob', 'Tara', 'Greg'];
-    var TW = [['Huntington', '11743'], ['Commack', '11725'], ['Syosset', '11791'], ['Plainview', '11803'], ['Dix Hills', '11746'], ['Northport', '11768'], ['Massapequa', '11758'], ['Smithtown', '11787']];
-    var SZ = ['YM', 'YL', 'AS', 'AM', 'AL'], seedN = 0, x = R.length * 7 + 11;
-    function rnd(a) { x = (x * 1103515245 + 12345) % 2147483648; return a[(x >>> 13) % a.length]; }
-    function code() { var A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', s = ''; for (var i = 0; i < 5; i++) s += A.charAt(Math.floor(Math.random() * A.length)); return 'EMP-' + s; }
-    function base(i, kid, last, grade) {
-      var pf = rnd(PF), tw = rnd(TW), at = new Date(Date.now() - (2 + (i * 37) % 600) * 36e5 * (1 + (i % 3)));
-      return { code: code(), at: at.toISOString(), first: kid, last: last, pname: pf + ' ' + last, email: pf.toLowerCase() + '.' + last.toLowerCase() + (i % 9) + '@example.com', phone: (i % 2 ? '516' : '631') + '-555-01' + String(10 + i % 89).slice(-2), street: (10 + (i * 13) % 180) + ' Sample St', city: tw[0], state: 'NY', zip: tw[1], media: i % 5 ? 'yes' : 'no', initials: kid.charAt(0) + last.charAt(0), status: 'confirmed', sample: true, seed: true };
-    }
-    var add = [], i;
-    for (i = 0; i < 34; i++) {
-      var girl = i % 5 === 4, d = girl ? DIVS[7 + i % 6] : DIVS[i % 7], last = rnd(L), r = base(i, girl ? rnd(G) : rnd(K), last);
-      r.program = 'tryout'; r.programName = 'Travel tryout'; r.season = 'spring'; r.what = 'Spring ' + (o.today().getMonth() >= 6 ? o.today().getFullYear() + 1 : o.today().getFullYear()) + ' tryout, date to come';
-      r.div = d; r.bday = (/High/.test(d) ? 2010 : 2021 - +(/(\d)/.exec(d) || [0, 5])[1]) + '-0' + (1 + i % 9) + '-1' + (i % 9); r.area = AREAS[i % 3];
-      r.uni = i % 6 ? 'need' : 'have'; if (r.uni === 'need') { r.jersey = SZ[(i + 1) % 5]; r.shorts = r.jersey; } else r.uninum = String(3 + i % 30);
-      r.total = 30; r.pay = i % 4 === 1 ? 'later' : 'card'; r.payLabel = r.pay === 'later' ? 'Pay later at the gym' : 'Card (sample, not charged)'; r.paid = r.pay !== 'later';
-      add.push(r);
-    }
-    for (i = 0; i < 23; i++) {
-      var r2 = base(40 + i, rnd(i % 3 ? K : G), rnd(L)); r2.program = 'dribblers'; r2.programName = 'Little Dribblers'; r2.sess = ['02']; r2.what = 'Session 02';
-      r2.dgrade = ['Kindergarten', '1st grade', '2nd grade'][i % 3]; r2.bday = (2021 - i % 3) + '-0' + (1 + i % 9) + '-2' + (i % 8); r2.rev = ['YXS', 'YS', 'YM'][i % 3];
-      r2.total = 300; r2.pay = i % 3 === 2 ? 'later' : 'card'; r2.payLabel = r2.pay === 'later' ? 'Pay later at the gym' : 'Card (sample, not charged)'; r2.paid = r2.pay !== 'later';
-      if (i >= 20) { r2.status = 'waitlist'; r2.paid = false; }
-      add.push(r2);
-    }
-    for (i = 0; i < 9; i++) {
-      var r3 = base(70 + i, rnd(i % 4 ? K : G), rnd(L)), mlk = o.holidays()[0]; r3.program = 'bootcamp'; r3.programName = 'Holiday boot camp'; r3.days = [mlk.name + ' ' + mlk.iso]; r3.dayIds = [mlk.id]; r3.what = mlk.name;
-      r3.bgrade = ['2nd grade', '3rd grade', '4th grade', '5th grade', '6th grade', '7th grade', '8th grade'][i % 7]; r3.total = 0; r3.pay = 'none'; r3.payLabel = 'No fee';
-      add.push(r3);
-    }
-    var set = o.progSet(); if (!set['dribblers-02']) { set['dribblers-02'] = { cap: 20, open: true, wait: true }; o.saveProgSet(set); }
-    o.saveRegs(R.concat(add)); seedN = add.length;
-    return seedN;
+  function seed() { return O().seedDemo(); }
+
+  /* ================= Messages ================= */
+  function audOpts() {
+    var o = O(), t = o.iso(o.today()), tm = o.iso(o.addDays(o.today(), 1)), G = o.locs().filter(function (l) { return l.kind === 'home' || l.kind === 'practice'; });
+    var groups = [['Everyone', [['all', 'Every family signed up'], ['owes', 'Families who owe money'], ['wait', 'Families on a waitlist']]],
+      ['Practicing today', G.map(function (l) { return ['gym:' + l.id + ':' + t, 'At ' + l.name + ' today']; })],
+      ['Practicing tomorrow', G.map(function (l) { return ['gym:' + l.id + ':' + tm, 'At ' + l.name + ' tomorrow']; })],
+      ['Teams', o.CURRENT.map(function (x) { return ['team:' + x, x]; })],
+      ['Programs', o.programs().map(function (p) { return ['prog:' + p.id, p.name]; })]];
+    return groups.map(function (g) { return '<optgroup label="' + esc(g[0]) + '">' + g[1].map(function (x) { return '<option value="' + esc(x[0]) + '"' + (x[0] === st.msg.aud ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</optgroup>'; }).join('');
+  }
+  function vMessages() {
+    var o = O(), M = o.msgs().slice().reverse();
+    return note() + '<p class="of-lede">Text or email families in seconds. Pick who gets it from your sign ups, teams and practice gyms. Families see every message in My family.</p>' +
+      '<div class="of-two"><form class="of-box of-form" data-of="msg" novalidate><h3 class="of-h3">New message</h3>' +
+      '<div class="fld"><label for="of_ma">Send to</label><select id="of_ma" name="aud">' + audOpts() + '</select></div>' +
+      '<fieldset class="fld"><legend>How</legend>' + chips('ch', [['text', 'Text'], ['email', 'Email'], ['both', 'Text and email']], st.msg.ch) + '</fieldset>' +
+      '<fieldset class="fld"><legend>Start from</legend>' + chips('tpl', TPL.map(function (x) { return [x[0], x[1]]; }), st.msg.tpl) + '</fieldset>' +
+      '<div class="fld" id="of_msubj"' + (st.msg.ch === 'text' ? ' hidden' : '') + '><label for="of_ms">Email subject</label><input id="of_ms" name="subj" maxlength="90" value="' + esc(st.msg.subj) + '" autocomplete="off"></div>' +
+      '<div class="fld"><label for="of_mt">Message</label><textarea id="of_mt" name="text" maxlength="480">' + esc(st.msg.text) + '</textarea><span class="of-count" id="of_mc"></span></div>' +
+      '<p class="of-bad" id="of_merr" role="alert" hidden></p><div class="row"><button class="btn" type="submit" id="of_msend">Send</button></div></form>' +
+      '<div class="of-box"><h3 class="of-h3">Who gets it</h3><div id="of_mprev" aria-live="polite"></div></div></div>' +
+      '<div class="of-box" style="margin-top:18px"><h3 class="of-h3">Sent</h3>' + (M.length ? '<ul class="of-sent">' + M.slice(0, 20).map(function (m) {
+        return '<li><div class="of-pl__hd"><b>' + esc(m.label) + '</b><span class="of-pills">' + pill('gold', m.ch === 'both' ? 'Text and email' : m.ch === 'email' ? 'Email' : 'Text') + pill('mute', plural(m.n, 'family', 'families')) + '</span></div><p>' + esc(m.text) + '</p><span class="of-pl__s">' + esc(ago(m.at)) + (m.auto ? ', sent when the gym was closed' : '') + '</span></li>';
+      }).join('') + '</ul>' : '<p class="mute" style="margin:0">Nothing sent yet.</p>') + '</div>';
+  }
+  function fillTpl(txt) {
+    var o = O(), a = st.msg.aud.split(':'), g = a[0] === 'gym' ? o.loc(a[1]) : null;
+    return txt.replace('{gym}', g ? g.name : 'the gym').replace('{text}', D.office.text);
+  }
+  function msgPrev() {
+    var o = O(), el = $('of_mprev'); if (!el) return;
+    var A = o.audience(st.msg.aud), F = A.fams, ch = st.msg.ch, reach = F.filter(function (f) { return ch === 'email' ? f.email : ch === 'text' ? f.phone : (f.email || f.phone); });
+    var n = st.msg.text.length, seg = Math.max(1, Math.ceil(n / 160));
+    var mc = $('of_mc'); if (mc) mc.textContent = n + ' letters' + (ch !== 'email' && n ? ', ' + plural(seg, 'text', 'texts') + ' each' : '');
+    var sb = $('of_msend'); if (sb) sb.textContent = reach.length ? 'Send to ' + plural(reach.length, 'family', 'families') : 'Send';
+    el.innerHTML = '<p class="of-mto"><b>' + plural(reach.length, 'family', 'families') + '</b><span>' + esc(A.label) + '</span></p>' +
+      (reach.length ? '<ul class="of-mlist">' + reach.slice(0, 5).map(function (f) { return '<li><b>' + esc(f.pname || f.email) + '</b><span>' + esc(Object.keys(f.kids).map(function (k) { return k.split(' ')[0]; }).join(', ')) + (ch !== 'email' && f.phone ? ', ' + esc(f.phone) : '') + '</span></li>'; }).join('') + (reach.length > 5 ? '<li class="mute">and ' + (reach.length - 5) + ' more</li>' : '') + '</ul>'
+        : '<p class="mute">Nobody in this group yet.' + (o.regs().length ? '' : ' Add sample sign ups on the Overview.') + '</p>') +
+      (st.msg.text ? '<div class="of-phone"><span>Empire Basketball</span><p>' + esc(st.msg.text) + '</p></div>' : '');
   }
 
   /* ================= Programs ================= */
@@ -354,6 +374,7 @@
       '<div class="f2" id="of_cmove" hidden><div class="fld"><label for="of_ct">Move to</label><select id="of_ct" name="to">' + others.map(function (x) { return '<option value="' + x.id + '">' + esc(x.name) + '</option>'; }).join('') + '</select></div><div class="fld"><label for="of_cc">Court</label><select id="of_cc" name="toCourt"></select></div></div>' +
       '<div class="fld"><label for="of_cr">Reason families will see</label><input id="of_cr" name="reason" maxlength="120" placeholder="School event in the gym" autocomplete="off"></div>' +
       '<label class="of-check"><input type="checkbox" name="bar" checked> Also put it on the announcement bar across the site</label>' +
+      '<label class="of-check"><input type="checkbox" name="txt" checked> Text the families who practice there that day</label>' +
       '<div id="of_cprev" class="of-cprev" aria-live="polite"></div>' +
       '<div class="row"><button class="btn btn--sm" type="submit">Save and tell families</button><button class="btn btn--line btn--sm" type="button" data-act="gclose">Cancel</button></div></form>';
   }
@@ -367,7 +388,8 @@
     if (!hit.length) { el.innerHTML = '<p class="mute" style="margin:0">No practices at this gym on ' + esc(o.niceDay(ds)) + '.</p>'; return; }
     var clash = [];
     if (kind === 'moved') hit.forEach(function (p) { var m = { id: 'x', loc: f.elements.to.value, court: f.elements.toCourt.value, days: [w], start: p.start, end: p.end }; o.practice().forEach(function (q) { if (q.loc === m.loc && o.overlap(m, q)) clash.push(p.team + ' would land on ' + q.team + ' (' + o.span(q.start, q.end) + ')'); }); });
-    el.innerHTML = '<b>' + plural(hit.length, 'practice', 'practices') + ' on ' + esc(o.niceDay(ds)) + (kind === 'moved' ? ' will move' : ' will be cancelled') + ':</b><ul>' + hit.map(function (p) { return '<li>' + esc(p.team) + ', ' + o.span(p.start, p.end) + '</li>'; }).join('') + '</ul>' +
+    var nf = o.audience('gym:' + lid + ':' + ds).fams.filter(function (fm) { return fm.phone; }).length;
+    el.innerHTML = '<b>' + plural(hit.length, 'practice', 'practices') + ' on ' + esc(o.niceDay(ds)) + (kind === 'moved' ? ' will move' : ' will be cancelled') + (nf ? ', ' + plural(nf, 'family', 'families') + ' to text' : '') + ':</b><ul>' + hit.map(function (p) { return '<li>' + esc(p.team) + ', ' + o.span(p.start, p.end) + '</li>'; }).join('') + '</ul>' +
       (clash.length ? '<p class="of-bad" style="margin:8px 0 0">Heads up: ' + esc(clash.join('; ')) + '. Pick another court or save anyway.</p>' : '');
   }
 
@@ -427,6 +449,7 @@
     var c = e.target.closest('[data-chips] .chip'); if (c && !c.classList.contains('of-dchip')) {
       var grp = c.closest('[data-chips]').getAttribute('data-chips'), v = c.getAttribute('data-v');
       if (grp === 'grp') st.grp = v; else if (grp === 'status') st.status = v; else if (grp === 'pgym') { st.pGym = v; st.pEdit = ''; st.pAdd = false; }
+      else if (grp === 'ch') st.msg.ch = v; else if (grp === 'tpl') { st.msg.tpl = v; st.msg.text = fillTpl((TPL.filter(function (x) { return x[0] === v; })[0] || ['', '', ''])[2]); }
       st.open = ''; panel(); return;
     }
     var b = e.target.closest('[data-act]'); if (!b || b.tagName === 'SELECT' || b.tagName === 'INPUT') return;
@@ -485,7 +508,7 @@
     if (k === 'close') {
       var lid = f.getAttribute('data-loc'), ds = f.elements.date.value, kind = f.elements.kind.value;
       if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) return;
-      var l = o.loc(lid), to = kind === 'moved' ? o.loc(f.elements.to.value) : null, reason = clean(f.elements.reason.value, 120);
+      var l = o.loc(lid), to = kind === 'moved' ? o.loc(f.elements.to.value) : null, reason = clean(f.elements.reason.value, 120), sent = 0;
       change(['eh_closures', 'eh_banner'], function () {
         var C = o.closures().filter(function (c) { return !(c.loc === lid && c.date === ds); });
         C.push({ id: uid('c'), loc: lid, date: ds, kind: kind === 'moved' ? 'moved' : 'closed', to: to ? to.id : '', toCourt: to ? f.elements.toCourt.value : '', reason: reason, at: new Date().toISOString() });
@@ -494,14 +517,28 @@
           var txt = l.name + ' is closed ' + o.niceDay(ds) + (to ? '. Practices move to ' + to.name + '.' : '. Practices there are cancelled.') + (reason ? ' ' + reason + '.' : '');
           try { localStorage.setItem('eh_banner', JSON.stringify({ text: txt.replace(/\.\./g, '.').slice(0, 140), link: 'gyms.html', on: true })); sessionStorage.removeItem('eh_banner_hide'); } catch (er) { }
         }
+        if (f.elements.txt && f.elements.txt.checked) {
+          var A = o.audience('gym:' + lid + ':' + ds), fams = A.fams.filter(function (fm) { return fm.phone; });
+          if (fams.length) { sent = fams.length; o.sendMsg({ label: 'Practicing at ' + l.name + ', ' + o.niceDay(ds), aud: A.id, ch: 'text', text: 'Empire: ' + l.name + ' is closed ' + o.niceDay(ds) + (to ? '. Practice moves to ' + to.name + (f.elements.toCourt.value ? ', ' + f.elements.toCourt.value : '') + ', same time.' : '. Practice is cancelled.') + (reason ? ' ' + reason + '.' : ''), n: sent, codes: A.codes, auto: true }); }
+        }
         st.gymClose = '';
       }, l.name + (to ? ' moved for ' : ' closed for ') + o.niceDay(ds) + '.');
+      if (sent) { var tt = $('of_toast'); if (tt) tt.querySelector('span').textContent += ' ' + plural(sent, 'family', 'families') + ' texted (sample).'; }
       return;
     }
     if (k === 'prac') {
       var err = pracCheck(); if (err) return;
       var p = readPrac(f);
       change(['eh_practice'], function () { var P = o.practice(), i = -1; P.forEach(function (q, j) { if (q.id === p.id) i = j; }); if (i >= 0) P[i] = p; else P.push(p); o.savePractice(P); st.pEdit = ''; st.pAdd = false; st.pGym = p.loc; }, 'Practice saved.');
+      return;
+    }
+    if (k === 'msg') {
+      var A = o.audience(st.msg.aud), ch = st.msg.ch, reach = A.fams.filter(function (fm) { return ch === 'email' ? fm.email : ch === 'text' ? fm.phone : (fm.email || fm.phone); });
+      var txt = clean(st.msg.text, 480);
+      if (!txt) return msg('of_merr', 'Write the message first, or start from one of the ready made ones.');
+      if (!reach.length) return msg('of_merr', 'Nobody in that group yet. Pick another group.');
+      o.sendMsg({ label: A.label, aud: A.id, ch: ch, subj: ch === 'text' ? '' : clean(st.msg.subj, 90), text: txt, n: reach.length, codes: A.codes });
+      st.msg.text = ''; st.msg.tpl = ''; panel(); toast('Sent to ' + plural(reach.length, 'family', 'families') + '. Sample: nothing really went out.', false);
       return;
     }
     if (k === 'walkup') {
@@ -520,6 +557,11 @@
     var t = e.target;
     if (t.id === 'of_q') { st.q = t.value; var pos = t.selectionStart; panel(); var q = $('of_q'); if (q) { q.focus(); try { q.setSelectionRange(pos, pos); } catch (er) { } } return; }
     if (t.id === 'of_ckq') { st.ckq = t.value; var p2 = t.selectionStart; panel(); var q2 = $('of_ckq'); if (q2) { q2.focus(); try { q2.setSelectionRange(p2, p2); } catch (er) { } } return; }
+    if (t.closest('form[data-of="msg"]')) {
+      if (t.name === 'aud') { st.msg.aud = t.value; if (st.msg.tpl && st.msg.tpl !== 'blank') { st.msg.text = fillTpl((TPL.filter(function (x) { return x[0] === st.msg.tpl; })[0] || ['', '', ''])[2]); var ta = $('of_mt'); if (ta) ta.value = st.msg.text; } }
+      if (t.name === 'text') st.msg.text = t.value; if (t.name === 'subj') st.msg.subj = t.value;
+      msgPrev(); return;
+    }
     if (t.closest('form[data-of="close"]')) closePrev();
     if (t.closest('form[data-of="prac"]')) {
       if (t.name === 'loc') { var o = O(), L = o.loc(t.value), cs = t.form.elements.court; cs.innerHTML = ((L && L.courts) || []).map(function (c) { return '<option>' + esc(c) + '</option>'; }).join(''); }
@@ -540,7 +582,7 @@
     draw();
     root.addEventListener('click', onClick);
     root.addEventListener('submit', onSubmit);
-    root.addEventListener('input', function (e) { if (e.target.id === 'of_q' || e.target.id === 'of_ckq' || e.target.closest('form[data-of="close"], form[data-of="prac"]')) onInput(e); });
+    root.addEventListener('input', function (e) { if (e.target.id === 'of_q' || e.target.id === 'of_ckq' || e.target.closest('form[data-of="close"], form[data-of="prac"], form[data-of="msg"]')) onInput(e); });
     root.addEventListener('change', function (e) { if (e.target.id === 'of_q' || e.target.id === 'of_ckq') return; onChange(e); });
   });
 })();

@@ -3,7 +3,7 @@
   var D = window.EYA, page = document.body.getAttribute('data-page') || 'home', app = document.getElementById('app');
   var NAV = [['scores', 'Scores', 'scores.html'], ['teams', 'Teams', 'teams.html'], ['tryouts', 'Tryouts', 'tryouts.html'], ['training', 'Training', 'training.html'], ['college', 'College', 'college.html'], ['titles', 'Titles', 'titles.html']];
   var GROUPS = [
-    ['Play', [['register', 'Register', 'register.html'], ['gyms', 'Gyms and practices', 'gyms.html'], ['camps', 'Camps', 'camps.html'], ['clinics', 'Little Dribblers + clinics', 'clinics.html'], ['book', 'Book training', 'book.html'], ['girls', 'Girls program', 'girls.html'], ['faq', 'Parent FAQ', 'faq.html']]],
+    ['Play', [['register', 'Register', 'register.html'], ['family', 'My family', 'family.html'], ['gyms', 'Gyms and practices', 'gyms.html'], ['camps', 'Camps', 'camps.html'], ['clinics', 'Little Dribblers + clinics', 'clinics.html'], ['book', 'Book training', 'book.html'], ['girls', 'Girls program', 'girls.html'], ['faq', 'Parent FAQ', 'faq.html']]],
     ['Empire', [['news', 'News', 'news.html'], ['coaches', 'Coaches', 'coaches.html'], ['events', 'Calendar', 'events.html'], ['photos', 'Photos', 'photos.html'], ['history', 'Our story', 'history.html'], ['staff', 'Staff', 'staff.html'], ['partners', 'Partners + leagues', 'partners.html']]],
     ['Give', [['foundation', 'Foundation', 'foundation.html'], ['shootathon', 'Shoot-a-Thon', 'shootathon.html']]],
     ['Tools', [['cards', 'Player card maker', 'cards.html'], ['champ', 'Champion post maker', 'champ.html'], ['profile', 'Recruiting profile', 'profile.html'], ['recruiting', 'For college coaches', 'recruiting.html'], ['coach', 'Coach desk', 'coach.html'], ['office', 'Front office', 'office.html']]],
@@ -43,14 +43,14 @@
     return '<section class="band"><div class="wrap band__in"><h2>' + h + '</h2><div class="row"><a class="btn btn--dark" href="' + href + '">' + btn + ' ' + arrow() + '</a></div></div></section>';
   }
   function footer() {
-    var cols = [['Teams', NAV], ['Play', GROUPS[0][1]], ['Empire', GROUPS[1][1].concat(GROUPS[2][1])], ['Tools', GROUPS[3][1].concat(GROUPS[4][1])]];
+    var L = [['register.html', 'Register'], ['tryouts.html', 'Tryouts'], ['scores.html', 'Scores'], ['gyms.html', 'Gyms'], ['family.html', 'My family'], ['contact.html', 'Contact']];
     return '<footer class="ft"><div class="wrap">' +
-      '<div class="ft__top"><a href="index.html" class="ft__brand"><img class="ft__logo" src="img/logo.webp" alt="Empire Athletics" width="669" height="415"></a>' +
-      '<div class="ft__contact"><a href="' + D.gym.map + '" target="_blank" rel="noopener">' + D.gym.street + ' ' + D.gym.city + '</a><a href="' + tel(D.office.phone) + '">' + D.office.phone + '</a><a href="' + sms(D.office.text) + '">Text ' + D.office.text + '</a><a href="mailto:' + D.office.email + '">' + D.office.email + '</a>' +
-      '<span class="ft__soc"><a href="' + D.links.instagram + '" target="_blank" rel="noopener">Instagram</a><a href="' + D.links.facebook + '" target="_blank" rel="noopener">Facebook</a><a href="' + D.links.shop + '" target="_blank" rel="noopener">Shop</a><a href="' + D.links.softball + '">Softball</a></span>' +
-      '<span class="ft__app"><button type="button" id="ftApp" hidden>Add Empire to your Home Screen</button><span id="ftAppTip" role="status"></span></span></div></div>' +
-      '<nav class="ft__links" aria-label="Footer">' + cols.map(function (c) { return '<details class="ft__grp"><summary>' + c[0] + '</summary>' + c[1].map(function (n) { return '<a href="' + n[2] + '">' + n[1] + '</a>'; }).join('') + '</details>'; }).join('') + '</nav>' +
-      '<div class="ft__base"><span>&copy; ' + new Date().getFullYear() + ' Empire Youth Athletics, Huntington, New York.</span><span>Sample site built from the club\'s own website, flyers and Instagram. Forms do not send anywhere yet.</span></div></div></footer>';
+      '<div class="ft__head"><div class="ft__top"><a href="index.html" class="ft__brand"><img class="ft__logo" src="img/logo.webp" alt="Empire Athletics" width="669" height="415"></a>' +
+      '<div class="ft__id"><b>Empire Youth Athletics</b><span>' + D.gym.street + ' Huntington, NY</span><span>Office <i>' + D.office.phone + '</i>, text <i>' + D.office.text + '</i></span></div></div>' +
+      '<div class="ft__acts"><a href="' + tel(D.office.phone) + '">Call</a><a href="' + sms(D.office.text) + '">Text</a><a href="mailto:' + D.office.email + '">Email</a><a href="' + D.gym.map + '" target="_blank" rel="noopener">Directions</a></div></div>' +
+      '<nav class="ft__row" aria-label="Footer">' + L.map(function (x) { return '<a href="' + x[0] + '">' + x[1] + '</a>'; }).join('') +
+      '<a class="ft__soc" href="' + D.links.instagram + '" target="_blank" rel="noopener">Instagram</a><a class="ft__soc" href="' + D.links.facebook + '" target="_blank" rel="noopener">Facebook</a><a class="ft__soc" href="' + D.links.shop + '" target="_blank" rel="noopener">Shop</a><a class="ft__soc" href="' + D.links.softball + '">Softball</a></nav>' +
+      '<div class="ft__base"><span>&copy; ' + new Date().getFullYear() + ' Empire Youth Athletics. Sample site built from the club\'s own website, flyers and Instagram.</span><span class="ft__app"><button type="button" id="ftApp" hidden>Add to Home Screen</button><span id="ftAppTip" role="status"></span></span></div></div></footer>';
   }
   /* a real photo at the top of the main pages: [photo, crop, width, alt] */
   var TOPS = {
@@ -73,6 +73,7 @@
     faq: [213, '50% 20%', 720, 'A smiling Empire player in his jersey'],
     coaches: [259, '50% 20%', 960, 'An Empire coach draws up a play during a timeout'],
     register: [137, '50% 30%', 640, 'An Empire guard brings the ball up the court'],
+    family: [225, '50% 30%', 0, 'Young Empire players smile together with their coach'],
     gyms: [305, '50% 55%', 1200, 'Empire players, coaches and families on the Empire Athletics floor at Empire Gym']
   };
   function top(k, h, lede) {
