@@ -272,7 +272,7 @@
           var meta = a.photo ? [a.num ? 'No. ' + a.num : '', a.pos, a.ht, a.season + ' roster'].filter(Boolean).join(' · ') : '';
           return '<li class="al-p">' + (a.photo ? '<img class="al-ph" src="img/alumni/' + a.photo + '" width="76" height="95" loading="lazy" alt="' + esc(a.name) + ', ' + esc(a.rosterSchool) + ' roster photo">' : '<span class="al-ph al-ph-0" aria-hidden="true">' + esc(initials(a.name)) + '</span>') +
             '<div><strong>' + esc(a.name) + '</strong><span>' + esc(a.college) + '</span>' + (meta ? '<span class="al-meta">' + esc(meta) + '</span>' : '') + (a.note ? '<span class="al-note">' + esc(a.note) + '</span>' : '') + (a.now ? '<em>' + esc(a.now) + '</em>' : '') +
-            (a.url ? '<a class="al-link" href="' + a.url + '" target="_blank" rel="noopener">' + esc(a.linkLabel || (a.rosterSchool + ' roster page')) + ' ' + ARROW + '</a>' : '') + '</div></li>';
+            (a.url ? '<a class="al-link" href="' + a.url + '" target="_blank" rel="noopener">' + esc(a.linkLabel || 'College roster page') + ' ' + ARROW + '</a>' : '') + '</div></li>';
         }).join('') + '</ul></div>';
       }).join('') + '</div>' +
       '<aside class="al-side"><figure class="frame frame-tall"><img src="img/alumni-college.jpg" width="900" height="1200" alt="Two D-1 Elite alumni holding their college jerseys after a game"><figcaption>Two alumni after a college game. Photo from the club\'s alumni page.</figcaption></figure>' +
@@ -285,7 +285,7 @@
         ['commit-bates.jpg', 960, 960, 'Taras Fesiienko, committed to Bates'],
         ['alumni-argos.jpg', 1079, 1441, 'Three D-1 Elite alumni together at the University of Providence']
       ].map(function (p) { return '<figure><img src="img/' + p[0] + '" width="' + p[1] + '" height="' + p[2] + '" loading="lazy" alt="' + esc(p[3]) + '"><figcaption>' + esc(p[3]) + '</figcaption></figure>'; }).join('') + '</div>' +
-      '<p class="fine">Graphics and photos from the club\'s own alumni page and gallery. Headshots above are each college\'s own roster photo, with a link to the roster page it came from. Number, position and height are as that roster lists them. Honors and season numbers under a name are from that school\'s own athletics site, or from the Northwest Athletic Conference statistics for the Everett and Bellevue players.</p></div></section>' +
+      '<p class="fine">Graphics and photos from the club\'s own alumni page and gallery. Headshots above are each college\'s own roster photo, with a link to the roster page it came from. Number, position and height are as that roster lists them. Honors and season numbers under a name are from that school\'s own athletics site, or from the Northwest Athletic Conference statistics for the Everett and Bellevue players. Seasons still in progress are as of December 11, 2026.</p></div></section>' +
       cta('The next names on this page are on the player board', 'High school players each have a page a college coach can open.');
   };
 
