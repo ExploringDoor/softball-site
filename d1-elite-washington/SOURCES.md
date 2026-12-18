@@ -74,3 +74,12 @@ All from the club's own site (home page, alumni page and https://www.d1elite.com
 - Street addresses for the two high schools. The club does not print them, so the Directions links search by school name.
 - The club's Instagram and Facebook pages. Both need a login to read, so nothing was taken from them.
 - A page at mchalebasketball.com titled "Fall AAU-D1 Elite" belongs to a different club in Kentucky. Not used.
+
+## Added December 18, 2026: alumni photos and personal details
+- Alumni headshots (10) and Jared Stohl's Portland headshot: each college's own men's basketball roster page, linked from the alumni page. Number, position and height are as that roster lists them. Schools: University of Providence (Swanson, Mayo, Floyd), Western Washington (Dubiel), Seattle Pacific (Zachman), Arizona Christian (Molina), Puget Sound (Pohland), Pacific Lutheran (Reisner), Whitworth (Walker), George Fox (Powers), Portland (Stohl).
+- No roster photo found for: the Everett CC, Bellevue College and Skagit Valley players and coaches (those sites block automated reading), Kayden Stuit, Taras Fesiienko, Luke Dobler, Andrew Devries.
+- The top 25 three point ranking and the season by season table on the Coaches page: both are pictures on https://www.d1elite.com/about. The club's page does not say who published the ranking.
+- Commitment graphics, the Providence trio, the Portland visit, "Play for each other 2-0 today", Las Vegas Main Event and the other new gallery photos: the club's home page, alumni page and athlete gallery.
+- The D-1 Shooter clinic photo and the "sold out" summer 2019 clinic: Jared's public training account, instagram.com/thed1shooter (22 posts, 2019 to 2020). Nothing was taken from his personal account.
+- The Instagram and Facebook links in the club's own footer (d1elitebasketball) both lead to "page not available". Worth telling Jared.
+- Max Mayo's coach line was updated: the club says "current player at Bellevue College"; the University of Providence 2026 to 27 roster lists him with Bellevue as his previous school.

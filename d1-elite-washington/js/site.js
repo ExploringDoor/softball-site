@@ -146,6 +146,7 @@
       '<figure class="frame frame-tall"><img src="img/alumni-college.jpg" width="900" height="1200" alt="Two D-1 Elite alumni holding their college jerseys after a game"><figcaption>Two alumni after a college game. Photo from the club\'s alumni page.</figcaption></figure>' +
       '<div>' + secHead('Alumni', D.alumni.length + ' alumni on college rosters since 2022') +
       '<p class="colleges">' + colleges.map(esc).join(' <i></i> ') + '</p>' +
+      '<div class="faces">' + D.alumni.filter(function (a) { return a.photo; }).map(function (a) { return '<a href="alumni.html" title="' + esc(a.name) + '"><img src="img/alumni/' + a.photo + '" width="60" height="75" loading="lazy" alt="' + esc(a.name) + ', ' + esc(a.rosterSchool) + '"><span>' + esc(first(a.name)) + '</span></a>'; }).join('') + '</div>' +
       '<a class="tlink" href="alumni.html">See every name ' + ARROW + '</a></div></div></section>' +
 
       cta('Want to play for D-1 Elite?', 'Tell the club you are interested and a coach will come watch you play before tryouts start.');
@@ -264,16 +265,27 @@
   P.alumni = function () {
     var years = [];
     D.alumni.forEach(function (a) { if (years.indexOf(a.year) < 0) years.push(a.year); });
-    return pageHead('Alumni', 'Where D-1 Elite players went next', D.alumni.length + ' alumni from the classes of 2022 through 2025, and the college each one went on to, as listed on the club\'s own alumni page.') +
+    return pageHead('Alumni', 'Where D-1 Elite players went next', D.alumni.length + ' alumni from the classes of 2022 through 2025, and the college each one went on to, as listed on the club\'s own alumni page. Ten of them are shown with their college roster photo.') +
       '<section class="sec"><div class="wrap al">' +
       '<div class="al-list">' + years.map(function (y) {
         return '<div class="al-year"><h2><span>Class of</span>' + y + '</h2><ul>' + D.alumni.filter(function (a) { return a.year === y; }).map(function (a) {
-          return '<li><strong>' + esc(a.name) + '</strong><span>' + esc(a.college) + '</span>' + (a.now ? '<em>' + esc(a.now) + '</em>' : '') + '</li>';
+          var meta = a.photo ? [a.num ? 'No. ' + a.num : '', a.pos, a.ht, a.season + ' roster'].filter(Boolean).join(' · ') : '';
+          return '<li class="al-p">' + (a.photo ? '<img class="al-ph" src="img/alumni/' + a.photo + '" width="76" height="95" loading="lazy" alt="' + esc(a.name) + ', ' + esc(a.rosterSchool) + ' roster photo">' : '<span class="al-ph al-ph-0" aria-hidden="true">' + esc(initials(a.name)) + '</span>') +
+            '<div><strong>' + esc(a.name) + '</strong><span>' + esc(a.college) + '</span>' + (meta ? '<span class="al-meta">' + esc(meta) + '</span>' : '') + (a.now ? '<em>' + esc(a.now) + '</em>' : '') +
+            (a.url ? '<a class="al-link" href="' + a.url + '" target="_blank" rel="noopener">' + esc(a.rosterSchool) + ' roster page ' + ARROW + '</a>' : '') + '</div></li>';
         }).join('') + '</ul></div>';
       }).join('') + '</div>' +
       '<aside class="al-side"><figure class="frame frame-tall"><img src="img/alumni-college.jpg" width="900" height="1200" alt="Two D-1 Elite alumni holding their college jerseys after a game"><figcaption>Two alumni after a college game. Photo from the club\'s alumni page.</figcaption></figure>' +
       '<div class="note"><strong>Two of them came back to coach.</strong><p>Max Mayo (2024) coaches the Boys 6th Grade team and Luke Dobler (2022) coaches a 17U team.</p></div></aside>' +
       '</div></section>' +
+      '<section class="sec sec-tint"><div class="wrap">' + secHead('From the club', 'Commitment days') +
+      '<div class="posts">' + [
+        ['commit-george-fox.jpg', 960, 960, 'Charlie Powers, committed to George Fox'],
+        ['signing-dordt.jpg', 940, 788, 'Andrew Devries signing with Dordt'],
+        ['commit-bates.jpg', 960, 960, 'Taras Fesiienko, committed to Bates'],
+        ['alumni-argos.jpg', 1079, 1441, 'Three D-1 Elite alumni together at the University of Providence']
+      ].map(function (p) { return '<figure><img src="img/' + p[0] + '" width="' + p[1] + '" height="' + p[2] + '" loading="lazy" alt="' + esc(p[3]) + '"><figcaption>' + esc(p[3]) + '</figcaption></figure>'; }).join('') + '</div>' +
+      '<p class="fine">Graphics and photos from the club\'s own alumni page and gallery. Headshots above are each college\'s own roster photo, with a link to the roster page it came from. Number, position and height are as that roster lists them.</p></div></section>' +
       cta('The next names on this page are on the player board', 'High school players each have a page a college coach can open.');
   };
 
@@ -291,12 +303,24 @@
       '<div><dt>10</dt><dd>Threes in one game against Idaho, a school and Chiles Center record</dd></div>' +
       '<div><dt>3rd</dt><dd>All time in the West Coast Conference for career threes</dd></div></dl>' +
       '<blockquote class="quote"><p>"I never had the size, strength or uncanny jumping ability. I had to make up for all of that with my ability to shoot the basketball. This was something that did not come naturally. I had to dedicate myself to it."</p><cite>Jared Stohl</cite></blockquote>' +
+      '<div class="two jlist"><div>' + secHead('The list', 'One spot behind J.J. Redick') +
+      '<p>The club\'s About page shows a top 25 ranking of college three point shooters. Jared is on it at number 11, with Kyle Korver and J.J. Redick above him and Stephen Curry four spots below.</p>' +
+      '<div class="tbl-scroll"><table class="tbl tbl-list"><thead><tr><th>No.</th><th>Player</th><th>School</th><th>3PM</th><th>Pct</th></tr></thead><tbody>' + [
+        [3, 'Kyle Korver', 'Creighton', 371, '.453'], [9, 'Fletcher Magee', 'Wofford', 351, '.4432'], [10, 'J.J. Redick', 'Duke', 457, '.4059'], [11, 'Jared Stohl', 'Portland', 336, '.4456'], [12, 'Ryan Wittman', 'Cornell', 377, '.4314'], [13, 'Jason Kapono', 'UCLA', 317, '.4465'], [15, 'Stephen Curry', 'Davidson', 414, '.4124']
+      ].map(function (r) { return '<tr' + (r[0] === 11 ? ' class="me"' : '') + '><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+      '<p class="fine">Seven of the 25 rows, copied from the ranking pictured on d1elite.com/about. The club\'s page does not say who published it.</p></div>' +
+      '<div>' + secHead('At Portland', 'Four seasons, 126 games') +
+      '<div class="jhead"><img src="img/alumni/jared-stohl.jpg" width="75" height="94" alt="Jared Stohl, University of Portland roster photo"><p>No. 20, guard, 6\'2". His senior year roster photo from portlandpilots.com.</p></div>' +
+      '<div class="tbl-scroll"><table class="tbl"><thead><tr><th>Season</th><th>GP</th><th>Min</th><th>FG%</th><th>3P%</th><th>FT%</th><th>Pts</th></tr></thead><tbody>' + [
+        ['2007 to 08', 30, '21.4', '44.2', '41.1', '69.2', '7.6'], ['2008 to 09', 32, '25.9', '47.7', '45.6', '84.4', '11.2'], ['2009 to 10', 32, '28.3', '46.3', '47.8', '91.7', '11.5'], ['2010 to 11', 32, '32.6', '43.3', '42.7', '89.2', '14.1']
+      ].map(function (r) { return '<tr><td>' + r.join('</td><td>') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+      '<p class="fine">Per game averages, from the career stats table pictured on d1elite.com/about.</p></div></div>' +
       '<p class="fine">Sources: the director\'s biography on d1elite.com (career total, WCC rank, Germany) and his University of Portland roster biography at portlandpilots.com (high school honors, .478 and .456 seasons, 10 threes against Idaho, All WCC honorable mention).</p></div></section>' +
 
       '<section class="sec sec-tint"><div class="wrap">' + secHead('Staff', 'The coaches') +
       '<div class="staff">' + staff.map(function (c) {
         var ts = teamsOf(c.id);
-        return '<div class="st" id="' + c.id + '">' + qball(initials(c.name), 'qb-md') + '<div><h3>' + esc(c.name) + '</h3><p class="st-role">' + esc(c.role) + '</p><p>' + esc(c.line) + '</p>' +
+        return '<div class="st" id="' + c.id + '">' + (c.photo ? '<img class="st-ph" src="img/' + c.photo + '" width="64" height="80" loading="lazy" alt="' + esc(c.name) + '">' : qball(initials(c.name), 'qb-md')) + '<div><h3>' + esc(c.name) + '</h3><p class="st-role">' + esc(c.role) + '</p><p>' + esc(c.line) + '</p>' +
           (ts.length ? '<p class="st-teams">' + ts.map(function (t) { return '<a href="team.html?id=' + t.id + '">' + esc(t.name) + '</a>'; }).join('') + '</p>' : '<p class="st-teams"><span>Alternate coach</span></p>') + '</div></div>';
       }).join('') + '</div>' +
       '<p class="fine">Coach notes are the club\'s own, from its 2026 coach list. Team assignments follow each team\'s page.</p></div></section>' +
@@ -375,6 +399,12 @@
       '<dl class="rows"><div><dt>4th to 7th grade</dt><dd>' + esc(D.blocks.early.training) + '</dd></div><div><dt>8th grade and up</dt><dd>' + esc(D.blocks.late.training) + '</dd></div></dl></div>' +
       '</div></section>' +
 
+      '<section class="sec"><div class="wrap split">' +
+      '<div>' + secHead('Where it started', 'The D-1 Shooter clinics') +
+      '<p>Before the Only Makes series, Jared ran his shooting clinics and small group workouts as The D-1 Shooter. The summer 2019 clinic sold out.</p>' +
+      '<p>The promise on his training page then is the same one now: a quicker release, and a mind trained to only make shots.</p></div>' +
+      '<figure class="frame"><img src="img/shooter-clinic.jpg" width="1440" height="1440" loading="lazy" alt="A gym full of players in red D-1 Shooter shirts, each holding a basketball, at a shooting clinic"><figcaption>A D-1 Shooter clinic, August 2019. Photo from Jared\'s training page on Instagram.</figcaption></figure>' +
+      '</div></section>' +
       '<section class="sec sec-tint"><div class="wrap two">' +
       '<div>' + secHead('Skills training', 'Monthly plans') +
       '<p>Skills training with Jared, sold by the month. Only 30 spots are offered.</p>' +
