@@ -96,6 +96,347 @@
   function ticks(list) { return '<ul class="ticks">' + list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
   function slot(label, text) { return '<div class="slot"><span>' + esc(label) + '</span><em>' + esc(text) + '</em></div>'; }
 
+  /* ---------- sample team (js/sample.js) ----------
+     One invented team, kept out of D.teams and PLAYERS so every count on the site stays the real club's.
+     Only box score lines are stored. Scores, the record, averages, percentages, leaders and shot chart zones are added up here. */
+  var S = window.D1S || null;
+  var LK = ['min', 'pm', 'pa', 'mm', 'ma', 'lm', 'la', 'rm', 'ra', 'am', 'aa', 'ftm', 'fta', 'or', 'dr', 'ast', 'stl', 'blk', 'to', 'pf'];
+  var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  function blank() { var o = { gp: 0 }; LK.forEach(function (k) { o[k] = 0; }); return o; }
+  function plus(t, l) { LK.forEach(function (k) { t[k] += l[k]; }); t.gp++; return t; }
+  /* what the stored columns add up to: field goals are the five zones, threes are the last three */
+  function sums(o) {
+    o.fgm = o.pm + o.mm + o.lm + o.rm + o.am; o.fga = o.pa + o.ma + o.la + o.ra + o.aa;
+    o.tpm = o.lm + o.rm + o.am; o.tpa = o.la + o.ra + o.aa;
+    o.pts = 2 * (o.pm + o.mm) + 3 * o.tpm + o.ftm; o.reb = o.or + o.dr;
+    return o;
+  }
+  function f1(n) { return n.toFixed(1); }
+  function per(t, k) { return t.gp ? f1(t[k] / t.gp) : '0.0'; }
+  function pc(m, a) { return a ? f1(100 * m / a) : ''; }
+  function p3(m, a) { return a ? (m / a).toFixed(3).replace(/^0/, '') : ''; }
+  function md(s) { var a = s.split('-'); return MON[a[1] - 1] + ' ' + (+a[2]); }
+  function mdShort(s) { var a = s.split('-'); return MON[a[1] - 1].slice(0, 3) + ' ' + (+a[2]); }
+  function dow(s) { var a = s.split('-'); return DOW[new Date(+a[0], a[1] - 1, +a[2]).getDay()]; }
+  function days(e) { var a = e.start.split('-'); return MON[a[1] - 1] + ' ' + (+a[2]) + (e.days === 2 ? ' and ' : ' to ') + (+a[2] + e.days - 1); }
+  function finish(v) {
+    var g = v.games[v.games.length - 1];
+    if (g.rd === 'Final') return g.win ? 'Champions' : 'Runner up';
+    if (g.rd === 'Third place game') return g.win ? 'Third place' : 'Fourth place';
+    if (g.rd === 'Semifinal' || g.rd === 'Quarterfinal') return (g.win ? 'Won the ' : 'Lost in the ') + g.rd.toLowerCase();
+    return g.rd === 'Showcase game' ? 'Showcase, no bracket' : 'Pool play';
+  }
+
+  var SX = S && (function () {
+    var X = { by: {}, tot: {}, log: {}, games: [], evs: [], team: blank(), w: 0, l: 0, opp: 0 };
+    S.players.forEach(function (p) { p.id = S.team.id + '-' + slug(p.name); X.by[p.i] = p; X.tot[p.i] = blank(); X.log[p.i] = []; });
+    S.events.forEach(function (e) {
+      var v = { e: e, games: [], w: 0, l: 0 };
+      e.games.forEach(function (g) {
+        var G = { v: v, d: g.d, rd: g.rd, opp: g.opp, them: g.them, n: X.games.length, team: blank(), lines: [] };
+        g.box.forEach(function (a) {
+          /* a[0] is the player's roster index. It is the only thing that ties a line to a player. */
+          var l = { p: X.by[a[0]] };
+          LK.forEach(function (k, n) { l[k] = a[n + 1]; });
+          sums(l); G.lines.push(l); plus(G.team, l); plus(X.tot[a[0]], l); X.log[a[0]].push({ g: G, l: l });
+        });
+        G.lines.sort(function (a, b) { return b.min - a.min || a.p.i - b.p.i; });
+        sums(G.team);
+        G.us = G.team.pts; G.win = G.us > G.them;
+        plus(X.team, G.team); X.opp += G.them;
+        if (G.win) { v.w++; X.w++; } else { v.l++; X.l++; }
+        v.games.push(G); X.games.push(G);
+      });
+      v.finish = finish(v);
+      X.evs.push(v);
+    });
+    sums(X.team);
+    S.players.forEach(function (p) { sums(X.tot[p.i]); });
+    /* leaders. Per game leaders need rules.minGames games, the percentage board needs rules.min3 attempts. */
+    var T = function (p) { return X.tot[p.i]; };
+    var best = function (list, fn) { return list.slice().sort(function (a, b) { return fn(T(b)) - fn(T(a)); })[0]; };
+    var reg = S.players.filter(function (p) { return T(p).gp >= S.rules.minGames; });
+    X.shooters = S.players.filter(function (p) { return T(p).tpa >= S.rules.min3; }).sort(function (a, b) { return T(b).tpm / T(b).tpa - T(a).tpm / T(a).tpa || T(b).tpm - T(a).tpm; });
+    X.short = S.players.filter(function (p) { return T(p).tpa > 0 && T(p).tpa < S.rules.min3; }).sort(function (a, b) { return T(b).tpa - T(a).tpa; });
+    X.lead = {
+      pts: best(reg, function (t) { return t.pts / t.gp; }), reb: best(reg, function (t) { return t.reb / t.gp; }),
+      ast: best(reg, function (t) { return t.ast / t.gp; }), stl: best(reg, function (t) { return t.stl / t.gp; }),
+      tpp: X.shooters[0], tpm: best(S.players, function (t) { return t.tpm; })
+    };
+    X.titles = X.evs.filter(function (v) { return v.finish === 'Champions'; });
+    return X;
+  })();
+
+  function stag(t, cls) { return '<span class="stag' + (cls ? ' ' + cls : '') + '">' + (t || 'Sample data') + '</span>'; }
+  function sHead(kicker, title) { return '<p class="kick">' + qball('', 'qb-xs') + esc(kicker) + stag() + '</p><h2>' + title + '</h2>'; }
+  function sp(id) { return S ? S.players.filter(function (p) { return p.id === id; })[0] : null; }
+  function plink(p) { return 'player.html?id=' + p.id; }
+  function pmeta(p) { return 'No. ' + p.num + ' · ' + esc(p.pos) + ' · ' + p.year; }
+  /* full name on wide screens, first initial and last name on a phone, so a stat table keeps more columns in view */
+  function nm(p) { return '<span class="nm-l">' + esc(p.name) + '</span><span class="nm-s">' + esc(p.name.charAt(0) + '. ' + p.name.split(' ').slice(1).join(' ')) + '</span>'; }
+
+  /* A sample portrait: one cell of img/sample/headshots.jpg (4 across, 3 down), picked by the player's face number
+     and never by his roster index. The jersey number tile underneath is what shows if the picture is not there. */
+  function face(p, cls) {
+    return '<span class="face ' + cls + '" aria-hidden="true"><b>' + p.num + '</b><i style="background-position:' + (p.face % 4 * 100 / 3).toFixed(2) + '% ' + (Math.floor(p.face / 4) * 50) + '%"></i></span>';
+  }
+  /* A sample photo, shown whole. The club color tile underneath is what shows if the file is not there. */
+  function shot(src, alt, label, lazy) {
+    return '<span class="shot"><span class="shot-0">' + qball('', 'qb-md') + '<em>' + esc(label) + '</em></span>' +
+      '<img src="img/' + src + '" alt="' + esc(alt) + '"' + (lazy ? ' loading="lazy"' : '') +
+      ' onload="this.parentNode.className=\'shot in\';this.parentNode.style.aspectRatio=this.naturalWidth+\' / \'+this.naturalHeight" onerror="this.parentNode.removeChild(this)"></span>';
+  }
+
+  /* the card on the home page and the teams page */
+  function sampleCard() {
+    if (!S) return '';
+    return '<a class="scard" id="scard" href="team.html?id=' + S.team.id + '"><span class="scard-mark">' + esc(S.team.mark) + '</span>' +
+      '<span class="scard-main">' + stag() + '<strong>See a full team page</strong><span>' + esc(S.team.name) + ' is one team filled in with ' + S.players.length + ' sample players and a ' + SX.games.length +
+      ' game season: box scores, team leaders, a three point board and a full page for every player.</span></span>' + ARROW + '</a>';
+  }
+  /* the sample group on the player board */
+  function sampleBoard() {
+    if (!S) return '';
+    var T = S.team;
+    return '<div class="tgroup" data-g="' + T.g + '" data-level="' + T.level + '"><h2 class="tgroup-h"><a href="team.html?id=' + T.id + '">' + esc(T.name) + '</a><span>Sample data. These ' + S.players.length + ' players are invented.</span></h2>' +
+      '<div class="rgrid">' + S.players.map(function (p) {
+        return '<a class="prow" href="' + plink(p) + '">' + face(p, 'face-sm') + '<span class="prow-main"><strong>' + esc(p.name) + '</strong><span>' + pmeta(p) + '</span></span>' + stag('Sample') + ARROW + '</a>';
+      }).join('') + '</div></div>';
+  }
+
+  /* zone shot chart in plain SVG. z is any totals object: a player's season or the team's. Hoop at the top. */
+  function court(z, who) {
+    /* name, made, taken, shape, label x, label y, small label */
+    var zones = [
+      ['Paint', z.pm, z.pa, 'M150 6H250V120H150Z', 200, 78],
+      ['Mid range', z.mm, z.ma, 'M72 6V96A139.7 139.7 0 0 0 328 96V6H250V120H150V6Z', 200, 145],
+      ['Left corner three', z.lm, z.la, 'M6 6H72V96H6Z', 39, 47, 1],
+      ['Right corner three', z.rm, z.ra, 'M328 6H394V96H328Z', 361, 47, 1],
+      ['Above the break three', z.am, z.aa, 'M6 96H72A139.7 139.7 0 0 0 328 96H394V324H6Z', 200, 248]
+    ];
+    var most = Math.max.apply(null, zones.map(function (q) { return q[2]; })) || 1;
+    return '<svg class="court" viewBox="0 0 400 330" role="img" aria-label="' + esc(who) + ' shot chart by zone: ' + zones.map(function (q) { return q[0] + ' ' + q[1] + ' of ' + q[2]; }).join(', ') + '">' +
+      '<path d="M6 6H394V324H6Z" fill="#fff"/>' +
+      zones.map(function (q) { return '<path d="' + q[3] + '" fill="#440087" fill-opacity="' + (q[2] ? (0.07 + 0.33 * q[2] / most).toFixed(2) : '0') + '"/>'; }).join('') +
+      '<g fill="none" stroke="#55565a" stroke-width="2" stroke-linejoin="round"><path d="M6 6H394V324H6Z"/><path d="M150 6V120H250V6"/><path d="M150 120A50 50 0 0 0 250 120" stroke-width="1.5"/>' +
+      '<path d="M72 6V96A139.7 139.7 0 0 0 328 96V6"/><path d="M6 96H72M328 96H394" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M178 30H222" stroke-width="3"/><circle cx="200" cy="40" r="7.5"/></g>' +
+      zones.map(function (q) { return '<text class="cz' + (q[6] ? ' cs' : '') + '" x="' + q[4] + '" y="' + q[5] + '">' + q[1] + '/' + q[2] + '</text>' + (q[2] ? '<text class="cp" x="' + q[4] + '" y="' + (q[5] + 17) + '">' + Math.round(100 * q[1] / q[2]) + '%</text>' : ''); }).join('') +
+      '</svg>';
+  }
+  function zoneTable(z) {
+    return '<div class="tbl-scroll"><table class="tbl tbl-n"><thead><tr><th>Zone</th><th>Made</th><th>Att</th><th>Pct</th></tr></thead><tbody>' + [
+      ['Paint', z.pm, z.pa], ['Mid range', z.mm, z.ma], ['Left corner three', z.lm, z.la], ['Right corner three', z.rm, z.ra], ['Above the break three', z.am, z.aa]
+    ].map(function (q) { return '<tr><td>' + q[0] + '</td><td>' + q[1] + '</td><td>' + q[2] + '</td><td>' + pc(q[1], q[2]) + '</td></tr>'; }).join('') +
+      '<tr class="tot"><td>All field goals</td><td>' + z.fgm + '</td><td>' + z.fga + '</td><td>' + pc(z.fgm, z.fga) + '</td></tr></tbody></table></div>';
+  }
+  function boxCells(l) {
+    return '<td>' + l.min + '</td><td>' + l.pts + '</td><td>' + l.fgm + '/' + l.fga + '</td><td>' + l.tpm + '/' + l.tpa + '</td><td>' + l.ftm + '/' + l.fta + '</td><td>' + l.reb + '</td><td>' + l.ast + '</td><td>' + l.stl + '</td><td>' + l.blk + '</td><td>' + l.to + '</td><td>' + l.pf + '</td>';
+  }
+  /* one game: a row that opens to its box score */
+  function gameBox(G) {
+    var played = {};
+    var rows = G.lines.map(function (l) { played[l.p.i] = 1; return '<tr><td class="who"><a href="' + plink(l.p) + '">' + nm(l.p) + '</a></td>' + boxCells(l) + '</tr>'; }).join('');
+    var sat = S.players.filter(function (p) { return !played[p.i]; }).map(function (p) { return p.name; });
+    return '<details class="gm"><summary><span class="gm-row"><span class="wl ' + (G.win ? 'wl-w' : 'wl-l') + '">' + (G.win ? 'W' : 'L') + '</span>' +
+      '<span class="gm-main"><strong>' + esc(G.opp) + '</strong><span>' + esc(G.rd) + ' · ' + md(G.d) + '</span></span>' +
+      '<span class="gm-sc">' + G.us + ' to ' + G.them + '</span>' + ARROW + '</span></summary>' +
+      '<div class="gm-box"><div class="tbl-scroll"><table class="tbl tbl-n"><thead><tr><th>Player</th><th>MIN</th><th>PTS</th><th>FG</th><th>3PT</th><th>FT</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>TO</th><th>PF</th></tr></thead><tbody>' + rows +
+      '<tr class="tot"><td>Team</td>' + boxCells(G.team) + '</tr></tbody></table></div>' +
+      (sat.length ? '<p class="fine">Did not play: ' + esc(sat.join(', ')) + '.</p>' : '') + '</div></details>';
+  }
+
+  function sampleTeam() {
+    var T = S.team, X = SX, R = S.rules, A = X.team, n = X.games.length, L = X.lead;
+    var tot = function (p) { return X.tot[p.i]; };
+    var last = X.games[n - 1];
+    var now = new Date(), iso = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+    var nx = S.next.filter(function (e) { return e.start >= iso; })[0];
+    var hsTry = D.tryouts.sessions.map(function (s) { return s.days.filter(function (d) { return d.who === 'Boys'; })[0].date; }).join(' and ');
+    var least = Math.min.apply(null, S.players.map(function (p) { return tot(p).gp; }));
+    var tok = {
+      w: X.w, l: X.l, n: S.players.length, mingp: least,
+      titles: X.titles.length ? X.titles.map(function (v) { return 'the ' + v.e.name; }).join(' and ') : 'no titles',
+      scorer: L.pts.name, ppg: per(tot(L.pts), 'pts'), shooter: L.tpp.name, tpm: tot(L.tpp).tpm, tpp: pc(tot(L.tpp).tpm, tot(L.tpp).tpa),
+      passer: L.ast.name, apg: per(tot(L.ast), 'ast')
+    };
+    var leaders = [
+      ['Points a game', L.pts, per(tot(L.pts), 'pts')], ['Rebounds a game', L.reb, per(tot(L.reb), 'reb')],
+      ['Assists a game', L.ast, per(tot(L.ast), 'ast')], ['Steals a game', L.stl, per(tot(L.stl), 'stl')],
+      ['Three point percentage', L.tpp, p3(tot(L.tpp).tpm, tot(L.tpp).tpa)], ['Threes made', L.tpm, tot(L.tpm).tpm]
+    ];
+    var byPts = S.players.slice().sort(function (a, b) { return tot(b).pts / tot(b).gp - tot(a).pts / tot(a).gp; });
+    document.title = T.name + ' | D-1 Elite Washington';
+    return '<section class="th"><div class="wrap th-in">' +
+      '<p class="crumb"><a href="teams.html">Teams</a> / ' + gword(T) + '</p>' +
+      '<div class="th-row"><span class="th-mark">' + esc(T.mark) + '</span><div><h1>' + esc(T.name) + '</h1><p>' + esc(T.sub) + '. ' + T.season + ' season, ' + X.w + ' and ' + X.l + '.</p></div></div>' +
+      '<p class="sline">' + stag('Sample data', 'stag-dark') + 'This team is filled in with sample players and scores so you can see a full team page. Your real rosters and results drop in the same way.</p>' +
+      '<nav class="jump" aria-label="On this page"><a href="#leaders">Leaders</a><a href="#threes">Three point board</a><a href="#roster">Roster</a><a href="#stats">Stats</a><a href="#results">Results</a><a href="#next">2027</a></nav>' +
+      '</div></section>' +
+
+      '<section class="sec"><div class="wrap split">' +
+      '<figure class="frame">' + shot(S.photo, T.name + ' team photo', 'Team photo') + '<figcaption>Sample team photo. Your team\'s own photo goes here.</figcaption></figure>' +
+      '<div>' + sHead(T.season + ' season', X.w + ' and ' + X.l + ', ' + X.titles.length + ' tournament ' + (X.titles.length === 1 ? 'title' : 'titles')) +
+      '<div class="nums"><div><b>' + X.w + '</b><span>Wins</span></div><div><b>' + X.l + '</b><span>Losses</span></div><div><b>' + per(A, 'pts') + '</b><span>Points a game</span></div><div><b>' + f1(X.opp / n) + '</b><span>Allowed a game</span></div></div>' +
+      '<dl class="rows"><div><dt>Last result</dt><dd>' + (last.win ? 'Won ' : 'Lost ') + last.us + ' to ' + last.them + ' against ' + esc(last.opp) + '<br>' + esc(last.rd) + ', ' + esc(last.v.e.name) + ', ' + md(last.d) + ', ' + last.d.slice(0, 4) + '</dd></div>' +
+      '<div><dt>Next game</dt><dd>' + (nx ? dow(nx.start) + ', ' + md(nx.start) + ', ' + nx.start.slice(0, 4) + '<br>' + esc(nx.name) + '. The opponent and tip time post with the bracket.' : 'The next schedule posts here.') + '</dd></div>' +
+      '<div><dt>Tournaments</dt><dd>' + X.evs.length + ' played, ' + n + ' games</dd></div></dl>' +
+      '</div></div></section>' +
+
+      '<section class="sec sec-tint" id="leaders"><div class="wrap">' + sHead('Leaders', 'Team leaders') +
+      '<div class="ldrs">' + leaders.map(function (q) {
+        return '<a class="ldr" href="' + plink(q[1]) + '">' + face(q[1], 'face-md') + '<span class="ldr-main"><span class="ldr-cat">' + q[0] + '</span><b>' + q[2] + '</b><strong>' + esc(q[1].name) + '</strong><em>' + pmeta(q[1]) + '</em></span></a>';
+      }).join('') + '</div>' +
+      '<p class="fine">Per game leaders have played in at least ' + R.minGames + ' of the ' + n + ' games. Three point percentage needs at least ' + R.min3 + ' attempts.</p></div></section>' +
+
+      '<section class="sec" id="threes"><div class="wrap two">' +
+      '<div>' + sHead('Shooting', 'The three point board') +
+      '<p>Shooting is what this club teaches, so the team page keeps score of it. Every player with at least ' + R.min3 + ' attempts is ranked by percentage.</p>' +
+      '<div class="tbl-scroll"><table class="tbl tbl-list"><thead><tr><th>No.</th><th>Player</th><th>3PM</th><th>3PA</th><th>Pct</th></tr></thead><tbody>' +
+      X.shooters.map(function (p, k) { var t = tot(p); return '<tr' + (k ? '' : ' class="me"') + '><td>' + (k + 1) + '</td><td class="who"><a href="' + plink(p) + '">' + esc(p.name) + '</a></td><td>' + t.tpm + '</td><td>' + t.tpa + '</td><td>' + p3(t.tpm, t.tpa) + '</td></tr>'; }).join('') +
+      '</tbody></table></div>' +
+      '<p class="fine">Minimum ' + R.min3 + ' attempts to be ranked.' + (X.short.length ? ' Under the minimum: ' + X.short.map(function (p) { return esc(p.name) + ' ' + tot(p).tpm + '/' + tot(p).tpa; }).join(', ') + '.' : '') + '</p>' +
+      '<div class="note"><strong>The mark to chase is .478</strong><p>That is Jared Stohl\'s 2009 to 10 season at Portland, the best three point percentage in NCAA Division I that year.</p></div></div>' +
+      '<div>' + sHead('Team shot chart', 'Where the team shoots from') + court(A, T.name) +
+      '<p class="fine">Team shots by zone, made and taken, with the percentage under it. Darker zones are where the team shoots most. From three the team shot ' + pc(A.tpm, A.tpa) + ' percent, ' + A.tpm + ' of ' + A.tpa + '. Every player page has the same chart for his own shots.</p></div>' +
+      '</div></section>' +
+
+      '<section class="sec sec-tint" id="roster"><div class="wrap two">' +
+      '<div>' + sHead('Roster', S.players.length + ' players') +
+      '<div class="tbl-scroll"><table class="tbl tbl-ros"><thead><tr><th>No.</th><th>Player</th><th>Pos</th><th>Class</th><th>Ht</th></tr></thead><tbody>' +
+      S.players.map(function (p) { return '<tr><td>' + p.num + '</td><td class="who"><a href="' + plink(p) + '">' + face(p, 'face-xs') + '<span>' + esc(p.name) + '</span></a></td><td>' + esc(p.p) + '</td><td>' + p.year + '</td><td>' + esc(p.ht) + '</td></tr>'; }).join('') +
+      '</tbody></table></div><p class="fine">Tap a player to open his page.</p></div>' +
+      '<div>' + sHead('From the bench', 'Sample coach note') +
+      '<div class="note"><p>' + S.note.replace(/\{(\w+)\}/g, function (m, k) { return esc(tok[k]); }) + '</p></div>' +
+      '<p class="fine">Written for this sample. No D-1 Elite coach said it. A real coach\'s note and name go here.</p>' +
+      '<h3 class="h3">Team totals</h3><dl class="rows"><div><dt>Field goals</dt><dd>' + pc(A.fgm, A.fga) + ' percent, ' + A.fgm + ' of ' + A.fga + '</dd></div>' +
+      '<div><dt>Threes</dt><dd>' + pc(A.tpm, A.tpa) + ' percent, ' + A.tpm + ' of ' + A.tpa + '</dd></div>' +
+      '<div><dt>Free throws</dt><dd>' + pc(A.ftm, A.fta) + ' percent, ' + A.ftm + ' of ' + A.fta + '</dd></div>' +
+      '<div><dt>A game</dt><dd>' + per(A, 'reb') + ' rebounds, ' + per(A, 'ast') + ' assists, ' + per(A, 'stl') + ' steals</dd></div></dl></div>' +
+      '</div></section>' +
+
+      '<section class="sec" id="stats"><div class="wrap">' + sHead('Stats', 'Season averages') +
+      '<div class="tbl-scroll"><table class="tbl tbl-n"><thead><tr><th>Player</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>TO</th><th>FG%</th><th>3P%</th><th>FT%</th></tr></thead><tbody>' +
+      byPts.map(function (p) {
+        var t = tot(p);
+        return '<tr><td class="who"><a href="' + plink(p) + '">' + nm(p) + '</a></td><td>' + t.gp + '</td><td>' + per(t, 'min') + '</td><td>' + per(t, 'pts') + '</td><td>' + per(t, 'reb') + '</td><td>' + per(t, 'ast') + '</td><td>' + per(t, 'stl') + '</td><td>' + per(t, 'blk') + '</td><td>' + per(t, 'to') + '</td><td>' + pc(t.fgm, t.fga) + '</td><td>' + pc(t.tpm, t.tpa) + '</td><td>' + pc(t.ftm, t.fta) + '</td></tr>';
+      }).join('') +
+      '<tr class="tot"><td>Team</td><td>' + n + '</td><td></td><td>' + per(A, 'pts') + '</td><td>' + per(A, 'reb') + '</td><td>' + per(A, 'ast') + '</td><td>' + per(A, 'stl') + '</td><td>' + per(A, 'blk') + '</td><td>' + per(A, 'to') + '</td><td>' + pc(A.fgm, A.fga) + '</td><td>' + pc(A.tpm, A.tpa) + '</td><td>' + pc(A.ftm, A.fta) + '</td></tr>' +
+      '</tbody></table></div><p class="fine">Per game, sorted by points. Games are ' + (A.min / n / 5) + ' minutes. Every number is added up from the box scores below.</p></div></section>' +
+
+      '<section class="sec sec-tint" id="results"><div class="wrap">' + sHead('Results', n + ' games in ' + X.evs.length + ' tournaments') +
+      '<p class="lead">Tap a game to open its box score.</p>' +
+      '<div class="evs">' + X.evs.map(function (v) {
+        return '<div class="ev"><div class="ev-h"><span class="ev-d">' + days(v.e) + '</span><h3>' + esc(v.e.name) + '</h3><p><b>' + v.finish + '</b> · ' + v.w + ' and ' + v.l + '</p></div>' +
+          '<div class="ev-g">' + v.games.map(gameBox).join('') + '</div></div>';
+      }).join('') + '</div>' +
+      '<p class="fine">Tournament and opponent names are made up. No real event or team is shown here.</p></div></section>' +
+
+      '<section class="sec" id="next"><div class="wrap two">' +
+      '<div>' + sHead('2027', 'Coming up') +
+      '<dl class="rows rows-ev"><div><dt>Tryouts first</dt><dd><strong>High school boys tryouts</strong><br>' + esc(hsTry) + '. These two dates are the club\'s real ones.<br><a href="tryouts.html">Tryout times</a></dd></div>' +
+      S.next.map(function (e) { return '<div><dt>' + days(e) + '</dt><dd><strong>' + esc(e.name) + '</strong><br>' + esc(e.note) + '</dd></div>'; }).join('') + '</dl>' +
+      '<p class="fine">From March on, the dates and event names are sample data. High school teams take June off for their school teams.</p></div>' +
+      '<div>' + secHead('How it works', 'Nothing here is typed twice') +
+      '<p>Each game is stored as one box score line per player. The record, the averages, the leaders, the three point board and every shot chart are added up from those lines when the page opens, so the numbers always agree.</p>' +
+      '<div class="note"><strong>For your real teams</strong><p>A roster with numbers, positions and grad years fills the top of this page. Box scores fill the rest, and every player page updates with them.</p></div>' +
+      '<a class="tlink" href="' + plink(L.tpp) + '">Open a full player page ' + ARROW + '</a></div>' +
+      '</div></section>' +
+
+      '<nav class="pn"><div class="wrap pn-in"><a href="teams.html"><span>Back to</span><strong>All teams</strong></a><a href="' + plink(S.players[0]) + '"><span>First player</span><strong>' + esc(S.players[0].name) + '</strong></a></div></nav>';
+  }
+
+  /* points in every game of the season, one bar a game, grouped by tournament */
+  function pointStrip(p) {
+    var X = SX, t = X.tot[p.i], mine = {}, hi = 0;
+    X.log[p.i].forEach(function (x) { mine[x.g.n] = x.l; hi = Math.max(hi, x.l.pts); });
+    var top = Math.max(10, Math.ceil(hi / 5) * 5);
+    return '<div class="pts" role="img" aria-label="Points in each of ' + t.gp + ' games. Season high ' + hi + ', average ' + per(t, 'pts') + '.">' +
+      '<span class="pts-avg" style="bottom:' + f1(100 * t.pts / t.gp / top) + '%"></span>' +
+      X.evs.map(function (v) {
+        return '<span class="pts-ev" style="flex-grow:' + v.games.length + '">' + v.games.map(function (G) {
+          var l = mine[G.n];
+          return l ? '<i class="' + (G.win ? 'w' : 'l') + '" style="height:' + f1(100 * l.pts / top) + '%" title="' + l.pts + ' points against ' + esc(G.opp) + ', ' + md(G.d) + '"></i>' : '<i class="x" title="Did not play against ' + esc(G.opp) + ', ' + md(G.d) + '"></i>';
+        }).join('') + '</span>';
+      }).join('') + '</div>' +
+      '<div class="pts-lab">' + X.evs.map(function (v) { return '<span style="flex-grow:' + v.games.length + '">' + MON[v.e.start.split('-')[1] - 1].slice(0, 3) + '</span>'; }).join('') + '</div>';
+  }
+
+  function samplePlayer(p) {
+    var T = S.team, X = SX, R = S.rules, t = X.tot[p.i], log = X.log[p.i], ros = S.players, at = ros.indexOf(p);
+    var prev = ros[(at + ros.length - 1) % ros.length], next = ros[(at + 1) % ros.length];
+    var fn = esc(first(p.name)), rank = X.shooters.indexOf(p);
+    var high = function (k, word) {
+      var b = log[0];
+      log.forEach(function (x) { if (x.l[k] > b.l[k]) b = x; });
+      return '<div><dt>' + word + '</dt><dd>' + (b.l[k] ? b.l[k] + ' against ' + esc(b.g.opp) + ', ' + md(b.g.d) : 'None this season') + '</dd></div>';
+    };
+    var split = function (word, m, a) { return '<div><span>' + word + '</span><b>' + (a ? pc(m, a) + '%' : 'None') + '</b><em>' + m + ' of ' + a + '</em><i><u style="width:' + (a ? f1(100 * m / a) : 0) + '%"></u></i></div>'; };
+    document.title = p.name + ', ' + T.name + ' | D-1 Elite Washington';
+    return '<section class="plh"><div class="wrap">' +
+      '<p class="crumb"><a href="teams.html">Teams</a> / <a href="team.html?id=' + T.id + '">' + esc(T.name) + '</a></p>' +
+      '<div class="plh-row">' + face(p, 'face-xl') + '<div><p class="kick kick-light">Recruiting page</p><h1>' + esc(p.name) + '</h1>' +
+      '<p class="plh-team">No. ' + p.num + ' · ' + esc(p.pos) + ' · Class of ' + p.year + ' · ' + esc(p.ht) + '</p></div></div>' +
+      '<p class="sline">' + stag('Sample player', 'stag-dark') + esc(p.name) + ' is an invented player. His picture, his numbers and his bio are made up to show a full player page. No real D-1 Elite player is shown with stats.</p>' +
+      '</div></section>' +
+
+      '<section class="sec"><div class="wrap two">' +
+      '<div>' + sHead('Profile', 'The basics') + '<p>' + esc(p.bio) + '</p>' +
+      '<dl class="rows"><div><dt>Team</dt><dd><a href="team.html?id=' + T.id + '">' + esc(T.name) + '</a></dd></div>' +
+      '<div><dt>Number</dt><dd>' + p.num + '</dd></div><div><dt>Position</dt><dd>' + esc(p.pos) + '</dd></div>' +
+      '<div><dt>Class</dt><dd>' + p.year + '</dd></div><div><dt>Height</dt><dd>' + esc(p.ht) + '</dd></div></dl></div>' +
+      '<div>' + sHead(T.season + ' season', 'Season averages') +
+      '<div class="nums"><div><b>' + per(t, 'pts') + '</b><span>Points</span></div><div><b>' + per(t, 'reb') + '</b><span>Rebounds</span></div><div><b>' + per(t, 'ast') + '</b><span>Assists</span></div><div><b>' + pc(t.fgm, t.fga) + '</b><span>Field goal percent</span></div></div>' +
+      '<div class="tbl-scroll"><table class="tbl tbl-n"><thead><tr><th>' + T.season + '</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>TO</th></tr></thead><tbody>' +
+      '<tr><td>Per game</td><td>' + t.gp + '</td><td>' + per(t, 'min') + '</td><td>' + per(t, 'pts') + '</td><td>' + per(t, 'reb') + '</td><td>' + per(t, 'ast') + '</td><td>' + per(t, 'stl') + '</td><td>' + per(t, 'blk') + '</td><td>' + per(t, 'to') + '</td></tr>' +
+      '<tr><td>Totals</td><td>' + t.gp + '</td><td>' + t.min + '</td><td>' + t.pts + '</td><td>' + t.reb + '</td><td>' + t.ast + '</td><td>' + t.stl + '</td><td>' + t.blk + '</td><td>' + t.to + '</td></tr>' +
+      '</tbody></table></div><p class="fine">' + fn + ' played in ' + (t.gp === X.games.length ? 'all ' + t.gp : t.gp + ' of the team\'s ' + X.games.length) + ' games.</p></div>' +
+      '</div></section>' +
+
+      '<section class="sec sec-tint"><div class="wrap two">' +
+      '<div>' + sHead('Shooting', 'Shooting splits') +
+      '<div class="spl">' + split('Field goals', t.fgm, t.fga) + split('Three pointers', t.tpm, t.tpa) + split('Free throws', t.ftm, t.fta) + '</div>' +
+      '<p class="fine">' + (rank > -1 ? 'No. ' + (rank + 1) + ' of ' + X.shooters.length + ' on the team\'s three point board.' : (t.tpa ? R.min3 - t.tpa + ' attempts short of the ' + R.min3 + ' needed for the team\'s three point board.' : 'No three point attempts this season.')) + '</p>' +
+      '<a class="tlink" href="team.html?id=' + T.id + '#threes">See the three point board ' + ARROW + '</a>' + zoneTable(t) + '</div>' +
+      '<div>' + sHead('Shot chart', 'Where his shots come from') + court(t, p.name) +
+      '<p class="fine">Made and taken in each zone, with the percentage under it. Darker zones are where ' + fn + ' shoots most. Free throws are not on the chart.</p></div>' +
+      '</div></section>' +
+
+      '<section class="sec"><div class="wrap">' + sHead('Game log', 'Last ' + Math.min(6, log.length) + ' games') +
+      '<div class="tbl-scroll"><table class="tbl tbl-n"><thead><tr><th>Opponent</th><th>Date</th><th>Result</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>FG</th><th>3PT</th><th>FT</th></tr></thead><tbody>' +
+      log.slice(-6).reverse().map(function (x) {
+        var G = x.g, l = x.l;
+        return '<tr><td>' + esc(G.opp) + '</td><td>' + mdShort(G.d) + '</td><td>' + (G.win ? 'W ' : 'L ') + G.us + ' to ' + G.them + '</td><td>' + l.min + '</td><td>' + l.pts + '</td><td>' + l.reb + '</td><td>' + l.ast + '</td><td>' + l.stl + '</td><td>' + l.fgm + '/' + l.fga + '</td><td>' + l.tpm + '/' + l.tpa + '</td><td>' + l.ftm + '/' + l.fta + '</td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<div class="two two-sub"><div><h3 class="h3">Points by game</h3>' + pointStrip(p) +
+      '<p class="fine">One bar for each of the team\'s ' + X.games.length + ' games, March to July. Purple is a win and gray is a loss. A dot is a game ' + fn + ' did not play. The dashed line is his average, ' + per(t, 'pts') + '.</p></div>' +
+      '<div><h3 class="h3">Season highs</h3><dl class="rows">' + high('pts', 'Points') + high('reb', 'Rebounds') + high('ast', 'Assists') + high('tpm', 'Threes made') + '</dl></div></div>' +
+      '</div></section>' +
+
+      '<section class="sec sec-tint"><div class="wrap two">' +
+      '<div>' + sHead('Recruiting', 'Measurables') +
+      '<dl class="rows"><div><dt>Height</dt><dd>' + esc(p.ht) + '</dd></div><div><dt>Wingspan</dt><dd>' + esc(p.wing) + '</dd></div>' +
+      '<div><dt>Standing reach</dt><dd>' + esc(p.reach) + '</dd></div><div><dt>Vertical</dt><dd>' + esc(p.vert) + '</dd></div>' +
+      '<div><dt>Grad year</dt><dd>' + p.year + '</dd></div></dl>' +
+      '<div class="slots slots-2">' + slot('GPA', 'Added by the family') + slot('High school', 'Added by the family') + '</div>' +
+      '<p class="fine">On a real page the club measures and the family decides what is shown.</p></div>' +
+      '<div>' + secHead('Film', 'Highlight video') +
+      '<div class="vslot"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M20 16l13 8-13 8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>' +
+      '<strong>Video goes here</strong><span>The family or the club pastes a highlight link and it plays on this page.</span></div>' +
+      '<h3 class="h3">College coaches</h3><p>On a real player page this is where a college coach reaches the club. Director Jared Stohl answers recruiting questions for every D-1 Elite player.</p>' +
+      '<div class="btn-row"><a class="btn btn-solid" href="' + sms(C.phone) + '">Text ' + esc(C.phone) + '</a><a class="btn btn-line" href="mailto:' + C.email + '">Email Jared</a></div>' +
+      '<button class="copy" type="button" id="copy">Copy the link to this page</button></div>' +
+      '</div></section>' +
+
+      '<section class="sec"><div class="wrap">' + sHead('Photos', 'Game photos') +
+      '<div class="strip">' + S.action.map(function (a) { return '<figure>' + shot(a[0], a[1] + ', sample game photo', a[1], true) + '<figcaption>' + esc(a[1]) + '</figcaption></figure>'; }).join('') + '</div>' +
+      '<p class="fine">Sample pictures, the same three on every sample player page. On a real page they come from the family or the club.</p>' +
+      '<h3 class="h3">Teammates</h3><div class="mates">' + ros.filter(function (x) { return x !== p; }).map(function (x) { return '<a href="' + plink(x) + '">' + esc(x.name) + '</a>'; }).join('') + '</div>' +
+      '</div></section>' +
+
+      '<nav class="pn"><div class="wrap pn-in"><a href="' + plink(prev) + '"><span>Previous player</span><strong>' + esc(prev.name) + '</strong></a><a href="' + plink(next) + '"><span>Next player</span><strong>' + esc(next.name) + '</strong></a></div></nav>';
+  }
+
   /* ---------- pages ---------- */
   var P = {};
 
@@ -117,7 +458,7 @@
       '<section class="sec"><div class="wrap">' + secHead('Teams', 'Find your team') +
       '<p class="lead">' + D.teams.length + ' teams this year. Tap a team for its coach, practice times and roster.</p>' +
       '<div class="finder"><div><h3>Boys</h3><div class="tchips">' + boys.map(chip).join('') + '</div></div>' +
-      '<div><h3>Girls</h3><div class="tchips">' + girls.map(chip).join('') + '</div></div></div></div></section>' +
+      '<div><h3>Girls</h3><div class="tchips">' + girls.map(chip).join('') + '</div></div></div>' + sampleCard() + '</div></section>' +
 
       '<section class="sec sec-tint"><div class="wrap split">' +
       '<figure class="frame"><img src="img/stohl-portland.jpg" width="1013" height="804" alt="Jared Stohl, in purple for Portland, defending against Washington State"><figcaption>Jared Stohl, in purple for Portland, against Washington State. Photo from d1elite.com.</figcaption></figure>' +
@@ -162,7 +503,7 @@
       '<section class="sec"><div class="wrap">' +
       '<div class="tools"><label class="search"><span class="sr">Search by player, coach or team</span><input id="q" type="search" placeholder="Player, coach or team" autocomplete="off"></label>' +
       '<div class="chips" role="group" aria-label="Filter teams"><button type="button" class="chip on" data-f="all">All</button><button type="button" class="chip" data-f="B">Boys</button><button type="button" class="chip" data-f="G">Girls</button><button type="button" class="chip" data-f="hs">High school</button></div></div>' +
-      '<p class="none" id="none" hidden>No team, coach or player matches that. Try a last name.</p>' +
+      '<p class="none" id="none" hidden>No team, coach or player matches that. Try a last name.</p>' + sampleCard() +
       groups.map(function (g) {
         return '<div class="tgroup"><h2 class="tgroup-h">' + g[0] + '</h2><div class="trows">' + D.teams.filter(g[1]).map(function (t) { return teamRow(t); }).join('') + '</div></div>';
       }).join('') +
@@ -171,6 +512,7 @@
   };
 
   P.team = function () {
+    if (S && qs.get('id') === S.team.id) return sampleTeam();
     var t = team(qs.get('id')) || D.teams[0];
     var b = D.blocks[t.block], gym = D.gyms.mphs, ros = rosterOf(t.id);
     document.title = t.name + ' | D-1 Elite Washington';
@@ -217,15 +559,18 @@
       '<div class="tools"><label class="search"><span class="sr">Search players</span><input id="q" type="search" placeholder="Search a name" autocomplete="off"></label>' +
       '<div class="chips" role="group" aria-label="Filter players"><button type="button" class="chip on" data-f="hs">High school</button><button type="button" class="chip" data-f="B">All boys</button><button type="button" class="chip" data-f="G">All girls</button><button type="button" class="chip" data-f="all">Everyone</button></div></div>' +
       '<p class="none" id="none" hidden>No player matches that name.</p>' +
-      withRoster.map(function (t) {
+      withRoster.map(function (t, n) {
+        var lastHs = t.level === 'hs' && (!withRoster[n + 1] || withRoster[n + 1].level !== 'hs');
         return '<div class="tgroup" data-g="' + t.g + '" data-level="' + t.level + '"><h2 class="tgroup-h"><a href="team.html?id=' + t.id + '">' + esc(t.name) + '</a><span>' + esc(coachNames(t)) + '</span></h2>' +
-          '<div class="rgrid">' + rosterOf(t.id).map(function (p) { return playerRow(p); }).join('') + '</div></div>';
+          '<div class="rgrid">' + rosterOf(t.id).map(function (p) { return playerRow(p); }).join('') + '</div></div>' + (lastHs ? sampleBoard() : '');
       }).join('') +
-      '<p class="fine">Names only, exactly as the club lists them on its own team pages. Nothing else about a player is shown unless the club posts it.</p>' +
+      '<p class="fine">Names only, exactly as the club lists them on its own team pages. Nothing else about a player is shown unless the club posts it.' + (S ? ' The one exception is ' + esc(S.team.name) + ': its ' + S.players.length + ' players are invented, to show a full player page.' : '') + '</p>' +
       '</div></section>';
   };
 
   P.player = function () {
+    var smp = sp(qs.get('id'));
+    if (smp) return samplePlayer(smp);
     var p = player(qs.get('id')) || PLAYERS[0];
     var t = team(p.team), ros = rosterOf(t.id), i = ros.indexOf(p);
     var prev = ros[(i + ros.length - 1) % ros.length], next = ros[(i + 1) % ros.length];
@@ -589,6 +934,13 @@
         });
         grp.hidden = !any;
       });
+      /* the sample team card follows the same filter and search */
+      var card = document.getElementById('scard');
+      if (card) {
+        var okS = (f === 'all' || f === S.team.g || f === S.team.level) && (!term || norm(S.team.name + ' ' + S.players.map(function (p) { return p.name; }).join(' ')).indexOf(term) > -1);
+        card.hidden = !okS;
+        if (okS) shown++;
+      }
       none.hidden = shown > 0;
     };
     q.addEventListener('input', apply);

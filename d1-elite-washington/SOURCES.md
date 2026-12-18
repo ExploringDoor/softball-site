@@ -84,6 +84,18 @@ All from the club's own site (home page, alumni page and https://www.d1elite.com
 - The Instagram and Facebook links in the club's own footer (d1elitebasketball) both lead to "page not available". Worth telling Jared.
 - Max Mayo's coach line was updated: the club says "current player at Bellevue College"; the University of Providence 2026 to 27 roster lists him with Bellevue as his previous school.
 
+## Sample data (added December 18, 2026)
+One team on this site is invented, so the club can see what a fully filled in team page and player page look like. Nothing about it is real and none of it came from d1elite.com or any other source.
+- The team: "Boys 17U Sample", at `team.html?id=sample-17u`. It is not one of the 14 real teams and is not counted in "14 teams" or "106 players" anywhere on the site.
+- The 12 players on it are invented: names, numbers, positions, grad years, heights, wingspan, reach, vertical and bios. Their pages are `player.html?id=sample-17u-...`. Each name was checked against every real player, coach and alumnus in `js/data.js` and against the other people named on the site: no full name, last name or first name matches.
+- The 2026 season is invented: 7 tournaments, 30 games, every score and every box score line. The tournament names (Spring Tip Off, April Shootout, Spring Invitational, May Classic, Memorial Weekend Tournament, July Showcase, Summer Finale) and the opponent names (Team Cedar, Team Granite and so on) are made up placeholders. No result is shown under the Super 24 name or any other real event's name.
+- The 2027 "Coming up" list on the sample team page is invented from March on. The tryout line at the top of that list uses the club's real tryout dates.
+- The "Sample coach note" was written for the sample. No D-1 Elite coach said it.
+- The one real fact on the sample team page is Jared Stohl's .478, used as "the mark to chase" on the three point board. Source: his University of Portland roster biography, listed above.
+- Where it shows: the sample team page, the 12 sample player pages, the "See a full team page" card on the home page and the teams page, and the "Boys 17U Sample" group on the player board. Every one of those places carries a "Sample data" or "Sample" tag. Sample players never appear on the alumni page or anywhere else.
+- All of it lives in one file, `js/sample.js`, apart from the real club data in `js/data.js`. That file holds only the game by game box score lines. Scores, the record, averages, percentages, leaders, tournament finishes and shot chart zones are added up from those lines by `js/site.js` each time a page is drawn.
+- Pictures for the sample team go in `img/sample/` (`headshots.jpg`, `team.jpg`, `action1.jpg`, `action2.jpg`, `action3.jpg`). They are generated pictures of nobody. If a file is missing the page shows a club color tile in its place.
+
 ## Added December 18, 2026, round 2
 - Everett CC headshots (Bubba Palacol, Ano Palacol, Noah Parker) and coach Kaleb Bryson's photo: athletics.everettcc.edu roster and coaches pages, captured on screen because the site blocks plain downloads. Jordan Hentel's photo on that site is a broken image, so she has none here.
 - Bubba Palacol's honors: his Everett CC player page. Season numbers for Bubba Palacol, Noah Parker and Shawn Etheridge: Northwest Athletic Conference statistics, nwacsports.org.
