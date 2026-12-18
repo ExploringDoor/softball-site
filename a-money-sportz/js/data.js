@@ -1,4 +1,5 @@
 /* A-Money Sportz sample site. Every club fact lives in this file.
+   Two blocks are invented sample data and say so: "players" and "sample". Everything else is a club fact.
    Sources are listed in SOURCES.md. Read from amoneysportz.com on December 18, 2026. */
 window.AMS = {
   club: {
@@ -88,7 +89,8 @@ window.AMS = {
   /* Winter 2026/2027 teams, read from each team page on amoneysportz.com.
      practice = [day, start, end], all PM. games = [date, time (24h), gym key]. Only games on or after Dec 18, 2026 are kept.
      photo = number of the club gallery picture whose caption names this team.
-     The club does not post a grade for any team, and no roster is public, so neither is here. */
+     The club does not post a grade for any team, and no roster is public, so neither is here.
+     One team, Heat, is the sample showcase: its invented roster and results live in "players" and "sample" below. */
   teams: [
     {"id":"splashz","src":174,"name":"Splashz","g":"B","coach":"ked-novembre","gym":"pal","practice":[["Monday","5:30","6:30"],["Thursday","5:30","6:30"]],"games":[["2026-12-20","09:00","pal"]]},
     {"id":"cobraz","src":175,"name":"Cobraz","g":"B","coach":"marc-adler","gym":"pal","practice":[["Monday","5:30","6:30"],["Thursday","5:30","6:30"]],"games":[["2026-12-20","08:50","home"]]},
@@ -142,8 +144,72 @@ window.AMS = {
     {"id":"rocketz","src":227,"name":"Rocketz","g":"B","coach":"mike-lambusta","gym":"home","practice":[["Tuesday","7:00","8:00"],["Thursday","7:30","8:30"]],"games":[["2026-12-20","10:00","gsb"],["2026-12-20","10:50","gsb"]]}
   ],
 
-  /* No roster is public on the club site or in any public event directory we could find. Nothing is invented. */
-  players: [],
+  /* SAMPLE DATA. The club publishes no roster, so these 12 players are invented to show a full team page.
+     None of them is a real A-Money player. Every one carries sample: true and is tagged "Sample data" on the site.
+     cell = which portrait in img/sample/headshots.jpg (4 across, 3 down, counted left to right, top to bottom). */
+  players: [
+    {"id":"eli-navarro","team":"heat","sample":true,"cell":11,"num":"1","name":"Eli Navarro","pos":"PG","grade":"8th","grad":"2031","ht":"5'5\"","bio":"Left handed point guard who runs the press and gets the ball up the floor fast. Second season with the team."},
+    {"id":"micah-brooks","team":"heat","sample":true,"cell":2,"num":"2","name":"Micah Brooks","pos":"G","grade":"8th","grad":"2031","ht":"5'7\"","bio":"Scoring guard with a quick release. Comfortable off the catch or pulling up from the elbow."},
+    {"id":"noah-kessler","team":"heat","sample":true,"cell":3,"num":"3","name":"Noah Kessler","pos":"G","grade":"8th","grad":"2031","ht":"5'4\"","bio":"Backup point guard. Takes care of the ball and picks up full court on defense."},
+    {"id":"tobi-adeyemi","team":"heat","sample":true,"cell":7,"num":"4","name":"Tobi Adeyemi","pos":"F","grade":"8th","grad":"2031","ht":"5'10\"","bio":"Strong forward who lives on the glass and finishes through contact around the rim."},
+    {"id":"lucas-marino","team":"heat","sample":true,"cell":1,"num":"5","name":"Lucas Marino","pos":"G","grade":"8th","grad":"2031","ht":"5'7\"","bio":"Spot up shooter who spaces the floor from the corners and the wing."},
+    {"id":"devin-hayes","team":"heat","sample":true,"cell":10,"num":"10","name":"Devin Hayes","pos":"G","grade":"8th","grad":"2031","ht":"5'5\"","bio":"Energy guard off the bench. Pressures the ball and pushes the pace."},
+    {"id":"owen-gallagher","team":"heat","sample":true,"cell":8,"num":"11","name":"Owen Gallagher","pos":"F","grade":"8th","grad":"2031","ht":"5'9\"","bio":"Forward who boxes out, sets hard screens and keeps possessions alive."},
+    {"id":"rohan-mehta","team":"heat","sample":true,"cell":4,"num":"12","name":"Rohan Mehta","pos":"G","grade":"8th","grad":"2031","ht":"5'6\"","bio":"Smart guard who moves well without the ball and makes the extra pass."},
+    {"id":"caleb-whitfield","team":"heat","sample":true,"cell":12,"num":"15","name":"Caleb Whitfield","pos":"C","grade":"8th","grad":"2031","ht":"6'0\"","bio":"Tallest player on the roster. Protects the rim and finishes close to the basket."},
+    {"id":"andre-sutton","team":"heat","sample":true,"cell":5,"num":"21","name":"Andre Sutton","pos":"F","grade":"8th","grad":"2031","ht":"5'8\"","bio":"Long, active forward at the front of the press. Guards the other team's best wing."},
+    {"id":"mateo-reyes","team":"heat","sample":true,"cell":6,"num":"23","name":"Mateo Reyes","pos":"G","grade":"8th","grad":"2031","ht":"5'6\"","bio":"First year guard with a nice touch. Getting more minutes each weekend."},
+    {"id":"sam-pruitt","team":"heat","sample":true,"cell":9,"num":"24","name":"Sam Pruitt","pos":"F","grade":"8th","grad":"2031","ht":"5'9\"","bio":"Hard working forward. Rebounds, runs the floor and does the small things."}
+  ],
+
+  /* SAMPLE DATA for one showcase team, so the club can see a team page and player pages when they are full.
+     Everything in this block is invented: the grade, the events, the opponents, the scores and every stat line.
+     box = one line per player per game: [paint made, paint tried, midrange made, midrange tried, threes made, threes tried,
+     free throws made, free throws tried, rebounds, assists, steals]. Points, averages, leaders and the record are all
+     worked out from these lines in js/site.js, and each game's "us" score equals the sum of its player points. */
+  sample: {
+    team: 'heat',
+    grade: '8th grade',
+    note: 'A coach can post a short note here after each weekend: what went well, what the team is working on in practice, and what is next on the schedule.',
+    events: [
+      {"name":"Fall Tip Off","gym":"home","games":[
+        {"id":"g1","date":"2026-10-03","time":"10:20","opp":"Comets","round":"Pool play","us":52,"them":43},
+        {"id":"g2","date":"2026-10-03","time":"14:40","opp":"Wolves","round":"Pool play","us":49,"them":43},
+        {"id":"g3","date":"2026-10-04","time":"12:30","opp":"Falcons","round":"Semifinal","us":63,"them":67}]},
+      {"name":"Halloween Hoops","gym":"pal","games":[
+        {"id":"g4","date":"2026-10-24","time":"09:00","opp":"Raiders","round":"Pool play","us":66,"them":54},
+        {"id":"g5","date":"2026-10-24","time":"13:10","opp":"Vipers","round":"Pool play","us":53,"them":56},
+        {"id":"g6","date":"2026-10-25","time":"11:20","opp":"Chargers","round":"Consolation","us":68,"them":61}]},
+      {"name":"Turkey Shootout","gym":"home","games":[
+        {"id":"g7","date":"2026-11-21","time":"11:50","opp":"Hornets","round":"Pool play","us":61,"them":47},
+        {"id":"g8","date":"2026-11-21","time":"15:30","opp":"Wolves","round":"Pool play","us":54,"them":49},
+        {"id":"g9","date":"2026-11-22","time":"13:20","opp":"Falcons","round":"Final","us":54,"them":52}]},
+      {"name":"Winter league","gym":"pal","games":[
+        {"id":"g10","date":"2026-12-05","time":"12:20","opp":"Kings","round":"League game","us":47,"them":55},
+        {"id":"g11","date":"2026-12-12","time":"14:00","opp":"Comets","round":"League game","us":65,"them":55}]}
+    ],
+    upcoming: [
+      {"name":"New Year Jam","start":"2027-01-09","end":"2027-01-10","gym":"home","what":"Tournament, 3 games guaranteed"},
+      {"name":"Winter league","start":"2027-01-23","end":"2027-01-23","gym":"pal","what":"League game, 1:10 PM"},
+      {"name":"Winter league","start":"2027-02-06","end":"2027-02-06","gym":"pal","what":"League game, 11:30 AM"},
+      {"name":"Presidents Weekend Classic","start":"2027-02-13","end":"2027-02-14","gym":"home","what":"Tournament, 3 games guaranteed"},
+      {"name":"Winter Finale","start":"2027-02-27","end":"2027-02-28","gym":"pal","what":"Tournament, 3 games guaranteed"}
+    ],
+    photos: [['action1', 'Pushing the ball in transition'], ['action2', 'Jump shot from the wing'], ['action3', 'Defense at the top of the press']],
+    box: {
+      g1: {"eli-navarro":[0,0,0,0,1,1,1,2,3,7,4],"micah-brooks":[1,3,0,1,1,2,2,2,1,2,1],"noah-kessler":[1,1,0,0,0,0,0,0,2,0,3],"tobi-adeyemi":[5,8,0,1,1,1,2,3,12,0,0],"lucas-marino":[0,0,0,1,1,3,0,0,0,0,0],"devin-hayes":[0,0,0,1,0,0,1,1,1,0,0],"owen-gallagher":[1,1,0,0,0,0,2,2,1,0,2],"rohan-mehta":[0,0,2,2,0,0,0,1,2,0,0],"caleb-whitfield":[3,5,0,2,0,0,0,2,8,1,0],"andre-sutton":[0,0,0,0,0,0,2,3,2,0,2],"mateo-reyes":[0,1,0,0,0,0,1,1,0,1,1],"sam-pruitt":[1,1,0,0,0,0,1,1,0,0,1]},
+      g2: {"eli-navarro":[1,1,1,3,1,1,2,2,4,2,2],"micah-brooks":[1,4,0,2,1,3,1,1,4,2,4],"noah-kessler":[0,0,0,0,1,2,0,0,3,0,0],"tobi-adeyemi":[2,3,0,1,0,0,1,3,12,1,0],"lucas-marino":[1,1,0,1,1,2,0,0,4,2,0],"devin-hayes":[0,1,0,2,1,1,0,0,1,0,1],"owen-gallagher":[1,3,1,1,0,0,1,3,4,0,0],"rohan-mehta":[0,0,0,1,0,0,0,0,2,1,0],"caleb-whitfield":[4,5,0,0,0,0,0,0,7,0,1],"andre-sutton":[0,0,0,0,0,0,0,1,3,3,0],"mateo-reyes":[0,0,0,2,1,1,0,1,0,1,1],"sam-pruitt":[1,1,0,0,0,0,0,0,2,0,1]},
+      g3: {"eli-navarro":[1,1,1,2,0,2,1,3,2,3,0],"micah-brooks":[1,1,0,2,0,1,1,2,2,1,1],"noah-kessler":[2,3,1,2,0,0,1,1,0,1,0],"tobi-adeyemi":[3,3,0,0,0,0,3,3,12,0,1],"lucas-marino":[0,0,1,1,2,3,0,0,3,0,0],"devin-hayes":[1,1,1,1,0,0,3,3,3,1,3],"owen-gallagher":[2,2,0,0,0,0,2,2,9,0,1],"rohan-mehta":[1,1,1,2,0,1,0,0,0,1,0],"caleb-whitfield":[3,3,0,0,0,0,1,1,5,2,0],"andre-sutton":[3,4,0,0,0,0,1,2,4,0,1],"mateo-reyes":[0,2,0,0,0,0,0,0,0,1,0],"sam-pruitt":[0,2,0,0,0,0,0,1,2,0,0]},
+      g4: {"eli-navarro":[3,8,0,2,0,2,2,2,3,2,3],"micah-brooks":[5,5,1,3,1,4,3,4,4,1,1],"noah-kessler":[0,0,0,0,1,2,1,1,0,2,1],"tobi-adeyemi":[4,8,0,0,0,0,2,5,2,2,0],"lucas-marino":[0,0,1,1,1,2,0,0,1,0,1],"devin-hayes":[0,0,1,1,0,0,0,0,2,1,1],"owen-gallagher":[2,3,0,0,0,0,0,0,3,1,0],"rohan-mehta":[0,1,0,0,1,1,1,1,1,2,0],"caleb-whitfield":[1,2,0,1,0,0,4,4,3,1,2],"andre-sutton":[0,1,0,1,0,1,0,0,0,0,2],"mateo-reyes":[1,1,0,0,0,0,0,0,0,0,0],"sam-pruitt":[1,1,0,0,0,0,1,1,1,0,0]},
+      g5: {"eli-navarro":[0,1,0,0,0,0,2,3,1,4,3],"micah-brooks":[2,2,4,4,0,0,2,2,9,2,2],"noah-kessler":[1,2,1,1,0,3,0,0,1,1,1],"tobi-adeyemi":[1,5,1,1,0,0,3,6,11,1,1],"lucas-marino":[2,2,0,2,3,4,0,0,1,2,1],"devin-hayes":[0,0,0,2,2,2,1,2,1,1,0],"owen-gallagher":[1,1,0,0,0,0,0,0,2,0,0],"rohan-mehta":[0,1,0,1,0,1,0,0,2,0,1],"caleb-whitfield":[1,4,0,0,0,0,2,2,8,0,0],"andre-sutton":[0,2,0,0,0,1,0,0,2,1,1],"mateo-reyes":[0,0,0,1,0,1,0,0,0,0,0],"sam-pruitt":[0,2,0,0,0,0,0,0,0,0,0]},
+      g6: {"eli-navarro":[2,3,0,2,0,0,0,0,1,3,1],"micah-brooks":[1,2,4,5,0,0,6,8,4,1,1],"noah-kessler":[1,1,1,1,0,0,0,0,1,0,2],"tobi-adeyemi":[4,6,1,1,0,0,2,3,2,2,2],"lucas-marino":[0,0,0,1,2,4,0,0,1,5,0],"devin-hayes":[0,0,0,0,1,1,1,1,0,2,0],"owen-gallagher":[0,3,0,0,0,0,0,0,5,1,2],"rohan-mehta":[0,0,0,0,0,0,0,0,2,0,0],"caleb-whitfield":[1,4,1,1,0,0,0,0,8,0,0],"andre-sutton":[3,3,1,1,0,0,1,1,2,2,1],"mateo-reyes":[0,0,1,1,2,2,1,1,0,0,1],"sam-pruitt":[0,0,0,0,0,0,0,0,2,0,0]},
+      g7: {"eli-navarro":[3,4,4,7,1,1,3,4,3,4,2],"micah-brooks":[1,4,0,1,1,1,2,2,2,0,3],"noah-kessler":[1,1,0,1,0,1,0,0,1,1,1],"tobi-adeyemi":[2,2,0,1,0,0,3,4,5,0,0],"lucas-marino":[0,0,2,4,1,3,0,1,1,3,0],"devin-hayes":[1,1,1,1,0,1,1,1,1,0,1],"owen-gallagher":[1,1,0,1,0,0,1,3,5,0,0],"rohan-mehta":[0,1,0,1,0,1,1,2,1,0,2],"caleb-whitfield":[1,2,0,0,0,0,2,5,2,3,0],"andre-sutton":[2,2,0,1,0,0,0,0,1,3,4],"mateo-reyes":[0,0,0,0,0,0,0,0,0,0,0],"sam-pruitt":[0,0,0,0,0,0,1,1,3,0,1]},
+      g8: {"eli-navarro":[0,2,2,3,1,1,4,4,3,2,1],"micah-brooks":[2,2,0,1,2,5,2,2,2,0,0],"noah-kessler":[1,1,0,0,0,1,0,0,2,4,2],"tobi-adeyemi":[2,6,1,1,0,1,1,2,9,5,1],"lucas-marino":[0,0,1,1,0,0,1,1,1,0,1],"devin-hayes":[0,1,0,0,0,1,1,1,0,1,0],"owen-gallagher":[3,3,1,1,0,1,0,1,8,0,0],"rohan-mehta":[0,0,0,0,0,1,0,0,0,0,1],"caleb-whitfield":[2,3,0,2,0,0,0,1,5,0,0],"andre-sutton":[3,5,0,1,0,0,0,0,4,1,4],"mateo-reyes":[0,1,0,0,0,0,0,0,1,0,0],"sam-pruitt":[0,1,0,0,0,0,0,1,4,0,0]},
+      g9: {"eli-navarro":[0,2,0,4,2,3,3,3,1,5,1],"micah-brooks":[0,2,0,3,1,4,0,1,1,1,2],"noah-kessler":[1,2,1,1,0,0,0,0,0,1,0],"tobi-adeyemi":[3,5,1,3,0,1,4,5,7,0,1],"lucas-marino":[1,2,0,1,2,5,1,1,1,1,2],"devin-hayes":[1,1,1,4,0,2,0,0,1,1,0],"owen-gallagher":[1,2,0,1,0,0,0,1,4,0,0],"rohan-mehta":[0,0,0,1,1,2,0,0,0,1,0],"caleb-whitfield":[1,1,0,1,0,0,0,2,3,0,1],"andre-sutton":[2,3,0,0,0,0,1,1,4,1,4],"mateo-reyes":[0,0,0,1,0,3,0,0,1,0,0],"sam-pruitt":[0,0,0,0,0,0,1,1,1,1,1]},
+      g10: {"eli-navarro":[0,0,1,1,2,2,0,1,1,5,4],"micah-brooks":[2,7,1,3,1,3,4,4,2,1,1],"noah-kessler":[0,0,1,3,0,1,0,1,3,1,1],"tobi-adeyemi":[2,4,0,0,0,0,2,5,6,1,1],"lucas-marino":[0,0,1,1,0,3,1,1,1,1,1],"devin-hayes":[1,1,0,0,1,2,1,1,0,0,2],"owen-gallagher":[1,2,0,1,0,0,1,3,6,0,0],"rohan-mehta":[0,1,0,2,0,1,1,1,0,0,3],"caleb-whitfield":[0,2,0,1,0,0,1,1,6,0,1],"andre-sutton":[0,1,1,1,0,0,0,0,3,1,2],"mateo-reyes":[0,0,0,1,0,1,0,0,1,0,0],"sam-pruitt":[1,1,0,0,0,0,0,1,1,0,0]},
+      g11: {"eli-navarro":[1,3,1,2,1,3,3,3,2,4,2],"micah-brooks":[3,4,1,3,2,3,0,0,2,1,1],"noah-kessler":[0,1,1,2,0,0,0,0,1,4,1],"tobi-adeyemi":[4,6,1,2,0,1,2,3,12,1,1],"lucas-marino":[1,1,0,1,2,3,1,2,1,0,0],"devin-hayes":[1,1,0,0,0,0,0,0,1,0,1],"owen-gallagher":[1,2,1,1,0,0,0,0,2,0,0],"rohan-mehta":[0,0,1,2,0,2,0,0,2,0,0],"caleb-whitfield":[1,1,0,0,0,0,4,4,5,0,1],"andre-sutton":[0,0,0,0,0,0,1,3,1,3,3],"mateo-reyes":[0,1,0,0,0,0,1,1,0,2,0],"sam-pruitt":[1,1,0,0,0,0,0,0,3,0,0]}
+    }
+  },
 
   reminders: [
     'Arrive 15 minutes before practice, stretched and ready to go.',

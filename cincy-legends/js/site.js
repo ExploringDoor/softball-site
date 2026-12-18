@@ -12,9 +12,16 @@
     var id = slug(r[2]);
     return { id: id, team: r[0], num: r[1], name: r[2], pos: r[3], grad: r[4], photo: r[5] ? 'img/players/' + id + '.jpg' : '' };
   });
-  function team(id) { return D.teams.filter(function (t) { return t.id === id; })[0]; }
-  function roster(id) { return PLAYERS.filter(function (p) { return p.team === id; }); }
-  function player(id) { return PLAYERS.filter(function (p) { return p.id === id; })[0]; }
+  /* The sample team (js/sample.js) is kept apart from the real club data. It never joins D.teams,
+     the commits list or the real player count. */
+  var S = window.LEGENDS_SAMPLE || null;
+  var SPLAYERS = S ? S.players.map(function (r, i) {
+    return { id: slug(r.name), team: S.team.id, num: r.num, name: r.name, pos: r.pos, grad: r.grad, photo: '', sample: true, cell: [1, 2, 3, 8, 12, 4, 10, 7, 5, 6, 9, 11][i] - 1, x: r };
+  }) : [];
+  var ALL = PLAYERS.concat(SPLAYERS);
+  function team(id) { return D.teams.filter(function (t) { return t.id === id; })[0] || (S && S.team.id === id ? S.team : undefined); }
+  function roster(id) { return ALL.filter(function (p) { return p.team === id; }); }
+  function player(id) { return ALL.filter(function (p) { return p.id === id; })[0]; }
   function eventsFor(id) { return D.events.filter(function (e) { return e.teams.indexOf(id) > -1; }); }
   function headCoach(t) { return t.staff.map(function (s) { return s.name; }).join(', '); }
   function dt(s) { var a = s.split('-'); return new Date(+a[0], +a[1] - 1, +a[2]); }
@@ -82,7 +89,10 @@
     }).join('');
   }
 
+  var STAG = '<em class="stag">Sample</em>';
+  function sprite(p) { return '<i class="sp" style="background-position:' + (p.cell % 4) * 33.3333 + '% ' + Math.floor(p.cell / 4) * 50 + '%"></i>'; }
   function plate(p, cls) {
+    if (p.sample) return '<span class="pp pp-num pp-sp ' + (cls || '') + '" role="img" aria-label="' + esc(p.name) + ', sample player photo"><b>' + esc(p.num) + '</b>' + sprite(p) + '</span>';
     return p.photo
       ? '<span class="pp ' + (cls || '') + '"><img src="' + p.photo + '" alt="' + esc(p.name) + '" loading="lazy" width="520" height="650"></span>'
       : '<span class="pp pp-num ' + (cls || '') + '" aria-hidden="true"><b>' + esc(p.num) + '</b></span>';
@@ -95,8 +105,8 @@
     var t = team(p.team);
     return '<a class="prow" href="player.html?id=' + p.id + '">' +
       '<span class="prow-num">' + esc(p.num) + '</span>' +
-      (p.photo ? '<span class="prow-pic"><img src="' + p.photo + '" alt="" loading="lazy" width="520" height="650"></span>' : '<span class="prow-pic prow-nopic" aria-hidden="true"></span>') +
-      '<span class="prow-main"><strong>' + esc(p.name) + '</strong><span>' + esc([showTeam ? t.name : '', p.pos].filter(Boolean).join(', ') || 'Positions post here') + '</span></span>' +
+      (p.sample ? '<span class="prow-pic prow-sp" aria-hidden="true">' + sprite(p) + '</span>' : p.photo ? '<span class="prow-pic"><img src="' + p.photo + '" alt="" loading="lazy" width="520" height="650"></span>' : '<span class="prow-pic prow-nopic" aria-hidden="true"></span>') +
+      '<span class="prow-main"><strong>' + esc(p.name) + (p.sample ? ' ' + STAG : '') + '</strong><span>' + esc([showTeam ? t.name : '', p.pos].filter(Boolean).join(', ') || 'Positions post here') + '</span></span>' +
       '<span class="prow-grad">' + (p.grad ? p.grad : '') + '</span>' +
       '<span class="trow-go" aria-hidden="true">&rarr;</span></a>';
   }
@@ -146,6 +156,8 @@
 
       '<section class="band"><div class="wrap"><div class="sec-h"><div><p class="kick">' + C.season + ' teams</p><h2>Twelve teams. Pick one.</h2></div><p>' + withRoster + ' rosters are posted with ' + PLAYERS.length + ' players. The rest say so plainly and fill in as coaches send them.</p></div>' + teamLedger() + '</div></section>' +
 
+      sampleCard() +
+
       '<section class="band band-ink"><div class="wrap split"><div><p class="kick">For college coaches</p><h2>One board. Every posted player.</h2><p>Sort by team, class or position. Each player page shows number, positions and class, with a marked place for video and measurables. Save the ones you want to see again.</p><div class="split-act"><a class="btn btn-paper" href="players.html">Open the player board</a></div></div>' +
       '<div class="mini-board">' + roster('17u-haberthier').slice(0, 4).map(function (p) { return playerRow(p, false); }).join('') + '</div></div></section>' +
 
@@ -158,11 +170,12 @@
 
   P.teams = function () {
     return pageHead(C.season + ' season', 'Teams', 'Twelve teams from 9U to 17U. Tap a team for its coaches, roster and schedule.') +
-      '<section class="band"><div class="wrap">' + teamLedger() + '</div></section>' + joinStrip();
+      '<section class="band"><div class="wrap">' + teamLedger() + '</div></section>' + sampleCard() + joinStrip();
   };
 
   P.team = function (q) {
     var t = team(q.get('id')) || D.teams[D.teams.length - 1];
+    if (t.sample) return sampleTeam(t);
     var r = roster(t.id), ev = eventsFor(t.id), past = D.past[t.id];
     var photos = r.filter(function (p) { return p.photo; }).length;
     var tiles = r.length && photos >= r.length / 2;
@@ -194,11 +207,14 @@
     var grads = [];
     PLAYERS.forEach(function (p) { if (p.grad && grads.indexOf(p.grad) < 0) grads.push(p.grad); });
     grads.sort();
-    return pageHead('Player board', 'Players', PLAYERS.length + ' players from ' + teamsWith.length + ' teams with posted rosters. Oldest teams first.') +
+    if (S) teamsWith.push(S.team);
+    SPLAYERS.forEach(function (p) { if (grads.indexOf(p.grad) < 0) grads.push(p.grad); });
+    grads.sort();
+    return pageHead('Player board', 'Players', PLAYERS.length + ' players from ' + (teamsWith.length - (S ? 1 : 0)) + ' teams with posted rosters. Oldest teams first.' + (S ? ' The ' + SPLAYERS.length + ' players marked Sample are invented, to show a filled in page.' : '')) +
       '<section class="band"><div class="wrap">' +
       '<form class="filters" id="filters" onsubmit="return false">' +
       '<div class="fld"><label for="fq">Search by name</label><input id="fq" type="search" autocomplete="off"></div>' +
-      '<div class="fld"><label for="ft">Team</label><select id="ft"><option value="">All teams</option>' + teamsWith.map(function (t) { return '<option value="' + t.id + '">' + esc(t.name) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="fld"><label for="ft">Team</label><select id="ft"><option value="">All teams</option>' + teamsWith.map(function (t) { return '<option value="' + t.id + '">' + esc(t.name) + (t.sample ? ' (sample data)' : '') + '</option>'; }).join('') + '</select></div>' +
       '<div class="fld"><label for="fg">Class</label><select id="fg"><option value="">Any class</option>' + grads.map(function (g) { return '<option>' + g + '</option>'; }).join('') + '</select></div>' +
       '<div class="fld"><label for="fp">Position</label><select id="fp"><option value="">Any position</option><option>Pitcher</option><option>Catcher</option><option>Infield</option><option>Outfield</option></select></div>' +
       '<label class="chk"><input type="checkbox" id="fs"> <span>My saved list (<b id="savedN">0</b>)</span></label>' +
@@ -207,16 +223,18 @@
   };
   function boardRender() {
     var qv = document.getElementById('fq').value.trim().toLowerCase(), tv = document.getElementById('ft').value, gv = document.getElementById('fg').value, pv = document.getElementById('fp').value, sv = document.getElementById('fs').checked, list = saved();
-    var out = PLAYERS.filter(function (p) {
+    var out = ALL.filter(function (p) {
       return (!qv || p.name.toLowerCase().indexOf(qv) > -1) && (!tv || p.team === tv) && (!gv || String(p.grad) === gv) && (!pv || posGroups(p).indexOf(pv) > -1) && (!sv || list.indexOf(p.id) > -1);
     }).sort(function (a, b) { return team(b.team).age - team(a.team).age || a.team.localeCompare(b.team) || (+a.num) - (+b.num); });
     document.getElementById('savedN').textContent = list.length;
-    document.getElementById('boardCount').textContent = out.length + (out.length === 1 ? ' player' : ' players');
+    var ns = out.filter(function (p) { return p.sample; }).length;
+    document.getElementById('boardCount').textContent = out.length + (out.length === 1 ? ' player' : ' players') + (ns ? ', ' + ns + ' of them sample' : '');
     document.getElementById('board').innerHTML = out.length ? out.map(function (p) { return playerRow(p, true); }).join('') : '<div class="empty"><strong>No players match.</strong><span>Clear a filter to see more.</span></div>';
   }
 
   P.player = function (q) {
     var p = player(q.get('id')) || PLAYERS[PLAYERS.length - 1];
+    if (p.sample) return samplePlayer(p);
     var t = team(p.team), r = roster(t.id), i = r.indexOf(p), prev = r[i - 1], next = r[i + 1];
     var on = saved().indexOf(p.id) > -1;
     var meas = ['Height', 'Weight', 'Bats / Throws', '60 yard', 'Exit velocity', 'Fastball', 'Pop time'];
@@ -326,7 +344,7 @@
     var tw = D.teams.filter(function (t) { return eventsFor(t.id).length; });
     return pageHead(C.season + ' schedule', 'Schedule', 'Only events a Legends team is entered in. Nothing is filled in to make it look busy.') +
       '<section class="band"><div class="wrap"><form class="filters filters-1" onsubmit="return false"><div class="fld"><label for="st">Show</label><select id="st"><option value="">All entered events</option>' + tw.map(function (t) { return '<option value="' + t.id + '">' + esc(t.name) + '</option>'; }).join('') + '</select></div></form><div class="evs" id="evs"></div>' +
-      '<p class="fine">Read from the public K Sports team lists for ' + C.season + '. The other teams\' schedules post here as coaches enter events.</p></div></section>' +
+      '<p class="fine">Read from the public K Sports team lists for ' + C.season + '. The other teams\' schedules post here as coaches enter events.' + (S ? ' To see a schedule with scores filled in, open the <a href="team.html?id=' + S.team.id + '#results">' + esc(S.team.name) + ' page</a>, which holds sample data.' : '') + '</p></div></section>' +
       '<section class="band band-rule"><div class="wrap"><div class="sec-h"><div><p class="kick">Last season</p><h2>' + esc(D.past['15u-chapman'].label.replace('2026 season, as', '15U Chapman, 2026 as')) + '</h2></div><p><a href="team.html?id=15u-chapman">Open the team page</a></p></div><div class="evs evs-past">' + D.past['15u-chapman'].list.map(function (e) { return '<div class="ev"><span class="ev-when">' + esc(e[0]) + '</span><span class="ev-main"><strong>' + esc(e[1]) + '</strong><span>' + esc(e[2]) + '</span></span></div>'; }).join('') + '</div></div></section>';
   };
   function schedRender() {
@@ -364,6 +382,236 @@
       '<div class="done" id="conDone" hidden tabindex="-1"><p class="kick">Sample</p><h2>This is a sample. On your real site this goes straight to the club.</h2><p>Nothing was sent and nothing was saved.</p><p><a class="btn btn-ink" href="index.html">Back to the home page</a></p></div>' +
       '<aside class="form-side"><h3>Reach the club directly</h3>' + D.leaders.filter(function (l) { return l.email; }).map(function (l) { return '<p class="contact-line">' + contactLine(l) + '<br><span>' + esc(l.role) + '</span></p>'; }).join('') + '<p><a href="' + C.facebook + '" rel="noopener">Facebook page</a><br><a href="' + C.gear + '" rel="noopener">Team store</a></p></aside></div></section>';
   };
+
+  /* ---------- sample team: one invented team, fully filled in. Data is in js/sample.js ---------- */
+  var BK = ['AB', 'R', 'H', 'D', 'T', 'HR', 'RBI', 'BB', 'K', 'SB', 'HBP', 'SF'];
+  var PK = ['outs', 'H', 'R', 'ER', 'BB', 'K'];
+  function longDate(s) { var a = dt(s); return MONTH[a.getMonth()] + ' ' + a.getDate() + ', ' + a.getFullYear(); }
+  function shortDate(s) { var a = dt(s); return MONTH[a.getMonth()].slice(0, 3) + ' ' + a.getDate(); }
+  function avg3(n, d) { return d ? (n / d).toFixed(3).replace(/^0/, '') : '.000'; }
+  function ipStr(o) { return Math.floor(o / 3) + '.' + (o % 3); }
+  function eraStr(x) { return x.outs ? (x.ER * 21 / x.outs).toFixed(2) : '0.00'; } /* per 7 innings */
+  function whipStr(x) { return x.outs ? ((x.BB + x.H) * 3 / x.outs).toFixed(2) : '0.00'; }
+  function obpN(x) { var d = x.AB + x.BB + x.HBP + x.SF; return d ? (x.H + x.BB + x.HBP) / d : 0; }
+  function slgN(x) { return x.AB ? (x.H + x.D + 2 * x.T + 3 * x.HR) / x.AB : 0; }
+  function dec3(n) { return n.toFixed(3).replace(/^0/, ''); }
+  function lastName(p) { return p.name.split(' ').slice(-1)[0]; }
+  function resLetter(g) { return g.us > g.them ? 'W' : g.us < g.them ? 'L' : 'T'; }
+  function resStr(g) { return resLetter(g) + ' ' + g.us + '-' + g.them; }
+  function oppStr(g) { return (g.home ? 'vs ' : 'at ') + g.opp; }
+  function recStr(r) { return r.W + '-' + r.L + (r.T ? '-' + r.T : ''); }
+  function zero(keys, extra) { var o = extra || {}; keys.forEach(function (k) { o[k] = 0; }); return o; }
+
+  /* Every season number on the sample pages is added up here from the game rows, so the
+     record, the averages and the game logs can never disagree. */
+  var ST = null;
+  function stats() {
+    if (ST) return ST;
+    var b = SPLAYERS.map(function () { return zero(BK, { G: 0, log: [] }); });
+    var p = SPLAYERS.map(function () { return zero(PK, { G: 0, GS: 0, W: 0, L: 0, SV: 0, log: [] }); });
+    var tb = zero(BK, { G: S.games.length }), tp = zero(PK, { G: S.games.length, GS: S.games.length, W: 0, L: 0, SV: 0 });
+    var rec = { W: 0, L: 0, T: 0, RS: 0, RA: 0 }, evRec = S.events.map(function () { return { W: 0, L: 0, T: 0 }; });
+    S.games.forEach(function (g) {
+      var l = resLetter(g);
+      rec[l]++; evRec[g.ev][l]++; rec.RS += g.us; rec.RA += g.them;
+      g.bat.forEach(function (r) { var x = b[r[0]]; x.G++; x.log.push([g, r]); BK.forEach(function (k, i) { x[k] += r[i + 1]; tb[k] += r[i + 1]; }); });
+      g.pit.forEach(function (r, i) {
+        var x = p[r[0]]; x.G++; if (!i) x.GS++; x.log.push([g, r]);
+        if (r[7] === 'W') { x.W++; tp.W++; } if (r[7] === 'L') { x.L++; tp.L++; } if (r[7] === 'S') { x.SV++; tp.SV++; }
+        PK.forEach(function (k, j) { x[k] += r[j + 1]; tp[k] += r[j + 1]; });
+      });
+    });
+    ST = { b: b, p: p, tb: tb, tp: tp, rec: rec, evRec: evRec };
+    return ST;
+  }
+  function best(list, val, ok, low) {
+    var bi = -1;
+    list.forEach(function (x, i) { if (ok && !ok(x)) return; if (bi < 0 || (low ? val(x) < val(list[bi]) : val(x) > val(list[bi]))) bi = i; });
+    return bi;
+  }
+
+  function sampleLine(text) { return '<section class="sline"><div class="wrap"><p><span class="stag">Sample data</span> ' + text + '</p></div></section>'; }
+  function shot(src, alt, big, small) {
+    return '<span class="ph"><span class="ph-fb" aria-hidden="true"><b>' + esc(big) + '</b><small>' + esc(small) + '</small></span><img src="' + src + '" alt="' + esc(alt) + '" width="1200" height="800" onerror="this.remove()"></span>';
+  }
+  function table(label, heads, rows, foot, cls) {
+    function tr(r, tag) { return '<tr>' + r.map(function (c, i) { return i ? '<' + tag + '>' + c + '</' + tag + '>' : '<th scope="row">' + c + '</th>'; }).join('') + '</tr>'; }
+    return '<div class="tblbox" tabindex="0" role="region" aria-label="' + esc(label) + '"><table class="stat ' + (cls || '') + '"><thead><tr>' + heads.map(function (h, i) { return '<th scope="col"' + (i ? '' : ' class="l"') + '>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (r) { return tr(r, 'td'); }).join('') + '</tbody>' + (foot ? '<tfoot>' + tr(foot, 'td') + '</tfoot>' : '') + '</table></div>';
+  }
+  function batCells(x) { return [x.G, x.AB, x.R, x.H, x.D, x.T, x.HR, x.RBI, x.BB, x.K, x.SB, avg3(x.H, x.AB), dec3(obpN(x)), dec3(slgN(x))]; }
+  function pitCells(x) { return [x.G, x.GS, x.W, x.L, x.SV, ipStr(x.outs), x.H, x.R, x.ER, x.BB, x.K, eraStr(x), whipStr(x)]; }
+  var BAT_H = ['G', 'AB', 'R', 'H', '2B', '3B', 'HR', 'RBI', 'BB', 'K', 'SB', 'AVG', 'OBP', 'SLG'];
+  var PIT_H = ['G', 'GS', 'W', 'L', 'SV', 'IP', 'H', 'R', 'ER', 'BB', 'K', 'ERA', 'WHIP'];
+  function plink(p, text) { return '<a href="player.html?id=' + p.id + '">' + esc(text || p.name) + '</a>'; }
+
+  function sampleCard() {
+    if (!S) return '';
+    var st = stats(), ace = SPLAYERS[5];
+    return '<section class="band band-rule"><div class="wrap scard"><div class="scard-pic">' + shot(S.img.team, 'Sample team photo for the ' + S.team.name + ' page', '16U', 'Sample team photo') + '</div>' +
+      '<div><p class="kick"><span class="stag">Sample data</span></p><h2>See a full team page.</h2>' +
+      '<p>One team, ' + esc(S.team.name) + ', is filled in with ' + SPLAYERS.length + ' invented players and a ' + recStr(st.rec) + ' season of made up scores. It shows what a team page and a player page look like once a coach sends everything in. The twelve real teams are untouched.</p>' +
+      '<div class="split-act"><a class="btn btn-ink" href="team.html?id=' + S.team.id + '">Open the sample team</a><a class="btn btn-line" href="player.html?id=' + ace.id + '">Open a sample player page</a></div></div></div></section>';
+  }
+
+  function boxScore(g) {
+    var n = Math.max(g.lu.length, g.lt.length), heads = [''], i;
+    for (i = 1; i <= n; i++) heads.push(i);
+    heads.push('R');
+    function lineRow(name, arr, tot) { var r = [esc(name)]; for (var k = 0; k < n; k++) r.push(arr[k] == null ? '' : arr[k]); r.push('<b>' + tot + '</b>'); return r; }
+    var usRow = lineRow('Legends', g.lu, g.us), themRow = lineRow(g.opp, g.lt, g.them);
+    var tot = zero(BK), extra = { D: [], T: [], HR: [], SB: [] };
+    var brow = g.bat.map(function (r) {
+      var p = SPLAYERS[r[0]];
+      BK.forEach(function (k, j) { tot[k] += r[j + 1]; });
+      ['D', 'T', 'HR', 'SB'].forEach(function (k) { var v = r[BK.indexOf(k) + 1]; if (v) extra[k].push(lastName(p) + (v > 1 ? ' ' + v : '')); });
+      return [plink(p, '#' + p.num + ' ' + lastName(p)), r[1], r[2], r[3], r[7], r[8], r[9]];
+    });
+    var notes = [['2B', extra.D], ['3B', extra.T], ['HR', extra.HR], ['SB', extra.SB]].filter(function (e) { return e[1].length; }).map(function (e) { return '<b>' + e[0] + '</b> ' + esc(e[1].join(', ')); }).join('. ');
+    var prow = g.pit.map(function (r) { var p = SPLAYERS[r[0]]; return [plink(p, '#' + p.num + ' ' + lastName(p)) + (r[7] ? ' (' + r[7] + ')' : ''), ipStr(r[1]), r[2], r[3], r[4], r[5], r[6]]; });
+    return table('Score by inning', heads, g.home ? [themRow, usRow] : [usRow, themRow], null, 'stat-line') +
+      table('Legends batting', ['Batting', 'AB', 'R', 'H', 'RBI', 'BB', 'K'], brow, ['Totals', tot.AB, tot.R, tot.H, tot.RBI, tot.BB, tot.K], 'stat-box') +
+      (notes ? '<p class="fine box-notes">' + notes + '.</p>' : '') +
+      table('Legends pitching', ['Pitching', 'IP', 'H', 'R', 'ER', 'BB', 'K'], prow, null, 'stat-box');
+  }
+  function gameRow(g) {
+    var l = resLetter(g);
+    return '<details class="gm"><summary><span class="gm-res gm-' + l + '"><b>' + l + '</b> ' + g.us + '-' + g.them + '</span><span class="gm-main"><strong>' + esc(oppStr(g)) + '</strong><span>' + shortDate(g.d) + ', ' + esc(g.rd) + '</span></span><span class="gm-more">Box score</span></summary><div class="gm-box">' + boxScore(g) + '</div></details>';
+  }
+
+  function sampleTeam(t) {
+    var st = stats(), rec = st.rec, r = SPLAYERS, last = S.games[S.games.length - 1], lastEv = S.events[last.ev], nx = S.next;
+    var hitters = function (x) { return x.AB >= 40; }, arms = function (x) { return x.outs >= 45; };
+    function lead(label, list, val, fmt, ok, low) {
+      var i = best(list, val, ok, low), p = r[i];
+      return '<a class="ldr" href="player.html?id=' + p.id + '"><span class="ldr-l">' + label + '</span><b>' + fmt(list[i]) + '</b><span class="ldr-p"><span class="prow-pic prow-sp" aria-hidden="true">' + sprite(p) + '</span><span>#' + esc(p.num) + ' ' + esc(p.name) + '</span></span></a>';
+    }
+    var leaders = '<h3 class="sub-h sub-h-first">Hitting</h3><div class="ldrs">' +
+      lead('Average', st.b, function (x) { return x.H / x.AB; }, function (x) { return avg3(x.H, x.AB); }, hitters) +
+      lead('Hits', st.b, function (x) { return x.H; }, function (x) { return x.H; }) +
+      lead('RBI', st.b, function (x) { return x.RBI; }, function (x) { return x.RBI; }) +
+      lead('Home runs', st.b, function (x) { return x.HR; }, function (x) { return x.HR; }) +
+      lead('Stolen bases', st.b, function (x) { return x.SB; }, function (x) { return x.SB; }) + '</div>' +
+      '<h3 class="sub-h">Pitching</h3><div class="ldrs">' +
+      lead('Wins', st.p, function (x) { return x.W; }, function (x) { return x.W; }) +
+      lead('ERA', st.p, function (x) { return x.ER / x.outs; }, eraStr, arms, true) +
+      lead('Strikeouts', st.p, function (x) { return x.K; }, function (x) { return x.K; }) + '</div>';
+    var rosterT = table('Roster', ['Player', 'No.', 'Pos.', 'Class', 'B/T', 'Ht.', 'Wt.', 'AVG'], r.map(function (p) {
+      return ['<a class="rost" href="player.html?id=' + p.id + '"><span class="prow-pic prow-sp" aria-hidden="true">' + sprite(p) + '</span><span>' + esc(p.name) + '</span></a>', esc(p.num), esc(p.pos), p.grad, p.x.bats + '/' + p.x.throws, esc(p.x.ht), p.x.wt, avg3(st.b[p.cell].H, st.b[p.cell].AB)];
+    }), null, 'stat-roster');
+    var hitT = table('Season hitting', ['Hitting'].concat(BAT_H), r.map(function (p) { return [plink(p, '#' + p.num + ' ' + lastName(p))].concat(batCells(st.b[p.cell])); }), ['Team'].concat(batCells(st.tb)));
+    var arm = r.filter(function (p) { return st.p[p.cell].G; });
+    var pitT = table('Season pitching', ['Pitching'].concat(PIT_H), arm.map(function (p) { return [plink(p, '#' + p.num + ' ' + lastName(p))].concat(pitCells(st.p[p.cell])); }), ['Team'].concat(pitCells(st.tp)));
+    var results = S.events.map(function (e, i) { return i; }).reverse().map(function (i) {
+      var e = S.events[i], er = st.evRec[i], list = S.games.filter(function (g) { return g.ev === i; }).reverse();
+      return '<div class="evres"><h3>' + esc(e.name) + '</h3><p><span>' + span(e) + '</span><span>' + recStr(er) + '</span><span class="evres-f">' + esc(e.finish === 'Pool play' ? 'Out in pool play' : e.finish) + '</span></p></div>' + list.map(gameRow).join('');
+    }).join('');
+    var lastEvRec = st.evRec[last.ev];
+    return '<section class="thead"><div class="wrap thead-in"><div class="thead-age">' + t.age + '<small>U</small></div><div><p class="kick"><a href="teams.html">Teams</a> / Sample team</p><h1>' + esc(t.name) + '</h1>' +
+      '<ul class="thead-facts"><li><span>Record</span>' + recStr(rec) + '</li><li><span>Head Coach</span>Sample coach</li><li><span>Players</span>' + r.length + ', all invented</li></ul></div></div></section>' +
+      sampleLine('This team is filled in with sample players and scores so you can see a full team page. Your real rosters and results drop in the same way.') +
+
+      '<section class="band"><div class="wrap snap-grid"><div class="snap-pic">' + shot(S.img.team, 'Sample team photo', '16U', 'Sample team photo') + '<p class="fine">Sample team photo.</p></div>' +
+      '<div class="snaps">' +
+      '<div class="snap"><span class="snap-l">Record</span><b>' + recStr(rec) + '</b><span>' + S.games.length + ' games. ' + rec.RS + ' runs scored, ' + rec.RA + ' allowed.</span></div>' +
+      '<div class="snap"><span class="snap-l">Last result</span><b>' + resStr(last) + '</b><span>' + esc(oppStr(last)) + '. ' + esc(lastEv.name) + ', ' + esc(last.rd.toLowerCase()) + ', ' + longDate(last.d) + '.</span></div>' +
+      '<div class="snap"><span class="snap-l">Next game</span><b>' + shortDate(nx.date) + '</b><span>' + esc(nx.day) + ', ' + longDate(nx.date) + ', ' + esc(nx.time) + '. vs ' + esc(nx.opp) + '. ' + esc(nx.event) + ', ' + esc(nx.round.toLowerCase()) + '.</span></div>' +
+      '<p class="snap-links"><a href="#roster">Roster</a><a href="#stats">Stats</a><a href="#results">Schedule and results</a></p>' +
+      '</div></div></section>' +
+
+      '<section class="band band-rule"><div class="wrap"><div class="sec-h"><div><p class="kick">Team leaders <span class="stag">Sample data</span></p><h2>Who is leading the team</h2></div><p>Tap a leader to open his player page. Average needs 40 at bats. ERA needs 15 innings and is figured per 7 innings.</p></div>' + leaders + '</div></section>' +
+
+      '<section class="band band-rule" id="roster"><div class="wrap"><div class="sec-h"><div><p class="kick">Roster <span class="stag">Sample data</span></p><h2>' + r.length + ' players</h2></div><p>Tap a player to open his page. Every name on this roster is invented.</p></div>' + rosterT + '</div></section>' +
+
+      '<section class="band band-rule" id="stats"><div class="wrap"><div class="sec-h"><div><p class="kick">Season stats <span class="stag">Sample data</span></p><h2>Hitting and pitching</h2></div><p>Added up from the box scores below. On a phone, slide a table sideways to see every column.</p></div>' + hitT + '<div class="gap"></div>' + pitT + '</div></section>' +
+
+      '<section class="band band-rule" id="results"><div class="wrap"><div class="sec-h"><div><p class="kick">Schedule <span class="stag">Sample data</span></p><h2>' + C.season + ' events</h2></div><p>Sample events with generic names. None of these is a real tournament.</p></div>' +
+      '<div class="evs">' + S.upcoming.map(evRow).join('') + '</div>' +
+      '<h3 class="sub-h sub-h-big">2026 results, newest first</h3><p class="fine fine-top">Tap a game for the box score. Opponents and scores are made up.</p>' + results + '</div></section>' +
+
+      '<section class="band band-rule"><div class="wrap"><div class="notice notice-last"><p class="kick">Sample coach note</p><h2>A few lines from the coach go here.</h2><p>The coach types a short note from a phone after each weekend and it shows on the team page. A note could read like this: We went ' + lastEvRec.W + ' and ' + lastEvRec.L + ' at the ' + esc(lastEv.name) + ' and won the last game ' + last.us + ' to ' + last.them + '. Winter workouts start in January. The first event of ' + C.season + ' is the ' + esc(nx.event) + ' on ' + MONTH[dt(nx.date).getMonth()] + ' ' + dt(nx.date).getDate() + '.</p><p class="fine">Sample wording. No real coach wrote this.</p></div>' +
+      '<div class="strip">' + S.img.action.map(function (a, i) { return '<figure>' + shot(a[0], a[1], String(i + 1), 'Sample photo') + '<figcaption>' + esc(a[1]) + '</figcaption></figure>'; }).join('') + '</div></div></section>' +
+
+      '<section class="band band-ink"><div class="wrap split"><div><p class="kick">Back to the real club</p><h2>This team is a sample. The other twelve are real.</h2><p>Real team pages show only what the club has posted so far. As coaches send rosters, scores and photos, each one fills in like this page.</p></div><div class="split-act"><a class="btn btn-paper" href="teams.html">See the real teams</a><a class="btn btn-line" href="players.html?team=' + t.id + '">Sample players on the board</a></div></div></section>' +
+
+      '<nav class="pager wrap" aria-label="More pages"><a href="teams.html">&larr; All teams</a><a href="player.html?id=' + r[0].id + '">#' + esc(r[0].num) + ' ' + esc(r[0].name) + ' &rarr;</a></nav>';
+  }
+
+  /* Spray chart: one mark per hit this season. Where each mark lands is drawn from a fixed
+     seed, so a player's chart is the same on every visit. Plain SVG, nothing moves. */
+  function sprayChart(p, x) {
+    var a = (p.cell + 3) * 2654435761 >>> 0;
+    function rnd() { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+    function bell() { return (rnd() + rnd() + rnd()) / 1.5 - 1; } /* about -1 to 1, bunched in the middle */
+    var kinds = [['1B', x.H - x.D - x.T - x.HR, 88, 168, 10, 24], ['2B', x.D, 150, 198, 12, 24], ['3B', x.T, 172, 202, -8, 22], ['HR', x.HR, 209, 222, 20, 13]];
+    var zone = [0, 0, 0], marks = '';
+    kinds.forEach(function (k) {
+      for (var i = 0; i < k[1]; i++) {
+        var side = p.x.bats === 'L' ? 1 : p.x.bats === 'R' ? -1 : (rnd() < 0.5 ? 1 : -1);
+        var deg = Math.max(-42, Math.min(42, side * k[4] + bell() * k[5] * 1.6));
+        var rad = k[2] + rnd() * (k[3] - k[2]), th = deg * Math.PI / 180;
+        var cx = (150 + rad * Math.sin(th)).toFixed(1), cy = (236 - rad * Math.cos(th)).toFixed(1);
+        zone[deg < -15 ? 0 : deg > 15 ? 2 : 1]++;
+        marks += k[0] === '1B' ? '<circle cx="' + cx + '" cy="' + cy + '" r="3.6" class="sv-1"/>' :
+          k[0] === '2B' ? '<circle cx="' + cx + '" cy="' + cy + '" r="4.2" class="sv-2"/>' :
+          k[0] === '3B' ? '<rect x="' + (cx - 4) + '" y="' + (cy - 4) + '" width="8" height="8" transform="rotate(45 ' + cx + ' ' + cy + ')" class="sv-2"/>' :
+          '<circle cx="' + cx + '" cy="' + cy + '" r="5.4" class="sv-4"/>';
+      }
+    });
+    var svg = '<svg class="spray" viewBox="0 0 300 250" role="img" aria-label="Spray chart: ' + x.H + ' hits. ' + zone[0] + ' to left field, ' + zone[1] + ' to center, ' + zone[2] + ' to right field.">' +
+      '<path d="M150 236 L5 91 A205 205 0 0 1 295 91 Z" class="sv-grass"/>' +
+      '<path d="M150 236 L83 169 A95 95 0 0 1 217 169 Z" class="sv-dirt"/>' +
+      '<path d="M150 236 L194 192 L150 148 L106 192 Z" class="sv-diamond"/>' +
+      '<path d="M150 236 L5 91 M150 236 L295 91" class="sv-line"/>' +
+      '<path d="M5 91 A205 205 0 0 1 295 91" class="sv-fence"/>' + marks + '</svg>';
+    var tot = Math.max(1, zone[0] + zone[1] + zone[2]);
+    var bars = [['Left field', zone[0]], ['Center', zone[1]], ['Right field', zone[2]]].map(function (z) {
+      return '<div class="bar"><span>' + z[0] + '</span><i><b style="width:' + Math.round(z[1] * 100 / tot) + '%"></b></i><em>' + z[1] + '</em></div>';
+    }).join('');
+    var key = '<ul class="spray-key"><li><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3.6" class="sv-1"/></svg>Single ' + kinds[0][1] + '</li><li><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.2" class="sv-2"/></svg>Double ' + x.D + '</li><li><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="2.5" width="7" height="7" transform="rotate(45 6 6)" class="sv-2"/></svg>Triple ' + x.T + '</li><li><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" class="sv-4"/></svg>Home run ' + x.HR + '</li></ul>';
+    return '<div class="spray-wrap"><div>' + svg + key + '</div><div class="bars"><p class="kick">Where the ' + x.H + ' hits went</p>' + bars + '<p class="fine">One mark for each hit this season.</p></div></div>';
+  }
+
+  function samplePlayer(p) {
+    var t = S.team, st = stats(), x = st.b[p.cell], pt = st.p[p.cell], r = SPLAYERS, i = p.cell, prev = r[i - 1], next = r[i + 1];
+    var on = saved().indexOf(p.id) > -1, first = p.name.split(' ')[0], pitches = pt.G > 0;
+    var hand = { R: 'Right', L: 'Left', S: 'Switch' };
+    function num(label, val) { return '<div class="num"><b>' + val + '</b><span>' + label + '</span></div>'; }
+    var hitNums = num('AVG', avg3(x.H, x.AB)) + num('OBP', dec3(obpN(x))) + num('SLG', dec3(slgN(x))) + num('OPS', dec3(obpN(x) + slgN(x))) + num('Hits', x.H) + num('HR', x.HR) + num('RBI', x.RBI) + num('SB', x.SB);
+    var pitNums = pitches ? num('W-L', pt.W + '-' + pt.L) + num('ERA', eraStr(pt)) + num('IP', ipStr(pt.outs)) + num('K', pt.K) : '';
+    var hitLog = x.log.slice(-6).reverse().map(function (e) { var g = e[0], w = e[1]; return [shortDate(g.d), esc(oppStr(g)), resStr(g), w[1], w[2], w[3], w[4], w[5], w[6], w[7], w[8], w[9], w[10]]; });
+    var pitLog = pt.log.slice(-5).reverse().map(function (e) { var g = e[0], w = e[1]; return [shortDate(g.d), esc(oppStr(g)), resStr(g), w[7] || '', ipStr(w[1]), w[2], w[3], w[4], w[5], w[6]]; });
+    var meas = p.x.meas.map(function (m) { return '<tr><th scope="row">' + esc(m[0]) + '</th><td>' + esc(m[1]) + '</td></tr>'; }).join('') +
+      '<tr><th scope="row">GPA</th><td class="tbd">Added by the family</td></tr><tr><th scope="row">High school</th><td class="tbd">Added by the family</td></tr>';
+    return '<section class="pl"><div class="wrap pl-in">' +
+      '<div class="pl-pic">' + plate(p, 'pp-big') + '</div>' +
+      '<div class="pl-main"><p class="kick"><a href="team.html?id=' + t.id + '">' + esc(t.name) + '</a> / Player page <span class="stag">Sample data</span></p>' +
+      '<h1><span class="pl-num">#' + esc(p.num) + '</span>' + esc(p.name) + '</h1>' +
+      '<dl class="pl-facts"><div><dt>Positions</dt><dd>' + esc(p.pos) + '</dd></div><div><dt>Class</dt><dd>' + p.grad + '</dd></div><div><dt>Bats / Throws</dt><dd>' + hand[p.x.bats] + ' / ' + hand[p.x.throws] + '</dd></div><div><dt>Height / Weight</dt><dd>' + esc(p.x.ht) + ', ' + p.x.wt + ' lb</dd></div><div><dt>Team</dt><dd><a href="team.html?id=' + t.id + '">' + esc(t.name) + '</a></dd></div><div><dt>Number</dt><dd>' + esc(p.num) + '</dd></div></dl>' +
+      '<div class="pl-act"><a class="btn btn-paper" href="contact.html?about=' + p.id + '">Ask the coach about ' + esc(first) + '</a><button class="btn btn-line" id="saveBtn" data-id="' + p.id + '" aria-pressed="' + on + '">' + (on ? 'Saved to my list' : 'Save to my list') + '</button><button class="btn btn-line" id="copyBtn">Copy link</button></div>' +
+      '</div></div></section>' +
+      sampleLine(esc(p.name) + ' is an invented player. His photo, numbers and games are made up to show a finished player page. Real players get this page when their family and coach send the details.') +
+
+      '<section class="band"><div class="wrap"><div class="sec-h"><div><p class="kick">2026 season <span class="stag">Sample data</span></p><h2>Season line</h2></div><p>' + x.G + ' games at the plate' + (pitches ? ', ' + pt.G + ' on the mound' : '') + '. Added up from the team box scores.</p></div>' +
+      '<div class="nums">' + hitNums + '</div>' + table('Season hitting line', ['Hitting'].concat(BAT_H), [['2026'].concat(batCells(x))]) +
+      (pitches ? '<h3 class="sub-h">Pitching</h3><div class="nums nums-4">' + pitNums + '</div>' + table('Season pitching line', ['Pitching'].concat(PIT_H), [['2026'].concat(pitCells(pt))]) + '<p class="fine">ERA is figured per 7 innings.</p>' : '') +
+      '</div></section>' +
+
+      '<section class="band band-rule"><div class="wrap pl-slots"><div><p class="kick">About ' + esc(first) + ' <span class="stag">Sample data</span></p><h2>Scouting note</h2><p class="bio">' + esc(p.x.bio) + '</p>' +
+      '<div class="slot-video"><span>Video goes here</span><small>The player or coach pastes a link. It plays on this page.</small></div></div>' +
+      '<div class="slot"><p class="kick">For college coaches <span class="stag">Sample data</span></p><h2>Recruiting</h2><table class="meas meas-on"><tbody>' + meas + '</tbody></table><p class="fine">Sample numbers. On the live site the club enters these after a testing day, and the family adds grades and school.</p></div>' +
+      '</div></section>' +
+
+      '<section class="band band-rule"><div class="wrap"><div class="sec-h"><div><p class="kick">Spray chart <span class="stag">Sample data</span></p><h2>Where he hits it</h2></div><p>Bats ' + hand[p.x.bats].toLowerCase() + '. Home plate is at the bottom, left field on the left.</p></div>' + sprayChart(p, x) + '</div></section>' +
+
+      '<section class="band band-rule"><div class="wrap"><div class="sec-h"><div><p class="kick">Game log <span class="stag">Sample data</span></p><h2>Last ' + hitLog.length + ' games</h2></div><p>Newest first. <a href="team.html?id=' + t.id + '#results">Every game and box score is on the team page.</a></p></div>' +
+      table('Hitting game log', ['Date', 'Opponent', 'Result', 'AB', 'R', 'H', '2B', '3B', 'HR', 'RBI', 'BB', 'K', 'SB'], hitLog, null, 'stat-log') +
+      (pitches ? '<h3 class="sub-h">Last ' + pitLog.length + ' times on the mound</h3>' + table('Pitching game log', ['Date', 'Opponent', 'Result', 'Dec.', 'IP', 'H', 'R', 'ER', 'BB', 'K'], pitLog, null, 'stat-log') : '') +
+      '</div></section>' +
+
+      '<section class="band band-rule"><div class="wrap"><div class="sec-h"><div><p class="kick">Photos <span class="stag">Sample data</span></p><h2>Photo strip</h2></div><p>Sample photos. A parent or coach sends game photos from a phone and they show here.</p></div><div class="strip">' + S.img.action.map(function (a, k) { return '<figure>' + shot(a[0], a[1], String(k + 1), 'Sample photo') + '<figcaption>' + esc(a[1]) + '</figcaption></figure>'; }).join('') + '</div></div></section>' +
+
+      '<nav class="pager wrap" aria-label="Teammates">' + (prev ? '<a href="player.html?id=' + prev.id + '">&larr; #' + esc(prev.num) + ' ' + esc(prev.name) + '</a>' : '<a href="team.html?id=' + t.id + '">&larr; ' + esc(t.name) + '</a>') + (next ? '<a href="player.html?id=' + next.id + '">#' + esc(next.num) + ' ' + esc(next.name) + ' &rarr;</a>' : '<a href="team.html?id=' + t.id + '">' + esc(t.name) + ' &rarr;</a>') + '</nav>';
+  }
 
   /* ---------- render ---------- */
   function render(page, q) { return header(page) + '<main id="main">' + (P[page] || P.home)(q) + '</main>' + footer(); }

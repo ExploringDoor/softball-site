@@ -42,7 +42,7 @@ Everything was read on December 18, 2026 with plain `curl` requests, about one a
 
 ## Could not confirm, so left out
 
-- **Rosters.** No roster is public on the club site or in any directory found. `players` in `js/data.js` is empty. Every team page says "Roster posts here" and the recruiting board says it is empty on purpose.
+- **Rosters.** No roster is public on the club site or in any directory found. No real player is in `js/data.js`. Every team page except the one sample team (see "Sample data" below) says "Roster posts here".
 - **Grade of each team.** Team pages show only a name (Thunder, Liberty and so on). No grade is posted, so the team finder sorts by boys or girls, name, gym, coach and practice night, and says so.
 - **Commits or placements.** None published. No commits page was built.
 - **Spring 2027 tryout dates.** Not posted. The Tryouts page shows the Fall 2026 and Spring 2026 formats, labeled as past.
@@ -53,6 +53,23 @@ Everything was read on December 18, 2026 with plain `curl` requests, about one a
 - **Clinics and leagues.** The home page mentions clinics and leagues in a sentence, with no dates, prices or details. No page was built for them.
 - **Names of players in the 2012 press articles.** Left out.
 - **Jr. NBA logo.** Not used. The words "Jr. NBA week" appear because the brochure labels three sessions that way.
+
+## Sample data
+
+One team is filled in with invented data so the club can see what a full team page and full player pages look like. Everything else on the site is a club fact from the sources above.
+
+- **Which team:** A-Money Heat, `team.html?id=heat`. Heat is a real team name on the club site. Its coach, practice gym, practice times and December 20 games are real and sit in the "Team sheet" box. Nothing else on that page is real.
+- **Invented for Heat:** the grade (8th), the 12 players (names, numbers, positions, heights, class year, bios), the four past events and their 11 games (event names, opponents, scores), every stat line, the five coming events in January and February 2027, and the coach note. The note is headed "Sample coach note" and says no coach wrote it.
+- **Pages that show invented data:**
+  - `team.html?id=heat`: record, last result, scoring, leaders, roster table, results with box scores, coming up, coach note, photos.
+  - `player.html?id=` for each of the 12: eli-navarro, micah-brooks, noah-kessler, tobi-adeyemi, lucas-marino, devin-hayes, owen-gallagher, rohan-mehta, caleb-whitfield, andre-sutton, mateo-reyes, sam-pruitt.
+  - `players.html`: the board lists those 12, under a "Sample data" line.
+  - `index.html` and `teams.html`: one "See a full team page" card that leads to Heat, and a "Sample data" tag on the Heat card in the team list.
+- **How it is marked:** every block of invented data carries a small "Sample data" tag, the Heat page and each sample player page open with a line saying the data is made up, and the pictures are captioned "Sample photo".
+- **Where it lives:** `players` (each entry has `sample: true`) and `sample` in `js/data.js`. Delete those two blocks and the site goes back to showing no roster anywhere.
+- **Names:** made up, and checked against every coach, staff member, parent quote and NBA player named in `js/data.js`. No first or last name is shared with any of them.
+- **Numbers:** generated once by a script (not kept in this folder) and checked: each game's player points add up to the team score, and the record, averages, leaders and game logs are all worked out on the page from the same stat lines.
+- **Pictures:** `img/sample/headshots.jpg` (one square sheet, 4 portraits across and 3 down), `img/sample/team.jpg`, `img/sample/action1.jpg` to `action3.jpg`. These are generated pictures of people who do not exist, not club photos. If a file is missing the page shows a jersey number tile or a club color tile instead.
 
 ## Things on the club's own site that do not agree
 

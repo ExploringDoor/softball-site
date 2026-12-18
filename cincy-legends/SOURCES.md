@@ -1,7 +1,9 @@
 # Cincy Legends Baseball demo: sources
 
-Everything on the demo came from the pages below, read on 2026-12-18 with plain `curl`. Nothing was invented.
+Everything about the real club came from the pages below, read on 2026-12-18 with plain `curl`. Nothing about the real club, its teams, players, commits or coaches was invented.
 All club facts live in `js/data.js`.
+
+One extra team, "16U Sample", is invented from top to bottom and is labeled as sample data everywhere it shows. It is described in the last section, "Sample data".
 
 ## Club identity, logo, colors
 - Wordmark (`img/logo-white.png`, black copy `img/logo-black.png`), LB icon (`img/icon.png`), LB crest with motto (`img/lb-crest.jpg`): https://cincylegendsbaseball.com/ (files under `/wp-content/uploads/2022/08/` and `/2023/02/lb.png`).
@@ -70,3 +72,16 @@ Shown per player: number, name, positions, class year, team. No school, city, he
 - Tryout dates for next summer, 2027 schedules for the 13U to 17U teams, the next camp date, dues: none posted. The demo says "posts here" and gives no numbers.
 - Founding year and club history: nothing public. Left out.
 - Akadema and "Great Lakes" sponsor logos: Great Lakes sponsor name is only an image, so it is not listed.
+
+## Sample data
+One team is made up so the club can see a completely filled in team page and player page. All of it lives in one file, `js/sample.js`, apart from the real club facts in `js/data.js`.
+
+- Team: "16U Sample", at `team.html?id=16u-sample`. It is not one of the club's twelve teams and is not counted with them.
+- Invented on that team page: the 22-10 record, all 32 games with scores, box scores, opponents and tournament names, the five 2027 events, the team leaders, the season stats, the roster of 12, the coach note ("Sample coach note") and the "Sample coach".
+- Invented player pages (12): `player.html?id=` nolan-whitaker, theo-castellano, marcus-ellery, desmond-okafor, caleb-rourke, jonah-pruitt, rafael-montoya, garrett-lindqvist, isaiah-tran, brooks-hadley, emmett-bergstrom, xavier-vasquez. Names, numbers, positions, class years, height, weight, scouting notes, measurables, season lines, game logs and spray charts are all made up.
+- Other places the sample shows, each with a "Sample" or "Sample data" tag: a "See a full team page" card on the home page and the teams page, the 12 sample players on the player board (`players.html`, team filter "16U Sample (sample data)"), and one line under the schedule page list that links to the sample team.
+- Where it never shows: the commits page, the showcases page, the coaches page, the tryout form, the twelve real team pages, and the real counts on the home page (12 teams, 72 players, 52 commitments).
+- No real person has invented data. No sample player shares a full name or a last name with any real player, commit or coach in `js/data.js`.
+- Opponent names and tournament names are generic and made up. No result is claimed at any real tournament.
+- The numbers were generated once by a small script that played out each game one batter at a time, then written into `js/sample.js`. Season lines, averages, the record and the leaders are added up from those game rows by `js/site.js`, so they always agree with the box scores. ERA is per 7 innings.
+- Pictures in `img/sample/` (`headshots.jpg`, `team.jpg`, `action1.jpg`, `action2.jpg`, `action3.jpg`) are generated pictures of nobody, not club photos. If a file is missing the page shows a plain number tile in its place.

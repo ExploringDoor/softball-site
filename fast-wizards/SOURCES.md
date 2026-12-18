@@ -1,6 +1,6 @@
 # Fast Wizards Softball demo: sources
 
-Built 2026-12-18. Every fact on the site comes from one of the pages below. Nothing was made up.
+Built 2026-12-18. Every fact on the site comes from one of the pages below. Nothing was made up, with one labeled exception: the sample team described under "Sample data" at the bottom of this file.
 
 ## The club's own site (fastsoftball.org, a Wix site), read 2026-12-18
 
@@ -27,7 +27,7 @@ Built 2026-12-18. Every fact on the site comes from one of the pages below. Noth
 - `img/facility/*.webp`: the Wizards World photo collage on the About page. `collage.webp` is the whole image; the other five are its panels, cut apart, not cropped into.
 - `img/events/rizing-starz.webp`, `farley-memorial.webp`, `wind-down.webp`: tournament logos from the Tournaments page.
 - `img/events/prospect-camp-2024.webp`: the flyer on the College Prospect Camp page, shown whole.
-- There are no player or game photos on the club's site, so the demo uses none.
+- There are no player or game photos on the club's site, so the demo uses none for real players. The only player and game pictures are the sample ones in `img/sample/` (see "Sample data").
 
 ## Rosters (19 players on 2 teams)
 
@@ -38,7 +38,7 @@ Built 2026-12-18. Every fact on the site comes from one of the pages below. Noth
 - Carried over: jersey number, name, grad year, positions. Nothing else.
 - The 2025 event list on the recruiting page ("Showcases the club played in 2025") is from the same archived page.
 - IMPORTANT: on 2026-12-18 the live addresses sportsrecruits.com/organization/wizardsfastpitch and its two team pages return "Page Not Found", while other clubs' pages there load normally. The roster was public in March 2026 and is still in search results, but the club may have taken the page down since. These are also last season's lists, so the 2026/2027 rosters may differ. If that is a worry, emptying `players` in `js/rosters.js` turns both teams back to "Roster posts here".
-- The other 18 teams: no public roster found. They show "Roster posts here".
+- The other 18 teams: no public roster found. 17 of them show "Roster posts here". One, Wizards 16U Grover, carries the invented sample roster described under "Sample data".
 
 ## Commits and alumni
 
@@ -78,3 +78,16 @@ Built 2026-12-18. Every fact on the site comes from one of the pages below. Noth
 - Assistant coaches (none listed anywhere), sponsor names (logos only, no names in the page text).
 - The city for Church Fields, 13101 Five Point Rd. (the club gives no city).
 - Three "unassigned" players on the archived SportsRecruits page (no team given).
+
+## Sample data
+
+Added 2026-12-18 so the club can see one team page and its player pages completely filled in. All of it is invented. None of it came from the club or from any other source.
+
+- Which team: Wizards 16U Grover (`team.html?id=16u-grover`). The team name and its head coach, Brandi Grover, are real and are unchanged. Nothing is said in her name: the note on the page is titled "Sample coach note" and says it was written for the sample.
+- Invented: 12 players (names, numbers, positions, grad years, bats and throws, heights, bios, measurables, pitch speeds), 21 fall 2026 games in four tournaments (Fall Opener, Autumn Classic, October Showdown, Fall Finale), every opponent name, every score and stat line, three upcoming 2027 events, and the coach note.
+- The sample players: tessa-lindgren, maya-ortega, ellie-hartwell, jordyn-keller, sadie-novak, avery-whitlock, nora-bellamy, camryn-doyle, riley-vance, harper-ellison, lila-ferrante, paige-sandoval. Each has a page at `player.html?id=` plus that id. No sample name shares a first or last name with any real person named on this site.
+- Pictures: `img/sample/headshots.jpg` (one sheet of 12 portraits, 4 across and 3 down), `img/sample/team.jpg`, `img/sample/action1.jpg`, `action2.jpg`, `action3.jpg`. These are generated pictures, not photos of Fast Wizards players. If a file is missing the page shows a jersey number tile or a club tile in its place.
+- Pages that show sample data, each marked with a gold "Sample data" tag: the 16U Grover team page, the 12 sample player pages, the recruiting board (`players.html`, the 16U Grover group and its filter choice), and a "See a full team page" card on the home page and the teams page. The calendar page has one link to the sample team schedule.
+- Where it lives: all of it is in `js/sample.js`. Season totals, averages, leaders and the record are added up by `js/site.js` from the game lines in that file, so they cannot disagree with the scores.
+- The 19 real players, every real coach and all other teams are exactly as before: no stats, photos or bios were added to any real person.
+- To remove it: take the `js/sample.js` script tag out of the html files. The 16U team goes back to "Roster posts here" and every sample tag, card and player disappears.
