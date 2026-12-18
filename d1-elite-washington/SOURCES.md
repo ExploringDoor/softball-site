@@ -83,3 +83,11 @@ All from the club's own site (home page, alumni page and https://www.d1elite.com
 - The D-1 Shooter clinic photo and the "sold out" summer 2019 clinic: Jared's public training account, instagram.com/thed1shooter (22 posts, 2019 to 2020). Nothing was taken from his personal account.
 - The Instagram and Facebook links in the club's own footer (d1elitebasketball) both lead to "page not available". Worth telling Jared.
 - Max Mayo's coach line was updated: the club says "current player at Bellevue College"; the University of Providence 2026 to 27 roster lists him with Bellevue as his previous school.
+
+## Added December 18, 2026, round 2
+- Everett CC headshots (Bubba Palacol, Ano Palacol, Noah Parker) and coach Kaleb Bryson's photo: athletics.everettcc.edu roster and coaches pages, captured on screen because the site blocks plain downloads. Jordan Hentel's photo on that site is a broken image, so she has none here.
+- Bubba Palacol's honors: his Everett CC player page. Season numbers for Bubba Palacol, Noah Parker and Shawn Etheridge: Northwest Athletic Conference statistics, nwacsports.org.
+- Not found: Grace Walker on any Skagit Valley roster from 2021 to 2025; Taras Fesiienko on any Everett CC roster from 2023 to 2026; a photo of Shawn Etheridge.
+- Jared's story on the Coaches page: The Herald (Everett), "Athlete of the Week: Jared Stohl", December 4, 2009; his University of Portland roster biography; Sports Reference college basketball; Portland Pilots news, November 25, 2011. The same sources as the All Net Shooting Lab sample site.
+- All Net Shooting Lab section on the Training page: allnetlab.com. That site says trainings are led by Jared. It does not say who owns the lab, so this site says only that he leads the training.
+- Link preview image (img/og.jpg): made from the club's logo and its 2026 Super 24 champions photo.

@@ -265,14 +265,14 @@
   P.alumni = function () {
     var years = [];
     D.alumni.forEach(function (a) { if (years.indexOf(a.year) < 0) years.push(a.year); });
-    return pageHead('Alumni', 'Where D-1 Elite players went next', D.alumni.length + ' alumni from the classes of 2022 through 2025, and the college each one went on to, as listed on the club\'s own alumni page. Ten of them are shown with their college roster photo.') +
+    return pageHead('Alumni', 'Where D-1 Elite players went next', D.alumni.length + ' alumni from the classes of 2022 through 2025, and the college each one went on to, as listed on the club\'s own alumni page. ' + D.alumni.filter(function (a) { return a.photo; }).length + ' of them are shown with their college roster photo.') +
       '<section class="sec"><div class="wrap al">' +
       '<div class="al-list">' + years.map(function (y) {
         return '<div class="al-year"><h2><span>Class of</span>' + y + '</h2><ul>' + D.alumni.filter(function (a) { return a.year === y; }).map(function (a) {
           var meta = a.photo ? [a.num ? 'No. ' + a.num : '', a.pos, a.ht, a.season + ' roster'].filter(Boolean).join(' · ') : '';
           return '<li class="al-p">' + (a.photo ? '<img class="al-ph" src="img/alumni/' + a.photo + '" width="76" height="95" loading="lazy" alt="' + esc(a.name) + ', ' + esc(a.rosterSchool) + ' roster photo">' : '<span class="al-ph al-ph-0" aria-hidden="true">' + esc(initials(a.name)) + '</span>') +
-            '<div><strong>' + esc(a.name) + '</strong><span>' + esc(a.college) + '</span>' + (meta ? '<span class="al-meta">' + esc(meta) + '</span>' : '') + (a.now ? '<em>' + esc(a.now) + '</em>' : '') +
-            (a.url ? '<a class="al-link" href="' + a.url + '" target="_blank" rel="noopener">' + esc(a.rosterSchool) + ' roster page ' + ARROW + '</a>' : '') + '</div></li>';
+            '<div><strong>' + esc(a.name) + '</strong><span>' + esc(a.college) + '</span>' + (meta ? '<span class="al-meta">' + esc(meta) + '</span>' : '') + (a.note ? '<span class="al-note">' + esc(a.note) + '</span>' : '') + (a.now ? '<em>' + esc(a.now) + '</em>' : '') +
+            (a.url ? '<a class="al-link" href="' + a.url + '" target="_blank" rel="noopener">' + esc(a.linkLabel || (a.rosterSchool + ' roster page')) + ' ' + ARROW + '</a>' : '') + '</div></li>';
         }).join('') + '</ul></div>';
       }).join('') + '</div>' +
       '<aside class="al-side"><figure class="frame frame-tall"><img src="img/alumni-college.jpg" width="900" height="1200" alt="Two D-1 Elite alumni holding their college jerseys after a game"><figcaption>Two alumni after a college game. Photo from the club\'s alumni page.</figcaption></figure>' +
@@ -285,7 +285,7 @@
         ['commit-bates.jpg', 960, 960, 'Taras Fesiienko, committed to Bates'],
         ['alumni-argos.jpg', 1079, 1441, 'Three D-1 Elite alumni together at the University of Providence']
       ].map(function (p) { return '<figure><img src="img/' + p[0] + '" width="' + p[1] + '" height="' + p[2] + '" loading="lazy" alt="' + esc(p[3]) + '"><figcaption>' + esc(p[3]) + '</figcaption></figure>'; }).join('') + '</div>' +
-      '<p class="fine">Graphics and photos from the club\'s own alumni page and gallery. Headshots above are each college\'s own roster photo, with a link to the roster page it came from. Number, position and height are as that roster lists them.</p></div></section>' +
+      '<p class="fine">Graphics and photos from the club\'s own alumni page and gallery. Headshots above are each college\'s own roster photo, with a link to the roster page it came from. Number, position and height are as that roster lists them. Honors and season numbers under a name are from that school\'s own athletics site, or from the Northwest Athletic Conference statistics for the Everett and Bellevue players.</p></div></section>' +
       cta('The next names on this page are on the player board', 'High school players each have a page a college coach can open.');
   };
 
@@ -316,6 +316,22 @@
       ].map(function (r) { return '<tr><td>' + r.join('</td><td>') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
       '<p class="fine">Per game averages, from the career stats table pictured on d1elite.com/about.</p></div></div>' +
       '<p class="fine">Sources: the director\'s biography on d1elite.com (career total, WCC rank, Germany) and his University of Portland roster biography at portlandpilots.com (high school honors, .478 and .456 seasons, 10 threes against Idaho, All WCC honorable mention).</p></div></section>' +
+
+      '<section class="sec sec-dark" id="story"><div class="wrap">' + secHead('His story', 'Elite is made, not born') +
+      '<ol class="tl">' + [
+        ['Second grade', 'Hours in the gym with his dad', 'His father Eric, who played at Peninsula College, starts him on shooting drills, often with a ball feeding machine.'],
+        ['High school', 'Marysville Pilchuck', 'Four year starter, two time WesCo League Player of the Year, and the school\'s all time leading scorer.'],
+        ['2007 to 08', 'A freshman record', 'Makes 58 threes in his first season at the University of Portland, a Pilots freshman record.'],
+        ['January 2009', 'Nine threes, 33 points', 'Hits nine threes against San Francisco on the way to 89 for the season, third in the nation at .456.'],
+        ['November 2009', '5 for 5 against UCLA', 'Makes all five of his threes in Portland\'s upset of UCLA at the 76 Classic.'],
+        ['December 2009', 'Ten in one game', 'Ten threes against Idaho, a school and Chiles Center record at the time. He finishes the year at .478, the best in NCAA Division I.'],
+        ['2011', '336 threes', 'Leaves Portland with 1,401 points and 336 threes in 126 games, then signs with the Crailsheim Merlins in Germany.'],
+        ['Home', 'D-1 Elite', 'A back injury ends his playing days. He comes home to Marysville and starts a club for kids from 4th grade through high school.'],
+        ['2019', 'The D-1 Shooter', 'Runs shooting clinics and small group workouts under that name. The summer clinic sells out.'],
+        ['2026', 'Super 24 champions', 'D-1 Elite joins the NXT Wave Super 24 and wins a 2026 title.']
+      ].map(function (r) { return '<li><span class="tl-when">' + r[0] + '</span><div><strong>' + r[1] + '</strong><p>' + r[2] + '</p></div></li>'; }).join('') +
+      '<li class="tl-next"><span class="tl-when">Next</span><div><strong>All Net Shooting Lab</strong><p>Jared leads the training at a membership shooting gym planned for downtown Stanwood: five hoops, each with its own Dr Dish machine.</p><a class="tlink tlink-light" href="https://all-net-shooting-lab.vercel.app/" target="_blank" rel="noopener">See the sample site for the lab ' + ARROW + '</a></div></li></ol>' +
+      '<p class="fine">Sources: The Herald of Everett, Athlete of the Week, December 4, 2009 (his father, the ball feeding machine, UCLA). His University of Portland roster biography (high school honors, records, the .456 and .478 seasons). Sports Reference (126 games, 1,401 points, 336 threes). Portland Pilots news, November 25, 2011 (Crailsheim). The club\'s own site and Jared\'s training page (the club, the clinics, the Super 24). allnetlab.com (the lab).</p></div></section>' +
 
       '<section class="sec sec-tint"><div class="wrap">' + secHead('Staff', 'The coaches') +
       '<div class="staff">' + staff.map(function (c) {
@@ -423,6 +439,14 @@
       '<div><dt>Spots</dt><dd>18 per month. August sold out.</dd></div></dl>' +
       '<div class="empty">The next Only Makes series posts here when Jared sets the dates.</div></div>' +
       '<figure class="flyer"><img src="img/only-makes-flyer.jpg" width="1400" height="788" alt="Only Makes Shooting Series flyer for August and September 2025"><figcaption>The club\'s flyer for the 2025 series.</figcaption></figure>' +
+      '</div></section>' +
+      '<section class="sec sec-dark"><div class="wrap split">' +
+      '<div>' + secHead('Coming to Stanwood', 'All Net Shooting Lab') +
+      '<p>Jared also leads the training at All Net Shooting Lab, a membership shooting gym planned for downtown Stanwood. One half of the gym is five hoops that members reserve, each with its own Dr Dish machine and stat tracking. The other half is a half court for small group training and team rentals.</p>' +
+      '<p>The lab has its own sample site, built to go with this one.</p>' +
+      '<div class="btn-row"><a class="btn btn-light" href="https://all-net-shooting-lab.vercel.app/" target="_blank" rel="noopener">Open the lab sample site</a></div>' +
+      '<p class="fine">As described on allnetlab.com.</p></div>' +
+      '<dl class="facts facts-dark"><div><dt>5</dt><dd>Hoops members reserve, each with a Dr Dish machine</dd></div><div><dt>1,200</dt><dd>Shots an hour on a machine, the number the lab advertises</dd></div></dl>' +
       '</div></section>' +
       cta('Want in on the next series?', 'Text Jared and he will tell you when it opens.');
   };

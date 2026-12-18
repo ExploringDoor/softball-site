@@ -37,7 +37,7 @@ window.D1 = {
   coaches: [
     { id: 'jared-stohl', name: 'Jared Stohl', role: 'Founder and Director', line: 'Oversees all teams and training. University of Portland, class of 2011.' },
     { id: 'joe-fridrich', name: 'Joe Fridrich', role: 'Assistant Director', line: 'Oversees all scheduling. Marysville Pilchuck, 8th year coaching.' },
-    { id: 'kaleb-bryson', name: 'Kaleb Bryson', role: 'Coach', line: 'Assistant coach at Everett Community College.' },
+    { id: 'kaleb-bryson', photo: 'staff/kaleb-bryson.jpg', name: 'Kaleb Bryson', role: 'Coach', line: 'Assistant coach at Everett Community College.' },
     { id: 'luke-dobler', name: 'Luke Dobler', role: 'Coach', line: 'Whitworth University. D-1 Elite alumnus, class of 2022.' },
     { id: 'aaron-carlson', name: 'Aaron Carlson', role: 'Coach', line: '8th year coaching.' },
     { id: 'brandon-palacol', name: 'Brandon Palacol', role: 'Coach', line: '3rd year coaching.' },
@@ -85,13 +85,13 @@ window.D1 = {
 
   /* Alumni exactly as the club's Alumni page lists them: name, class, college. */
   alumni: [
-    { name: 'Bubba Palacol', year: 2025, college: 'Everett Community College' },
-    { name: 'Ano Palacol', year: 2025, college: 'Everett Community College' },
-    { name: 'Noah Parker', year: 2025, college: 'Everett Community College' },
+    { name: 'Bubba Palacol', photo: 'bubba-palacol.jpg', num: '10', pos: 'Guard', ht: '5\'11"', season: '2026 to 27', url: 'https://athletics.everettcc.edu/sports/mbkb/2026-27/bios/palacol_bubba_slh8', rosterSchool: 'Everett CC', note: 'Everett CC Men\'s Basketball Athlete of the Year for 2025 to 26 and All North Region First Team. Averaged 20.4 points and shot 39.3 percent from three.', year: 2025, college: 'Everett Community College' },
+    { name: 'Ano Palacol', photo: 'ano-palacol.jpg', num: '4', pos: 'Guard', ht: '5\'10"', season: '2026 to 27', url: 'https://athletics.everettcc.edu/sports/mbkb/2026-27/bios/palacol_mariano_0w9l', rosterSchool: 'Everett CC', year: 2025, college: 'Everett Community College' },
+    { name: 'Noah Parker', photo: 'noah-parker.jpg', num: '0', pos: 'Wing', ht: '6\'3"', season: '2026 to 27', url: 'https://athletics.everettcc.edu/sports/mbkb/2026-27/bios/parker_noah_6g60', rosterSchool: 'Everett CC', note: 'Started 22 of 29 games as a freshman in 2025 to 26 and averaged 9.8 points on 50.5 percent shooting.', year: 2025, college: 'Everett Community College' },
     { name: 'Quinn Swanson', photo: 'quinn-swanson.jpg', num: '23', pos: '', ht: '6\'1"', season: '2026 to 27', url: 'https://upargos.com/sports/mens-basketball/roster/quinn-swanson/7516', rosterSchool: 'University of Providence', year: 2024, college: 'University of Providence' },
     { name: 'Jaxon Dubiel', photo: 'jaxon-dubiel.jpg', num: '1', pos: 'Guard', ht: '6\'3"', season: '2026 to 27', url: 'https://wwuvikings.com/sports/mens-basketball/roster/jaxon-dubiel/9462', rosterSchool: 'Western Washington', year: 2024, college: 'Western Washington University' },
     { name: 'Kayden Stuit', year: 2024, college: 'Eastern Washington University' },
-    { name: 'Shawn Etheridge', year: 2024, college: 'Bellevue College' },
+    { name: 'Shawn Etheridge', url: 'https://nwacsports.org/sports/mbkb/2025-26/players/shawnetheridge1yai', linkLabel: 'NWAC player page', note: 'No. 0 at Bellevue. Shot 45.8 percent from three in 2025 to 26 (22 of 48) in 32 games.', year: 2024, college: 'Bellevue College' },
     { name: 'Max Mayo', photo: 'max-mayo.jpg', num: '15', pos: '', ht: '6\'1"', season: '2026 to 27', url: 'https://upargos.com/sports/mens-basketball/roster/max-mayo/7526', rosterSchool: 'University of Providence', year: 2024, college: 'Bellevue College and University of Providence', now: 'Now coaches the Boys 6th Grade team' },
     { name: 'John Floyd', photo: 'john-floyd.jpg', num: '12', pos: '', ht: '6\'2"', season: '2026 to 27', url: 'https://upargos.com/sports/mens-basketball/roster/john-floyd/7512', rosterSchool: 'University of Providence', year: 2024, college: 'University of Providence' },
     { name: 'David Zachman', photo: 'david-zachman.jpg', num: '14', pos: 'Guard', ht: '6\'5"', season: '2026 to 27', url: 'https://spufalcons.com/sports/mens-basketball/roster/david-zachman/4346', rosterSchool: 'Seattle Pacific', year: 2023, college: 'Seattle Pacific University' },
