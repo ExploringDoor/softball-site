@@ -1,0 +1,76 @@
+# D-1 Elite Washington sample site: sources
+
+All club facts were read on December 18, 2026. The club's own site is a Wix site; pages were fetched once each, slowly, and the text was read from the HTML Wix serves. Nothing was taken from a logged in page.
+
+## Club identity, contact, colors, logo
+- Name, motto ("Play for each other"), phone, email, Venmo handle, Instagram and Facebook links: https://www.d1elite.com (home page and footer).
+- "Elite is Made.. Not Born" tagline: https://www.d1elite.com/about
+- Logo and colors: the club's logo file on d1elite.com (graphite box #55565A, purple #440087, white). `img/logo.png` is that file with the graphite box keyed out. `img/icon.png` is a redrawn quartered ball in the same colors.
+- Team store link: https://www.d1elite.com/jersey-s-apparel (links to d1elite.gearupsports.net).
+- Nonprofit status: the club's Parent Info page (https://www.d1elite.com/blank) says "We are a non-profit"; GuideStar lists "D-1 Elite", EIN 81-1722977, ruling year 2017, Jared Stohl as Director: https://www.guidestar.org/profile/81-1722977
+
+## Teams, coaches per team, rosters, practice times
+One team page each on d1elite.com. Player names are carried over exactly as typed there. No number, grade, grad year or position is shown for any player because the club does not list them.
+- Boys 17U Super 24 (Stohl, Bryson), 10 players: https://www.d1elite.com/copy-of-boys-8th-grade-preston
+- Boys 17U Super 24, second team (Dobler, Bryson), 7 players: https://www.d1elite.com/copy-of-boys-super24-jr-17u
+- Boys 16U Super 24 sophomores (Carlson), 7 players: https://www.d1elite.com/boys-class-of-2021
+- Boys 15U Super 24 freshmen (Palacol), 7 players: https://www.d1elite.com/copy-of-boys-8th
+- Boys 8th (TJ Rice), 7 players: https://www.d1elite.com/copy-of-boys-5th-grade
+- Boys 7th (Jackson), 9 players: https://www.d1elite.com/copy-of-boys-7th
+- Boys 6th (Mayo), 8 players: https://www.d1elite.com/copy-of-boys-7th-1
+- Boys 5th (Phelps), 7 players: https://www.d1elite.com/copy-of-boys-7th-2
+- Boys 4th: no team page. Listed in the club's "2026 Coaches Per Team" list as "TBD (Coach Jared Assisted)". Shown with "Roster posts here".
+- Girls 8th (Fridrich), 8 players: https://www.d1elite.com/copy-of-girls-7th
+- Girls 7th (Murphy), 8 players: https://www.d1elite.com/copy-of-boys-6th
+- Girls 6th (Charlton), 9 players: https://www.d1elite.com/copy-of-girls-5th
+- Girls 5th (Walker), 9 players: https://www.d1elite.com/copy-of-boys-5th
+- Girls 4th (Hentel), 10 players: https://www.d1elite.com/copy-of-boys-11th-17u
+- Total: 14 teams, 13 with rosters, 106 players.
+- Practice and training times: the line at the bottom of each team page. Home gym "MPHS" is spelled out on the Tryouts page as Marysville Pilchuck High School.
+- The name "Team Dobler" / "Team Stohl" for the two 17U teams is mine, to tell the two pages apart. The club gives both the same heading.
+
+## Coach notes
+- "2026 Coaches Per Team" list, Director and Assistant Director roles, alternate coach: https://www.d1elite.com/about and https://www.d1elite.com/tryouts (same list on both).
+- Max Mayo and Luke Dobler as alumni: https://www.d1elite.com/general-5
+
+## Jared Stohl
+- Club biography (Marysville Pilchuck, University of Portland, 336 career threes, 3rd all time in the WCC, 10 threes in a game, .478 in 2010, one pro season in Germany, back injury, the quote): https://www.d1elite.com/about
+- University of Portland roster biography (four year starter, two time WesCo League Player of the Year, school's all time leading scorer, .478 NCAA leader in 2009 to 10, third nationally at .456 in 2008 to 09, 10 threes against Idaho as a school and Chiles Center record, All WCC honorable mention twice, career leader in threes at Portland through his junior year with 245): https://portlandpilots.com/sports/mens-basketball/roster/jared-stohl/1381
+- The 336 total, the WCC rank and the Germany season come from the club's own page only. I did not find a second source for them.
+- Photo `img/stohl-portland.jpg`: on the club's home page, file name "jared vs Klay.jpg". It is very likely a press photo whose rights belong to a photographer or wire service. Ask Jared where it came from before any public launch. The Getty watermarked photo on the About page was not used.
+
+## Alumni (18)
+- Names, class years and colleges: https://www.d1elite.com/general-5
+- Two small fixes to the club's typing: "Bate College" is shown as Bates College (the club's own gallery graphic says Bates), and "Puget Sound University" is shown as University of Puget Sound.
+
+## Tryouts
+- Dates, times, gyms, the $10 fee, what to bring, how teams are posted, the sign up form's fields: https://www.d1elite.com/tryouts
+- The page gives no year. Saturday January 30, Sunday January 31, Saturday February 6 and Sunday February 7 are correct weekdays for 2027 (not 2026), and the same page's coach list says "2027 (Coming Soon)", so the site calls these the tryouts for the next season.
+
+## Season, dues, what dues cover, expectations
+- https://www.d1elite.com/tryouts ("Season Info") and https://www.d1elite.com/blank ("Parent Info" letter signed by Jared Stohl).
+
+## Training
+- Monthly plans ($100 for four, $200 unlimited up to 12, 30 spots): https://www.d1elite.com/trainings
+- Only Makes Shooting Series description: https://www.d1elite.com/book-online ; August sold out: https://www.d1elite.com/shop ; time, place, grades and "18 open spots": the club's own flyer (`img/only-makes-flyer.jpg`).
+
+## Super 24
+- "Now a Member of the NXT WAVE SUPER 24!" and "2026 SUPER 24 CHAMPIONS!!" with two photos: https://www.d1elite.com
+- What the circuit is, levels, three stages (2026: Beaverton, Auburn, Beaverton), invitation only: https://hoopsourcebasketball.com/super24/
+- D-1 Elite listed as a committed program: https://hoopsourcebasketball.com/gentlemen-committed-programs/
+- "April into July" for 2026: the circuit's Exposure Events listing title (Apr 18 to Jul 26, 2026), seen in search results only. Exposure Events blocks automated reading and its robots file disallows it, so no game schedule or result was taken from there.
+- Girls 9th "PUMA (NXTPRO Circuit)" team: an option in the club's tryout form.
+
+## Photos
+All from the club's own site (home page, alumni page and https://www.d1elite.com/athlete-gallery). Shown whole, never cropped. Graphics that show a player's height, weight, hometown or school (the commitment graphics in the club's gallery) were left out.
+
+## Could not confirm, left out
+- Any 2027 tournament schedule. None is posted by the club or the circuit. Every team page says "posts here".
+- Which team won the 2026 Super 24 title. The photo's file name on the club's site is "16u.heic", so it sits on the 16U page, but the club's text does not name the team.
+- A "March 6th" boys tryout at Totem Middle School at the top of the Tryouts page. No year, and March 6 falls on a Friday in 2026 and a Saturday in 2027, so I could not tell if it is old or new. Left out.
+- The practice calendar pictures on https://www.d1elite.com/practice-schedule (their weekdays match 2022). Left out.
+- Open gym dates on https://www.d1elite.com/webinar-registration (December 8 and 15, no year, weekdays match 2024). Left out.
+- The club's founding year. The Parent Info letter says "started 11 years ago" with no date. GuideStar's ruling year is 2017 and a Prep Hoops article from June 28, 2018 calls it a new program (https://prephoops.com/?p=367545).
+- Street addresses for the two high schools. The club does not print them, so the Directions links search by school name.
+- The club's Instagram and Facebook pages. Both need a login to read, so nothing was taken from them.
+- A page at mchalebasketball.com titled "Fall AAU-D1 Elite" belongs to a different club in Kentucky. Not used.
