@@ -16,7 +16,7 @@
      the commits list or the real player count. */
   var S = window.LEGENDS_SAMPLE || null;
   var SPLAYERS = S ? S.players.map(function (r, i) {
-    return { id: slug(r.name), team: S.team.id, num: r.num, name: r.name, pos: r.pos, grad: r.grad, photo: '', sample: true, cell: [1, 2, 3, 8, 12, 4, 10, 7, 5, 6, 9, 11][i] - 1, x: r };
+    return { id: slug(r.name), team: S.team.id, num: r.num, name: r.name, pos: r.pos, grad: r.grad, photo: '', sample: true, cell: i, face: [1, 2, 3, 8, 12, 4, 10, 7, 5, 6, 9, 11][i] - 1, x: r };
   }) : [];
   var ALL = PLAYERS.concat(SPLAYERS);
   function team(id) { return D.teams.filter(function (t) { return t.id === id; })[0] || (S && S.team.id === id ? S.team : undefined); }
@@ -90,7 +90,7 @@
   }
 
   var STAG = '<em class="stag">Sample</em>';
-  function sprite(p) { return '<i class="sp" style="background-position:' + (p.cell % 4) * 33.3333 + '% ' + Math.floor(p.cell / 4) * 50 + '%"></i>'; }
+  function sprite(p) { return '<i class="sp" style="background-position:' + (p.face % 4) * 33.3333 + '% ' + Math.floor(p.face / 4) * 50 + '%"></i>'; }
   function plate(p, cls) {
     if (p.sample) return '<span class="pp pp-num pp-sp ' + (cls || '') + '" role="img" aria-label="' + esc(p.name) + ', sample player photo"><b>' + esc(p.num) + '</b>' + sprite(p) + '</span>';
     return p.photo
