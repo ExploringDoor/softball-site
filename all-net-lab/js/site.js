@@ -1,5 +1,5 @@
 /* All Net Shooting Lab demo. Plain JavaScript, no libraries.
-   Nothing on this site sends or stores anything a visitor types. */
+   Nothing on this site is sent anywhere. Sample choices stay in this tab. Five spot test scores stay on this phone. */
 (function () {
   'use strict';
   var LAB = window.LAB;
@@ -7,15 +7,8 @@
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
-  function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function price(id) { var p = LAB.plans[id]; return '$' + p.lo + ' to $' + p.hi + ' ' + p.per; }
-  function hoursText(h) {
-    var m = Math.round(h * 60), H = Math.floor(m / 60), M = m % 60;
-    if (!H) return M + ' min';
-    return H + (H === 1 ? ' hour' : ' hours') + (M ? ' ' + M + ' min' : '');
-  }
-  function trimNum(n) { return (Math.round(n * 10) / 10).toString(); }
 
   /* menu */
   var btn = $('.menu-btn'), nav = $('#nav');
@@ -25,37 +18,6 @@
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       btn.textContent = open ? 'Close' : 'Menu';
     });
-  }
-
-  /* reps calculator: every figure comes from the lab's own numbers in data.js */
-  var calc = $('#calc');
-  if (calc) {
-    var range = $('#calc-range', calc);
-    var drawCalc = function () {
-      var n = parseInt(range.value, 10);
-      var planId = n === 1 ? 's1' : n === 2 ? 's2' : 'su';
-      var mins = LAB.plans[planId].mins;
-      var per = LAB.shotsPerHour * mins / 60;
-      var week = n * per, month = week * LAB.weeksPerMonth, year = week * 52;
-      var labH = n * mins / 60;
-      var gymLo = week / LAB.shotsPerHour * LAB.gymHoursLo, gymHi = week / LAB.shotsPerHour * LAB.gymHoursHi;
-      $('#calc-n').textContent = n;
-      $('#calc-n-word').textContent = (n === 1 ? 'session a week' : 'sessions a week') + (planId === 'su' ? ', up to 1 hour each' : ', 45 minutes each');
-      $('#calc-week').textContent = fmt(week);
-      $('#calc-month').textContent = fmt(month);
-      $('#calc-year').textContent = fmt(year);
-      $('#calc-math').textContent = n + ' x ' + mins + ' min at ' + fmt(LAB.shotsPerHour) + ' shots an hour = ' + fmt(week) +
-        ' a week. x ' + LAB.weeksPerMonth + ' weeks = ' + fmt(month) + ' a month. x 52 weeks = ' + fmt(year) + ' a year.';
-      $('#calc-lab-h').textContent = hoursText(labH);
-      $('#calc-gym-h').textContent = trimNum(gymLo) + ' to ' + trimNum(gymHi) + ' hours';
-      $('#bar-lab').style.width = (labH / gymHi * 100) + '%';
-      $('#bar-gym-lo').style.width = (gymLo / gymHi * 100) + '%';
-      $('#calc-plan').innerHTML = 'That is the <b>' + esc(LAB.plans[planId].name) + '</b> membership: ' +
-        esc(LAB.plans[planId].detail) + '. <span class="mono">' + price(planId) + '</span>, prices subject to change.';
-      range.setAttribute('aria-valuetext', n + (n === 1 ? ' session' : ' sessions') + ' a week');
-    };
-    range.addEventListener('input', drawCalc);
-    drawCalc();
   }
 
   /* membership picker */
@@ -106,8 +68,10 @@
           '</b>, the lab\'s combo package: <span class="mono">' + price(cmp) + '</span></p></div>' + includes();
         q.push('m=' + s, 't=' + t);
       }
+      var reps = want !== 'train' && s ? ({ s1: 1, s2: 2, su: 3 })[s] : 0;
       html += '<p class="subject">Price ranges are the lab\'s own. All prices subject to change.</p>' +
-        '<a class="btn" href="pre-sign-up.html?' + q.join('&') + '">Pre-sign up with this pick</a>';
+        '<div class="btns"><a class="btn" href="pre-sign-up.html?' + q.join('&') + '">Pre-sign up with this pick</a>' +
+        (reps ? '<a class="btn ghost" href="reps.html?n=' + reps + '">What that costs a session</a>' : '') + '</div>';
       out.hidden = false;
       out.innerHTML = html;
     };
@@ -119,6 +83,14 @@
   var plan = $('#plan');
   if (plan) {
     var info = $('#zone-info');
+    var chips = $all('.plan-wrap .chip');
+    /* one action link for the zones a visitor can try in the sample */
+    var action = function (key, bay) {
+      if (key === 'bay') return bay ? ['book.html?b=' + bay, 'Book bay 0' + bay + ' (sample)'] : ['book.html', 'Book a bay (sample)'];
+      if (key === 'half') return ['team-rentals.html', 'Ask for the half court'];
+      if (key === 'door') return ['pass.html', 'See the sample door pass'];
+      return null;
+    };
     var show = function (key, bay) {
       var z = LAB.zones[key];
       if (!z) return;
@@ -126,17 +98,19 @@
         var on = g.getAttribute('data-zone') === key && (key !== 'bay' || !bay || g.getAttribute('data-bay') === bay);
         if (on) g.classList.add('on'); else g.classList.remove('on');
       });
-      $all('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-zone') === key ? 'true' : 'false'); });
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-zone') === key ? 'true' : 'false'); });
       var title = key === 'bay' && bay ? 'Bay 0' + bay : z.title;
       info.innerHTML = '<span class="tag">' + esc(z.tag) + '</span><h3>' + esc(title) + '</h3><p>' + esc(z.text) + '</p>' +
         '<ul class="ticklist">' + z.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>';
+      var act = action(key, bay);
+      if (act) info.innerHTML += '<p style="margin:14px 0 0"><a class="go" href="' + esc(act[0]) + '">' + esc(act[1]) + '</a></p>';
     };
     $all('g[data-zone]', plan).forEach(function (g) {
       var go = function () { show(g.getAttribute('data-zone'), g.getAttribute('data-bay')); };
       g.addEventListener('click', go);
       g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
     });
-    $all('.chip').forEach(function (c) { c.addEventListener('click', function () { show(c.getAttribute('data-zone'), ''); }); });
+    chips.forEach(function (c) { c.addEventListener('click', function () { show(c.getAttribute('data-zone'), ''); }); });
     show('bay', '3');
   }
 
