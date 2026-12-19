@@ -32,28 +32,30 @@
   /* the quartered ball from the club logo, used as a mark and as an avatar */
   function qball(text, cls) { return '<span class="qb ' + (cls || '') + '" aria-hidden="true"><i></i>' + (text ? '<b>' + esc(text) + '</b>' : '') + '</span>'; }
 
+  /* a 1 at the end keeps a page in the phone menu and the footer but out of the desktop row, which has room for eight */
   var NAV = [
     ['teams.html', 'Teams', 'teams team'],
     ['players.html', 'Players', 'players player'],
     ['alumni.html', 'Alumni', 'alumni'],
     ['coaches.html', 'Coaches', 'coaches'],
-    ['super24.html', 'Super 24', 'super24'],
+    ['super24.html', 'Super 24', 'super24', 1],
     ['training.html', 'Training', 'training'],
     ['tryouts.html', 'Tryouts', 'tryouts register'],
-    ['about.html', 'About', 'about'],
+    ['about.html', 'About', 'about', 1],
+    ['store.html', 'Store', 'store item bag checkout'],
     ['sample.html', 'Sample', 'sample']
   ];
-  var MORE = [['gyms.html', 'Gyms and practice'], ['photos.html', 'Photos'], ['contact.html', 'Contact'], ['register.html', 'Tryout sign up']];
+  var MORE = [['gyms.html', 'Gyms and practice'], ['photos.html', 'Photos'], ['contact.html', 'Contact'], ['bag.html', 'Bag'], ['register.html', 'Tryout sign up']];
 
   function header() {
-    var links = NAV.map(function (n) {
+    var links = NAV.filter(function (n) { return !n[3]; }).map(function (n) {
       var on = n[2].split(' ').indexOf(page) > -1;
       return '<a href="' + n[0] + '"' + (on ? ' class="on" aria-current="page"' : '') + '>' + n[1] + '</a>';
     }).join('');
     return '<div class="sample">Sample site built for D-1 Elite Washington. Not the club\'s live site.</div>' +
       '<header class="top"><div class="wrap top-in">' +
       '<a class="brand" href="index.html" aria-label="D-1 Elite Washington, home"><img src="img/logo.png" width="568" height="308" alt="D-1 Elite Washington"></a>' +
-      '<nav class="nav" aria-label="Main">' + links + '</nav>' +
+      '<nav class="nav" aria-label="Main">' + links + '</nav>' + bagLink() +
       '<a class="btn btn-light top-cta" href="register.html">Tryout sign up</a>' +
       '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet"><span></span><span></span><span></span><em>Menu</em></button>' +
       '</div>' +
@@ -68,7 +70,7 @@
       '<div class="foot-brand"><img src="img/logo.png" width="568" height="308" alt="D-1 Elite Washington"><p>' + esc(C.city) + '<br>"' + esc(C.motto) + '"</p></div>' +
       '<div><h4>Club</h4><a href="teams.html">Teams</a><a href="players.html">Players</a><a href="alumni.html">Alumni</a><a href="coaches.html">Coaches</a><a href="sample.html">Sample teams</a></div>' +
       '<div><h4>Join</h4><a href="tryouts.html">Tryouts</a><a href="register.html">Tryout sign up</a><a href="training.html">Training</a><a href="gyms.html">Gyms and practice</a></div>' +
-      '<div><h4>More</h4><a href="about.html">About</a><a href="super24.html">Super 24</a><a href="photos.html">Photos</a><a href="contact.html">Contact</a></div>' +
+      '<div><h4>More</h4><a href="about.html">About</a><a href="super24.html">Super 24</a><a href="store.html">Team store</a><a href="photos.html">Photos</a><a href="contact.html">Contact</a></div>' +
       '</div><div class="wrap foot-base"><span>D-1 Elite Washington, 2026</span><span>Sample site. Club facts read from d1elite.com on ' + esc(C.asOf) + '.</span></div></footer>';
   }
 
@@ -472,6 +474,118 @@
       '<nav class="pn"><div class="wrap pn-in"><a href="' + plink(prev) + '"><span>Previous player</span><strong>' + esc(prev.name) + '</strong></a><a href="' + plink(next) + '"><span>Next player</span><strong>' + esc(next.name) + '</strong></a></div></nav>';
   }
 
+  /* ---------- team store (js/store.js) ----------
+     A sample store with a bag and a sample checkout. Nothing here makes a network request of any kind.
+     The bag lives in sessionStorage so it survives moving between pages. For each line it holds the item id, the size,
+     the quantity, the jersey number and the last name, and nothing else.
+     The checkout fields (names, email, mobile, address) are read from the page when a step is checked. They are never stored. */
+  var ST = window.D1STORE || null;
+  var STORE_PAGES = ['store', 'item', 'bag', 'checkout'];
+  var BAG_KEY = 'd1bag', BAG_MAX = 10, bagNow = null;
+  var BAG_SVG = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.5h-11z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  var LESS = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 10h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  var MORE_SVG = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 10h10M10 5v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  function sitem(id) { return ST ? ST.items.filter(function (i) { return i.id === id; })[0] : null; }
+  function sizesOf(it) { var a = []; it.sizes.forEach(function (k) { ST.sizes[k].forEach(function (s) { a.push(s[0]); }); }); return a; }
+  function usd(n) { return '$' + commas(n); }
+  function cleanLast(s) { return String(s == null ? '' : s).toUpperCase().replace(/[^A-Z' -]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14); }
+  /* one clean bag line, or null. These five fields are the only things ever kept. */
+  function bagLine(o) {
+    var it = o && sitem(o.id);
+    if (!it) return null;
+    var sizes = sizesOf(it), size = sizes.indexOf(o.size) > -1 ? o.size : '';
+    if (sizes.length && !size) return null;
+    var num = it.num && /^\d{1,2}$/.test(String(o.num == null ? '' : o.num)) ? String(o.num) : '';
+    return { id: it.id, size: size, qty: Math.max(1, Math.min(BAG_MAX, parseInt(o.qty, 10) || 1)), num: num, last: it.last ? cleanLast(o.last) : '' };
+  }
+  function bagGet() {
+    if (bagNow) return bagNow;
+    var a = [];
+    try { a = JSON.parse(window.sessionStorage.getItem(BAG_KEY) || '[]'); } catch (e) { a = []; }
+    bagNow = (Array.isArray(a) ? a : []).map(bagLine).filter(Boolean);
+    return bagNow;
+  }
+  function bagSet(a) {
+    bagNow = a;
+    /* if the browser will not keep it, the bag still works until the page is left */
+    try { if (a.length) window.sessionStorage.setItem(BAG_KEY, JSON.stringify(a)); else window.sessionStorage.removeItem(BAG_KEY); } catch (e) { /* nothing to do */ }
+    bagBadge();
+  }
+  function bagCount() { return ST ? bagGet().reduce(function (n, l) { return n + l.qty; }, 0) : 0; }
+  function bagSub() { return bagGet().reduce(function (n, l) { return n + l.qty * sitem(l.id).price; }, 0); }
+  function lineBits(l) { return [l.size || 'One size', l.num !== '' ? 'No. ' + l.num : '', l.last].filter(Boolean).join(' · '); }
+  function items(n) { return n + (n === 1 ? ' item' : ' items'); }
+
+  /* the bag link in the header. Hidden while the bag is empty, except on the store pages. */
+  function bagLink() {
+    if (!ST) return '';
+    var n = bagCount(), show = n > 0 || STORE_PAGES.indexOf(page) > -1;
+    return '<a class="bag-link" id="baglink" href="bag.html" aria-label="Bag, ' + items(n) + '"' + (show ? '' : ' hidden') + '>' + BAG_SVG + '<b id="bagn"' + (n ? '' : ' hidden') + '>' + n + '</b></a>';
+  }
+  function bagBadge() {
+    var a = document.getElementById('baglink'), b = document.getElementById('bagn'), n = bagCount();
+    if (!a || !b) return;
+    a.setAttribute('aria-label', 'Bag, ' + items(n));
+    a.hidden = !(n > 0 || STORE_PAGES.indexOf(page) > -1);
+    b.textContent = n; b.hidden = !n;
+  }
+
+  /* A product picture, shown whole in a square. The tile underneath (ball mark and item name) is what shows if the file is not there. */
+  function pic(it, cls, alt, lazy) {
+    return '<span class="pic' + (cls ? ' ' + cls : '') + '"><span class="pic-0" aria-hidden="true">' + qball('', cls === 'pic-sm' ? 'qb-sm' : 'qb-md') + '<em>' + esc(it.name) + '</em></span>' +
+      '<img src="img/store/' + it.id + '.jpg" alt="' + (alt ? esc(it.name) : '') + '" width="900" height="900"' + (lazy ? ' loading="lazy"' : '') +
+      ' onload="this.parentNode.classList.add(\'in\')" onerror="this.parentNode.removeChild(this)"></span>';
+  }
+  function pcard(it) {
+    return '<a class="pcard" href="item.html?id=' + it.id + '" data-g="' + it.group + '">' + pic(it, '', false, true) + '<strong>' + esc(it.name) + '</strong><span class="pcard-p">' + usd(it.price) + '</span></a>';
+  }
+  /* the sample line: in full at the top of the store, small on the item, bag and checkout pages */
+  function storeLine(cls) { return '<p class="' + cls + '"><strong>' + esc(ST.line.split('. ')[0]) + '.</strong> ' + esc(ST.line.split('. ').slice(1).join('. ')) + '</p>'; }
+  function storeHead(title, crumb) {
+    return '<section class="ph ph-s"><div class="wrap"><p class="crumb">' + crumb + '</p><p class="kick">' + qball('', 'qb-xs') + 'Team store</p><h1>' + title + '</h1></div></section>';
+  }
+  function storeDown(title) {
+    return pageHead('Store', title) + '<section class="sec"><div class="wrap"><div class="empty">The store did not load. Reload the page.</div></div></section>';
+  }
+  function qtyBox(n, k) {
+    var d = k == null ? '' : ' data-k="' + k + '"';
+    return '<span class="qty"><button type="button" data-q="-1"' + d + ' aria-label="One fewer">' + LESS + '</button><span class="qty-n" id="qty' + (k == null ? '' : k) + '">' + n + '</span><button type="button" data-q="1"' + d + ' aria-label="One more">' + MORE_SVG + '</button></span>';
+  }
+  function bagLines(edit) {
+    return '<div class="bls' + (edit ? '' : ' bls-ro') + '">' + bagGet().map(function (l, k) {
+      var it = sitem(l.id);
+      return '<div class="bl">' + pic(it, 'pic-sm', false, false) +
+        '<div class="bl-main">' + (edit ? '<a href="item.html?id=' + it.id + '">' + esc(it.name) + '</a>' : '<strong>' + esc(it.name) + '</strong>') + '<span>' + esc(lineBits(l)) + '</span><span>' + (edit ? usd(it.price) + ' each' : 'Quantity ' + l.qty) + '</span></div>' +
+        (edit ? '<div class="bl-row">' + qtyBox(l.qty, k) + '<button type="button" class="rm" data-rm="' + k + '">Remove</button><b>' + usd(it.price * l.qty) + '</b></div>' : '<b class="bl-t">' + usd(it.price * l.qty) + '</b>') + '</div>';
+    }).join('') + '</div>';
+  }
+  function totals(ship) {
+    var sub = bagSub(), fee = ship ? ST.ship.fee : 0;
+    return '<dl class="tots"><div><dt>Subtotal, ' + items(bagCount()) + '</dt><dd>' + usd(sub) + '</dd></div>' +
+      '<div><dt>' + (ship ? 'Shipping, flat sample fee' : 'Pick up at practice') + '</dt><dd>' + (ship ? usd(fee) : 'Free') + '</dd></div>' +
+      '<div class="tots-t"><dt>Total</dt><dd>' + usd(sub + fee) + '</dd></div></dl>';
+  }
+  /* pickup or shipping: two big choices. The gym is the club's real home gym. */
+  function delivery(ship) {
+    var gym = D.gyms.mphs;
+    return '<div class="picks" role="radiogroup" aria-label="Pick up or shipping">' +
+      '<label class="pick' + (ship ? '' : ' on') + '"><input type="radio" name="del" value="pickup" id="del-pickup"' + (ship ? '' : ' checked') + '><span><strong>Pick up at practice</strong><em>Free. At ' + esc(gym.name) + ', ' + esc(gym.town) + '.</em></span></label>' +
+      '<label class="pick' + (ship ? ' on' : '') + '"><input type="radio" name="del" value="ship" id="del-ship"' + (ship ? ' checked' : '') + '><span><strong>Ship to me</strong><em>' + usd(ST.ship.fee) + ' flat. A sample fee.</em></span></label></div>';
+  }
+  function bagBody(ship) {
+    if (!bagGet().length) return '<div class="empty">Your bag is empty.</div><div class="btn-row"><a class="btn btn-solid" href="store.html">Back to the store</a></div>';
+    return '<div class="bag"><div>' + bagLines(true) + '<a class="tlink" href="store.html">Keep shopping ' + ARROW + '</a></div>' +
+      '<div class="sum"><h2>Your order</h2>' + delivery(ship) + totals(ship) +
+      '<a class="btn btn-solid btn-big" id="go" href="checkout.html' + (ship ? '?ship=1' : '') + '">Check out</a>' + storeLine('snote') + '</div></div>';
+  }
+  /* the home page strip */
+  function storeStrip() {
+    if (!ST) return '';
+    return '<section class="sec sec-tint"><div class="wrap"><p class="kick">' + qball('', 'qb-xs') + 'Team store' + stag('Sample store') + '</p><h2>Gear for players, parents and fans</h2>' +
+      '<div class="pgrid">' + ['uniform', 'hoodie-purple', 'tee-play', 'backpack'].map(sitem).filter(Boolean).map(pcard).join('') + '</div>' +
+      '<a class="tlink pgrid-more" href="store.html">Open the team store ' + ARROW + '</a></div></section>';
+  }
+
   /* ---------- pages ---------- */
   var P = {};
 
@@ -517,6 +631,8 @@
         return '<a class="tcard" href="tryouts.html"><span class="tcard-n">Tryout ' + s.n + '</span><strong>' + esc(g.name) + '</strong>' +
           s.days.map(function (d) { return '<span>' + d.who + ': ' + esc(d.date) + '</span>'; }).join('') + '<em>Times by grade ' + ARROW + '</em></a>';
       }).join('') + '</div><p class="fine">Dates as posted by the club on ' + esc(C.asOf) + '. The fee is ' + D.tryouts.fee + '.</p></div></section>' +
+
+      storeStrip() +
 
       '<section class="sec"><div class="wrap split">' +
       '<figure class="frame frame-tall"><img src="img/alumni-college.jpg" width="900" height="1200" alt="Two D-1 Elite alumni holding their college jerseys after a game"><figcaption>Two alumni after a college game. Photo from the club\'s alumni page.</figcaption></figure>' +
@@ -762,7 +878,7 @@
 
       '<section class="sec sec-tint"><div class="wrap narrow">' + secHead('Gear', 'Team store') +
       '<p>The club runs a Nike team store for D-1 Elite apparel. The club collects jersey sizes and numbers at the start of the season.</p>' +
-      '<a class="btn btn-line" href="' + C.gearStore + '" target="_blank" rel="noopener">Open the D-1 Elite team store</a></div></section>' +
+      '<a class="btn btn-line" href="store.html">Open the team store</a></div></section>' +
       cta('Ready to try out?', 'One tryout is required. Two is better.');
   };
 
@@ -929,7 +1045,7 @@
       '<div>' + secHead('Follow', 'Updates') + '<p>The club posts updates on Instagram and Facebook.</p>' +
       '<div class="rlist"><a class="crow" href="' + C.instagram + '" target="_blank" rel="noopener"><span class="prow-main"><strong>Instagram</strong><span>d1elitebasketball</span></span>' + ARROW + '</a>' +
       '<a class="crow" href="' + C.facebook + '" target="_blank" rel="noopener"><span class="prow-main"><strong>Facebook</strong><span>d1elitebasketball</span></span>' + ARROW + '</a>' +
-      '<a class="crow" href="' + C.gearStore + '" target="_blank" rel="noopener"><span class="prow-main"><strong>Team store</strong><span>D-1 Elite Nike apparel</span></span>' + ARROW + '</a></div>' +
+      '<a class="crow" href="store.html"><span class="prow-main"><strong>Team store</strong><span>Uniforms, hoodies, tees and more</span></span>' + ARROW + '</a></div>' +
       '<div class="note"><strong>Help with dues</strong><p>' + esc(D.season.aid) + '</p></div></div>' +
       '</div></section>' + cta('Thinking about trying out?', 'Sign up and a coach will come watch you play first.');
   };
@@ -975,6 +1091,97 @@
         return '<a class="crow" href="' + g[2] + '"><span class="prow-main"><strong>' + g[0] + '</strong><span>' + g[1] + '</span></span>' + ARROW + '</a>';
       }).join('') + '</div>' +
       '<p class="fine">Each line opens that part of a sample page.</p></div></section>';
+  };
+
+  P.store = function () {
+    if (!ST) return storeDown('Team store');
+    return '<section class="ph"><div class="wrap"><p class="kick">' + qball('', 'qb-xs') + 'Store</p><h1>Team store</h1>' +
+      '<p class="ph-sub">Uniforms, practice gear and club apparel for players, parents and fans.</p>' + storeLine('sline') + '</div></section>' +
+      '<section class="sec"><div class="wrap">' +
+      '<div class="chips" role="group" aria-label="Filter the store"><button type="button" class="chip on" data-f="all">All</button>' +
+      ST.groups.map(function (g) { return '<button type="button" class="chip" data-f="' + g[0] + '">' + g[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="pgrid" id="pgrid">' + ST.items.map(pcard).join('') + '</div>' +
+      '<p class="fine">' + ST.items.length + ' items. Every price here is a sample price.</p>' +
+      '<div class="note"><strong>The club\'s real store</strong><p>D-1 Elite sells its gear today through a team store run by GearUp Sports.</p>' +
+      '<a class="tlink" href="' + C.gearStore + '" target="_blank" rel="noopener">Open the club\'s GearUp store ' + ARROW + '</a></div>' +
+      '</div></section>';
+  };
+
+  P.item = function () {
+    if (!ST) return storeDown('Team store');
+    var it = sitem(qs.get('id')) || ST.items[0];
+    var group = ST.groups.filter(function (g) { return g[0] === it.group; })[0][1];
+    var others = ST.items.filter(function (x) { return x !== it && x.group === it.group; }).concat(ST.items.filter(function (x) { return x.group !== it.group; })).slice(0, 4);
+    document.title = it.name + ' | D-1 Elite Washington team store';
+    var sizes = it.sizes.length
+      ? '<div class="opt"><p class="opt-h" id="size-h">Size</p><div class="sizes" role="group" aria-labelledby="size-h">' + it.sizes.map(function (k) {
+        return '<div class="sz-row"><span>' + (k === 'youth' ? 'Youth' : 'Adult') + '</span><div>' + ST.sizes[k].map(function (s) {
+          return '<button type="button" class="sz" aria-pressed="false" data-size="' + s[0] + '" aria-label="' + s[0] + '">' + s[1] + '</button>';
+        }).join('') + '</div></div>';
+      }).join('') + '</div><p class="err" id="size-e" hidden>Pick a size.</p></div>'
+      : '<div class="opt"><p class="opt-h">Size</p><p class="one">One size</p></div>';
+    var fields = (it.num ? '<div class="fld"><label for="pnum">Jersey number' + (it.num === 'may' ? ', if you want one' : '') + '</label><input id="pnum" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-describedby="pnum-e"><p class="err" id="pnum-e" hidden></p></div>' : '') +
+      (it.last ? '<div class="fld"><label for="plast">Last name on the back</label><input id="plast" type="text" maxlength="14" autocomplete="off" autocapitalize="characters" aria-describedby="plast-e"><p class="err" id="plast-e" hidden></p></div>' : '');
+    return storeHead(esc(it.name), '<a href="store.html">Store</a> / ' + group) +
+      '<section class="sec"><div class="wrap two">' +
+      '<div>' + pic(it, 'pic-big', true, false) + '</div>' +
+      '<div class="item">' + '<p class="price">' + usd(it.price) + stag('Sample price') + '</p>' +
+      '<p>' + esc(it.text) + '</p>' + sizes +
+      (fields ? '<div class="opt"><div class="fgrid">' + fields + '</div></div>' : '') +
+      '<div class="opt"><p class="opt-h">Quantity</p>' + qtyBox(1) + '</div>' +
+      '<div class="btn-row"><button type="button" class="btn btn-solid btn-big" id="add">Add to bag</button></div>' +
+      '<div class="ok" id="added" role="status" tabindex="-1" hidden><strong>Added to your bag</strong><p id="added-t"></p>' +
+      '<div class="btn-row"><a class="btn btn-solid" href="bag.html">View bag</a><a class="btn btn-line" href="store.html">Keep shopping</a></div></div>' +
+      storeLine('snote') + '</div>' +
+      '</div></section>' +
+      '<section class="sec sec-tint"><div class="wrap">' + secHead('Team store', 'More from the store') +
+      '<div class="pgrid">' + others.map(pcard).join('') + '</div></div></section>';
+  };
+
+  P.bag = function () {
+    if (!ST) return storeDown('Your bag');
+    return storeHead('Your bag', '<a href="store.html">Store</a> / Bag') +
+      '<section class="sec"><div class="wrap" id="bag">' + bagBody(qs.get('ship') === '1') + '</div></section>';
+  };
+
+  P.checkout = function () {
+    if (!ST) return storeDown('Check out');
+    var ship = qs.get('ship') === '1';
+    var head = storeHead('Check out', '<a href="store.html">Store</a> / <a href="bag.html">Bag</a> / Check out');
+    if (!bagGet().length) return head + '<section class="sec"><div class="wrap"><div class="empty">Your bag is empty, so there is nothing to check out.</div><div class="btn-row"><a class="btn btn-solid" href="store.html">Back to the store</a></div></div></section>';
+    var f = function (id, label, type, extra) { return '<div class="fld"><label for="' + id + '">' + label + '</label><input id="' + id + '" type="' + (type || 'text') + '" aria-describedby="' + id + '-e"' + (extra || '') + '><p class="err" id="' + id + '-e" hidden></p></div>'; };
+    return head +
+      '<section class="sec"><div class="wrap co">' +
+      '<div class="co-main">' +
+      '<ol class="stepper" id="stepper"><li class="on" aria-current="step"><b>1</b>Who is this for</li><li><b>2</b>Payment</li><li><b>3</b>Review</li></ol>' +
+
+      '<div class="step" id="s1"><h2 tabindex="-1">Who is this for</h2><div class="fgrid">' +
+      f('c-parent', 'Parent or guardian name', 'text', ' autocomplete="name"') + f('c-email', 'Email', 'email', ' autocomplete="email"') +
+      f('c-phone', 'Mobile', 'tel', ' autocomplete="tel"') + f('c-player', 'Player name', 'text', ' autocomplete="off"') +
+      '<div class="fld"><label for="c-team">Player\'s team</label><select id="c-team" aria-describedby="c-team-e"><option value="">Choose</option>' +
+      D.teams.map(function (t) { return '<option value="' + t.id + '">' + esc(t.name) + '</option>'; }).join('') + '</select><p class="err" id="c-team-e" hidden></p></div></div>' +
+      '<h3 class="h3">Pick up or shipping</h3>' + delivery(ship) +
+      '<div class="fgrid addr" id="addr"' + (ship ? '' : ' hidden') + '>' + f('c-street', 'Street address', 'text', ' autocomplete="street-address"') + f('c-city', 'City', 'text', ' autocomplete="address-level2"') +
+      f('c-state', 'State', 'text', ' autocomplete="address-level1" maxlength="2" autocapitalize="characters"') + f('c-zip', 'ZIP code', 'text', ' autocomplete="postal-code" inputmode="numeric" maxlength="5"') + '</div>' +
+      '<div class="btn-row"><button type="button" class="btn btn-solid btn-big" id="to2">Continue to payment</button></div></div>' +
+
+      '<div class="step" id="s2" hidden><h2 tabindex="-1">Payment</h2>' +
+      '<div class="picks" role="radiogroup" aria-label="How to pay">' +
+      '<label class="pick"><input type="radio" name="pay" value="card" id="pay-card"><span><strong>Card</strong><em>Pay now with a card.</em></span></label>' +
+      '<label class="pick"><input type="radio" name="pay" value="venmo" id="pay-venmo"><span><strong>Venmo</strong><em>Pay the club at ' + esc(C.venmo) + '.</em></span></label></div>' +
+      '<p class="err" id="pay-e" hidden></p>' +
+      '<div class="cardslot" id="card-box" hidden><svg viewBox="0 0 48 34" width="56" height="40" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="31" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 10.5h45M8 23h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' +
+      '<strong>The secure card form loads here</strong><span>On your real store this box is filled by the club\'s payment company, so card details go straight to them and never touch this site. This sample takes no card.</span></div>' +
+      '<div class="note" id="venmo-box" hidden><strong>Venmo ' + esc(C.venmo) + '</strong><p>On your real store the family sends the total to ' + esc(C.venmo) + ' with the order number in the note, and the club marks the order paid when it arrives. This is a sample, so please do not send anything.</p></div>' +
+      '<div class="btn-row"><button type="button" class="btn btn-line" id="back1">Back</button><button type="button" class="btn btn-solid btn-big" id="to3">Continue to review</button></div></div>' +
+
+      '<div class="step" id="s3" hidden><h2 tabindex="-1">Review</h2><div id="rev"></div>' +
+      '<div class="btn-row"><button type="button" class="btn btn-line" id="back2">Back</button><button type="button" class="btn btn-solid btn-big" id="place">Place sample order</button></div></div>' +
+
+      '<div class="step" id="done" hidden></div>' + storeLine('snote') + '</div>' +
+
+      '<aside class="sum" id="side"><h2>Your order</h2><div id="side-in">' + bagLines(false) + totals(ship) + '</div></aside>' +
+      '</div></section>';
   };
 
   /* ---------- draw ---------- */
@@ -1081,5 +1288,220 @@
       form.reset(); form.classList.remove('tried');
       ok.hidden = false; ok.focus();
     });
+  }
+
+  /* ---------- store wiring ---------- */
+  /* show or clear the plain message under one field */
+  function mark(id, ok, msg) {
+    var inp = document.getElementById(id), err = document.getElementById(id + '-e');
+    inp.classList[ok ? 'remove' : 'add']('bad');
+    inp.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    err.textContent = ok ? '' : msg; err.hidden = ok;
+    return ok;
+  }
+
+  /* The browser's Back button can bring a page back exactly as it was left. Read the bag again so the count is right. */
+  function onReturn(fn) {
+    if (window.addEventListener) window.addEventListener('pageshow', function (e) { if (e.persisted) { bagNow = null; fn(); } });
+  }
+  if (ST) onReturn(bagBadge);
+
+  if (page === 'store' && ST) {
+    document.querySelectorAll('.chip').forEach(function (c) {
+      c.addEventListener('click', function () {
+        document.querySelectorAll('.chip').forEach(function (x) { x.classList.remove('on'); });
+        c.classList.add('on');
+        var g = c.getAttribute('data-f');
+        document.querySelectorAll('#pgrid .pcard').forEach(function (a) { a.hidden = g !== 'all' && a.getAttribute('data-g') !== g; });
+      });
+    });
+  }
+
+  if (page === 'item' && ST) {
+    (function () {
+      var it = sitem(qs.get('id')) || ST.items[0], size = '', n = 1;
+      var el = function (id) { return document.getElementById(id); };
+      document.querySelectorAll('.sz').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('.sz').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+          b.setAttribute('aria-pressed', 'true'); size = b.getAttribute('data-size');
+          el('size-e').hidden = true;
+        });
+      });
+      document.querySelectorAll('.qty button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          n = Math.max(1, Math.min(BAG_MAX, n + (+b.getAttribute('data-q'))));
+          el('qty').textContent = n;
+        });
+      });
+      el('add').addEventListener('click', function () {
+        var bad = null, num = '', last = '';
+        if (it.sizes.length && !size) { el('size-e').hidden = false; bad = document.querySelector('.sz'); }
+        if (it.num) {
+          num = el('pnum').value.trim();
+          var okN = /^\d{1,2}$/.test(num) || (it.num === 'may' && num === '');
+          mark('pnum', okN, it.num === 'may' ? 'Use a number from 0 to 99, or leave it empty.' : 'Enter the jersey number, 0 to 99.');
+          if (!okN && !bad) bad = el('pnum');
+          if (okN && num.length === 2 && num.charAt(0) === '0' && num !== '00') num = num.charAt(1);
+        }
+        if (it.last) {
+          var typed = el('plast').value.trim();
+          last = cleanLast(typed);
+          var okL = last.length > 1 && /^[A-Za-z' -]+$/.test(typed);
+          mark('plast', okL, 'Enter the last name for the back, letters only.');
+          if (!okL && !bad) bad = el('plast');
+        }
+        if (bad) { el('added').hidden = true; bad.focus(); return; }
+        /* the same item, size, number and name again adds to that line */
+        var bag = bagGet().slice();
+        var hit = bag.filter(function (l) { return l.id === it.id && l.size === size && l.num === num && l.last === last; })[0];
+        if (hit) hit.qty = Math.min(BAG_MAX, hit.qty + n);
+        else bag.push(bagLine({ id: it.id, size: size, qty: n, num: num, last: last }));
+        bagSet(bag);
+        el('added-t').textContent = it.name + '. ' + lineBits({ size: size, num: num, last: last }) + '. Quantity ' + n + '. Your bag now holds ' + items(bagCount()) + '.';
+        el('added').hidden = false; el('added').focus();
+      });
+      /* Enter in the number or the name field adds to the bag. There is no form to submit. */
+      ['pnum', 'plast'].forEach(function (id) {
+        if (el(id)) el(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); el('add').click(); } });
+      });
+    })();
+  }
+
+  if (page === 'bag' && ST) {
+    (function () {
+      var box = document.getElementById('bag'), ship = qs.get('ship') === '1';
+      box.addEventListener('click', function (e) {
+        var t = e.target.closest ? (e.target.closest('[data-rm]') || e.target.closest('[data-q]')) : null;
+        if (!t) return;
+        var bag = bagGet().slice(), rm = t.getAttribute('data-rm'), k = t.getAttribute('data-k'), q = t.getAttribute('data-q');
+        if (rm !== null) bag.splice(+rm, 1);
+        else bag[+k].qty = Math.max(1, Math.min(BAG_MAX, bag[+k].qty + (+q)));
+        bagSet(bag);
+        box.innerHTML = bagBody(ship);
+        /* keep the keyboard on the control that was pressed, if it is still there */
+        var again = rm === null ? box.querySelector('[data-k="' + k + '"][data-q="' + q + '"]') : null;
+        if (again) again.focus();
+      });
+      box.addEventListener('change', function (e) {
+        if (e.target.name !== 'del') return;
+        ship = e.target.value === 'ship';
+        box.innerHTML = bagBody(ship);
+        var r = document.getElementById(ship ? 'del-ship' : 'del-pickup');
+        if (r) r.focus();
+      });
+      onReturn(function () { box.innerHTML = bagBody(ship); });
+    })();
+  }
+
+  if (page === 'checkout' && ST && bagGet().length) {
+    (function () {
+      var el = function (id) { return document.getElementById(id); };
+      var gym = D.gyms.mphs, ship = qs.get('ship') === '1', pay = '';
+      /* what was typed, kept only in this variable while the page is open. It is never written anywhere. */
+      var who = null;
+      var FIELDS = ['c-parent', 'c-email', 'c-phone', 'c-player', 'c-team', 'c-street', 'c-city', 'c-state', 'c-zip'];
+      var show = function (n) {
+        ['s1', 's2', 's3', 'done'].forEach(function (id, k) { el(id).hidden = k !== n - 1; });
+        document.querySelectorAll('#stepper li').forEach(function (li, k) {
+          li.className = k === n - 1 ? 'on' : (k < n - 1 ? 'done' : '');
+          if (k === n - 1) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+        });
+        el('stepper').hidden = n > 3;
+        el('side').hidden = n > 2;
+        var h = el(n > 3 ? 'done' : 's' + n).querySelector('h2');
+        if (h) h.focus();
+      };
+      var where = function (t) {
+        return ship
+          ? '<div><dt>Ship to</dt><dd>' + esc(who['c-street']) + '<br>' + esc(who['c-city']) + ', ' + esc(who['c-state'].toUpperCase()) + ' ' + esc(who['c-zip']) + '</dd></div>'
+          : '<div><dt>Pick up</dt><dd>At your team\'s next practice at ' + esc(gym.name) + ', ' + esc(gym.town) + '.<br>' + esc(t.name) + ' practices ' + esc(D.blocks[t.block].practice) + '.</dd></div>';
+      };
+      var paid = function () {
+        return '<div><dt>Payment</dt><dd>' + (pay === 'card' ? 'Card. This sample takes no card.' : 'Venmo to ' + esc(C.venmo) + '. This is a sample, so nothing is sent.') + '</dd></div>';
+      };
+
+      /* step 1 */
+      document.querySelectorAll('input[name="del"]').forEach(function (r) {
+        r.addEventListener('change', function () {
+          ship = el('del-ship').checked;
+          el('del-pickup').parentNode.className = 'pick' + (ship ? '' : ' on');
+          el('del-ship').parentNode.className = 'pick' + (ship ? ' on' : '');
+          el('addr').hidden = !ship;
+          el('side-in').innerHTML = bagLines(false) + totals(ship);
+        });
+      });
+      el('to2').addEventListener('click', function () {
+        var v = {}, bad = null;
+        var chk = function (id, test, msg) {
+          var x = el(id).value.trim();
+          v[id] = x;
+          if (!mark(id, test(x), msg) && !bad) bad = el(id);
+        };
+        chk('c-parent', function (x) { return x.length > 1; }, 'Enter the parent or guardian\'s name.');
+        chk('c-email', function (x) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x); }, 'Enter an email address, like name@example.com.');
+        chk('c-phone', function (x) { var d = x.replace(/\D/g, ''); return d.length === 10 || (d.length === 11 && d.charAt(0) === '1'); }, 'Enter a 10 digit mobile number.');
+        chk('c-player', function (x) { return x.length > 1; }, 'Enter the player\'s name.');
+        chk('c-team', function (x) { return !!team(x); }, 'Choose the player\'s team.');
+        if (ship) {
+          chk('c-street', function (x) { return x.length > 3; }, 'Enter the street address.');
+          chk('c-city', function (x) { return x.length > 1; }, 'Enter the city.');
+          chk('c-state', function (x) { return /^[A-Za-z]{2}$/.test(x); }, 'Enter the two letter state, like WA.');
+          chk('c-zip', function (x) { return /^\d{5}$/.test(x); }, 'Enter the 5 digit ZIP code.');
+        }
+        if (bad) { bad.focus(); return; }
+        who = v;
+        show(2);
+      });
+
+      /* step 2 */
+      document.querySelectorAll('input[name="pay"]').forEach(function (r) {
+        r.addEventListener('change', function () {
+          pay = el('pay-card').checked ? 'card' : 'venmo';
+          el('pay-card').parentNode.className = 'pick' + (pay === 'card' ? ' on' : '');
+          el('pay-venmo').parentNode.className = 'pick' + (pay === 'venmo' ? ' on' : '');
+          el('card-box').hidden = pay !== 'card';
+          el('venmo-box').hidden = pay !== 'venmo';
+          el('pay-e').hidden = true;
+        });
+      });
+      el('back1').addEventListener('click', function () { show(1); });
+      el('to3').addEventListener('click', function () {
+        if (!pay) { el('pay-e').textContent = 'Choose how you will pay.'; el('pay-e').hidden = false; el('pay-card').focus(); return; }
+        var t = team(who['c-team']);
+        el('rev').innerHTML = '<dl class="rows"><div><dt>Parent</dt><dd>' + esc(who['c-parent']) + '<br>' + esc(who['c-email']) + '<br>' + esc(who['c-phone']) + '</dd></div>' +
+          '<div><dt>Player</dt><dd>' + esc(who['c-player']) + '<br>' + esc(t.name) + '</dd></div>' + where(t) + paid() + '</dl>' +
+          '<h3 class="h3">The order</h3>' + bagLines(false) + totals(ship);
+        show(3);
+      });
+
+      /* step 3, then the confirmation */
+      el('back2').addEventListener('click', function () { show(2); });
+      el('place').addEventListener('click', function () {
+        var t = team(who['c-team']), order = 'D1-' + String(Math.floor(10000 + Math.random() * 90000));
+        el('done').innerHTML = '<p class="kick">' + qball('', 'qb-xs') + 'Sample order' + stag('Sample store') + '</p><h2 tabindex="-1">Order ' + order + '</h2>' +
+          '<p class="done-p">Thanks, ' + esc(first(who['c-parent'])) + '. This was a sample. Nothing was ordered and nothing was charged.</p>' +
+          '<dl class="rows">' + where(t) + paid() + '</dl>' +
+          '<h3 class="h3">What was ordered</h3>' + bagLines(false) + totals(ship) +
+          '<div class="btn-row"><a class="btn btn-solid" href="store.html">Back to the store</a></div>';
+        /* the order is over: empty the bag, clear every field and forget what was typed */
+        bagSet([]);
+        FIELDS.forEach(function (id) { el(id).value = ''; });
+        el('rev').innerHTML = '';
+        who = null;
+        show(4);
+      });
+
+      onReturn(function () {
+        if (!el('done').hidden) return;
+        if (bagGet().length) { el('side-in').innerHTML = bagLines(false) + totals(ship); return; }
+        document.querySelector('.co').innerHTML = '<div><div class="empty">Your bag is empty, so there is nothing to check out.</div><div class="btn-row"><a class="btn btn-solid" href="store.html">Back to the store</a></div></div>';
+      });
+
+      /* the Enter key moves on, the way a checkout on a phone does. There is no form to submit. */
+      el('s1').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'radio') { e.preventDefault(); el('to2').click(); }
+      });
+    })();
   }
 })();
