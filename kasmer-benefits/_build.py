@@ -22,7 +22,7 @@ MED_TABS = [('medicare.html', 'Basics'), ('which-path.html', 'Which path?'), ('t
             ('working-past-65.html', 'Still working?'), ('medicare-costs.html', '2027 costs'), ('medicare-supplement-plans.html', 'Supplement plans'),
             ('my-medicines.html', 'Medicine list'), ('medicare-mail.html', 'Mail decoder'), ('helping-a-parent.html', 'Helping a parent'),
             ('medicare-glossary.html', 'Glossary')]
-MED_PAGES = [h for h, _ in MED_TABS] + ['compare-costs.html', 'pennsylvania-help.html', 'plan-checkup.html']
+MED_PAGES = [h for h, _ in MED_TABS] + ['compare-costs.html', 'pennsylvania-help.html', 'plan-checkup.html', 'first-year.html']
 SITE = 'https://kasmer-benefits.vercel.app'  # planned address, used for the text message preview picture
 JSONLD = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"InsuranceAgency","name":"Kasmer Benefits Consulting",'
           '"telephone":"+1-610-246-6768","email":"Gary@kasmerbenefits.com","address":{"@type":"PostalAddress","postOfficeBoxNumber":"821",'
@@ -369,6 +369,7 @@ def dates_tool():
 MOMENTS = [
     ('turning-65.html', 'I am turning 65', 'Get your dates, skip the penalties, and choose between a supplement and Advantage without the mail pile.'),
     ('which-path.html', 'Supplement or Advantage?', 'Six quick questions point you toward a Supplement or Medicare Advantage, with the reasons spelled out.'),
+    ('first-year.html', 'I just got on Medicare', 'What to do in the first year, and the one time visits and windows that are easy to miss.'),
     ('working-past-65.html', 'I am still working at 65', 'Whether you can wait on Part B, what your employer&rsquo;s size changes, and the traps around COBRA and health savings accounts.'),
     ('helping-a-parent.html', 'I am helping a parent', 'What to gather, how to get permission to speak for them, and the dates worth putting on your calendar.'),
     ('pennsylvania-help.html', 'I need help with costs', 'PACE, PACENET, Extra Help and other Pennsylvania programs, with the income limits.'),
@@ -377,7 +378,7 @@ MOMENTS = [
     ('individual-health.html', 'I need a plan of my own', 'Self employed, retiring early or covering a family, through Pennie or a private plan.'),
     ('life-and-long-term-care.html', 'I want to protect my family', 'Term, whole life and final expense policies, plus traditional long term care.'),
 ]
-moments = ''.join(f'<a class="mo" href="{h}"><span class="mo-n">0{i + 1}</span><span class="mo-t">{t}</span><span class="mo-d">{d}</span><span class="mo-a">{ARROW}</span></a>' for i, (h, t, d) in enumerate(MOMENTS))
+moments = ''.join(f'<a class="mo" href="{h}"><span class="mo-n">{i + 1:02d}</span><span class="mo-t">{t}</span><span class="mo-d">{d}</span><span class="mo-a">{ARROW}</span></a>' for i, (h, t, d) in enumerate(MOMENTS))
 
 team_ring = ''.join(f'<a class="tm" href="team.html#{k}">{portrait(k + "-sq.webp", n, "port-sm", w)}<strong>{n}</strong><span>{r}</span></a>' for k, n, r, _m, _p, _t, w, _b in TEAM)
 
@@ -419,7 +420,7 @@ home = f'''<section class="hero">
   <div class="wrap">
     {sechead('01', 'Where are you right now?', 'Start with what is going on in your life. Each one leads to a page written for exactly that.')}
     <div class="moments">{moments}</div>
-    <p class="more-link all-tools"><a href="tools.html">See all 19 free tools{ARROW}</a></p>
+    <p class="more-link all-tools"><a href="tools.html">See all 22 free tools{ARROW}</a></p>
   </div>
 </section>
 
@@ -1030,6 +1031,22 @@ life = pagehead('Life and long term care', 'Peace of mind for<br><em>people you 
     </div>
   </div>
 </section>
+<section class="sec sec-ink" id="ltc">
+  <div class="wrap calc">
+    <div class="calc-intro">
+      <div class="sh sh-light"><span class="sh-n">05</span><div><h2>Plan for the cost of care</h2></div></div>
+      <p>Call one or two places near you, or a home care agency, and ask what they charge a month. Put that in and see what it could look like by the time you need it.</p>
+      <p>Then you can decide how much of it you would want a policy to carry. It does not have to be all of it.</p>
+      <p class="small">A planning estimate, not a quote. It keeps the cost level once care starts.</p>
+    </div>
+    <form class="calc-box" id="ltcf" onsubmit="return false">
+      <div class="two">{mfld('lt-c', 'Cost of care today', 'From a local quote', '', 'a month')}<label class="fld"><span>Years until you might need it</span><input id="lt-y" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="20"></label></div>
+      <div class="two"><label class="fld"><span>How fast prices rise each year</span><span class="money-in money-sm pct"><input id="lt-r" inputmode="decimal" maxlength="4" autocomplete="off" value="3"><em>percent</em></span><small>Change this to test a better or worse case</small></label><label class="fld"><span>Years of care to plan for</span><input id="lt-n" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="3"></label></div>
+      <div class="two">{mfld('lt-i', 'Income you could use', 'Social Security, pension', '', 'a month')}{mfld('lt-s', 'Savings you would use', 'Only what you could spare', '', 'in all')}</div>
+      <div class="calc-out" id="lt-out" aria-live="polite"><p class="calc-empty">Fill in the cost, the years until, and the years of care.</p></div>
+    </form>
+  </div>
+</section>
 {cta('Not sure where to start?', 'A short conversation is usually enough to know what makes sense for you.')}'''
 page('life-and-long-term-care.html', 'Life and Long Term Care Insurance', 'Term life, whole life, final expense and traditional long term care insurance from Kasmer Benefits Consulting in Narberth, PA.', life)
 
@@ -1265,6 +1282,7 @@ mailpage = pagehead('Mail decoder', 'I got a letter.<br><em>What is it?</em>',
 page('medicare-mail.html', 'Medicare Mail Decoder: What Is This Letter?', 'What each Medicare, Social Security and plan letter means and whether you need to act: Annual Notice of Change, IRMAA notice, Medicare Summary Notice, and more.', mailpage)
 
 # ================================================================= WORKING PAST 65
+HMON = '<option value="">Month</option>' + ''.join(f'<option value="{i}">{m}</option>' for i, m in enumerate(MONTHS))
 working = pagehead('Still working at 65', 'Still working?<br><em>You may get to wait.</em>',
                    'If you have health coverage from a job, yours or your spouse&rsquo;s, you may not need all of Medicare at 65. The answer depends mostly on one number: how many people your employer has.') + f'''
 <section class="sec">
@@ -1284,17 +1302,34 @@ working = pagehead('Still working at 65', 'Still working?<br><em>You may get to 
     <div class="warns">
       <div class="warn"><span>1</span><h3>COBRA and retiree plans do not count</h3><p>Only coverage from a current job lets you delay Part B. <a href="medicare-glossary.html#cobra">COBRA</a> and retiree coverage do not, even though they come from an employer.</p></div>
       <div class="warn"><span>2</span><h3>You get 8 months, starting when the job ends</h3><p>Your Special Enrollment Period for Part B lasts 8 months after the job or the coverage ends, whichever comes first. The clock does not wait for COBRA to run out.</p></div>
-      <div class="warn"><span>3</span><h3>A health savings account stops with Medicare</h3><p>You cannot add money to an HSA for any month you have Medicare, including Part A alone. When you sign up after 65, Part A can go back up to 6 months, so many people stop contributing 6 months ahead. Ask your tax advisor about your own dates.</p></div>
+      <div class="warn"><span>3</span><h3>A health savings account stops with Medicare</h3><p>You cannot add money to an HSA for any month you have Medicare, including Part A alone. When you sign up after 65, Part A can go back up to 6 months, so many people stop contributing 6 months ahead. <a href="#hsa">Find your stop date</a>.</p></div>
       <div class="warn"><span>4</span><h3>Your drug coverage has to be creditable</h3><p>If the job plan&rsquo;s drug coverage is not as good as Medicare&rsquo;s, the Part D late penalty grows every month you wait. Keep the <a href="medicare-mail.html#letter-creditable">yearly notice</a> that proves it.</p></div>
       <div class="warn"><span>5</span><h3>Social Security signs you up automatically</h3><p>If you already collect Social Security at 65, you are enrolled in Parts A and B without asking. If you want to delay Part B, follow the instructions that come with your card.</p></div>
     </div>
   </div>
 </section>
 
+<section class="sec sec-ink" id="hsa">
+  <div class="wrap calc">
+    <div class="calc-intro">
+      <div class="sh sh-light"><span class="sh-n">03</span><div><h2>When do I stop my HSA?</h2></div></div>
+      <p>You cannot put money in a health savings account for any month you have Medicare. Sign up after 65 and Part A reaches back up to 6 months, so deposits you already made can turn into a tax problem.</p>
+      <p>Applying for Social Security after 65 turns on Part A too. Use the month you apply, not the month your checks start.</p>
+      <p class="small">You can still spend what is in the account, tax free, on medical costs. That includes Part B, Part D and Advantage premiums, but not supplement premiums. Confirm your own dates with a tax advisor.</p>
+    </div>
+    <form class="calc-box" id="hs" onsubmit="return false">
+      <div class="fld"><span>When do you turn 65?</span><div class="two"><select id="hs-bm" aria-label="Month you turn 65">{HMON}</select><input id="hs-by" inputmode="numeric" maxlength="4" placeholder="Year" aria-label="Year you turn 65"></div></div>
+      <label class="hs-one"><input type="checkbox" id="hs-1"><span>My birthday is the 1st of the month</span></label>
+      <div class="fld"><span>When will you apply for Medicare or Social Security?</span><div class="two"><select id="hs-sm" aria-label="Sign up month">{HMON}</select><input id="hs-sy" inputmode="numeric" maxlength="4" placeholder="Year" aria-label="Sign up year"></div></div>
+      <div class="calc-out" id="hs-out" aria-live="polite"><p class="calc-empty">Fill in both dates to see your last HSA month.</p></div>
+    </form>
+  </div>
+</section>
+
 <section class="sec">
   <div class="wrap split">
     <div>
-      {sechead('03', 'When you do retire')}
+      {sechead('04', 'When you do retire')}
       {ticks([
           'Sign up for Part B within 8 months of your last day, sooner if you want no gap',
           'If you already have Part A, Social Security asks for two forms: CMS-40B from you and CMS-L564 from your employer',
@@ -1303,7 +1338,7 @@ working = pagehead('Still working at 65', 'Still working?<br><em>You may get to 
       ])}
     </div>
     <div>
-      {sechead('04', 'Tools that help')}
+      {sechead('05', 'Tools that help')}
       <p><a class="how-link" href="index.html#dates">Get your Medicare dates{ARROW}</a></p>
       <p><a class="how-link" href="turning-65.html#penalty">See what a late penalty would cost{ARROW}</a></p>
       <p><a class="how-link" href="which-path.html">Supplement or Advantage?{ARROW}</a></p>
@@ -1313,7 +1348,7 @@ working = pagehead('Still working at 65', 'Still working?<br><em>You may get to 
 
 <section class="sec sec-cream">
   <div class="wrap narrow">
-    {sechead('05', 'Common questions')}
+    {sechead('06', 'Common questions')}
     {faq([
         ('I am covered by my spouse&rsquo;s job. Does that count?', '<p>Yes. Coverage based on your spouse&rsquo;s current job works the same way as your own. The 20 employee question is about your spouse&rsquo;s employer.</p>'),
         ('Should I take Part A at 65 anyway?', '<p>Most people pay no premium for Part A, so many take it at 65 even while working. The main reason to wait is a health savings account, because you cannot contribute once you have any part of Medicare.</p>'),
@@ -1516,7 +1551,7 @@ losing = pagehead('Losing job coverage', 'Leaving a job?<br><em>Know your deadli
   <div class="wrap narrow">
     {sechead('03', 'Common questions')}
     {faq([
-        ('How long does COBRA last?', '<p>Usually up to 18 months when you leave a job with 20 or more employees. Pennsylvania mini COBRA, for employers with 2 to 19 employees on an insured plan, runs up to 9 months.</p>'),
+        ('How long does COBRA last?', '<p>Usually up to 18 months when you leave a job with 20 or more employees. Pennsylvania mini COBRA, for employers with 2 to 19 employees on an insured plan, runs up to 9 months. Mini COBRA requires at least 3 months on the plan first, and it is not open to people who can get Medicare.</p>'),
         ('What does COBRA cost?', '<p>Up to 102% of the full premium under federal COBRA, and up to 105% under Pennsylvania mini COBRA. That is the whole premium, your share and the employer&rsquo;s, plus a small fee.</p>'),
         ('Can I wait and see if I need it?', '<p>For a short while. Federal COBRA gives you at least 60 days to choose, and coverage goes back to the day you lost it if you pay for that time. Mini COBRA gives you 30 days from the notice. Do not let either date pass without a plan.</p>'),
     ])}
@@ -1527,7 +1562,7 @@ losing = pagehead('Losing job coverage', 'Leaving a job?<br><em>Know your deadli
 page('losing-coverage.html', 'Losing Job Health Coverage: COBRA, Pennie and Medicare Deadlines', 'Type your last day of job coverage and see every deadline: COBRA, Pennsylvania mini COBRA, Pennie, and Medicare Part B, Part D and supplement windows.', losing)
 
 # ================================================================= YEARLY PLAN CHECKUP
-CHECK = [
+PLANQ = [
     ('My prescriptions changed this year', 'New medicines can land on a higher price tier, or off your plan&rsquo;s list. Update your list and have it priced again.', 'my-medicines.html', 'Update my medicine list'),
     ('I paid more at the pharmacy than I expected', 'Another drug plan, or just another pharmacy in your plan, may price the same medicines lower.', 'my-medicines.html', 'Update my medicine list'),
     ('A doctor I like left my plan, or might', 'Networks change. Check next year&rsquo;s directory before your next chance to switch.', '', ''),
@@ -1537,7 +1572,7 @@ CHECK = [
     ('I have not compared plans in over a year', 'Drug plans change their prices and lists every January, even if you change nothing.', 'compare-costs.html', 'Compare a good and bad year'),
     ('My spouse turns 65 in the next year', 'Spouses each have their own dates and can be on different plans.', 'turning-65.html', 'Get their dates'),
 ]
-chk = ''.join(f'<li><label><input type="checkbox" data-t="{q}" data-h="{h}" data-l="{l}"><span>{q}</span></label><p hidden>{a}</p></li>' for q, a, h, l in CHECK)
+chk = ''.join(f'<li><label><input type="checkbox" data-t="{q}" data-h="{h}" data-l="{l}"><span>{q}</span></label><p hidden>{a}</p></li>' for q, a, h, l in PLANQ)
 checkup = pagehead('Yearly plan checkup', 'Is your plan<br><em>still the right one?</em>',
                    'Plans change every year, and so do you. Tick anything that is true for you and see what it means.') + f'''
 <section class="sec">
@@ -1547,8 +1582,52 @@ checkup = pagehead('Yearly plan checkup', 'Is your plan<br><em>still the right o
       <a class="btn btn-gold" id="pc-send" href="contact.html" hidden>{MAIL_ICON}Send these to Gary</a></aside>
   </div>
 </section>
-{cta('Nothing to tick? Good.', 'A quick look each fall keeps it that way. Call Gary any time before December 7.')}'''
+{cta('Nothing to tick? Good.', 'A quick look each fall keeps it that way. Call Gary any time.')}'''
 page('plan-checkup.html', 'Yearly Medicare Plan Checkup', 'Is your Medicare plan still right for you? Tick what changed this year and see what to look at, when you can switch, and what to ask.', checkup)
+
+# ================================================================= FIRST YEAR
+MOPT = '<option value="">Month</option>' + ''.join(f'<option value="{i}">{m}</option>' for i, m in enumerate(MONTHS))
+firstyear = pagehead('Your first year', 'You are enrolled.<br><em>Now what?</em>',
+                     'The card came and the plan is set. A few things in the first year are easy to miss, and some only come around once. Put in the month your Part B started and get your dates.') + f'''
+<section class="sec sec-ink">
+  <div class="wrap">
+    <form class="fy-f" id="fy" onsubmit="return false"><p class="dt-q">When did your Part B start?</p><div class="dt-row fy-row"><label><span class="sr">Month Part B started</span><select id="fy-m">{MOPT}</select></label><label><span class="sr">Year Part B started</span><input id="fy-y" inputmode="numeric" maxlength="4" placeholder="Year" autocomplete="off"></label></div><p class="small">It is printed on your red, white and blue card next to &ldquo;Medical (Part B).&rdquo;</p></form>
+    <div class="tl-box" id="fy-out" aria-live="polite"><p class="calc-empty">Your dates will show here.</p></div>
+    <div class="tl-btns" id="fy-btns" hidden><button class="btn btn-gold" type="button" id="fy-cal">{CAL_ICON}Add to my calendar</button></div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap split">
+    <div>
+      {sechead('01', 'In the first month')}
+      {ticks([
+          'Check your name and start dates on every card',
+          'Give your doctors and pharmacy the new cards, and ask them to remove the old insurance',
+          'Make an account at Medicare.gov so you can see your claims',
+          'Set up how you pay each premium, so nothing lapses',
+          'Put your old plan&rsquo;s last statement somewhere safe, in case you need to prove you had coverage',
+      ])}
+    </div>
+    <div>
+      {sechead('02', 'Which card do I show?')}
+      <ul class="cards3"><li><b>Original Medicare with a supplement</b><span>Show your red, white and blue card and your supplement card. Use your drug plan card at the pharmacy.</span></li><li><b>Medicare Advantage</b><span>Show your plan&rsquo;s card. Keep the red, white and blue card at home in a safe place.</span></li></ul>
+    </div>
+  </div>
+</section>
+<section class="sec sec-cream">
+  <div class="wrap">
+    {sechead('03', 'Use what you are paying for')}
+    <div class="warns">
+      <div class="warn"><span>1</span><h3>The Welcome to Medicare visit</h3><p>One visit in your first 12 months on Part B to go over your health and plan ahead. It costs nothing if your doctor accepts Medicare&rsquo;s approved amount. It is not a physical, and extra tests can have a cost, so ask first.</p></div>
+      <div class="warn"><span>2</span><h3>The yearly wellness visit</h3><p>Once you have had Part B for more than 12 months, Medicare covers one of these every 12 months, also at no cost if your doctor accepts the approved amount.</p></div>
+      <div class="warn"><span>3</span><h3>Big drug bill in January?</h3><p>Every Part D plan offers the Medicare Prescription Payment Plan. It spreads your costs over the year in monthly bills. It does not lower the total, and it helps most when you start early in the year.</p></div>
+      <div class="warn"><span>4</span><h3>Chose Advantage and not sure?</h3><p>If you joined an Advantage plan when you first got Medicare at 65, you can usually leave it within the first 12 months and buy a supplement without health questions. After that it can be much harder. Call before the year is up.</p></div>
+    </div>
+    <p class="small mail-src">Rules come from Medicare.gov. Got a letter you do not recognize? <a href="medicare-mail.html">Use the mail decoder</a>.</p>
+  </div>
+</section>
+{cta('Something not working the way you expected?', 'Call the people who set it up with you. We are still here after you enroll.')}'''
+page('first-year.html', 'Your First Year on Medicare', 'What to do in your first year on Medicare: the Welcome to Medicare visit, the supplement window, which card to show, and the dates to put on your calendar.', firstyear)
 
 # ================================================================= HANDOUTS
 def sheet(i, title, sub, body):
@@ -1601,6 +1680,7 @@ TOOLS = [
         ('medicare-supplement-plans.html', 'Supplement plans side by side', 'Tap a letter to see what it pays.'),
         ('medicare.html#year', 'The Medicare year', 'Tap a month to see what is open.'),
         ('medicare-mail.html', 'Mail decoder', 'What that letter is and what to do with it.'),
+        ('first-year.html', 'Your first year on Medicare', 'The dates and visits that come around once.'),
         ('losing-coverage.html', 'Losing job coverage', 'Your last day in, every deadline out.'),
         ('plan-checkup.html', 'Yearly plan checkup', 'Is your plan still the right one?'),
         ('business-benefits.html#rules', 'Which rules apply to my business?', 'COBRA and health law rules by headcount.')]),
@@ -1610,6 +1690,8 @@ TOOLS = [
         ('medicare-costs.html#calc', 'Your 2027 premium', 'Part B and Part D by income.'),
         ('turning-65.html#penalty', 'Late penalty', 'What waiting would add every month.'),
         ('pennsylvania-help.html', 'Pennsylvania savings check', 'PACE, PACENET, Extra Help and more.'),
+        ('working-past-65.html#hsa', 'HSA stop date', 'The last month you can add money before Medicare.'),
+        ('life-and-long-term-care.html#ltc', 'Long term care plan', 'What care could cost, and what is covered now.'),
         ('life-and-long-term-care.html#need', 'Life insurance need', 'How much would your family need?')]),
     ('Get ready to talk', [
         ('my-medicines.html', 'My medicine list', 'Fill it in, then email or print it.'),
@@ -1692,6 +1774,8 @@ SEARCH += [
     ['Losing job coverage deadlines', 'losing-coverage.html', 'COBRA, Pennie and Medicare dates from your last day.', 'cobra laid off quit retire job loss special enrollment'],
     ['Plan G or Plan N?', 'medicare-supplement-plans.html#gn', 'How many office visits before Plan G costs less.', 'plan g plan n compare copay excess charges'],
     ['Business renewal planner', 'business-benefits.html#renewal', 'A timeline that works back from your renewal date.', 'renewal group plan timeline'],
+    ['HSA stop date', 'working-past-65.html#hsa', 'The last month you can put money in a health savings account before Medicare.', 'hsa health savings account six months'],
+    ['Long term care planner', 'life-and-long-term-care.html#ltc', 'What care could cost by the time you need it.', 'ltc nursing home assisted living home care cost'],
     ['Life insurance need calculator', 'life-and-long-term-care.html#need', 'How much life insurance do I need?', 'life insurance how much coverage'],
     ['Which rules apply to my business?', 'business-benefits.html#rules', 'COBRA, mini COBRA and large employer rules by headcount.', 'cobra aca employees headcount fte employer'],
     ['The Medicare year, month by month', 'medicare.html#year', 'Every enrollment window in one wheel.', 'calendar enrollment periods aep oep annual open general'],

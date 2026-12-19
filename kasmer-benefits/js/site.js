@@ -89,6 +89,79 @@
   var mailTo = function (subj, body) { return 'mailto:Gary@kasmerbenefits.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body); };
   var asText = function (L) { return L.map(function (x) { return (x[0] ? longD(x[0]) : x[3]) + ': ' + plain(x[1]); }).join('\n'); };
 
+  // ---------------------------------------------------------------- if the email app does not open, offer a copy of the message
+  var helpMail = function (href) {
+    var q = href.split('?')[1]; if (!q || q.indexOf('body=') < 0) return;
+    var get = function (k) { var m = q.match(new RegExp('(?:^|&)' + k + '=([^&]*)')); return m ? decodeURIComponent(m[1]) : ''; };
+    var msg = get('subject') + '\n\n' + get('body'), box = document.getElementById('mh');
+    if (!box) { box = document.createElement('div'); box.id = 'mh'; box.className = 'mh'; box.setAttribute('role', 'status'); document.body.appendChild(box); }
+    box.innerHTML = '<button type="button" class="mh-x" aria-label="Close">&times;</button><p><b>Email did not open?</b> Copy your message, then paste it into any email to <span>Gary@kasmerbenefits.com</span>.</p><div><button type="button" class="btn btn-gold mh-c">Copy my message</button><a class="btn btn-ghost" href="tel:+16102466768">Call instead</a></div>';
+    box.hidden = false;
+    box.querySelector('.mh-x').onclick = function () { box.hidden = true; };
+    box.querySelector('.mh-c').onclick = function () {
+      var b = this, ok = function () { b.textContent = 'Copied'; };
+      var old = function () { var t = document.createElement('textarea'); t.value = msg; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); try { if (document.execCommand('copy')) ok(); } catch (e) {} t.remove(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(ok, old); else old();
+    };
+  };
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href^="mailto:"]');
+    if (a) setTimeout(function () { helpMail(a.getAttribute('href')); }, 900);
+  });
+
+  // ---------------------------------------------------------------- first year on Medicare
+  var fy = document.getElementById('fy');
+  if (fy) {
+    var fyL = [];
+    var fyGo = function () {
+      var m = document.getElementById('fy-m').value, y = +document.getElementById('fy-y').value.replace(/\D/g, ''), o = document.getElementById('fy-out'), b = document.getElementById('fy-btns');
+      if (m === '' || y < 2000 || y > 2100) { o.innerHTML = '<p class="calc-empty">Your dates will show here.</p>'; b.hidden = true; return; }
+      m = +m; var fall = new Date(m >= 11 ? y + 1 : y, 9, 15);
+      if (new Date(fall.getFullYear(), 11, 7) < t0) fall = new Date(t0.getMonth() === 11 && t0.getDate() > 7 ? t0.getFullYear() + 1 : t0.getFullYear(), 9, 15);
+      fyL = [[new Date(y, m + 6, 0), 'Last day of your supplement window', 'Until now no supplement company can turn you down for your health. This assumes you were 65 or older when Part B started.'],
+        [new Date(y, m + 12, 0), 'Last day for your Welcome to Medicare visit', 'You only get one, in your first 12 months on Part B. Book it early.'],
+        [new Date(y + 1, m, 1), 'Yearly wellness visits begin', 'Once you have had Part B for more than 12 months. If you had the Welcome visit, wait 12 months from that visit.'],
+        [fall, 'Your next fall review', 'Annual Enrollment opens October 15 and runs to December 7. Check your drug or Advantage plan for next year.']];
+      fyL.sort(function (a, c) { return a[0] - c[0]; });
+      o.innerHTML = timeline(fyL); b.hidden = !fyL.some(function (x) { return x[0] >= t0; });
+    };
+    fy.addEventListener('input', fyGo); fy.addEventListener('change', fyGo);
+    document.getElementById('fy-cal').addEventListener('click', function () { saveIcs(fyL, 'first-year-on-medicare'); });
+  }
+
+  // ---------------------------------------------------------------- HSA stop date
+  var hs = document.getElementById('hs');
+  if (hs) {
+    var V = function (i) { return document.getElementById(i).value; };
+    var my = function (d) { return MN[d.getMonth()] + ' ' + d.getFullYear(); };
+    var hsGo = function () {
+      var o = document.getElementById('hs-out'), by = +V('hs-by'), sy = +V('hs-sy');
+      if (V('hs-bm') === '' || V('hs-sm') === '' || by < 2000 || sy < 2000 || by > 2100 || sy > 2100) { o.innerHTML = '<p class="calc-empty">Fill in both dates to see your last HSA month.</p>'; return; }
+      var b = new Date(by, +V('hs-bm') - (document.getElementById('hs-1').checked ? 1 : 0), 1), sign = new Date(sy, +V('hs-sm'), 1), back = new Date(sy, +V('hs-sm') - 6, 1);
+      var start = back > b ? back : b, last = new Date(start.getFullYear(), start.getMonth() - 1, 1), n = start.getMonth();
+      var lim = { 2026: [4400, 8750], 2027: [4500, 9000] }[start.getFullYear()];
+      var share = !n ? 'You have Medicare for all of ' + start.getFullYear() + ', so nothing can go in for that year.'
+        : 'For ' + start.getFullYear() + ' you can put in <strong>' + n + ' of 12 months</strong> of the yearly limit' + (lim ? ', about ' + dol((lim[0] + 1000) * n / 12) + ' for coverage of just you or ' + dol((lim[1] + 1000) * n / 12) + ' for family coverage, with the age 55 extra included' : '') + '. Money from your employer counts toward it.';
+      o.innerHTML = '<div class="res"><div><b>' + my(last) + '</b><span>Last month you can contribute for</span></div><div><b>' + my(start) + '</b><span>Part A would start</span></div><p class="res-note">' +
+        (sign < b ? 'Signing up before 65 does not move it earlier. Part A starts the month you turn 65. ' : back > b ? 'Part A reaches back 6 months from when you sign up. ' : 'Part A reaches back to the month you turned 65. ') + share + '</p></div>';
+    };
+    hs.addEventListener('input', hsGo); hs.addEventListener('change', hsGo);
+  }
+
+  // ---------------------------------------------------------------- long term care planner
+  var ltf = document.getElementById('ltcf');
+  if (ltf) {
+    var ltGo = function () {
+      var c = amt('lt-c'), y = amt('lt-y'), n = amt('lt-n'), r = parseFloat(document.getElementById('lt-r').value), i = amt('lt-i'), sv = amt('lt-s'), o = document.getElementById('lt-out');
+      if (!c || !n || document.getElementById('lt-y').value === '') { o.innerHTML = '<p class="calc-empty">Fill in the cost, the years until, and the years of care.</p>'; return; }
+      r = isNaN(r) || r < 0 ? 0 : Math.min(r, 15);
+      var m = c * Math.pow(1 + r / 100, y), tot = m * 12 * n, cov = i * 12 * n + sv, gap = Math.max(0, tot - cov);
+      o.innerHTML = '<div class="res"><div><b>' + dol(m) + '</b><span>A month of care ' + (y ? 'in ' + y + ' year' + (y === 1 ? '' : 's') : 'today') + '</span></div><div><b>' + dol(tot) + '</b><span>For ' + n + ' year' + (n === 1 ? '' : 's') + ' of care</span></div><p class="res-note">' +
+        (gap ? 'Your income and savings would cover about ' + dol(Math.min(cov, tot)) + '. That leaves about <strong>' + dol(gap) + '</strong>, or ' + dol(gap / (12 * n)) + ' a month, for a policy or family to carry.' : 'At these numbers your income and savings would cover it. A policy could still protect what you want to leave behind.') + ' <a href="tel:+16102466768">Talk it over with Gary.</a></p></div>';
+    };
+    ltf.addEventListener('input', function () { setTimeout(ltGo, 0); });
+  }
+
   // ---------------------------------------------------------------- losing job coverage
   var lc = document.getElementById('lc');
   if (lc) {
@@ -100,17 +173,18 @@
       var next1 = new Date(d.getFullYear(), d.getMonth() + 1, 1), L = [];
       var endOfMonth = plus(d, 1).getDate() === 1;
       if (old) {
-        L.push([d, 'Have Medicare Part B ready by this day', 'Sign up for Medicare Part A and Part B the month before this, so nothing is uncovered.']);
+        L.push([d, 'Have Medicare Part B ready by this day', 'Sign up the month before, and ask for Part B to start the 1st of the month after your coverage ends, so there is no gap and no month paid twice.']);
         L.push([new Date(d.getFullYear(), d.getMonth() + 3, 0), 'Last day to join a drug plan or Advantage plan', 'Your window runs 2 full months after the month coverage ends. Advantage needs both Part A and Part B.']);
         L.push([plus(d, 63), 'Last day for certain supplement rights', 'If you already had Part B and the job plan paid second, you can buy certain supplements up to 63 days after it ends, whatever your health. New to Part B? You get 6 months from your Part B start instead.']);
         L.push([new Date(d.getFullYear(), d.getMonth() + 9, 0), 'Last day to sign up for Part B without a penalty', 'You get 8 months after the job or the coverage ends, whichever comes first. If you stopped working earlier, count from then. COBRA does not extend this.']);
       } else {
-        L.push([d, 'Choose a Pennie plan by this day', 'Coverage can then start ' + longD(next1) + (endOfMonth ? ', with no gap.' : '. Your coverage ends mid month, so ask about the days in between.') + ' You can apply up to 60 days ahead.']);
+        L.push([d, 'Choose a Pennie plan by this day', 'Coverage can then start ' + longD(next1) + (endOfMonth ? ', with no gap.' : '. Your coverage ends mid month, so ask about the days in between.') + ' You can apply up to 60 days ahead. Pennie has to approve your proof that coverage is ending before you can pick a plan, so send it early.']);
         L.push([plus(d, 60), 'Last day to choose a Pennie plan', 'Losing job coverage gives you 60 days. After that you wait for open enrollment. Plans start the 1st of the month after you choose.']);
       }
       if (size !== 's') L.push([plus(d, 60), 'Last day to choose COBRA' + (size === 'x' ? ', if the employer has 20 or more' : ''), 'You get 60 days from the day coverage ends or the day you get the notice, whichever is later. After you choose, you have 45 days to make the first payment.' + (old ? ' At 65 or older, get Medicare in place first.' : '')]);
       L.sort(function (a, b) { return a[0] - b[0]; });
-      if (size !== 'b') L.push([null, 'Last day to choose Pennsylvania mini COBRA' + (size === 'x' ? ', if the employer has 2 to 19' : ''), 'This one is short. You have 30 days from the day you get the notice, so open that letter right away.', '30 days after your notice']);
+      if (size !== 'b' && old) L.push([null, 'Pennsylvania mini COBRA is not an option' + (size === 'x' ? ', if the employer has 2 to 19' : ''), 'It is not open to people who can get Medicare. Get Medicare in place now so you are not left without coverage.', 'Good to know']);
+      if (size !== 'b' && !old) L.push([null, 'Last day to choose Pennsylvania mini COBRA' + (size === 'x' ? ', if the employer has 2 to 19' : ''), 'This one is short. You have 30 days from the day you get the notice, so open that letter right away. You need at least 3 months on the plan to qualify.', '30 days after your notice']);
       lcL = L; out.innerHTML = timeline(L); btns.hidden = false;
       document.getElementById('lc-cal').hidden = !L.some(function (x) { return x[0] && x[0] >= t0; });
       document.getElementById('lc-send').href = mailTo('I am losing my job coverage', 'Hi Gary,\n\nMy job coverage ends ' + longD(d) + '. I will be ' + (old ? '65 or older' : 'under 65') + '.\n\nMy dates from your website:\n' + asText(L) + '\n\nCould you help me compare my options?\n\nName:\nPhone:\n');
@@ -145,12 +219,12 @@
     var gnGo = function () {
       var g = amt('gn-g'), n = amt('gn-n'), v = amt('gn-v'), er = amt('gn-e'), o = document.getElementById('gn-out');
       if (!g || !n) { o.innerHTML = '<p class="calc-empty">Put in both premiums to see which one costs less for you.</p>'; return; }
-      var yg = g * 12, yn = n * 12 + v * 20 + er * 50, gap = (g - n) * 12, be = Math.floor(gap / 20);
+      var yg = g * 12, yn = n * 12 + v * 20 + er * 50, gap = (g - n) * 12, be = Math.floor((gap - er * 50) / 20);
       var tip = g <= n ? 'Plan G costs the same or less here and covers more, so it is the easy pick.'
         : yn < yg ? '<strong>Plan N</strong> comes out about <strong>' + dol(yg - yn) + ' a year</strong> lower at these numbers.'
         : yn > yg ? '<strong>Plan G</strong> comes out about <strong>' + dol(yn - yg) + ' a year</strong> lower at these numbers.' : 'They cost the same at these numbers.';
       o.innerHTML = '<div class="res"><div><b>' + dol(yg) + '</b><span>Plan G, per year</span></div><div><b>' + dol(yn) + '</b><span>Plan N, per year, with the full copay every time</span></div><p class="res-note">' + tip +
-        (g > n ? ' Plan N stays ahead until about ' + be + ' office visit' + (be === 1 ? '' : 's') + ' a year.' : '') + ' Either way you also pay the $292 Part B deductible. Switching later may mean health questions, so think past this year.</p></div>';
+        (g > n && be > 0 ? ' Plan N stays ahead until about ' + be + ' office visit' + (be === 1 ? '' : 's') + ' a year' + (er ? ', counting your ER visits' : '') + '.' : '') + ' Either way you also pay the $292 Part B deductible. Switching later may mean health questions, so think past this year.</p></div>';
     };
     gnf.addEventListener('input', function () { setTimeout(gnGo, 0); });
   }
@@ -163,6 +237,7 @@
       : md <= 331 ? '<b>On an Advantage plan?</b> You can make one change through March 31. Drug plans on their own can change starting October 15.'
       : md > 1207 ? '<b>Next chance:</b> Advantage plans can change once from January 1 to March 31. Everyone can switch starting October 15.'
       : '<b>Next chance:</b> Annual Enrollment, October 15 to December 7. Some life events open a window sooner.';
+    when.innerHTML += ' You can apply to change a supplement any time, but health questions may apply.';
     pc.addEventListener('change', function () {
       var on = [];
       pc.querySelectorAll('li').forEach(function (li) {
@@ -705,6 +780,6 @@
     err.textContent = '';
     var body = 'Name: ' + v('name') + '\nPhone: ' + (v('phone') || 'not given') + '\nEmail: ' + (v('email') || 'not given') +
       '\nHelp with: ' + v('topic') + (v('msg') ? '\n\n' + v('msg') : '') + '\n';
-    location.href = 'mailto:Gary@kasmerbenefits.com?subject=' + encodeURIComponent('Question from the website: ' + v('topic')) + '&body=' + encodeURIComponent(body);
+    var mh = 'mailto:Gary@kasmerbenefits.com?subject=' + encodeURIComponent('Question from the website: ' + v('topic')) + '&body=' + encodeURIComponent(body); location.href = mh; setTimeout(function () { helpMail(mh); }, 900);
   });
 })();
