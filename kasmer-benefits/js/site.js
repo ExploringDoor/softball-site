@@ -173,13 +173,14 @@
       return n;
     };
     // labels: 12 months starting with the month the window opens, at the top
-    var draw = function (labels) {
+    var draw = function (labels, gs) {
+      if (gs === undefined) gs = 3;
       while (dial.firstChild) dial.removeChild(dial.firstChild);
       for (var i = 0; i < 12; i++) {
         var a0 = -105 + i * 30 + 2, a1 = a0 + 26, mid = (a0 + a1) / 2;
         var cls = i < 3 ? 'pre' : i === 3 ? 'bday' : i < 7 ? 'post' : 'm';
         dial.appendChild(el('path', { d: seg(a0, a1, 108, 80), 'class': cls }));
-        dial.appendChild(el('path', { d: seg(a0, a1, 75, 66), 'class': (i >= 3 && i < 9) ? 'gap' : 'gap-off' }));
+        dial.appendChild(el('path', { d: seg(a0, a1, 75, 66), 'class': (i >= gs && i < gs + 6) ? 'gap' : 'gap-off' }));
         var t = P(94, mid);
         dial.appendChild(el('text', { x: t[0], y: t[1], 'class': i < 7 ? 'on' : '' }, labels[i]));
       }
@@ -202,34 +203,41 @@
       var em = m, ey = y + 65;
       if (d === 1) { em -= 1; if (em < 0) { em = 11; ey -= 1; } }
       var open = new Date(ey, em - 3, 1), cover = new Date(ey, em, 1);
-      var close = new Date(ey, em + 4, 0), gapEnd = new Date(ey, em + 6, 0);
+      var close = new Date(ey, em + 4, 0), today = new Date(), late = false, over = false;
+      // signing up in or after the birthday month means Part B starts the 1st of the next month
+      if (today > new Date(close.getFullYear(), close.getMonth(), close.getDate(), 23, 59, 59)) over = true;
+      else if (today >= cover) { late = true; cover = new Date(today.getFullYear(), today.getMonth() + 1, 1); }
+      var gapEnd = new Date(cover.getFullYear(), cover.getMonth() + 6, 0);
       var labels = [];
       for (var i = 0; i < 12; i++) labels.push(MON[(open.getMonth() + i) % 12].toUpperCase());
-      draw(labels);
+      draw(labels, over ? 99 : (cover.getFullYear() - open.getFullYear()) * 12 + cover.getMonth() - open.getMonth());
       mid.innerHTML = '<b>65</b><span>' + (d === 1 ? 'Medicare month: ' : '') + MONTH[em] + ' ' + ey + '</span>';
       list.classList.add('filled');
+      var coverT = over ? 'Depends on when you sign up' : fmt(cover), gapT = over ? '6 months from your Part B start' : MON[cover.getMonth()] + ' ' + cover.getFullYear() + ' to ' + MON[gapEnd.getMonth()] + ' ' + gapEnd.getFullYear();
       list.innerHTML =
         '<li class="k1"><span>Sign up window opens</span><b>' + fmt(open) + '</b></li>' +
-        '<li class="k2"><span>Coverage can start</span><b>' + fmt(cover) + '</b></li>' +
-        '<li class="k3"><span>Supplement protection</span><b>' + MON[cover.getMonth()] + ' ' + cover.getFullYear() + ' to ' + MON[gapEnd.getMonth()] + ' ' + gapEnd.getFullYear() + '</b></li>' +
+        '<li class="k2"><span>' + (late ? 'Part B can start, if you sign up this month' : 'Coverage can start') + '</span><b>' + coverT + '</b></li>' +
+        '<li class="k3"><span>Supplement protection</span><b>' + gapT + '</b></li>' +
         '<li class="k4"><span>Sign up window closes</span><b>' + fmt(close) + '</b></li>';
-      var today = new Date(), msg;
-      if (close < today) msg = '<strong>Your first window has passed.</strong> You may still qualify for a Special Enrollment Period, and you can change plans every fall. Call us and we will sort out your options.';
+      var msg;
+      if (over) msg = '<strong>Your first window has passed.</strong> You may still qualify for a Special Enrollment Period, and you can change plans every fall. Call us and we will sort out your options.';
+      else if (late) msg = '<strong>Your window is open, so do not wait.</strong> Part B starts the month after you sign up, and your window closes ' + fmt(close) + '. Already signed up? Your start date is on your Medicare card, and your 6 supplement months run from there.';
       else if (open > new Date(today.getFullYear() + 3, today.getMonth(), 1)) msg = '<strong>You have time.</strong> Bookmark this page, or send your dates to Gary and we will reach out before your window opens.';
       else if (open <= today) msg = '<strong>Your window is open right now.</strong> Sign up with Social Security before ' + fmt(close) + ', and call us so your supplement or Advantage plan lines up.';
       else msg = '<strong>Your window is coming up.</strong> Supplement protection assumes your Part B starts ' + MON[cover.getMonth()] + ' ' + cover.getFullYear() + '. If you are still working, your dates may be different.';
       if (d === 1) msg += ' Born on the 1st? Medicare counts you as 65 a month early, so your dates move up a month.';
       note.innerHTML = msg;
       var body = 'Hi Gary,\n\nI used the Medicare dates tool on your website. My dates:\n\n' +
-        'Sign up window opens: ' + fmt(open) + '\nCoverage can start: ' + fmt(cover) +
-        '\nSupplement protection: ' + MON[cover.getMonth()] + ' ' + cover.getFullYear() + ' to ' + MON[gapEnd.getMonth()] + ' ' + gapEnd.getFullYear() +
+        'Sign up window opens: ' + fmt(open) + '\nCoverage can start: ' + coverT +
+        '\nSupplement protection: ' + gapT +
         '\nSign up window closes: ' + fmt(close) + '\n\nCould you help me plan this out?\n\nName:\nPhone:\n';
       send.href = 'mailto:Gary@kasmerbenefits.com?subject=' + encodeURIComponent('My Medicare dates') + '&body=' + encodeURIComponent(body);
       btns.hidden = false;
       calEvents = [['Medicare sign up window opens', open, 'Sign up for Parts A and B with Social Security. Questions: Gary Kasmer (610) 246-6768'],
         ['Medicare coverage can start', cover, 'Your Medicare and any new supplement or Advantage plan can start today if you signed up early.'],
         ['Medicare sign up window closes', close, 'Last day of your Initial Enrollment Period. Call Gary Kasmer (610) 246-6768 if you have not signed up.'],
-        ['Medigap protection ends', gapEnd, 'Last day you can buy any Medicare Supplement with no health questions (if your Part B started ' + MON[cover.getMonth()] + ' ' + cover.getFullYear() + ').']];
+        ['Medigap protection ends', gapEnd, 'Last day a supplement company cannot turn you down for your health (if your Part B started ' + MON[cover.getMonth()] + ' ' + cover.getFullYear() + ').']].filter(function (ev) { return !over && ev[1] >= new Date(today.getFullYear(), today.getMonth(), today.getDate()); });
+      calBtn.hidden = !calEvents.length;
     };
     [bm, bd, by].forEach(function (x) { x.addEventListener('input', run); x.addEventListener('change', run); });
     // calendar file: all day events the person can add to their phone or computer calendar
@@ -411,10 +419,10 @@
       med = '<b>Medicare Annual Enrollment opens October 15.</b> <span>Next year&rsquo;s plans are out. Have us check yours against <a href="my-medicines.html">your medicine list</a>.</span>' + callG;
     else if (day <= new Date(yr, 2, 31))
       med = '<b>Medicare Advantage Open Enrollment runs through March 31.</b> <span>Not happy with your Advantage plan? You can switch once, or go back to Original Medicare.</span>' + callG;
-    // Pennie (PA marketplace) dates for 2027 coverage: Nov 1 2026 to Jan 15 2027, enroll by Dec 15 for a January 1 start
-    var pJan = new Date(2026, 11, 15), pEnd = new Date(2027, 0, 15);
+    // Pennie (PA marketplace) dates for 2027 coverage: Nov 1 2026 to Jan 15 2027. January 1 start deadline was Dec 15, extended to Dec 22 after the Dec 10 outage
+    var pJan = new Date(2026, 11, 22), pEnd = new Date(2027, 0, 15);
     if (day >= new Date(2026, 10, 1) && day <= pJan)
-      pen = '<b>Pennie: sign up by December 15 for coverage on January 1' + left(pJan) + '</b> <span>We are a Pennie Certified Broker and can enroll you.</span>' + callG;
+      pen = '<b>Pennie extended its deadline: sign up by December 22 for coverage on January 1' + left(pJan) + '</b> <span>We are a Pennie Certified Broker and can enroll you.</span>' + callG;
     else if (day > pJan && day <= pEnd)
       pen = '<b>Pennie open enrollment ends January 15' + left(pEnd) + '</b> <span>Sign up now for coverage starting February 1.</span>' + callG;
     var onMed = !!document.querySelector('.subnav');
@@ -548,12 +556,12 @@
   // ---------------------------------------------------------------- business headcount rules
   var hc = document.getElementById('hc');
   if (hc) {
-    var ft = document.getElementById('hc-ft'), pt = document.getElementById('hc-pt'), hout = document.getElementById('hc-out');
+    var ft = document.getElementById('hc-ft'), pt = document.getElementById('hc-pt'), pn = document.getElementById('hc-pn'), hout = document.getElementById('hc-out');
     var hcGo = function () {
       var f = parseInt(ft.value.replace(/\D/g, ''), 10) || 0, h = parseInt(pt.value.replace(/\D/g, ''), 10) || 0;
       ft.value = f;
-      var fte = f + Math.floor(h / 120);
-      if (!f && !h) { hout.innerHTML = '<p class="calc-empty">Add your team to see which rules apply.</p>'; return; }
+      var fte = f + Math.floor(h / 120), np = parseInt(pn.value.replace(/\D/g, ''), 10) || 0, heads = f + np;
+      if (!f && !h && !np) { hout.innerHTML = '<p class="calc-empty">Add your team to see which rules apply.</p>'; return; }
       var row = function (on, t, d) { return '<li class="' + (on ? 'on' : '') + '"><b>' + t + '</b><span>' + d + '</span></li>'; };
       var cob = fte >= 20 ? row(1, 'Federal COBRA applies', 'Employees who leave can usually keep your group plan for up to 18 months, paying the cost themselves.')
         : fte >= 2 ? row(1, 'Pennsylvania mini COBRA applies', 'For an insured plan in PA with 2 to 19 employees, people who leave can usually keep coverage for up to 9 months.')
@@ -562,13 +570,14 @@
         (fte >= 50 ? row(1, 'You are an ACA large employer', 'With 50 or more, you must offer affordable coverage to full time employees or you may owe an IRS penalty, and you file yearly coverage forms with the IRS.')
           : row(0, 'Not an ACA large employer', 'Under 50, offering health coverage is your choice. Many small businesses still do, to hire and keep good people.')) +
         cob +
-        (fte >= 20 ? row(1, 'Your plan pays first at 65', 'Employees over 65 on your plan can often delay Part B without a penalty.')
-          : row(1, 'Medicare pays first at 65', 'With under 20 employees, people over 65 usually need Part B, and your plan pays second.')) +
+        (heads >= 20 ? row(1, 'Your plan pays first at 65', 'Medicare counts every person on the payroll, full or part time, and you have ' + heads + '. Employees over 65 on your plan can often delay Part B without a penalty.')
+          : h && !np ? row(0, 'Who pays first at 65?', 'Add how many part time people you have. Medicare counts each person, not their hours.')
+          : row(1, 'Medicare pays first at 65', 'Medicare counts every person on the payroll, full or part time, and you have ' + heads + '. Under 20, people over 65 usually need Part B, and your plan pays second.')) +
         '</ul><p class="res-note">Want to see what a plan would cost for a team your size? <a href="contact.html">Ask us for a quote.</a></p></div>';
     };
     hc.querySelectorAll('[data-hc]').forEach(function (b) { b.addEventListener('click', function () { ft.value = Math.max(0, (parseInt(ft.value, 10) || 0) + +b.dataset.hc); hcGo(); }); });
     ft.addEventListener('focus', function () { if (ft.value === '0') ft.value = ''; });
-    [ft, pt].forEach(function (x) { x.addEventListener('input', hcGo); });
+    [ft, pt, pn].forEach(function (x) { x.addEventListener('input', hcGo); });
   }
 
   // ---------------------------------------------------------------- contact form: writes the email, stores nothing

@@ -256,7 +256,7 @@ YEAR = [
     ('September', 'mail', ['Your plan mails its <a href="medicare-mail.html#letter-anoc">Annual Notice of Change</a> by September 30', 'The Medicare &amp; You handbook arrives', 'A good month to update <a href="my-medicines.html">your medicine list</a>']),
     ('October', 'aep', ['Next year&rsquo;s plans can be compared starting October 1', '<b>Annual Enrollment</b> opens October 15. Join, switch or drop an Advantage or drug plan for January 1', 'Job plans send the <a href="medicare-mail.html#letter-creditable">creditable coverage notice</a> before October 15']),
     ('November', 'aep', ['Annual Enrollment runs all month', 'Pennie open enrollment opens November 1, for people under 65 buying their own plan']),
-    ('December', 'aep', ['<b>Annual Enrollment ends December 7</b>', 'Pennie: sign up by December 15 for coverage on January 1', 'Social Security mails next year&rsquo;s benefit and premium notice']),
+    ('December', 'aep', ['<b>Annual Enrollment ends December 7</b>', 'Pennie: the usual deadline for January 1 coverage is December 15. This year it was extended to December 22', 'Social Security mails next year&rsquo;s benefit and premium notice']),
 ]
 QUIET = ['No general sign up window this month', 'You can still enroll if you are <a href="turning-65.html">turning 65</a>, with a 7 month window around your birthday', 'Leaving a job plan or moving out of your plan&rsquo;s area opens a <a href="medicare-glossary.html#special-enrollment-period">Special Enrollment Period</a>', 'A supplement can be applied for in any month']
 
@@ -346,7 +346,7 @@ def dates_tool():
     <ol class="dt-list" id="dt-list" aria-live="polite">
       <li class="k1"><b>Sign up window opens</b><span>3 months before your 65th birthday month</span></li>
       <li class="k2"><b>Coverage can start</b><span>The 1st of your birthday month</span></li>
-      <li class="k3"><b>Supplement protection</b><span>6 months with no health questions</span></li>
+      <li class="k3"><b>Supplement protection</b><span>6 months when no company can turn you down</span></li>
       <li class="k4"><b>Sign up window closes</b><span>3 months after your birthday month</span></li>
     </ol>
     <p class="dt-note" id="dt-note">Nothing you type here is saved or sent anywhere.</p>
@@ -417,7 +417,7 @@ home = f'''<section class="hero">
 
 <section class="sec sec-ink" id="dates">
   <div class="wrap">
-    <div class="sh sh-light"><span class="sh-n">02</span><div><h2>Your Medicare dates, in ten seconds.</h2><p>Type your birthday. The ring fills in with your own sign up window, the day your coverage can start, and the six months when every supplement company has to say yes.</p></div></div>
+    <div class="sh sh-light"><span class="sh-n">02</span><div><h2>Your Medicare dates, in ten seconds.</h2><p>Type your birthday. The ring fills in with your own sign up window, the day your coverage can start, and the six months when no supplement company can turn you down.</p></div></div>
     {dates_tool()}
   </div>
 </section>
@@ -537,7 +537,7 @@ medicare = pagehead('Medicare guide', 'We cut through<br><em>the confusion.</em>
       <div class="cal-i"><b>Around your 65th</b><span>A 7 month Initial Enrollment Period around your birthday month.</span><a href="turning-65.html">Get your dates{ARROW}</a></div>
       <div class="cal-i"><b>Oct 15 to Dec 7</b><span>Annual Enrollment. Change Advantage or drug plans for January 1.</span></div>
       <div class="cal-i"><b>Jan 1 to Mar 31</b><span>Advantage Open Enrollment. Switch Advantage plans or go back to Original Medicare, once.</span></div>
-      <div class="cal-i"><b>First 6 months on Part B</b><span>Medigap Open Enrollment. Any supplement sold in your state, no health questions.</span></div>
+      <div class="cal-i"><b>First 6 months on Part B</b><span>Medigap Open Enrollment. Any supplement sold in your state, no matter your health.</span></div>
     </div>
   </div>
 </section>
@@ -579,7 +579,7 @@ T65 = [
     ('6 months before', 'Get organized', ['<a href="my-medicines.html">List your doctors, prescriptions and pharmacy</a>', 'Find out if your employer plan has 20 or more employees', 'Give us a call so we can map out your dates']),
     ('3 months before', 'Your window opens', ['Sign up for Parts A and B with Social Security, unless you already collect benefits', 'Signing up now means coverage can start the first day of your birthday month', 'Compare supplement, Advantage and drug plans with us']),
     ('Birthday month', 'Coverage starts', ['Your Medicare coverage begins on the first of the month', 'Your new supplement or Advantage plan starts', 'Cancel old individual coverage only once the new plan is in place']),
-    ('3 months after', 'Your window closes', ['After this, signing up late can mean a gap and a lifelong penalty', 'Still in your first six months on Part B? You can still buy any supplement with no health questions']),
+    ('3 months after', 'Your window closes', ['After this, signing up late can mean a gap and a lifelong penalty', 'Still in your first six months on Part B? You can still buy any supplement, no matter your health']),
 ]
 t65 = ''.join(f'<li><div class="tl-when">{w}</div><div class="tl-card"><h3>{t}</h3>{ticks(b)}</div></li>' for w, t, b in T65)
 
@@ -606,7 +606,7 @@ turning = pagehead('Turning 65', 'The golden birthday,<br><em>without the headac
       <div class="warn"><span>1</span><h3>Missing the Part B window</h3><p>The late penalty is 10% for each full 12 months you could have had Part B and did not, added to your premium for as long as you have it.</p></div>
       <div class="warn"><span>2</span><h3>Going without drug coverage</h3><p>Go 63 days or more without Part D or other creditable drug coverage and a penalty of 1% of the national base premium per month is added for life.</p></div>
       <div class="warn"><span>3</span><h3>Counting on COBRA</h3><p>COBRA does not count as current employer coverage for Medicare. Waiting on COBRA to sign up for Part B can mean a penalty and a gap.</p></div>
-      <div class="warn"><span>4</span><h3>Waiting on a supplement</h3><p>Your first six months on Part B are the only time every insurer must sell you a supplement at its standard rate, regardless of health.</p></div>
+      <div class="warn"><span>4</span><h3>Waiting on a supplement</h3><p>In Pennsylvania and most states, your first six months on Part B are your best chance to buy any supplement, regardless of health. A few states and situations give you more chances.</p></div>
     </div>
   </div>
 </section>
@@ -745,7 +745,7 @@ costs = pagehead('2027 Medicare costs', 'What Medicare<br><em>really costs in 20
     {faq([
         ('My income dropped since that tax return. Do I still pay the higher amount?', '<p>Not always. If your income went down because of a life changing event like retirement, fewer work hours, the death of a spouse, divorce, or the loss of a pension, you can ask Social Security to use a more recent year with form SSA-44. We can help you with it.</p>'),
         ('Is the surcharge per couple or per person?', '<p>Per person. If you file jointly and both of you are on Medicare, each of you pays the amount in the table.</p>'),
-        ('Does the Part D surcharge apply to Medicare Advantage?', '<p>Yes, if your Advantage plan includes drug coverage. It is billed by Medicare, separately from your plan premium.</p>'),
+        ('Does the Part D surcharge apply to Medicare Advantage?', '<p>Yes, if your Advantage plan includes drug coverage. It comes out of your Social Security check, or Medicare bills you. It is not part of your plan premium.</p>'),
     ])}
   </div>
 </section>
@@ -827,10 +827,11 @@ medigap = pagehead('Medicare Supplement plans', 'Same letter,<br><em>same benefi
     <div>
       <h2>So why do prices differ?</h2>
       <p>A Plan G from one insurer pays exactly the same benefits as a Plan G from another. What differs is the monthly premium, how the insurer raises rates over time, and household discounts. We compare the carriers we represent and show you the trade offs.</p>
+      <p class="small">Massachusetts uses its own supplement plans instead of letters, and New York lets you apply any time of year. If you live in either one, call us.</p>
     </div>
     <div>
       <h2>Timing is everything</h2>
-      <p>Your Medigap Open Enrollment Period is the six months starting the month you are both 65 and enrolled in Part B. During it, no insurer can turn you down or charge you more because of your health. After it, most can.</p>
+      <p>Your Medigap Open Enrollment Period is the six months starting the month you are both 65 and enrolled in Part B. During it, no insurer can turn you down or charge you more because of your health. After it, most can. If you had a gap in coverage beforehand, a plan may make you wait up to six months for a condition you already have.</p>
       <p class="more-link"><a href="turning-65.html">Get your own dates{ARROW}</a></p>
     </div>
   </div>
@@ -887,6 +888,7 @@ business = pagehead('Business benefits', 'Benefits your team<br><em>will actuall
         <div class="step"><button type="button" data-hc="-1" aria-label="One fewer full time employee">&minus;</button><input id="hc-ft" inputmode="numeric" value="0" aria-label="Full time employees"><button type="button" data-hc="1" aria-label="One more full time employee">+</button></div>
       </div>
       <label class="fld"><span>Part time hours, all part timers added together, per month</span><input id="hc-pt" inputmode="numeric" autocomplete="off" placeholder="For example: 240"></label>
+      <label class="fld"><span>How many part time people is that?</span><input id="hc-pn" inputmode="numeric" autocomplete="off" placeholder="For example: 5"></label>
       <div class="calc-out" id="hc-out" aria-live="polite"><p class="calc-empty">Add your team to see which rules apply.</p></div>
     </form>
   </div>
@@ -1263,9 +1265,9 @@ working = pagehead('Still working at 65', 'Still working?<br><em>You may get to 
       {sechead('03', 'When you do retire')}
       {ticks([
           'Sign up for Part B within 8 months of your last day, sooner if you want no gap',
-          'Social Security asks for two forms: CMS-40B from you and CMS-L564 from your employer',
-          'Join a Part D or Advantage plan within 63 days of losing the job&rsquo;s drug coverage',
-          'Your 6 month supplement window opens the month Part B starts, with no health questions',
+          'If you already have Part A, Social Security asks for two forms: CMS-40B from you and CMS-L564 from your employer',
+          'Join a drug plan or Advantage plan by the end of the second month after your job coverage ends. Advantage requires both Part A and Part B',
+          'Your 6 month supplement window opens the month Part B starts, when no company can turn you down',
       ])}
     </div>
     <div>
@@ -1437,7 +1439,7 @@ pahelp = pagehead('Help paying for it', 'Pennsylvania help<br><em>many people mi
     {sechead('02', 'The programs')}
     <div class="warns pah-g">
       <div class="warn"><h3>PACE and PACENET</h3><p>Pennsylvania&rsquo;s own prescription help for people 65 and older, paid for by the Pennsylvania Lottery. It works alongside a Part D plan.</p>
-        <ul class="lim"><li><b>PACE</b> up to $14,500 single, $17,700 married</li><li><b>PACENET</b> up to $33,500 single, $41,500 married</li></ul><p class="small">Based on last year&rsquo;s income. You must have lived in Pennsylvania at least 90 days.</p><a class="how-link" href="tel:+18002257223">Call 1-800-225-7223{ARROW}</a></div>
+        <ul class="lim"><li><b>PACE</b> up to $14,500 single, $17,700 married</li><li><b>PACENET</b> up to $33,500 single, $41,500 married</li></ul><p class="small">Based on last year&rsquo;s income. You must have lived in Pennsylvania at least 90 days. A little over? Call anyway, because limits can change.</p><a class="how-link" href="tel:+18002257223">Call 1-800-225-7223{ARROW}</a></div>
       <div class="warn"><h3>Extra Help</h3><p>A federal program that lowers Part D premiums, deductibles and copays. With full Extra Help in 2027 the plan deductible is $0.</p>
         <ul class="lim"><li><b>Income</b> up to $23,940 single, $32,460 married</li><li><b>Savings</b> up to $18,090 single, $36,100 married</li></ul><p class="small">2026 limits. They usually go up a little each year.</p><a class="how-link" href="tel:+18007721213">Call Social Security 1-800-772-1213{ARROW}</a></div>
       <div class="warn"><h3>Medicare Savings Programs</h3><p>Pays your Part B premium. At lower incomes it also covers deductibles and copays. Getting it signs you up for Extra Help too.</p>
@@ -1476,7 +1478,7 @@ SHEETS = [
     ('work', 'Still working at 65?', 'Read this before you sign up, or decide not to.',
      '<table class="s2"><thead><tr><th>20 or more employees</th><th>Fewer than 20 employees</th></tr></thead><tbody><tr><td>The job plan pays first. You can usually wait on Part B with no penalty.</td><td>Medicare pays first. You may need Parts A and B at 65. Ask your benefits office.</td></tr></tbody></table>'
      + '<h3>Know these five</h3>' + boxes(['COBRA and retiree plans do not count as job coverage', 'You get 8 months to sign up for Part B after the job or coverage ends', 'No health savings account deposits once you have any part of Medicare', 'Keep the creditable coverage notice your plan sends each year', 'Already on Social Security at 65? You are signed up automatically'])
-     + '<h3>When you retire</h3>' + boxes(['Send Social Security form CMS-40B, and CMS-L564 filled out by your employer', 'Join a drug or Advantage plan within 63 days', 'Pick a supplement in your first 6 months on Part B'])),
+     + '<h3>When you retire</h3>' + boxes(['Already have Part A? Send Social Security form CMS-40B, and CMS-L564 filled out by your employer', 'Join a drug or Advantage plan by the end of the second month after job coverage ends', 'Pick a supplement in your first 6 months on Part B'])),
     ('mail', 'Medicare mail, sorted', 'Keep this on the fridge.',
      '<h3>Act on it</h3>' + boxes(['<b>Plan Non-Renewal Notice:</b> your plan is ending. Pick a new one', '<b>Medicare Premium Bill:</b> a real bill, due the 25th'])
      + '<h3>Read it</h3>' + boxes(['<b>Annual Notice of Change:</b> what your plan changes January 1', '<b>Higher premium notice (IRMAA):</b> income dropped? You may be able to lower it'])
@@ -1532,7 +1534,7 @@ GLOSS = [
     ('Copayment', 'A set dollar amount you pay for a service, like $20 for a doctor visit.'),
     ('Creditable coverage', 'Drug coverage, often from an employer, that is expected to pay at least as much as standard Medicare drug coverage. Having it lets you delay Part D without a late penalty.'),
     ('Deductible', 'What you pay for covered care before your plan starts to pay. In 2027 the Part B deductible is $292 a year.'),
-    ('Excess charges', 'Doctors who do not accept Medicare&rsquo;s approved amount as full payment can bill up to 15% more. Medigap Plans F and G cover these charges.'),
+    ('Excess charges', 'Doctors who do not accept Medicare&rsquo;s approved amount as full payment can bill up to 15% more. Medigap Plans F and G cover these charges. Pennsylvania does not allow them, but you could run into them in some other states.'),
     ('Extra Help', 'A Medicare program that helps people with limited income and resources pay Part D premiums, deductibles and copays.'),
     ('Formulary', 'The list of prescription drugs a Part D or Advantage plan covers. It can change each year, so it is worth checking every fall.'),
     ('Guaranteed issue rights', 'Situations where a Medigap company must sell you a policy and cannot charge more for health, such as when an Advantage plan leaves your area.'),
