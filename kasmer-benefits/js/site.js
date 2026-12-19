@@ -18,6 +18,67 @@
     window.addEventListener('scroll', onS, { passive: true }); onS();
   }
 
+  // ---------------------------------------------------------------- larger text, remembered on this device
+  var bigs = document.querySelectorAll('[data-big]');
+  var showBig = function () {
+    var on = document.documentElement.classList.contains('big');
+    bigs.forEach(function (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); var em = b.querySelector('em'); if (em) em.textContent = on ? 'Normal text' : 'Larger text'; });
+  };
+  bigs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = document.documentElement.classList.toggle('big');
+      try { localStorage.setItem('kasmer-big', on ? '1' : '0'); } catch (e) {}
+      showBig();
+    });
+  });
+  showBig();
+
+  // ---------------------------------------------------------------- handouts: print one sheet
+  document.querySelectorAll('[data-print]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.sheet').forEach(function (x) { x.classList.toggle('print-me', x.id === b.dataset.print); });
+      window.print();
+    });
+  });
+
+  // ---------------------------------------------------------------- good year, bad year (2027)
+  var dol = function (v) { return '$' + Math.round(v).toLocaleString('en-US'); };
+  var amt = function (id) { var x = document.getElementById(id); return x ? +x.value.replace(/[^0-9]/g, '') || 0 : 0; };
+  var gb = document.getElementById('gb');
+  if (gb) {
+    var gout = document.getElementById('gb-out'), gIds = ['gb-s', 'gb-d', 'gb-a', 'gb-m'];
+    var gbGo = function () {
+      var s = amt('gb-s'), d = amt('gb-d'), a = amt('gb-a'), m = amt('gb-m');
+      if (!gIds.some(function (i) { return document.getElementById(i).value; })) { gout.innerHTML = '<p class="calc-empty">Put in at least one price above to see the yearly totals.</p>'; return; }
+      if (!s || !m) { gout.innerHTML = '<p class="calc-empty">' + (!s ? 'Add the supplement premium' : 'Add the Advantage plan&rsquo;s out of pocket limit') + ' to compare both paths.</p>'; return; }
+      var B = 209.40, g1 = 12 * (B + s + d), b1 = g1 + 292 + 2400, g2 = 12 * (B + a), b2 = g2 + m + 2400, top = Math.max(b1, b2, g1, g2);
+      var row = function (n, v, c) { return '<div class="gbr"><span>' + n + '</span><div class="gbt"><i class="' + c + '" style="width:' + Math.max(4, v / top * 100) + '%"></i></div><b>' + dol(v) + '</b></div>'; };
+      var diffG = Math.abs(g1 - g2), diffB = Math.abs(b1 - b2);
+      gout.innerHTML = '<div class="gbg"><h3>A good year</h3>' + row('Plan G', g1, 'c1') + row('Advantage', g2, 'c2') + '</div><div class="gbg"><h3>A bad year</h3>' + row('Plan G', b1, 'c1') + row('Advantage', b2, 'c2') + '</div>' +
+        '<p class="res-note">In a good year, <strong>' + (g1 < g2 ? 'Plan G' : 'Advantage') + '</strong> costs about <strong>' + dol(diffG) + ' less</strong>. In a bad year, <strong>' + (b1 < b2 ? 'Plan G' : 'Advantage') + '</strong> costs about <strong>' + dol(diffB) + ' less</strong>. Cost is only part of it: doctors, travel and extras matter too. <a href="tel:+16102466768">Talk it through with Gary.</a></p>';
+    };
+    gIds.forEach(function (i) { document.getElementById(i).addEventListener('input', function () { setTimeout(gbGo, 0); }); });
+    document.getElementById('gb-ex').addEventListener('click', function () { var v = ['150', '40', '0', '5,000']; gIds.forEach(function (i, k) { document.getElementById(i).value = v[k]; }); gbGo(); });
+    document.getElementById('gb-clear').addEventListener('click', function () { gIds.forEach(function (i) { document.getElementById(i).value = ''; }); gbGo(); });
+  }
+
+  // ---------------------------------------------------------------- Pennsylvania savings check
+  var pah = document.getElementById('pah');
+  if (pah) {
+    var pahGo = function () {
+      var inc = amt('pah-i'), two = pah.querySelector('input[name=ph]:checked').value === '2', o = document.getElementById('pah-out'), L = [];
+      if (!document.getElementById('pah-i').value) { o.innerHTML = '<p class="calc-empty">Enter your income to see which programs to ask about.</p>'; return; }
+      if (inc <= (two ? 17700 : 14500)) L.push(['PACE', 'Prescription help for people 65 and older. Call 1-800-225-7223.']);
+      else if (inc <= (two ? 41500 : 33500)) L.push(['PACENET', 'Prescription help for people 65 and older. Call 1-800-225-7223.']);
+      if (inc <= (two ? 2455 : 1816) * 12) L.push(['Medicare Savings Program', 'May pay your Part B premium. Savings limits apply.']);
+      if (inc <= (two ? 32460 : 23940)) L.push(['Extra Help', 'Lowers Part D costs. Savings limits apply.']);
+      o.innerHTML = L.length ? '<p class="pah-h">Worth asking about</p><ul class="pah-l">' + L.map(function (x) { return '<li><b>' + x[0] + '</b><span>' + x[1] + '</span></li>'; }).join('') + '</ul>'
+        : '<p class="pah-h">Above the usual limits</p><p class="res-note pah-n">These programs may not fit this year. A fall plan review is still the best way to cut drug costs. Under 65? <a href="individual-health.html">Ask us about Pennie.</a></p>';
+    };
+    pah.addEventListener('input', function () { setTimeout(pahGo, 0); });
+    pah.addEventListener('change', pahGo);
+  }
+
   // ---------------------------------------------------------------- site search
   var sb = document.querySelector('.srch-btn'), sp = document.getElementById('srch');
   if (sb && sp && window.KSEARCH) {
@@ -46,6 +107,7 @@
       if (open) { if (nav) { nav.classList.remove('open'); if (btn) btn.setAttribute('aria-expanded', 'false'); } sq.focus(); }
     });
     sq.addEventListener('input', runS);
+    var ns = document.querySelector('.nav-srch'); if (ns) ns.addEventListener('click', function () { sb.click(); });
     sq.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { sp.hidden = true; sb.setAttribute('aria-expanded', 'false'); sb.focus(); } });
     sr.addEventListener('click', function (ev) { if (ev.target.closest('a')) { sp.hidden = true; sb.setAttribute('aria-expanded', 'false'); } });
     if (btn) btn.addEventListener('click', function () { sp.hidden = true; sb.setAttribute('aria-expanded', 'false'); });
@@ -212,7 +274,7 @@
       });
       qcount.textContent = n;
       if (n < 3) {
-        qout.innerHTML = '<p class="qr-k">Your result</p><h3 class="qr-t">' + (n ? 'Keep going. ' + (6 - n) + ' to go.' : 'Answer the questions to see which path fits.') + '</h3><p class="qr-s">Nothing you choose here is saved or sent anywhere.</p>';
+        qout.innerHTML = '<p class="qr-k">Your result</p><h2 class="qr-t">' + (n ? 'Keep going. ' + (6 - n) + ' to go.' : 'Answer the questions to see which path fits.') + '</h2><p class="qr-s">Nothing you choose here is saved or sent anywhere.</p>';
         qbtns.hidden = true; return;
       }
       var lean = m - a >= 2 ? 'm' : a - m >= 2 ? 'a' : 'c';
@@ -220,7 +282,7 @@
       segs.forEach(function (sg) { if (sg.getAttribute('class').indexOf('on') > -1 && lean !== 'c') sg.setAttribute('class', 'qs on-m'); });
       var li = reasons.map(function (r) { return '<li>' + esc(r[1]) + '</li>'; }).join('');
       if (timing) li += '<li class="t">' + esc(timing) + '</li>';
-      qout.innerHTML = '<p class="qr-k">' + (n < 6 ? 'So far' : 'Your result') + '</p><h3 class="qr-t">' + title + '</h3>' + (li ? '<ul class="qr-list">' + li + '</ul>' : '') +
+      qout.innerHTML = '<p class="qr-k">' + (n < 6 ? 'So far' : 'Your result') + '</p><h2 class="qr-t">' + title + '</h2>' + (li ? '<ul class="qr-list">' + li + '</ul>' : '') +
         '<p class="qr-s">A starting point, not a recommendation. Gary will check real plans for your county.</p>';
       qnext.href = lean === 'a' ? 'medicare.html#paths' : 'medicare-supplement-plans.html';
       qnext.innerHTML = (lean === 'a' ? 'Learn about Advantage plans' : 'Compare supplement plans') + ' <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -254,23 +316,30 @@
     });
   });
 
-  // ---------------------------------------------------------------- 2026 IRMAA calculator
+  // ---------------------------------------------------------------- IRMAA calculator, 2027 and 2026
   var calc = document.getElementById('irmaa');
   if (calc) {
-    var B = [
+    var BY = { 2027: [
+      [112000, 224000, 209.40, 0, 0],
+      [141000, 282000, 293.10, 83.70, 15.40],
+      [177000, 354000, 418.80, 209.40, 39.70],
+      [212000, 424000, 544.40, 335.00, 64.00],
+      [499999.99, 749999.99, 670.00, 460.60, 88.30],
+      [Infinity, Infinity, 711.80, 502.40, 96.40]
+    ], 2026: [
       [109000, 218000, 202.90, 0, 0],
       [137000, 274000, 284.10, 81.20, 14.50],
       [171000, 342000, 405.80, 202.90, 37.50],
       [205000, 410000, 527.50, 324.60, 60.40],
       [499999.99, 749999.99, 649.20, 446.30, 83.30],
       [Infinity, Infinity, 689.90, 487.00, 91.00]
-    ];
+    ] }, Y = 2027;
     var out = document.getElementById('calc-out'), magi = document.getElementById('magi');
-    var rows = document.querySelectorAll('.irmaa-tbl tbody tr');
     var money = function (v) { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
     var go = function () {
       var raw = (magi.value || '').replace(/[^0-9]/g, '');
-      rows.forEach(function (r) { r.classList.remove('hit'); });
+      var B = BY[Y], rows = document.querySelectorAll('.irmaa-tbl tbody.y' + (Y - 2000) + ' tr');
+      document.querySelectorAll('.irmaa-tbl tr.hit').forEach(function (r) { r.classList.remove('hit'); });
       if (!raw) { out.innerHTML = '<p class="calc-empty">Enter your income to see your Part B premium and any Part D surcharge.</p>'; return; }
       var inc = parseFloat(raw), joint = calc.querySelector('input[name=fs]:checked').value === 'joint';
       var i = 0; while (inc > B[i][joint ? 1 : 0]) i++;
@@ -279,13 +348,20 @@
       out.innerHTML = '<div class="res">' +
         '<div><b>' + money(r[2]) + '</b><span>Your Part B premium, per month</span></div>' +
         '<div><b>' + (r[4] ? '+' + money(r[4]) : '$0.00') + '</b><span>Part D surcharge, per month, on top of your plan</span></div>' +
-        '<p class="res-note">' + (extra ? 'That is <strong>' + money(extra) + ' a year</strong> above the standard amounts, per person' + (joint ? ' (each spouse on Medicare pays it)' : '') + '. If your income has dropped since 2024 because of retirement or another life change, you may be able to lower it. <a href="contact.html">Ask us how.</a>'
-          : 'You pay the standard 2026 Part B premium, with no income surcharge.') + '</p></div>';
+        '<p class="res-note">' + (extra ? 'That is <strong>' + money(extra) + ' a year</strong> above the standard amounts, per person' + (joint ? ' (each spouse on Medicare pays it)' : '') + '. If your income has dropped since ' + (Y - 2) + ' because of retirement or another life change, you may be able to lower it. <a href="contact.html">Ask us how.</a>'
+          : 'You pay the standard ' + Y + ' Part B premium, with no income surcharge.') + '</p></div>';
     };
     magi.addEventListener('input', function () {
       var d = magi.value.replace(/[^0-9]/g, '');
       magi.value = d ? Number(d).toLocaleString('en-US') : '';
       go();
+    });
+    document.querySelectorAll('.yrsw [data-y]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        Y = +b.dataset.y; document.documentElement.setAttribute('data-y', Y);
+        document.querySelectorAll('.yrsw [data-y]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        go();
+      });
     });
     calc.querySelectorAll('input[name=fs]').forEach(function (r) { r.addEventListener('change', go); });
   }
@@ -346,7 +422,7 @@
     if (txt) { season.innerHTML = '<div class="wrap season-in">' + txt + '</div>'; season.hidden = false; }
   }
 
-  // ---------------------------------------------------------------- late penalty calculator (2026)
+  // ---------------------------------------------------------------- late penalty calculator (2027)
   var pen = document.getElementById('pen');
   if (pen) {
     var pb = document.getElementById('pen-b'), pd = document.getElementById('pen-d'), pout = document.getElementById('pen-out');
@@ -356,7 +432,7 @@
     var calcPen = function () {
       var mb = clean(pb), md = clean(pd);
       if (!mb && !md) { pout.innerHTML = '<p class="calc-empty">Add months above to see what a late penalty would add to your premium.</p>'; return; }
-      var yrs = Math.floor(mb / 12), b = dime(202.90 * 0.10 * yrs), d = md >= 3 ? dime(38.99 * 0.01 * md) : 0;
+      var yrs = Math.floor(mb / 12), b = dime(209.40 * 0.10 * yrs), d = md >= 3 ? dime(41.33 * 0.01 * md) : 0;
       var bNote = !mb ? 'No Part B penalty.' : yrs ? yrs * 10 + '% for ' + yrs + ' full year' + (yrs > 1 ? 's' : '') + ' late' : 'Under 12 months late, so no Part B penalty yet';
       var dNote = !md ? 'No Part D penalty.' : md < 3 ? 'A gap under 63 days in a row has no penalty' : md + '% of the base premium';
       var tot = (b + d) * 12;

@@ -1,6 +1,6 @@
 """Builds the Kasmer Benefits Consulting sample site (plain static HTML), design 2: "the ring".
 Run:  python3 kasmer-benefits/_build.py
-Every fact comes from kasmerbenefits.com (pulled 12/4/2026) or from CMS / Medicare.gov 2026 figures.
+Every fact comes from kasmerbenefits.com (pulled 12/4/2026) or from CMS / Medicare.gov 2026 and 2027 figures.
 The segmented ring in his logo is the design motif: portraits sit in it, the Medicare dates tool fills it in."""
 import os, html, math
 
@@ -16,13 +16,13 @@ TRAVEL_URL = 'https://www.geobluetravelinsurance.com/product_overview.cfm?header
 STATES = [('PA', 'Pennsylvania'), ('NJ', 'New Jersey'), ('DE', 'Delaware'), ('MD', 'Maryland'), ('VA', 'Virginia'),
           ('NY', 'New York'), ('SC', 'South Carolina'), ('FL', 'Florida'), ('MI', 'Michigan'), ('MA', 'Massachusetts')]
 
-NAV = [('medicare.html', 'Medicare'), ('business-benefits.html', 'Business'), ('individual-health.html', 'Individual Health'),
-       ('life-and-long-term-care.html', 'Life and Care'), ('team.html', 'Our Team'), ('contact.html', 'Contact')]
+NAV = [('medicare.html', 'Medicare'), ('business-benefits.html', 'Business'), ('individual-health.html', 'Individual'),
+       ('life-and-long-term-care.html', 'Life and Care'), ('tools.html', 'Free Tools'), ('team.html', 'Our Team'), ('contact.html', 'Contact')]
 MED_TABS = [('medicare.html', 'Basics'), ('which-path.html', 'Which path?'), ('turning-65.html', 'Turning 65'),
-            ('working-past-65.html', 'Still working?'), ('medicare-costs.html', '2026 costs'), ('medicare-supplement-plans.html', 'Supplement plans'),
+            ('working-past-65.html', 'Still working?'), ('medicare-costs.html', '2027 costs'), ('medicare-supplement-plans.html', 'Supplement plans'),
             ('my-medicines.html', 'Medicine list'), ('medicare-mail.html', 'Mail decoder'), ('helping-a-parent.html', 'Helping a parent'),
             ('medicare-glossary.html', 'Glossary')]
-MED_PAGES = [h for h, _ in MED_TABS]
+MED_PAGES = [h for h, _ in MED_TABS] + ['compare-costs.html', 'pennsylvania-help.html']
 SITE = 'https://kasmer-benefits.vercel.app'  # planned address, used for the text message preview picture
 JSONLD = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"InsuranceAgency","name":"Kasmer Benefits Consulting",'
           '"telephone":"+1-610-246-6768","email":"Gary@kasmerbenefits.com","address":{"@type":"PostalAddress","postOfficeBoxNumber":"821",'
@@ -30,6 +30,7 @@ JSONLD = ('<script type="application/ld+json">{"@context":"https://schema.org","
           '"areaServed":["PA","NJ","DE","MD","VA","NY","SC","FL","MI","MA"],"founder":{"@type":"Person","name":"Gary Kasmer"}}</script>')
 AC = ' aria-current="page"'
 SEARCH = []
+BIG = '<button class="big-btn" type="button" data-big aria-pressed="false" aria-label="Larger text"><span aria-hidden="true">A<b>A</b></span></button>'
 SEARCH_ICON = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
 
 ARROW = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -90,9 +91,8 @@ def head(title, desc, page):
 <meta name="theme-color" content="#f6f1e7">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/mark.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kasmer Benefits Consulting">
@@ -103,6 +103,7 @@ def head(title, desc, page):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 {JSONLD if page == "index.html" else ""}
+<script>try{{if(localStorage.getItem('kasmer-big')==='1')document.documentElement.classList.add('big')}}catch(e){{}}</script>
 <script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -116,7 +117,8 @@ def header(page):
     return f'''<header class="hdr">
   <div class="wrap hdr-in">
     <a class="brand" href="index.html" aria-label="Kasmer Benefits Consulting home"><img src="img/logo.png" alt="Kasmer Benefits Consulting" width="390" height="92"></a>
-    <nav class="nav" id="nav" aria-label="Main">{links}<a class="nav-call" href="tel:{TEL_G}">{PHONE_ICON}Call Gary {PHONE_G}</a></nav>
+    <nav class="nav" id="nav" aria-label="Main"><div class="nav-tools"><button class="nav-srch" type="button">{SEARCH_ICON}<em>Search the site</em></button><button class="nav-big" type="button" data-big aria-pressed="false"><span>A<b>A</b></span><em>Larger text</em></button></div>{links}<a class="nav-call" href="tel:{TEL_G}">{PHONE_ICON}Call Gary {PHONE_G}</a></nav>
+    {BIG}
     <button class="srch-btn" type="button" aria-expanded="false" aria-controls="srch" aria-label="Search the site">{SEARCH_ICON}</button>
     <a class="hdr-call" href="tel:{TEL_G}">{PHONE_ICON}<span>{PHONE_G}</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="mb-bars"><i></i><i></i></span>Menu</button>
@@ -151,7 +153,7 @@ def footer():
     <nav class="ftr-links" aria-label="Footer">{links}<a href="medicare-glossary.html">Glossary</a></nav>
     <div class="ftr-legal">
       <p>{DISCLAIM}</p>
-      <p>&copy; <span data-year>2026</span> Kasmer Benefits Consulting. Serving {states}. Medicare figures are the 2026 amounts published by CMS.</p>
+      <p>&copy; <span data-year>2026</span> Kasmer Benefits Consulting. Serving {states}. Medicare figures are the 2027 amounts published by CMS unless marked 2026.</p>
     </div>
   </div>
 </footer>
@@ -210,7 +212,8 @@ def pagehead(kicker, h1, lead, side=''):
 
 
 def photo_side(img, alt):
-    return f'<div class="ph-photo"><img src="img/{img}" alt="{e(alt)}" width="1400" height="933"></div>'
+    sm = img.replace('.webp', '-700.webp')
+    return f'<div class="ph-photo"><img src="img/{img}" srcset="img/{sm} 700w, img/{img} 1400w" sizes="(max-width:1140px) 92vw, 480px" alt="{e(alt)}" width="1400" height="933"></div>'
 
 
 def sechead(num, title, sub=''):
@@ -361,6 +364,7 @@ MOMENTS = [
     ('which-path.html', 'Supplement or Advantage?', 'Six quick questions point you toward a Supplement or Medicare Advantage, with the reasons spelled out.'),
     ('working-past-65.html', 'I am still working at 65', 'Whether you can wait on Part B, what your employer&rsquo;s size changes, and the traps around COBRA and health savings accounts.'),
     ('helping-a-parent.html', 'I am helping a parent', 'What to gather, how to get permission to speak for them, and the dates worth putting on your calendar.'),
+    ('pennsylvania-help.html', 'I need help with costs', 'PACE, PACENET, Extra Help and other Pennsylvania programs, with the income limits.'),
     ('business-benefits.html', 'I run a small business', 'Medical, dental, life and disability for your team, with a real review before every renewal.'),
     ('individual-health.html', 'I am leaving a job or on COBRA', 'Your own plan, a Pennie marketplace plan, or something to bridge you to Medicare.'),
     ('life-and-long-term-care.html', 'I want to protect my family', 'Term, whole life and final expense policies, plus traditional long term care.'),
@@ -397,7 +401,7 @@ home = f'''<section class="hero">
 <section class="band">
   <div class="wrap">
     <a class="band-card" href="turning-65.html">
-      <img src="img/medicare.webp" alt="Couple in their sixties jogging in a park" width="1400" height="933" loading="lazy">
+      <img src="img/medicare.webp" srcset="img/medicare-700.webp 700w, img/medicare.webp 1400w" sizes="(max-width:640px) 92vw, 1156px" alt="Couple in their sixties jogging in a park" width="1400" height="933" loading="lazy">
       <span class="band-txt"><span class="band-k">Turning 65 this year?</span><span class="band-t">See your Medicare dates and what to do each month{ARROW}</span></span>
     </a>
   </div>
@@ -407,6 +411,7 @@ home = f'''<section class="hero">
   <div class="wrap">
     {sechead('01', 'Where are you right now?', 'Start with what is going on in your life. Each one leads to a page written for exactly that.')}
     <div class="moments">{moments}</div>
+    <p class="more-link all-tools"><a href="tools.html">See all 15 free tools{ARROW}</a></p>
   </div>
 </section>
 
@@ -439,16 +444,16 @@ home = f'''<section class="hero">
   <div class="wrap money">
     <div class="money-txt">
       <span class="sh-n">05</span>
-      <h2>The 2026 Part B premium is <span class="hl">$202.90</span> a month. Unless it isn&rsquo;t.</h2>
-      <p>If your income two years ago was over $109,000, or $218,000 for a couple, Medicare adds a surcharge that can push Part B as high as $689.90 a month per person. Most people find out from their first bill. Find out now.</p>
-      <div class="hero-btns"><a class="btn btn-ink" href="medicare-costs.html">Check your 2026 premium{ARROW}</a><a class="btn btn-line" href="medicare-supplement-plans.html">Compare supplement plans{ARROW}</a></div>
+      <h2>The 2027 Part B premium is <span class="hl">$209.40</span> a month. Unless it isn&rsquo;t.</h2>
+      <p>It was $202.90 in 2026. And if your 2025 income was over $112,000, or $224,000 for a couple, Medicare adds a surcharge that can push Part B as high as $711.80 a month per person. Most people find out from their first bill. Find out now.</p>
+      <div class="hero-btns"><a class="btn btn-ink" href="medicare-costs.html">Check your 2027 premium{ARROW}</a><a class="btn btn-line" href="medicare-supplement-plans.html">Compare supplement plans{ARROW}</a></div>
     </div>
     <figure class="money-bars">
       <div class="bars">
-        <div style="--h:29%"><span>$202.90</span></div><div style="--h:41%"><span>$284.10</span></div><div style="--h:59%"><span>$405.80</span></div>
-        <div style="--h:76%"><span>$527.50</span></div><div style="--h:94%"><span>$649.20</span></div><div style="--h:100%"><span>$689.90</span></div>
+        <div style="--h:29%"><span>$209.40</span></div><div style="--h:41%"><span>$293.10</span></div><div style="--h:59%"><span>$418.80</span></div>
+        <div style="--h:76%"><span>$544.40</span></div><div style="--h:94%"><span>$670.00</span></div><div style="--h:100%"><span>$711.80</span></div>
       </div>
-      <figcaption>2026 Part B premium per month, by income bracket, lowest to highest</figcaption>
+      <figcaption>2027 Part B premium per month, by income bracket, lowest to highest</figcaption>
     </figure>
   </div>
 </section>
@@ -498,7 +503,7 @@ medicare = pagehead('Medicare guide', 'We cut through<br><em>the confusion.</em>
   <div class="wrap">
     {sechead('01', 'The four parts, at a glance', 'Parts A and B are Original Medicare, run by the government. Parts C and D are sold by private insurers.')}
     <div class="parts">{parts}</div>
-    <p class="more-link"><a href="medicare-costs.html">See what each part costs in 2026{ARROW}</a></p>
+    <p class="more-link"><a href="medicare-costs.html">See what each part costs in 2027{ARROW}</a></p>
   </div>
 </section>
 
@@ -521,6 +526,7 @@ medicare = pagehead('Medicare guide', 'We cut through<br><em>the confusion.</em>
       </div>
     </div>
     <p class="more-link"><a href="which-path.html">Not sure which one fits? Answer six questions{ARROW}</a></p>
+    <p class="more-link"><a href="compare-costs.html">Compare a good year and a bad year{ARROW}</a></p>
   </div>
 </section>
 
@@ -623,7 +629,7 @@ turning = pagehead('Turning 65', 'The golden birthday,<br><em>without the headac
   <div class="wrap calc">
     <div class="calc-intro">
       <div class="sh sh-light"><span class="sh-n">04</span><div><h2>What would waiting cost?</h2></div></div>
-      <p>Medicare late penalties are not a one time fee. They are added to your premium every month, for as long as you have that coverage. Move the numbers to see the 2026 cost.</p>
+      <p>Medicare late penalties are not a one time fee. They are added to your premium every month, for as long as you have that coverage. Move the numbers to see the 2027 cost.</p>
       <p class="small">Months only count when you had neither the Medicare coverage nor qualifying coverage from a current job. Not sure if yours counted? Call us before you guess.</p>
     </div>
     <form class="calc-box" id="pen" onsubmit="return false">
@@ -634,7 +640,7 @@ turning = pagehead('Turning 65', 'The golden birthday,<br><em>without the headac
         <div class="step"><button type="button" data-step="d" data-d="-1" aria-label="One month fewer for Part D">&minus;</button><input id="pen-d" inputmode="numeric" value="0" aria-label="Months without drug coverage"><button type="button" data-step="d" data-d="1" aria-label="One month more for Part D">+</button></div>
       </div>
       <div class="calc-out" id="pen-out" aria-live="polite"><p class="calc-empty">Add months above to see what a late penalty would add to your premium.</p></div>
-      <p class="src">Part B: 10% of the standard premium ($202.90) for each full 12 months late. Part D: 1% of the national base premium ($38.99 in 2026) for each month. Medicare rounds both to the nearest dime, and the amounts change each year with the premiums.</p>
+      <p class="src">Part B: 10% of the standard premium ($209.40 in 2027) for each full 12 months late. Part D: 1% of the national base premium ($41.33 in 2027) for each month. Medicare rounds both to the nearest dime, and the amounts change each year with the premiums.</p>
     </form>
   </div>
 </section>
@@ -650,16 +656,38 @@ B_ROWS = [
     ('Above $205,000, under $500,000', 'Above $410,000, under $750,000', '$446.30', '$649.20', '$83.30'),
     ('$500,000 or more', '$750,000 or more', '$487.00', '$689.90', '$91.00'),
 ]
-rows = ''.join(f'<tr><td data-l="Individual return">{a}</td><td data-l="Joint return">{b}</td><td data-l="Part B surcharge">{c}</td><td class="tot" data-l="Total Part B">{d}</td><td data-l="Part D surcharge">{f}</td></tr>' for a, b, c, d, f in B_ROWS)
+B_ROWS_27 = [
+    ('$112,000 or less', '$224,000 or less', '$0.00', '$209.40', '$0.00'),
+    ('Above $112,000 up to $141,000', 'Above $224,000 up to $282,000', '$83.70', '$293.10', '$15.40'),
+    ('Above $141,000 up to $177,000', 'Above $282,000 up to $354,000', '$209.40', '$418.80', '$39.70'),
+    ('Above $177,000 up to $212,000', 'Above $354,000 up to $424,000', '$335.00', '$544.40', '$64.00'),
+    ('Above $212,000, under $500,000', 'Above $424,000, under $750,000', '$460.60', '$670.00', '$88.30'),
+    ('$500,000 or more', '$750,000 or more', '$502.40', '$711.80', '$96.40'),
+]
+CHANGES = [
+    ('Part B premium, per month', '$202.90', '$209.40', '+$6.50'),
+    ('Part B deductible, per year', '$283', '$292', '+$9'),
+    ('Part A hospital deductible, per benefit period', '$1,736', '$1,776', '+$40'),
+    ('Hospital days 61 to 90, per day', '$434', '$444', '+$10'),
+    ('Skilled nursing days 21 to 100, per day', '$217', '$222', '+$5'),
+    ('Highest Part D deductible a plan can charge', '$615', '$700', '+$85'),
+    ('Most you pay for covered Part D drugs, per year', '$2,100', '$2,400', '+$300'),
+    ('Income where the surcharge starts, single', '$109,000', '$112,000', '+$3,000'),
+    ('Income where the surcharge starts, couple', '$218,000', '$224,000', '+$6,000'),
+]
+chg = ''.join(f'<tr><th scope="row">{a}</th><td data-l="2026">{b}</td><td class="tot" data-l="2027">{c}</td><td data-l="Change"><span class="up">{d}</span></td></tr>' for a, b, c, d in CHANGES)
+Y = lambda a, b: f'<span class="y26">{a}</span><span class="y27">{b}</span>'
+mkrows = lambda R_: ''.join(f'<tr><td data-l="Individual return">{a}</td><td data-l="Joint return">{b}</td><td data-l="Part B surcharge">{c}</td><td class="tot" data-l="Total Part B">{d}</td><td data-l="Part D surcharge">{f}</td></tr>' for a, b, c, d, f in R_)
 
-costs = pagehead('2026 Medicare costs', 'What Medicare<br><em>really costs in 2026.</em>',
+costs = pagehead('2027 Medicare costs', 'What Medicare<br><em>really costs in 2027.</em>',
                  'The standard numbers, plus the income based surcharge, called IRMAA, that surprises a lot of people on their first bill. Enter your income below to see yours.') + f'''
 <section class="sec sec-tight">
   <div class="wrap">
+    <div class="yrsw" role="group" aria-label="Choose a year"><button type="button" data-y="2026" aria-pressed="false">2026</button><button type="button" data-y="2027" aria-pressed="true">2027</button></div>
     <div class="stats">
-      <div><b>$202.90</b><span>Standard Part B premium, per month</span></div>
-      <div><b>$283</b><span>Part B deductible, per year</span></div>
-      <div><b>$1,736</b><span>Part A hospital deductible, per benefit period</span></div>
+      <div><b>{Y('$202.90', '$209.40')}</b><span>Standard Part B premium, per month</span></div>
+      <div><b>{Y('$283', '$292')}</b><span>Part B deductible, per year</span></div>
+      <div><b>{Y('$1,736', '$1,776')}</b><span>Part A hospital deductible, per benefit period</span></div>
       <div><b>$0</b><span>Part A premium for most people with 10 years of work</span></div>
     </div>
   </div>
@@ -668,16 +696,16 @@ costs = pagehead('2026 Medicare costs', 'What Medicare<br><em>really costs in 20
 <section class="sec sec-ink" id="calc">
   <div class="wrap calc">
     <div class="calc-intro">
-      <div class="sh sh-light"><span class="sh-n">01</span><div><h2>Find your 2026 premium</h2></div></div>
-      <p>Medicare looks at your tax return from two years earlier. For 2026, that is your <strong>2024</strong> modified adjusted gross income.</p>
+      <div class="sh sh-light"><span class="sh-n">01</span><div><h2>Find your {Y('2026', '2027')} premium</h2></div></div>
+      <p>Medicare looks at your tax return from two years earlier. For {Y('2026', '2027')}, that is your <strong>{Y('2024', '2025')}</strong> modified adjusted gross income.</p>
       <p class="small">Married and filing separately? The brackets are different. Call us and we will run it for you.</p>
     </div>
     <form class="calc-box" id="irmaa" onsubmit="return false">
       <fieldset>
-        <legend>How did you file in 2024?</legend>
+        <legend>How did you file in {Y('2024', '2025')}?</legend>
         <div class="seg"><label><input type="radio" name="fs" value="single" checked><span>Single</span></label><label><input type="radio" name="fs" value="joint"><span>Married, filing jointly</span></label></div>
       </fieldset>
-      <label class="fld"><span>Modified adjusted gross income for 2024</span>
+      <label class="fld"><span>Modified adjusted gross income for {Y('2024', '2025')}</span>
         <span class="money-in"><b>$</b><input id="magi" inputmode="numeric" autocomplete="off" placeholder="150,000"></span>
       </label>
       <div class="calc-out" id="calc-out" aria-live="polite"><p class="calc-empty">Enter your income to see your Part B premium and any Part D surcharge.</p></div>
@@ -687,29 +715,42 @@ costs = pagehead('2026 Medicare costs', 'What Medicare<br><em>really costs in 20
 
 <section class="sec">
   <div class="wrap">
-    {sechead('02', 'The 2026 brackets', 'Monthly amounts, per person. The Part D surcharge is added on top of your drug plan&rsquo;s own premium.')}
+    {sechead('02', f'The {Y("2026", "2027")} brackets', 'Monthly amounts, per person. The Part D surcharge is added on top of your drug plan&rsquo;s own premium.')}
     <div class="tbl-wrap">
       <table class="tbl irmaa-tbl">
         <thead><tr><th>Individual tax return</th><th>Joint tax return</th><th>Part B surcharge</th><th>Total Part B premium</th><th>Part D surcharge</th></tr></thead>
-        <tbody>{rows}</tbody>
+        <tbody class="y26">{mkrows(B_ROWS)}</tbody><tbody class="y27">{mkrows(B_ROWS_27)}</tbody>
       </table>
     </div>
-    <p class="src">Source: Centers for Medicare and Medicaid Services, 2026 Medicare Parts B and D premiums.</p>
+    <p class="src">Source: Centers for Medicare and Medicaid Services, 2026 and 2027 Medicare Parts B and D premiums.</p>
   </div>
 </section>
 
-<section class="sec sec-cream">
+<section class="sec sec-cream" id="changes">
+  <div class="wrap">
+    {sechead('03', 'What changes on January 1', 'The numbers that moved, side by side.')}
+    <div class="tbl-wrap">
+      <table class="tbl irmaa-tbl chg-tbl">
+        <thead><tr><th>What you pay</th><th>2026</th><th>2027</th><th>Change</th></tr></thead>
+        <tbody>{chg}</tbody>
+      </table>
+    </div>
+    <p class="src">Source: CMS 2027 Medicare Parts A and B premiums and deductibles, and Medicare.gov.</p>
+  </div>
+</section>
+
+<section class="sec">
   <div class="wrap narrow">
-    {sechead('03', 'Questions about IRMAA')}
+    {sechead('04', 'Questions about IRMAA')}
     {faq([
-        ('My income dropped since 2024. Do I still pay the higher amount?', '<p>Not always. If your income went down because of a life changing event like retirement, fewer work hours, the death of a spouse, divorce, or the loss of a pension, you can ask Social Security to use a more recent year with form SSA-44. We can help you with it.</p>'),
+        ('My income dropped since that tax return. Do I still pay the higher amount?', '<p>Not always. If your income went down because of a life changing event like retirement, fewer work hours, the death of a spouse, divorce, or the loss of a pension, you can ask Social Security to use a more recent year with form SSA-44. We can help you with it.</p>'),
         ('Is the surcharge per couple or per person?', '<p>Per person. If you file jointly and both of you are on Medicare, each of you pays the amount in the table.</p>'),
         ('Does the Part D surcharge apply to Medicare Advantage?', '<p>Yes, if your Advantage plan includes drug coverage. It is billed by Medicare, separately from your plan premium.</p>'),
     ])}
   </div>
 </section>
 {cta('Want us to run the numbers?', 'Tell us your situation and we will show you the total monthly cost of each option, premiums and surcharges included.')}'''
-page('medicare-costs.html', '2026 Medicare Costs and IRMAA Calculator', '2026 Medicare Part A, Part B and Part D costs, with an IRMAA calculator to find your premium. From Kasmer Benefits Consulting, Narberth PA.', costs)
+page('medicare-costs.html', '2027 Medicare Costs and IRMAA Calculator', '2027 and 2026 Medicare Part A, Part B and Part D costs side by side, with an IRMAA calculator to find your premium. From Kasmer Benefits Consulting, Narberth PA.', costs)
 
 # ================================================================= MEDIGAP
 PLANS = ['A', 'B', 'C', 'D', 'F', 'G', 'K', 'L', 'M', 'N']
@@ -723,7 +764,7 @@ GRID = [
     ('Part B deductible', ['N', 'N', 'Y', 'N', 'Y', 'N', 'N', 'N', 'N', 'N']),
     ('Part B excess charges', ['N', 'N', 'N', 'N', 'Y', 'Y', 'N', 'N', 'N', 'N']),
     ('Foreign travel emergency (up to plan limits)', ['N', 'N', '80%', '80%', '80%', '80%', 'N', 'N', '80%', '80%']),
-    ('Out of pocket limit in 2026**', ['', '', '', '', '', '', '$8,000', '$4,000', '', '']),
+    ('Out of pocket limit in 2027**', ['', '', '', '', '', '', '$8,360', '$4,180', '', '']),
 ]
 
 
@@ -748,9 +789,9 @@ PLAN_NOTES = {
     'C': 'Only for people eligible for Medicare before January 1, 2020.',
     'D': 'Broad coverage without the Part B deductible or excess charges.',
     'F': 'Covers everything on the chart. Only for people eligible for Medicare before January 1, 2020.',
-    'G': 'Everything Plan F covers except the $283 Part B deductible. Also offered as a high deductible plan in some states.',
-    'K': 'Pays half of most costs, with a yearly cap on what you pay of $8,000 in 2026.',
-    'L': 'Pays 75% of most costs, with a yearly cap on what you pay of $4,000 in 2026.',
+    'G': 'Everything Plan F covers except the $292 Part B deductible. Also offered as a high deductible plan in some states.',
+    'K': 'Pays half of most costs, with a yearly cap on what you pay of $8,360 in 2027.',
+    'L': 'Pays 75% of most costs, with a yearly cap on what you pay of $4,180 in 2027.',
     'M': 'Pays half of the Part A deductible. No Part B deductible or excess charges.',
     'N': 'Like Plan G, with small copays: up to $20 for some office visits and up to $50 for an ER visit that does not lead to admission.',
 }
@@ -767,16 +808,16 @@ medigap = pagehead('Medicare Supplement plans', 'Same letter,<br><em>same benefi
     </div>
     <div class="tbl-wrap">
       <table class="tbl gap-tbl" id="gap">
-        <caption>2026 Medigap plan coverage. Yes means the plan pays 100% of that benefit. A percentage means it pays that share.</caption>
+        <caption>2027 Medigap plan coverage. Yes means the plan pays 100% of that benefit. A percentage means it pays that share.</caption>
         <thead>{thead}</thead>
         <tbody>{tbody}</tbody>
       </table>
     </div>
     <div class="foot">
-      <p>* Plans F and G also come in a high deductible version in some states. With it, you pay Medicare covered costs up to the deductible, $2,950 in 2026, before the policy pays anything. Plans C and F are not available to people newly eligible for Medicare on or after January 1, 2020.</p>
+      <p>* Plans F and G also come in a high deductible version in some states. With it, you pay Medicare covered costs up to the deductible, $3,050 in 2027, before the policy pays anything. Plans C and F are not available to people newly eligible for Medicare on or after January 1, 2020.</p>
       <p>** For Plans K and L, once you reach the yearly out of pocket limit and pay the yearly Part B deductible, the plan pays 100% of covered services for the rest of the calendar year.</p>
       <p>*** Plan N pays 100% of the Part B coinsurance, except for a copayment of up to $20 for some office visits and up to $50 for emergency room visits that do not result in an inpatient admission.</p>
-      <p class="src">Source: Medicare.gov, How to compare Medigap policies, and CMS 2026 Plan K and L limits.</p>
+      <p class="src">Source: Medicare.gov, How to compare Medigap policies, and CMS 2027 Plan K and L limits.</p>
     </div>
   </div>
 </section>
@@ -796,7 +837,7 @@ medigap = pagehead('Medicare Supplement plans', 'Same letter,<br><em>same benefi
 </section>
 {cta('Want quotes for Plan G and Plan N?', 'Give us your ZIP code and birth date and we will send real prices from the carriers we represent.')}
 <script>window.PLAN_NOTES={plan_js};</script>'''
-page('medicare-supplement-plans.html', 'Medicare Supplement Plans Compared (2026)', 'Compare 2026 Medicare Supplement (Medigap) Plans A through N side by side, including Plan G and Plan N. Kasmer Benefits Consulting, Narberth PA.', medigap)
+page('medicare-supplement-plans.html', 'Medicare Supplement Plans Compared (2027)', 'Compare 2027 Medicare Supplement (Medigap) Plans A through N side by side, including Plan G and Plan N. Kasmer Benefits Consulting, Narberth PA.', medigap)
 
 
 # ================================================================= SERVICE PAGES
@@ -907,9 +948,9 @@ individual = pagehead('Individual health insurance', 'Coverage of your own,<br><
 {cta('Need coverage of your own?', 'Tell us who needs coverage and which doctors you want to keep. We will do the rest.')}'''
 page('individual-health.html', 'Individual and Family Health Insurance', 'Individual and family health, dental, vision and travel insurance, including Pennie marketplace plans. Kasmer Benefits Consulting is a Pennie Certified Broker in Narberth, PA.', individual)
 
-life = pagehead('Life and long term care', 'Peace of mind<br><em>for the people you love.</em>',
+life = pagehead('Life and long term care', 'Peace of mind for<br><em>people you love.</em>',
                 'Everyone deserves a secure financial future. Life and long term care insurance can give you and your family financial peace of mind.',
-                photo_side('life.webp', 'Advisor reviewing a life insurance policy with a client')) + f'''
+                photo_side('life-hands.webp', 'Advisor handing a life insurance policy across a table')) + f'''
 <section class="sec">
   <div class="wrap">
     {sechead('01', 'Life insurance, three ways', 'Three kinds of policy, for three different jobs.')}
@@ -1049,7 +1090,7 @@ def quiz_html():
       <div class="qdial">{rg}<div class="qdial-mid"><b id="q-count">0</b><span>of 6 answered</span></div></div>
       <div id="quiz-out" aria-live="polite">
         <p class="qr-k">Your result</p>
-        <h3 class="qr-t">Answer the questions to see which path fits.</h3>
+        <h2 class="qr-t">Answer the questions to see which path fits.</h2>
         <p class="qr-s">Nothing you choose here is saved or sent anywhere.</p>
       </div>
       <div class="qr-btns" id="qr-btns" hidden>
@@ -1151,7 +1192,7 @@ MAIL = [
      'You need to pick a new plan so your coverage continues on January 1. The notice lists your options and deadlines. You may also have <a href="medicare-glossary.html#guaranteed-issue-rights">guaranteed issue rights</a> to buy a supplement. Call us as soon as it arrives.'),
     ('irmaa', 'Higher premium notice (IRMAA)', 'Social Security', 'Late in the year, or when you first sign up', 'Review', 'rev',
      'Social Security looked at your tax return from two years ago and decided you will pay more than the standard premium for Part B and Part D.',
-     'If your income has dropped since then because of a life changing event, such as retirement, the death of a spouse or a divorce, you can ask Social Security to use your newer income with Form SSA-44. <a href="medicare-costs.html">See the 2026 income brackets</a>.'),
+     'If your income has dropped since then because of a life changing event, such as retirement, the death of a spouse or a divorce, you can ask Social Security to use your newer income with Form SSA-44. <a href="medicare-costs.html">See the income brackets</a>.'),
     ('cola', 'Social Security benefit notice', 'Social Security', 'December', 'Keep it', 'keep',
      'Shows your Social Security benefit for the coming year and the Medicare premium that will be taken out of it.',
      'Nothing to do. Keep it with your tax papers.'),
@@ -1187,10 +1228,10 @@ mailpage = pagehead('Mail decoder', 'I got a letter.<br><em>What is it?</em>',
   </div>
 </section>
 {cta('Got one that is not on the list?', 'Call Gary and read it to him. Two minutes and you will know what it is.')}'''
-page('medicare-mail.html', 'Medicare Mail Decoder: What Is This Letter?', 'What each Medicare, Social Security and plan letter means and whether you need to act: Annual Notice of Change, IRMAA notice, Medicare Summary Notice, creditable coverage and more.', mailpage)
+page('medicare-mail.html', 'Medicare Mail Decoder: What Is This Letter?', 'What each Medicare, Social Security and plan letter means and whether you need to act: Annual Notice of Change, IRMAA notice, Medicare Summary Notice, and more.', mailpage)
 
 # ================================================================= WORKING PAST 65
-working = pagehead('Still working at 65', 'Still working?<br><em>You may be able to wait.</em>',
+working = pagehead('Still working at 65', 'Still working?<br><em>You may get to wait.</em>',
                    'If you have health coverage from a job, yours or your spouse&rsquo;s, you may not need all of Medicare at 65. The answer depends mostly on one number: how many people your employer has.') + f'''
 <section class="sec">
   <div class="wrap">
@@ -1332,15 +1373,165 @@ first = pagehead('First meeting checklist', 'What to bring<br><em>to your first 
 {cta('Ready when you are.', 'Call Gary or Donna to set up a time.')}'''
 page('first-meeting.html', 'What to Bring to Your First Meeting', 'A printable checklist of what to bring to a first meeting with Kasmer Benefits Consulting for Medicare, individual health, business benefits or life insurance.', first)
 
+# ================================================================= GOOD YEAR, BAD YEAR
+def mfld(i, lab, hint, ph, per):
+    return (f'<label class="fld"><span>{lab}</span><span class="money-in money-sm"><b>$</b><input id="{i}" data-money inputmode="numeric" autocomplete="off" placeholder="{ph}"><em>{per}</em></span><small>{hint}</small></label>')
+
+compare = pagehead('Good year, bad year', 'What would each path<br><em>really cost you?</em>',
+                   'A low premium looks great in a healthy year. The question is what happens in a bad one. Put in the prices you have been quoted and see both years for both paths.') + f'''
+<section class="sec sec-ink">
+  <div class="wrap">
+    <form class="gb" id="gb" onsubmit="return false">
+      <div class="gb-in">
+        <div class="calc-box">
+          <p class="calc-h">Original Medicare plus Plan G</p>
+          {mfld('gb-s', 'Supplement premium', 'From your Plan G quote', '0', 'a month')}
+          {mfld('gb-d', 'Drug plan premium', 'From your Part D quote', '0', 'a month')}
+        </div>
+        <div class="calc-box">
+          <p class="calc-h">Medicare Advantage</p>
+          {mfld('gb-a', 'Plan premium', 'Many plans charge $0', '0', 'a month')}
+          {mfld('gb-m', 'Out of pocket limit', 'In network limit, on the plan&rsquo;s summary of benefits', '0', 'a year')}
+        </div>
+      </div>
+      <div class="gb-mid"><button class="btn btn-gold" type="button" id="gb-ex">Show me an example</button><button class="gb-clear" type="button" id="gb-clear">Clear</button><p>The example uses made up prices, not a quote.</p></div>
+      <div class="gb-out" id="gb-out" aria-live="polite"><p class="calc-empty">Put in at least one price above to see the yearly totals.</p></div>
+    </form>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    {sechead('01', 'What is in the totals', 'Both paths include the standard 2027 Part B premium of $209.40 a month, because you pay it either way.')}
+    <div class="warns">
+      <div class="warn"><span>1</span><h3>A good year</h3><p>Premiums only. You stayed healthy and barely used your coverage.</p></div>
+      <div class="warn"><span>2</span><h3>A bad year with Plan G</h3><p>Your premiums, the $292 Part B deductible, and the most you can pay for covered drugs in 2027, which is $2,400.</p></div>
+      <div class="warn"><span>3</span><h3>A bad year with Advantage</h3><p>Your premiums, the plan&rsquo;s full in network limit, and the same $2,400 for covered drugs.</p></div>
+      <div class="warn"><span>4</span><h3>What is not in here</h3><p>Income surcharges, late penalties, dental and vision, care your plan does not cover, and care outside an Advantage network.</p></div>
+    </div>
+    <p class="how-next">Higher income? <a href="medicare-costs.html">Find your own Part B premium</a>. Not sure which path suits you? <a href="which-path.html">Answer six questions</a>.</p>
+  </div>
+</section>
+{cta('Do not have quotes yet?', 'Call Gary. We will get you real prices for both paths so you can fill this in together.')}'''
+page('compare-costs.html', 'Supplement or Advantage: Good Year, Bad Year Cost Comparison', 'Compare the yearly cost of Medicare Plan G and Medicare Advantage in a healthy year and a bad one, using your own quotes and 2027 Medicare amounts.', compare)
+
+# ================================================================= PENNSYLVANIA HELP
+pahelp = pagehead('Help paying for it', 'Pennsylvania help<br><em>many people miss.</em>',
+                  'There are real programs that lower Medicare and prescription costs. Some have income limits higher than people expect. Check yours, then apply directly. They are free to apply for.') + f'''
+<section class="sec sec-ink">
+  <div class="wrap calc">
+    <div class="calc-intro">
+      <div class="sh sh-light"><span class="sh-n">01</span><div><h2>Which ones are worth a call?</h2></div></div>
+      <p>Put in your yearly income. This is a first look, not a decision. Each program counts income its own way and some also look at savings.</p>
+      <p class="small">Nothing you type here is saved or sent.</p>
+    </div>
+    <form class="calc-box" id="pah" onsubmit="return false">
+      <fieldset><legend>Your household</legend>
+        <div class="seg"><label><input type="radio" name="ph" value="1" checked><span>Single</span></label><label><input type="radio" name="ph" value="2"><span>Married</span></label></div></fieldset>
+      <label class="fld"><span>Total income for the year</span><span class="money-in"><b>$</b><input id="pah-i" data-money inputmode="numeric" autocomplete="off" placeholder="30,000"></span></label>
+      <div class="calc-out" id="pah-out" aria-live="polite"><p class="calc-empty">Enter your income to see which programs to ask about.</p></div>
+    </form>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    {sechead('02', 'The programs')}
+    <div class="warns pah-g">
+      <div class="warn"><h3>PACE and PACENET</h3><p>Pennsylvania&rsquo;s own prescription help for people 65 and older, paid for by the Pennsylvania Lottery. It works alongside a Part D plan.</p>
+        <ul class="lim"><li><b>PACE</b> up to $14,500 single, $17,700 married</li><li><b>PACENET</b> up to $33,500 single, $41,500 married</li></ul><p class="small">Based on last year&rsquo;s income. You must have lived in Pennsylvania at least 90 days.</p><a class="how-link" href="tel:+18002257223">Call 1-800-225-7223{ARROW}</a></div>
+      <div class="warn"><h3>Extra Help</h3><p>A federal program that lowers Part D premiums, deductibles and copays. With full Extra Help in 2027 the plan deductible is $0.</p>
+        <ul class="lim"><li><b>Income</b> up to $23,940 single, $32,460 married</li><li><b>Savings</b> up to $18,090 single, $36,100 married</li></ul><p class="small">2026 limits. They usually go up a little each year.</p><a class="how-link" href="tel:+18007721213">Call Social Security 1-800-772-1213{ARROW}</a></div>
+      <div class="warn"><h3>Medicare Savings Programs</h3><p>Pays your Part B premium. At lower incomes it also covers deductibles and copays. Getting it signs you up for Extra Help too.</p>
+        <ul class="lim"><li><b>Income</b> up to $1,816 a month single, $2,455 married</li><li><b>Savings</b> up to $9,950 single, $14,910 married</li></ul><p class="small">2026 federal limits for the highest level. Apply even if you are a little over.</p><a class="how-link" href="tel:+18007837067">Call PA MEDI 1-800-783-7067{ARROW}</a></div>
+      <div class="warn"><h3>Pennie savings</h3><p>For people under 65 who buy their own plan. Depending on income, Pennie can lower the monthly premium.</p>
+        <p class="small">We are a Pennie Certified Broker, so this is one we can do for you.</p><a class="how-link" href="individual-health.html">Coverage before 65{ARROW}</a></div>
+    </div>
+    <p class="small mail-src">Limits come from the Pennsylvania Department of Aging and Medicare.gov, checked December 2026. PA MEDI is the state&rsquo;s free Medicare counseling service. It does not sell insurance.</p>
+  </div>
+</section>
+{cta('Not sure how this fits with your plan?', 'Call Gary. A drug plan that works well with PACE or Extra Help can be a different pick than one that does not.')}'''
+page('pennsylvania-help.html', 'Pennsylvania Programs That Lower Medicare Costs: PACE, PACENET, Extra Help', 'PACE, PACENET, Extra Help and Medicare Savings Programs in Pennsylvania: 2026 income limits, what each one pays for, and who to call.', pahelp)
+
+# ================================================================= HANDOUTS
+def sheet(i, title, sub, body):
+    return f'''<article class="sheet" id="sheet-{i}">
+  <header><img src="img/logo.png" alt="Kasmer Benefits Consulting" width="390" height="92"><p><b>Gary Kasmer</b><br>{PHONE_G}</p></header>
+  <h2>{title}</h2><p class="sheet-sub">{sub}</p>
+  {body}
+  <footer><b>Questions? Call Gary at {PHONE_G}</b><span>Kasmer Benefits Consulting, P.O. Box 821, Narberth, PA 19072. Not affiliated with or endorsed by the U.S. government or the federal Medicare program.</span></footer>
+</article>'''
+
+def boxes(items):
+    return '<ul class="sbox">' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>'
+
+SHEETS = [
+    ('65', 'Turning 65 checklist', 'What to do, and when, around your 65th birthday.',
+     '<h3>6 months before</h3>' + boxes(['Write down your doctors and prescriptions', 'Still working? Ask how many employees your employer has', 'Putting money in a health savings account? Ask a tax advisor when to stop'])
+     + '<h3>3 months before</h3>' + boxes(['Your 7 month sign up window opens', 'Sign up for Parts A and B at ssa.gov/medicare or 1-800-772-1213', 'Already collecting Social Security? Watch the mail for your card'])
+     + '<h3>1 to 2 months before</h3>' + boxes(['Choose a Supplement plus a drug plan, or an Advantage plan', 'Check that your doctors and medicines are covered'])
+     + '<h3>Your birthday month</h3>' + boxes(['Coverage usually starts on the 1st', 'Cancel old individual coverage only after the new plan is in place'])
+     + '<h3>After</h3>' + boxes(['Your sign up window closes 3 months after your birthday month', 'Your 6 month supplement window runs from the month Part B starts'])),
+    ('costs', '2027 Medicare costs', 'The numbers that start January 1, 2027.',
+     '<table><tbody>' + ''.join(f'<tr><th>{a}</th><td>{b}</td></tr>' for a, b in [('Part B premium, per month', '$209.40'), ('Part B deductible, per year', '$292'), ('Part A hospital deductible, per benefit period', '$1,776'), ('Hospital days 61 to 90, per day', '$444'), ('Skilled nursing days 21 to 100, per day', '$222'), ('Highest Part D deductible a plan can charge', '$700'), ('Most you pay for covered Part D drugs', '$2,400')]) + '</tbody></table>'
+     + '<h3>Higher incomes pay more</h3><table class="s4"><thead><tr><th>2025 income, single</th><th>2025 income, joint</th><th>Part B total</th><th>Part D adds</th></tr></thead><tbody>' + ''.join(f'<tr><td>{a}</td><td>{b}</td><td><b>{d}</b></td><td>{f}</td></tr>' for a, b, c, d, f in B_ROWS_27) + '</tbody></table><p class="sheet-n">Per person, per month. Income dropped because you retired? Ask us about form SSA-44. Source: CMS.</p>'),
+    ('work', 'Still working at 65?', 'Read this before you sign up, or decide not to.',
+     '<table class="s2"><thead><tr><th>20 or more employees</th><th>Fewer than 20 employees</th></tr></thead><tbody><tr><td>The job plan pays first. You can usually wait on Part B with no penalty.</td><td>Medicare pays first. You may need Parts A and B at 65. Ask your benefits office.</td></tr></tbody></table>'
+     + '<h3>Know these five</h3>' + boxes(['COBRA and retiree plans do not count as job coverage', 'You get 8 months to sign up for Part B after the job or coverage ends', 'No health savings account deposits once you have any part of Medicare', 'Keep the creditable coverage notice your plan sends each year', 'Already on Social Security at 65? You are signed up automatically'])
+     + '<h3>When you retire</h3>' + boxes(['Send Social Security form CMS-40B, and CMS-L564 filled out by your employer', 'Join a drug or Advantage plan within 63 days', 'Pick a supplement in your first 6 months on Part B'])),
+    ('mail', 'Medicare mail, sorted', 'Keep this on the fridge.',
+     '<h3>Act on it</h3>' + boxes(['<b>Plan Non-Renewal Notice:</b> your plan is ending. Pick a new one', '<b>Medicare Premium Bill:</b> a real bill, due the 25th'])
+     + '<h3>Read it</h3>' + boxes(['<b>Annual Notice of Change:</b> what your plan changes January 1', '<b>Higher premium notice (IRMAA):</b> income dropped? You may be able to lower it'])
+     + '<h3>Keep it</h3>' + boxes(['<b>Creditable coverage notice:</b> proof that avoids a penalty', '<b>Evidence of Coverage:</b> your plan&rsquo;s rulebook'])
+     + '<h3>Not a bill</h3>' + boxes(['<b>Medicare Summary Notice</b> and <b>Explanation of Benefits:</b> check them, do not pay from them'])
+     + '<p class="sheet-n">Medicare will not call you uninvited to ask for your Medicare number. If someone does, hang up.</p>'),
+]
+handouts = pagehead('Handouts', 'One page each.<br><em>Print and keep.</em>',
+                    'Four large print sheets for the fridge, the file folder, or a parent who would rather have paper. Tap Print under the one you want.') + f'''
+<section class="sec sec-cream">
+  <div class="wrap">
+    <div class="sheets">{''.join(f'<div class="sheet-w">{sheet(i, t, sb, b)}<button class="btn btn-ink" type="button" data-print="sheet-{i}">Print: {t}</button></div>' for i, t, sb, b in SHEETS)}</div>
+  </div>
+</section>
+{cta('Want a set mailed to you?', 'Call Gary or Donna and ask.')}'''
+page('handouts.html', 'Printable Medicare Handouts', 'Free one page Medicare handouts in large print: turning 65 checklist, 2027 Medicare costs, still working at 65, and a guide to Medicare mail.', handouts)
+
+# ================================================================= TOOLS HUB
+TOOLS = [
+    ('Find your answer', [
+        ('index.html#dates', 'Your Medicare dates', 'Type your birthday, get your sign up window.'),
+        ('which-path.html', 'Supplement or Advantage?', 'Six questions, with the reasons spelled out.'),
+        ('medicare-supplement-plans.html', 'Supplement plans side by side', 'Tap a letter to see what it pays.'),
+        ('medicare.html#year', 'The Medicare year', 'Tap a month to see what is open.'),
+        ('medicare-mail.html', 'Mail decoder', 'What that letter is and what to do with it.'),
+        ('business-benefits.html#rules', 'Which rules apply to my business?', 'COBRA and health law rules by headcount.')]),
+    ('Run the numbers', [
+        ('compare-costs.html', 'Good year, bad year', 'Plan G against Advantage, with your own quotes.'),
+        ('medicare-costs.html#calc', 'Your 2027 premium', 'Part B and Part D by income.'),
+        ('turning-65.html#penalty', 'Late penalty', 'What waiting would add every month.'),
+        ('pennsylvania-help.html', 'Pennsylvania savings check', 'PACE, PACENET, Extra Help and more.'),
+        ('life-and-long-term-care.html#need', 'Life insurance need', 'How much would your family need?')]),
+    ('Get ready to talk', [
+        ('my-medicines.html', 'My medicine list', 'Fill it in, then email or print it.'),
+        ('first-meeting.html', 'What to bring', 'A checklist for your first meeting.'),
+        ('handouts.html', 'Printable handouts', 'Four large print pages for the fridge.'),
+        ('medicare-glossary.html', 'Glossary', 'Medicare words in plain English.')]),
+]
+toolg = ''.join(f'<div class="tg"><h2>{g}</h2><div class="tgrid">' + ''.join(f'<a class="tool" href="{h}"><b>{t}</b><span>{d}</span>{ARROW}</a>' for h, t, d in L) + '</div></div>' for g, L in TOOLS)
+n_tools = sum(len(L) for _, L in TOOLS)
+toolspage = pagehead('Free tools', f'{n_tools} free tools.<br><em>No sign up.</em>',
+                     'Use any of them without giving us your name, phone or email. When you want a person to look it over, we are one call away.') + f'''
+<section class="sec"><div class="wrap">{toolg}</div></section>
+{cta('Rather just ask?', 'Call Gary or Donna. Most questions take a few minutes.')}'''
+page('tools.html', 'Free Medicare and Insurance Tools', 'Free tools from Kasmer Benefits Consulting: Medicare dates, 2027 premium calculator, plan comparison, late penalty, Pennsylvania savings check, mail decoder and more.', toolspage)
+
 # ================================================================= GLOSSARY
 GLOSS = [
     ('Annual Enrollment Period', 'October 15 to December 7 each year. You can join, switch or drop a Medicare Advantage or Part D drug plan, with changes starting January 1.'),
-    ('Benefit period', 'How Part A measures a hospital stay. It starts the day you are admitted and ends once you have gone 60 days in a row without inpatient hospital or skilled nursing care. The Part A deductible ($1,736 in 2026) applies to each benefit period.'),
+    ('Benefit period', 'How Part A measures a hospital stay. It starts the day you are admitted and ends once you have gone 60 days in a row without inpatient hospital or skilled nursing care. The Part A deductible ($1,776 in 2027) applies to each benefit period.'),
     ('COBRA', 'A federal law that lets you keep a former employer&rsquo;s group health plan for a limited time, usually paying the full cost yourself. COBRA does not count as current employer coverage for delaying Medicare Part B.'),
     ('Coinsurance', 'Your share of a cost, as a percentage. Under Part B you usually pay 20% of the Medicare approved amount after the deductible.'),
     ('Copayment', 'A set dollar amount you pay for a service, like $20 for a doctor visit.'),
     ('Creditable coverage', 'Drug coverage, often from an employer, that is expected to pay at least as much as standard Medicare drug coverage. Having it lets you delay Part D without a late penalty.'),
-    ('Deductible', 'What you pay for covered care before your plan starts to pay. In 2026 the Part B deductible is $283 a year.'),
+    ('Deductible', 'What you pay for covered care before your plan starts to pay. In 2027 the Part B deductible is $292 a year.'),
     ('Excess charges', 'Doctors who do not accept Medicare&rsquo;s approved amount as full payment can bill up to 15% more. Medigap Plans F and G cover these charges.'),
     ('Extra Help', 'A Medicare program that helps people with limited income and resources pay Part D premiums, deductibles and copays.'),
     ('Formulary', 'The list of prescription drugs a Part D or Advantage plan covers. It can change each year, so it is worth checking every fall.'),
@@ -1355,7 +1546,7 @@ GLOSS = [
     ('Original Medicare', 'Part A (hospital) and Part B (medical), run by the federal government. You can see any provider in the country who accepts Medicare.'),
     ('Out of pocket limit', 'The most you pay in a year for covered services before the plan pays 100%. Advantage plans have one for Part A and B services. Original Medicare alone does not.'),
     ('Part A', 'Hospital insurance: inpatient stays, skilled nursing care, hospice and some home health care. Premium free for most people with 10 years of work.'),
-    ('Part B', 'Medical insurance: doctors, outpatient care, tests and equipment. The standard 2026 premium is $202.90 a month.'),
+    ('Part B', 'Medical insurance: doctors, outpatient care, tests and equipment. The standard 2027 premium is $209.40 a month.'),
     ('Part D', 'Prescription drug coverage, sold by private insurers. Available as a stand alone plan or inside most Advantage plans.'),
     ('Pennie', 'Pennsylvania&rsquo;s official health insurance marketplace for people under 65 who buy their own coverage. Kasmer Benefits is a Pennie Certified Broker.'),
     ('Premium', 'What you pay each month to have coverage, whether or not you use care.'),
@@ -1392,7 +1583,9 @@ for i, n, frm, when, tag, c, what, act in MAIL:
 SEARCH += [
     ['Medicare dates tool', 'index.html#dates', 'Type your birthday and see your sign up window.', 'birthday initial enrollment period turning 65 calendar'],
     ['Late penalty calculator', 'turning-65.html#penalty', 'What waiting on Part B or Part D would cost.', 'late enrollment penalty part b part d'],
-    ['IRMAA premium calculator', 'medicare-costs.html', 'Your 2026 Part B and Part D premium by income.', 'irmaa income premium higher bracket'],
+    ['IRMAA premium calculator', 'medicare-costs.html', 'Your Part B and Part D premium by income, 2027 and 2026.', '2027 2026 irmaa income premium higher bracket'],
+    ['Good year, bad year comparison', 'compare-costs.html', 'Plan G against Medicare Advantage with your own quotes.', 'compare cost supplement advantage out of pocket maximum moop'],
+    ['PACE and PACENET', 'pennsylvania-help.html', 'Pennsylvania prescription help and its income limits.', 'pace pacenet low income assistance lottery msp savings program'],
     ['Life insurance need calculator', 'life-and-long-term-care.html#need', 'How much life insurance do I need?', 'life insurance how much coverage'],
     ['Which rules apply to my business?', 'business-benefits.html#rules', 'COBRA, mini COBRA and large employer rules by headcount.', 'cobra aca employees headcount fte employer'],
     ['The Medicare year, month by month', 'medicare.html#year', 'Every enrollment window in one wheel.', 'calendar enrollment periods aep oep annual open general'],
