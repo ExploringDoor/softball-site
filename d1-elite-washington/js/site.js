@@ -32,7 +32,7 @@
   /* the quartered ball from the club logo, used as a mark and as an avatar */
   function qball(text, cls) { return '<span class="qb ' + (cls || '') + '" aria-hidden="true"><i></i>' + (text ? '<b>' + esc(text) + '</b>' : '') + '</span>'; }
 
-  /* a 1 at the end keeps a page in the phone menu and the footer but out of the desktop row, which has room for eight */
+  /* a 1 at the end keeps a page in the phone menu and the footer but out of the desktop row, which has room for nine */
   var NAV = [
     ['teams.html', 'Teams', 'teams team'],
     ['players.html', 'Players', 'players player'],
@@ -42,6 +42,7 @@
     ['training.html', 'Training', 'training'],
     ['tryouts.html', 'Tryouts', 'tryouts register'],
     ['about.html', 'About', 'about', 1],
+    ['calendar.html', 'Calendar', 'calendar'],
     ['store.html', 'Store', 'store item bag checkout'],
     ['sample.html', 'Sample', 'sample']
   ];
@@ -52,7 +53,7 @@
       var on = n[2].split(' ').indexOf(page) > -1;
       return '<a href="' + n[0] + '"' + (on ? ' class="on" aria-current="page"' : '') + '>' + n[1] + '</a>';
     }).join('');
-    return '<div class="sample">Sample site built for D-1 Elite Washington. Not the club\'s live site.</div>' +
+    return '<div class="sample">Sample site built for D-1 Elite Washington. Not the club\'s live site. <a href="tour.html">Take the tour</a></div>' +
       '<header class="top"><div class="wrap top-in">' +
       '<a class="brand" href="index.html" aria-label="D-1 Elite Washington, home"><img src="img/logo.png" width="568" height="308" alt="D-1 Elite Washington"></a>' +
       '<nav class="nav" aria-label="Main">' + links + '</nav>' + bagLink() +
@@ -69,8 +70,8 @@
     return '<footer class="foot"><div class="wrap foot-in">' +
       '<div class="foot-brand"><img src="img/logo.png" width="568" height="308" alt="D-1 Elite Washington"><p>' + esc(C.city) + '<br>"' + esc(C.motto) + '"</p></div>' +
       '<div><h4>Club</h4><a href="teams.html">Teams</a><a href="players.html">Players</a><a href="alumni.html">Alumni</a><a href="coaches.html">Coaches</a><a href="sample.html">Sample teams</a></div>' +
-      '<div><h4>Join</h4><a href="tryouts.html">Tryouts</a><a href="register.html">Tryout sign up</a><a href="training.html">Training</a><a href="gyms.html">Gyms and practice</a></div>' +
-      '<div><h4>More</h4><a href="about.html">About</a><a href="super24.html">Super 24</a><a href="store.html">Team store</a><a href="photos.html">Photos</a><a href="contact.html">Contact</a></div>' +
+      '<div><h4>Join</h4><a href="tryouts.html">Tryouts</a><a href="register.html">Tryout sign up</a><a href="calendar.html">Calendar</a><a href="training.html">Training</a><a href="gyms.html">Gyms and practice</a></div>' +
+      '<div><h4>More</h4><a href="about.html">About</a><a href="super24.html">Super 24</a><a href="store.html">Team store</a><a href="photos.html">Photos</a><a href="contact.html">Contact</a><a href="tour.html">Take the tour</a></div>' +
       '</div><div class="wrap foot-base"><span>D-1 Elite Washington, 2026</span><span>Sample site. Club facts read from d1elite.com on ' + esc(C.asOf) + '.</span></div></footer>';
   }
 
@@ -476,8 +477,9 @@
 
   /* ---------- team store (js/store.js) ----------
      A sample store with a bag and a sample checkout. Nothing here makes a network request of any kind.
-     The bag lives in sessionStorage so it survives moving between pages. For each line it holds the item id, the size,
-     the quantity, the jersey number and the last name, and nothing else.
+     The bag lives in sessionStorage so it survives moving between pages. For each gear line it holds the item id, the size,
+     the quantity, the jersey number and the last name, and nothing else. A line that is not gear (the tryout fee, a training
+     plan) holds its id, a quantity of one and, for a plan, the month.
      The checkout fields (names, email, mobile, address) are read from the page when a step is checked. They are never stored. */
   var ST = window.D1STORE || null;
   var STORE_PAGES = ['store', 'item', 'bag', 'checkout'];
@@ -486,11 +488,21 @@
   var LESS = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 10h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
   var MORE_SVG = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 10h10M10 5v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
   function sitem(id) { return ST ? ST.items.filter(function (i) { return i.id === id; })[0] : null; }
+  /* a service is something that is not gear: the tryout fee or a training plan. Its price is the club's real price. */
+  function svc(id) { return ST && ST.services ? ST.services.filter(function (i) { return i.id === id; })[0] : null; }
+  function monthName(ym) { var a = String(ym).split('-'); return MON[a[1] - 1] + ' ' + a[0]; }
+  function lineName(l) { var sv = svc(l.id); return sv ? sv.name + (l.when ? ', ' + monthName(l.when) : '') : sitem(l.id).name; }
   function sizesOf(it) { var a = []; it.sizes.forEach(function (k) { ST.sizes[k].forEach(function (s) { a.push(s[0]); }); }); return a; }
   function usd(n) { return '$' + commas(n); }
   function cleanLast(s) { return String(s == null ? '' : s).toUpperCase().replace(/[^A-Z' -]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14); }
-  /* one clean bag line, or null. These five fields are the only things ever kept. */
+  /* one clean bag line, or null. A gear line keeps five fields and nothing else: id, size, qty, num, last.
+     A line that is not gear keeps three: id, a qty of one, and when (the month for a training plan, empty for the tryout fee). */
   function bagLine(o) {
+    var sv = o && svc(o.id);
+    if (sv) {
+      var when = sv.month && /^\d{4}-(0[1-9]|1[0-2])$/.test(String(o.when)) ? String(o.when) : '';
+      return sv.month && !when ? null : { id: sv.id, qty: 1, when: when };
+    }
     var it = o && sitem(o.id);
     if (!it) return null;
     var sizes = sizesOf(it), size = sizes.indexOf(o.size) > -1 ? o.size : '';
@@ -502,9 +514,28 @@
     if (bagNow) return bagNow;
     var a = [];
     try { a = JSON.parse(window.sessionStorage.getItem(BAG_KEY) || '[]'); } catch (e) { a = []; }
-    bagNow = (Array.isArray(a) ? a : []).map(bagLine).filter(Boolean);
+    var seen = {};
+    bagNow = (Array.isArray(a) ? a : []).map(bagLine).filter(function (l) {
+      if (!l) return false;
+      if (!svc(l.id)) return true;
+      /* the tryout fee, or one plan for one month, is in the bag once at most */
+      if (seen[l.id + ' ' + l.when]) return false;
+      seen[l.id + ' ' + l.when] = 1;
+      return true;
+    });
     return bagNow;
   }
+  /* put the tryout fee or a training plan in the bag, once */
+  function bagService(id, when) {
+    var line = bagLine({ id: id, when: when });
+    if (!line) return false;
+    var bag = bagGet().slice();
+    if (!bag.some(function (l) { return l.id === line.id && l.when === line.when; })) bag.push(line);
+    bagSet(bag);
+    return true;
+  }
+  function hasGear() { return bagGet().some(function (l) { return !!sitem(l.id); }); }
+  function hasService() { return bagGet().some(function (l) { return !!svc(l.id); }); }
   function bagSet(a) {
     bagNow = a;
     /* if the browser will not keep it, the bag still works until the page is left */
@@ -512,7 +543,7 @@
     bagBadge();
   }
   function bagCount() { return ST ? bagGet().reduce(function (n, l) { return n + l.qty; }, 0) : 0; }
-  function bagSub() { return bagGet().reduce(function (n, l) { return n + l.qty * sitem(l.id).price; }, 0); }
+  function bagSub() { return bagGet().reduce(function (n, l) { return n + l.qty * (sitem(l.id) || svc(l.id)).price; }, 0); }
   function lineBits(l) { return [l.size || 'One size', l.num !== '' ? 'No. ' + l.num : '', l.last].filter(Boolean).join(' · '); }
   function items(n) { return n + (n === 1 ? ' item' : ' items'); }
 
@@ -541,8 +572,8 @@
   }
   /* the sample line: in full at the top of the store, small on the item, bag and checkout pages */
   function storeLine(cls) { return '<p class="' + cls + '"><strong>' + esc(ST.line.split('. ')[0]) + '.</strong> ' + esc(ST.line.split('. ').slice(1).join('. ')) + '</p>'; }
-  function storeHead(title, crumb) {
-    return '<section class="ph ph-s"><div class="wrap"><p class="crumb">' + crumb + '</p><p class="kick">' + qball('', 'qb-xs') + 'Team store</p><h1>' + title + '</h1></div></section>';
+  function storeHead(title, crumb, kick) {
+    return '<section class="ph ph-s"><div class="wrap"><p class="crumb">' + crumb + '</p><p class="kick">' + qball('', 'qb-xs') + (kick || 'Team store') + '</p><h1>' + title + '</h1></div></section>';
   }
   function storeDown(title) {
     return pageHead('Store', title) + '<section class="sec"><div class="wrap"><div class="empty">The store did not load. Reload the page.</div></div></section>';
@@ -553,17 +584,26 @@
   }
   function bagLines(edit) {
     return '<div class="bls' + (edit ? '' : ' bls-ro') + '">' + bagGet().map(function (l, k) {
-      var it = sitem(l.id);
+      var it = sitem(l.id), sv = svc(l.id);
+      if (sv) {
+        return '<div class="bl"><span class="pic pic-sm"><span class="pic-0" aria-hidden="true">' + qball('', 'qb-sm') + '</span></span>' +
+          '<div class="bl-main"><strong>' + esc(lineName(l)) + '</strong><span>The club\'s real price</span>' + (edit ? '' : '<span>Quantity 1</span>') + '</div>' +
+          (edit ? '<div class="bl-row"><button type="button" class="rm" data-rm="' + k + '">Remove</button><b>' + usd(sv.price) + '</b></div>' : '<b class="bl-t">' + usd(sv.price) + '</b>') + '</div>';
+      }
       return '<div class="bl">' + pic(it, 'pic-sm', false, false) +
         '<div class="bl-main">' + (edit ? '<a href="item.html?id=' + it.id + '">' + esc(it.name) + '</a>' : '<strong>' + esc(it.name) + '</strong>') + '<span>' + esc(lineBits(l)) + '</span><span>' + (edit ? usd(it.price) + ' each' : 'Quantity ' + l.qty) + '</span></div>' +
         (edit ? '<div class="bl-row">' + qtyBox(l.qty, k) + '<button type="button" class="rm" data-rm="' + k + '">Remove</button><b>' + usd(it.price * l.qty) + '</b></div>' : '<b class="bl-t">' + usd(it.price * l.qty) + '</b>') + '</div>';
     }).join('') + '</div>';
   }
   function totals(ship) {
-    var sub = bagSub(), fee = ship ? ST.ship.fee : 0;
+    var gear = hasGear(), sub = bagSub(), fee = gear && ship ? ST.ship.fee : 0;
     return '<dl class="tots"><div><dt>Subtotal, ' + items(bagCount()) + '</dt><dd>' + usd(sub) + '</dd></div>' +
-      '<div><dt>' + (ship ? 'Shipping, flat sample fee' : 'Pick up at practice') + '</dt><dd>' + (ship ? usd(fee) : 'Free') + '</dd></div>' +
+      (gear ? '<div><dt>' + (ship ? 'Shipping, flat sample fee' : 'Pick up at practice') + '</dt><dd>' + (ship ? usd(fee) : 'Free') + '</dd></div>' : '') +
       '<div class="tots-t"><dt>Total</dt><dd>' + usd(sub + fee) + '</dd></div></dl>';
+  }
+  /* shown with the sample line whenever the bag holds the tryout fee or a training plan */
+  function realNote() {
+    return hasService() ? '<p class="snote"><strong>Real prices.</strong> The tryout fee and the training plan prices are the club\'s own. Only the gear prices are sample prices.</p>' : '';
   }
   /* pickup or shipping: two big choices. The gym is the club's real home gym. */
   function delivery(ship) {
@@ -574,9 +614,10 @@
   }
   function bagBody(ship) {
     if (!bagGet().length) return '<div class="empty">Your bag is empty.</div><div class="btn-row"><a class="btn btn-solid" href="store.html">Back to the store</a></div>';
+    var gear = hasGear();
     return '<div class="bag"><div>' + bagLines(true) + '<a class="tlink" href="store.html">Keep shopping ' + ARROW + '</a></div>' +
-      '<div class="sum"><h2>Your order</h2>' + delivery(ship) + totals(ship) +
-      '<a class="btn btn-solid btn-big" id="go" href="checkout.html' + (ship ? '?ship=1' : '') + '">Check out</a>' + storeLine('snote') + '</div></div>';
+      '<div class="sum"><h2>Your order</h2>' + (gear ? delivery(ship) : '') + totals(ship) +
+      '<a class="btn btn-solid btn-big" id="go" href="checkout.html' + (gear && ship ? '?ship=1' : '') + '">Check out</a>' + storeLine('snote') + realNote() + '</div></div>';
   }
   /* the home page strip */
   function storeStrip() {
@@ -584,6 +625,198 @@
     return '<section class="sec sec-tint"><div class="wrap"><p class="kick">' + qball('', 'qb-xs') + 'Team store' + stag('Sample store') + '</p><h2>Gear for players, parents and fans</h2>' +
       '<div class="pgrid">' + ['uniform', 'hoodie-purple', 'tee-play', 'backpack'].map(sitem).filter(Boolean).map(pcard).join('') + '</div>' +
       '<a class="tlink pgrid-more" href="store.html">Open the team store ' + ARROW + '</a></div></section>';
+  }
+
+  /* ---------- calendar (js/data.js) ----------
+     Every date and time here is one the club posts, read from js/data.js. Nothing below invents a date or a time.
+     The club's tryout page gives weekdays and dates but no year. Those weekdays fit 2027, and the season that follows
+     those tryouts is the 2027 season, so every date is in YEAR. A tryout day whose weekday does not fit YEAR gets no calendar file.
+     The calendar files are built in the page as data links. Nothing is fetched. */
+  var YEAR = 2027;
+  var CAL_SVG = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  var BYDAY = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  /* "Saturday, January 30" */
+  function dayOf(s) { var a = /^(\w+), (\w+) (\d+)$/.exec(s); return { dow: a[1], m: MON.indexOf(a[2]) + 1, d: +a[3] }; }
+  /* "7:20 to 8:30 PM" gives [[19, 20], [20, 30]] */
+  function hours(s) {
+    var a = /(\d+):(\d+) to (\d+):(\d+) (AM|PM)/.exec(s), half = a[5] === 'PM' ? 12 : 0;
+    var h1 = +a[1] % 12 + half, h2 = +a[3] % 12 + half;
+    if (h1 > h2) h1 -= 12;
+    return [[h1, +a[2]], [h2, +a[4]]];
+  }
+  /* which weekdays a line names: "Tuesdays and Thursdays, 6:00 to 7:30 PM" gives [2, 4] */
+  function daysIn(s) { var out = []; DOW.forEach(function (d, k) { if (s.indexOf(d) > -1) out.push(k); }); return out; }
+  /* which grades a tryout group covers: "8th and 9th grade" gives [8, 9]. "High school" is 9th through 12th. */
+  function gradesIn(label) { return /high school/i.test(label) ? [9, 10, 11, 12] : (label.match(/\d+/g) || []).map(Number); }
+
+  /* every tryout slot the club posts, in date order */
+  var TRY = [];
+  D.tryouts.sessions.forEach(function (s) {
+    s.days.forEach(function (d) {
+      var day = dayOf(d.date), fits = DOW[new Date(YEAR, day.m - 1, day.d).getDay()] === day.dow;
+      d.slots.forEach(function (x, k) {
+        TRY.push({ key: 't' + s.n + '-' + d.who.toLowerCase() + '-' + k, n: s.n, who: d.who, g: d.who === 'Girls' ? 'G' : 'B', date: d.date, day: day, fits: fits, label: x[0], time: x[1], gym: D.gyms[s.gym], grades: gradesIn(x[0]) });
+      });
+    });
+  });
+  function trySlot(key) { return TRY.filter(function (s) { return s.key === key; })[0]; }
+  /* the slots that fit one player: by boy or girl, and by grade */
+  function slotsFor(g, grade) { return TRY.filter(function (s) { return s.g === g && s.grades.indexOf(grade) > -1; }); }
+  /* a team's grade. Every high school team lands in the one high school slot. */
+  function teamGrade(t) { return t.level === 'hs' ? 9 : parseInt(t.mark, 10); }
+
+  /* --- .ics text: CRLF line ends, long lines folded, commas and semicolons escaped --- */
+  function icsText(s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+  function icsFold(line) { var out = []; while (line.length > 74) { out.push(line.slice(0, 74)); line = ' ' + line.slice(74); } out.push(line); return out.join('\r\n'); }
+  function icsLocal(m, d, hm) { return YEAR + p2(m) + p2(d) + 'T' + p2(hm[0]) + p2(hm[1]) + '00'; }
+  function ics(events) {
+    var n = new Date(), stamp = n.getUTCFullYear() + p2(n.getUTCMonth() + 1) + p2(n.getUTCDate()) + 'T' + p2(n.getUTCHours()) + p2(n.getUTCMinutes()) + p2(n.getUTCSeconds()) + 'Z';
+    var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//D-1 Elite Washington//Club calendar//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'BEGIN:VTIMEZONE', 'TZID:America/Los_Angeles',
+      'BEGIN:DAYLIGHT', 'TZOFFSETFROM:-0800', 'TZOFFSETTO:-0700', 'TZNAME:PDT', 'DTSTART:19700308T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU', 'END:DAYLIGHT',
+      'BEGIN:STANDARD', 'TZOFFSETFROM:-0700', 'TZOFFSETTO:-0800', 'TZNAME:PST', 'DTSTART:19701101T020000', 'RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU', 'END:STANDARD',
+      'END:VTIMEZONE'];
+    events.forEach(function (e) {
+      L.push('BEGIN:VEVENT', 'UID:' + e.uid + '@d1-elite-washington.vercel.app', 'DTSTAMP:' + stamp,
+        'DTSTART;TZID=America/Los_Angeles:' + e.start, 'DTEND;TZID=America/Los_Angeles:' + e.end);
+      if (e.rrule) L.push('RRULE:' + e.rrule);
+      L.push('SUMMARY:' + icsText(e.summary), 'LOCATION:' + icsText(e.where), 'DESCRIPTION:' + icsText(e.note), 'END:VEVENT');
+    });
+    L.push('END:VCALENDAR');
+    return L.map(icsFold).join('\r\n') + '\r\n';
+  }
+  /* a link that hands the phone a calendar file. The files are real .ics files in cal/, so an iPhone opens
+     its own "Add to Calendar" sheet. They are written from ics() below by the make-cal tool: run it again
+     whenever tryout dates, practice times or teams change. */
+  function calLink(file, events, label, say, cls) {
+    return '<a class="' + (cls || 'cal-add') + '" href="cal/' + file + '.ics" type="text/calendar" aria-label="' + esc(label + ': ' + say) + '">' +
+      CAL_SVG + label + '</a>';
+  }
+
+  /* one tryout slot, with the real date, time and gym */
+  function tryEvent(s) {
+    var h = hours(s.time);
+    return { uid: 'tryout-' + s.key + '-' + YEAR, start: icsLocal(s.day.m, s.day.d, h[0]), end: icsLocal(s.day.m, s.day.d, h[1]),
+      summary: 'D-1 Elite tryout ' + s.n + ', ' + s.who.toLowerCase() + ', ' + s.label, where: s.gym.name + ', ' + s.gym.town,
+      note: D.tryouts.know.slice(2, 5).map(function (k) { return k[0] + ': ' + k[1]; }).join(' ') };
+  }
+  function tryLink(s) {
+    if (!s || !s.fits) return '';
+    return calLink('d1-elite-tryout-' + s.who.toLowerCase() + '-' + MON[s.day.m - 1].slice(0, 3).toLowerCase() + '-' + s.day.d + '-' + slug(s.label), [tryEvent(s)], 'Add to my calendar',
+      'Tryout ' + s.n + ', ' + s.who.toLowerCase() + ', ' + s.label + ', ' + s.date + ', ' + s.time);
+  }
+
+  /* A team's practice week, repeating. The club posts the nights and the times, not the first date, so the file starts
+     the week of March 15 (the season is "mid March through June", and March 15 is the first dues date).
+     4th to 8th grade teams run through June. High school teams take June off: through May, then July. */
+  function firstOn(m, d, wds) { var x = new Date(YEAR, m - 1, d); while (wds.indexOf(x.getDay()) < 0) x.setDate(x.getDate() + 1); return [x.getMonth() + 1, x.getDate()]; }
+  /* the last second of month m, Pacific daylight time, in UTC the way UNTIL wants it (seven hours on) */
+  function untilEnd(m) { return YEAR + p2(m + 1) + '01T065959Z'; }
+  function practiceEvents(t) {
+    var b = D.blocks[t.block], gym = D.gyms.mphs, hs = t.level === 'hs', out = [];
+    /* one team page says "No team practice in June, only Wednesday training": that team's training runs straight through */
+    var june = /only Wednesday training/i.test(t.note || '');
+    [['practice', b.practice, 'team practice'], ['training', b.training, 'Wednesday training']].forEach(function (p) {
+      var wds = daysIn(p[1]), h = hours(p[1]);
+      var spans = !hs ? [[3, 15, 6]] : (p[0] === 'training' && june ? [[3, 15, 7]] : [[3, 15, 5], [7, 1, 7]]);
+      spans.forEach(function (sp, k) {
+        var d0 = firstOn(sp[0], sp[1], wds);
+        out.push({ uid: p[0] + '-' + t.id + '-' + YEAR + '-' + (k + 1), start: icsLocal(d0[0], d0[1], h[0]), end: icsLocal(d0[0], d0[1], h[1]),
+          rrule: 'FREQ=WEEKLY;BYDAY=' + wds.map(function (w) { return BYDAY[w]; }).join(',') + ';UNTIL=' + untilEnd(sp[2]),
+          summary: 'D-1 Elite ' + p[2] + ', ' + t.name, where: gym.name + ', ' + gym.town,
+          note: 'Times as posted on the team\'s page at d1elite.com. The club posts the first practice after tryouts, so check with your coach. No practice during Marysville spring break.' });
+      });
+    });
+    return out;
+  }
+  function practiceLink(t, cls) { return calLink('d1-elite-practice-' + slug(t.name), practiceEvents(t), 'Add practices to my calendar', t.name + ', every week', cls); }
+  var PRACTICE_NOTE = 'The club posts the first practice after tryouts. This file starts the week of March 15, so check with your coach.';
+
+  /* The club's two real training plans, each with a sample sign up. The prices come from js/store.js, where every price lives.
+     The family picks one of the next three months. No "spots left" number is shown: the club has not published one. */
+  function nextMonths() {
+    var n = new Date(), out = [];
+    for (var k = 1; k <= 3; k++) { var x = new Date(n.getFullYear(), n.getMonth() + k, 1); out.push(x.getFullYear() + '-' + p2(x.getMonth() + 1)); }
+    return out;
+  }
+  function plans() {
+    var ps = ST && ST.services ? ST.services.filter(function (x) { return x.month; }) : [];
+    if (!ps.length) return '<div class="empty">The plans did not load. Reload the page.</div>';
+    var months = nextMonths();
+    return '<div class="plans">' + ps.map(function (pl) {
+      return '<div class="plan" data-plan="' + pl.id + '"><div class="plan-h"><strong>' + esc(pl.plan) + '</strong><b>' + usd(pl.price) + '</b></div>' +
+        '<p class="opt-h" id="' + pl.id + '-h">Which month</p><div class="sz-row"><div role="group" aria-labelledby="' + pl.id + '-h">' + months.map(function (m) {
+          return '<button type="button" class="sz mo" aria-pressed="false" data-m="' + m + '">' + monthName(m) + '</button>';
+        }).join('') + '</div></div><p class="err" id="' + pl.id + '-e" hidden>Pick a month.</p>' +
+        '<div class="btn-row"><button type="button" class="btn btn-solid" data-sign="' + pl.id + '">Sign up</button></div>' +
+        '<div class="ok" id="' + pl.id + '-ok" role="status" tabindex="-1" hidden><strong>In your bag</strong><p></p>' +
+        '<div class="btn-row"><a class="btn btn-solid" href="checkout.html">Check out</a><a class="btn btn-line" href="bag.html">View bag</a></div></div></div>';
+    }).join('') + '</div>';
+  }
+
+  /* one row of the calendar: a date block on the left, what it is on the right */
+  function calRow(big, small, extra, title, body) {
+    return '<div class="cal-row"><div class="cal-d' + (/^\d+$/.test(big) ? '' : ' cal-w') + '"><b>' + big + '</b><span>' + small + '</span>' + (extra ? '<em>' + extra + '</em>' : '') + '</div>' +
+      '<div class="cal-m"><h3>' + title + '</h3>' + body + '</div></div>';
+  }
+  /* a practice week as seven days, Monday first */
+  function weekStrip(b) {
+    var pr = daysIn(b.practice), tr = daysIn(b.training);
+    return '<ol class="wk">' + [1, 2, 3, 4, 5, 6, 0].map(function (w) {
+      var what = pr.indexOf(w) > -1 ? ['Team practice', b.practice] : (tr.indexOf(w) > -1 ? ['Training', b.training] : null);
+      return '<li class="' + (what ? 'on' : 'off') + '"><b>' + DOW[w] + '</b>' + (what ? '<strong>' + what[0] + '</strong><span>' + esc(what[1].split(', ')[1]) + '</span>' : '') + '</li>';
+    }).join('') + '</ol>';
+  }
+  /* the calendar, for everyone or for one team */
+  var calNow = null;
+  function calBody(t) {
+    calNow = t || null;
+    var S = D.season, gym = D.gyms.mphs, hs = t && t.level === 'hs', circuit = t && t.super24;
+    var rows = [], grade = t ? teamGrade(t) : 0;
+    D.tryouts.sessions.forEach(function (s) {
+      s.days.forEach(function (d) {
+        var g = D.gyms[s.gym], day = dayOf(d.date);
+        var mine = TRY.filter(function (x) { return x.n === s.n && x.who === d.who && (!t || (x.g === t.g && x.grades.indexOf(grade) > -1)); });
+        if (!mine.length) return;
+        rows.push(calRow(String(day.d), MON[day.m - 1], day.dow, 'Tryout ' + s.n + ', ' + d.who.toLowerCase(),
+          '<p>' + esc(g.name) + ', ' + esc(g.town) + ' <a href="' + maps(g) + '" target="_blank" rel="noopener">Directions</a></p>' +
+          '<ul class="cal-slots">' + mine.map(function (x) { return '<li><span><strong>' + esc(x.time) + '</strong>' + esc(x.label) + '</span>' + tryLink(x) + '</li>'; }).join('') + '</ul>'));
+      });
+    });
+    rows.push(calRow('After', 'tryouts', '', 'When you hear', '<p>' + esc(D.tryouts.know[5][1]) + '</p>'));
+    /* the two dues dates the club posts, for 4th through 8th grade */
+    var due = /\((\w+) (\d+) and (\w+) (\d+)\)/.exec(S.duesYouth), dues = due ? [[due[1], +due[2]], [due[3], +due[4]]] : [];
+    var dueRow = function (k) {
+      var x = dues[k], w = DOW[new Date(YEAR, MON.indexOf(x[0]), x[1]).getDay()];
+      return calRow(String(x[1]), x[0], w, 'Dues, ' + (k ? 'second' : 'first') + ' payment', '<p>' + esc(S.duesYouth) + '</p>');
+    };
+    if (!circuit && dues.length) rows.push(dueRow(0));
+    rows.push(calRow('Mid', 'March', '', 'The season starts', '<p>' + esc(S.shape) + ' The club posts the first practice after tryouts.</p>'));
+    if (!circuit && dues.length) rows.push(dueRow(1));
+    if (!t || circuit) rows.push(calRow('Later', 'not posted yet', '', 'Dues, circuit travel teams', '<p>' + esc(S.duesTravel) + ' The club has not posted the payment dates.</p>'));
+    rows.push(calRow('Later', 'not posted yet', '', 'Tournament dates',
+      '<p>' + (circuit ? 'This team plays the Super 24 circuit. The ' + YEAR + ' stage dates post as soon as the circuit releases them.' : esc(S.tournaments) + ' The dates post once each coach sets them.' + (t ? '' : ' The high school teams play the Super 24 circuit, and its ' + YEAR + ' stage dates post when the circuit releases them.')) + '</p>'));
+
+    /* a practice week: one strip for the chosen team, or one for each practice block with the teams that share it */
+    var weeks;
+    if (t) {
+      weeks = '<div class="wk-box"><h3 class="h3">' + esc(t.name) + '</h3>' + weekStrip(D.blocks[t.block]) +
+        (t.note ? '<p class="fine">From the team page: ' + esc(t.note) + '</p>' : '') +
+        '<div class="btn-row">' + practiceLink(t) + '</div>' +
+        '<p class="fine">' + PRACTICE_NOTE + ' ' + (hs ? 'High school teams take June off, so the file runs through May and starts again in July.' + (/only Wednesday training/i.test(t.note || '') ? ' Wednesday training keeps going in June, as the team page says.' : '') : 'The file runs through June, the end of the season the club posts for 4th to 8th grade.') + '</p></div>';
+    } else {
+      weeks = Object.keys(D.blocks).map(function (k) {
+        var ts = D.teams.filter(function (x) { return x.block === k; });
+        return ts.length ? '<div class="wk-box"><p class="wk-teams">' + ts.map(function (x) { return esc(x.name); }).join(' · ') + '</p>' + weekStrip(D.blocks[k]) + '</div>' : '';
+      }).join('') + '<p class="fine">Pick a team at the top of the page to add its practices to your calendar.</p>';
+    }
+    return '<section class="sec" id="dates"><div class="wrap">' + secHead(t ? t.name : 'All teams', 'Dates to know') +
+      '<p class="lead">In date order, for ' + YEAR + '. Dates and times as the club posts them.</p>' +
+      '<div class="cal-list">' + rows.join('') + '</div></div></section>' +
+      '<section class="sec sec-tint" id="week"><div class="wrap">' + secHead('Every week', 'A practice week') +
+      '<p class="lead">Two team practices and a Wednesday training, all at ' + esc(gym.name) + ', ' + esc(gym.town) + '. <a href="' + maps(gym) + '" target="_blank" rel="noopener">Directions</a></p>' +
+      weeks + '<p class="fine">Times as posted on each team\'s page. No practice during Marysville spring break.</p></div></section>';
   }
 
   /* ---------- pages ---------- */
@@ -603,6 +836,12 @@
       '<div class="hero-btns"><a class="btn btn-light" href="teams.html">Find your team</a><a class="btn btn-ghost" href="tryouts.html">Tryout dates</a></div></div>' +
       '<figure class="hero-photo"><img src="img/champs-2026.jpg" width="1600" height="1200" alt="D-1 Elite players and coaches with the Super 24 trophy"><figcaption>2026 Super 24 champions</figcaption></figure>' +
       '</div></section>' +
+
+      '<section class="a2hs" id="a2hs" hidden><div class="wrap"><div class="a2hs-in"><img src="img/icon-192.png" width="56" height="56" alt="">' +
+      '<div><h2>Keep D-1 Elite on your home screen</h2>' +
+      '<ol><li>On an iPhone, tap the Share button.</li><li>Then tap Add to Home Screen.</li></ol>' +
+      '<p>On Android, open the browser menu, then tap Add to Home screen.</p>' +
+      '<button type="button" class="a2hs-x" id="a2hs-x">Not now</button></div></div></div></section>' +
 
       '<section class="sec"><div class="wrap">' + secHead('Teams', 'Find your team') +
       '<p class="lead">' + D.teams.length + ' teams this year. Tap a team for its coach, practice times and roster.</p>' +
@@ -695,7 +934,8 @@
       '<dl class="rows"><div><dt>Team practice</dt><dd>' + esc(b.practice) + '</dd></div><div><dt>Training</dt><dd>' + esc(b.training) + '</dd></div>' +
       '<div><dt>Gym</dt><dd>' + esc(gym.name) + ', ' + esc(gym.town) + '<br><a href="' + maps(gym) + '" target="_blank" rel="noopener">Directions</a></dd></div>' +
       (t.note ? '<div><dt>Note</dt><dd>' + esc(t.note) + '</dd></div>' : '') + '</dl>' +
-      '<p class="fine">Times as posted on the team\'s page. No practice during Marysville spring break.</p></div>' +
+      '<p class="fine">Times as posted on the team\'s page. No practice during Marysville spring break.</p>' +
+      practiceLink(t, 'tlink') + '<p class="fine">' + PRACTICE_NOTE + '</p></div>' +
       '<div>' + secHead('Coaching', t.coaches.length > 1 ? 'Coaches' : 'Coach') + '<div class="rlist">' + coachHtml + '</div></div>' +
       '</div></section>' +
 
@@ -765,7 +1005,7 @@
     var years = [];
     D.alumni.forEach(function (a) { if (years.indexOf(a.year) < 0) years.push(a.year); });
     return pageHead('Alumni', 'Where D-1 Elite players went next', D.alumni.length + ' alumni from the classes of 2022 through 2025, and the college each one went on to, as listed on the club\'s own alumni page. ' + D.alumni.filter(function (a) { return a.photo; }).length + ' of them are shown with their college roster photo.') +
-      '<section class="sec"><div class="wrap al">' +
+      '<section class="sec" id="classes"><div class="wrap al">' +
       '<div class="al-list">' + years.map(function (y) {
         return '<div class="al-year"><h2><span>Class of</span>' + y + '</h2><ul>' + D.alumni.filter(function (a) { return a.year === y; }).map(function (a) {
           var meta = a.photo ? [a.num ? 'No. ' + a.num : '', a.pos, a.ht, a.season + ' roster'].filter(Boolean).join(' · ') : '';
@@ -802,7 +1042,7 @@
       '<div><dt>10</dt><dd>Threes in one game against Idaho, a school and Chiles Center record</dd></div>' +
       '<div><dt>3rd</dt><dd>All time in the West Coast Conference for career threes</dd></div></dl>' +
       '<blockquote class="quote"><p>"I never had the size, strength or uncanny jumping ability. I had to make up for all of that with my ability to shoot the basketball. This was something that did not come naturally. I had to dedicate myself to it."</p><cite>Jared Stohl</cite></blockquote>' +
-      '<div class="two jlist"><div>' + secHead('The list', 'One spot behind J.J. Redick') +
+      '<div class="two jlist" id="ranking"><div>' + secHead('The list', 'One spot behind J.J. Redick') +
       '<p>The club\'s About page shows a top 25 ranking of college three point shooters. Jared is on it at number 11, with Kyle Korver and J.J. Redick above him and Stephen Curry four spots below.</p>' +
       '<div class="tbl-scroll"><table class="tbl tbl-list"><thead><tr><th>No.</th><th>Player</th><th>School</th><th>3PM</th><th>Pct</th></tr></thead><tbody>' + [
         [3, 'Kyle Korver', 'Creighton', 371, '.453'], [9, 'Fletcher Magee', 'Wofford', 351, '.4432'], [10, 'J.J. Redick', 'Duke', 457, '.4059'], [11, 'Jared Stohl', 'Portland', 336, '.4456'], [12, 'Ryan Wittman', 'Cornell', 377, '.4314'], [13, 'Jason Kapono', 'UCLA', 317, '.4465'], [15, 'Stephen Curry', 'Davidson', 414, '.4124']
@@ -920,13 +1160,13 @@
       '<p>The promise on his training page then is the same one now: a quicker release, and a mind trained to only make shots.</p></div>' +
       '<figure class="frame"><img src="img/shooter-clinic.jpg" width="1440" height="1440" loading="lazy" alt="A gym full of players in red D-1 Shooter shirts, each holding a basketball, at a shooting clinic"><figcaption>A D-1 Shooter clinic, August 2019. Photo from Jared\'s training page on Instagram.</figcaption></figure>' +
       '</div></section>' +
-      '<section class="sec sec-tint"><div class="wrap two">' +
+      '<section class="sec sec-tint" id="plans"><div class="wrap two">' +
       '<div>' + secHead('Skills training', 'Monthly plans') +
       '<p>Skills training with Jared, sold by the month. Only 30 spots are offered.</p>' +
-      '<dl class="rows"><div><dt>Four trainings a month</dt><dd>$100</dd></div><div><dt>Unlimited, up to 12 a month</dt><dd>$200</dd></div></dl>' +
+      plans() +
       '<p>Looking for small group training? Text Jared.</p>' +
-      '<div class="btn-row"><a class="btn btn-solid" href="' + sms(C.phone) + '">Text ' + esc(C.phone) + '</a></div>' +
-      '<p class="fine">Prices as posted on the club\'s training page on ' + esc(C.asOf) + '.</p></div>' +
+      '<div class="btn-row"><a class="btn btn-line" href="' + sms(C.phone) + '">Text ' + esc(C.phone) + '</a></div>' +
+      '<p class="fine">These are the club\'s real prices, as posted on its training page on ' + esc(C.asOf) + '. The sign up and the checkout are a sample, so nothing is charged.</p></div>' +
       '<div class="om"><img class="om-badge" src="img/only-makes-badge.png" width="520" height="520" alt="D1 Elite Only Makes Shooting Series badge">' +
       '<div><h3 class="h3">Only Makes Shooting Series</h3><p>A one month series built to transform a shot. Jared analyzes each player\'s form and gives feedback after day one. Every player has a number of makes to hit each week, and the count is tracked across the month. A performance shirt is included.</p></div></div>' +
       '</div></section>' +
@@ -936,10 +1176,16 @@
       '<dl class="rows"><div><dt>Who</dt><dd>5th grade and up, boys and girls</dd></div><div><dt>When</dt><dd>Wednesdays, 6:00 to 7:30 PM</dd></div>' +
       '<div><dt>Where</dt><dd>' + esc(v.name) + '<br>' + esc(v.addr) + '<br><a href="' + maps(v) + '" target="_blank" rel="noopener">Directions</a></dd></div>' +
       '<div><dt>Spots</dt><dd>18 per month. August sold out.</dd></div></dl>' +
-      '<div class="empty">The next Only Makes series posts here when Jared sets the dates.</div></div>' +
+      '<div class="empty">The next Only Makes series posts here when Jared sets the dates.</div>' +
+      '<div class="notify" id="notify"><h3 class="h3">Tell me when the next series opens</h3>' +
+      '<div class="fgrid"><div class="fld"><label for="n-name">Parent name</label><input id="n-name" type="text" autocomplete="name" aria-describedby="n-name-e"><p class="err" id="n-name-e" hidden></p></div>' +
+      '<div class="fld"><label for="n-how">Email or mobile</label><input id="n-how" type="text" autocomplete="off" aria-describedby="n-how-e"><p class="err" id="n-how-e" hidden></p></div></div>' +
+      '<div class="btn-row"><button type="button" class="btn btn-solid" id="n-go">Tell me</button></div>' +
+      '<div class="ok" id="n-ok" role="status" tabindex="-1" hidden><strong>This is a sample.</strong><p>On your real site this goes straight to the club, and Jared lets you know when the next series opens. Nothing was sent and nothing was saved.</p></div>' +
+      '<p class="snote"><strong>Sample form.</strong> Nothing you type here is sent or saved.</p></div></div>' +
       '<figure class="flyer"><img src="img/only-makes-flyer.jpg" width="1400" height="788" alt="Only Makes Shooting Series flyer for August and September 2025"><figcaption>The club\'s flyer for the 2025 series.</figcaption></figure>' +
       '</div></section>' +
-      '<section class="sec sec-dark"><div class="wrap split">' +
+      '<section class="sec sec-dark" id="lab"><div class="wrap split">' +
       '<div>' + secHead('Coming to Stanwood', 'All Net Shooting Lab') +
       '<p>Jared also leads the training at All Net Shooting Lab, a membership shooting gym planned for downtown Stanwood. One half of the gym is five hoops that members reserve, each with its own Dr Dish machine and stat tracking. The other half is a half court for small group training and team rentals.</p>' +
       '<p>The lab has its own sample site, built to go with this one.</p>' +
@@ -958,11 +1204,11 @@
         var g = D.gyms[s.gym];
         return '<div class="ts"><div class="ts-h"><span class="ts-n">' + s.n + '</span><div><h2>Tryout ' + s.n + '</h2><p>' + esc(g.name) + ', ' + esc(g.town) + ' <a href="' + maps(g) + '" target="_blank" rel="noopener">Directions</a></p></div></div>' +
           '<div class="ts-days">' + s.days.map(function (d) {
-            return '<div class="ts-day"><h3>' + d.who + '<span>' + esc(d.date) + '</span></h3><dl class="rows rows-tight">' + d.slots.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl></div>';
+            return '<div class="ts-day"><h3>' + d.who + '<span>' + esc(d.date) + '</span></h3><dl class="rows rows-tight">' + d.slots.map(function (x, k) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '<br>' + tryLink(trySlot('t' + s.n + '-' + d.who.toLowerCase() + '-' + k)) + '</dd></div>'; }).join('') + '</dl></div>';
           }).join('') + '</div></div>';
       }).join('') +
       '<p class="fine">Dates and times as posted on d1elite.com on ' + esc(C.asOf) + '. Check with the club before you travel.</p>' +
-      '<div class="btn-row"><a class="btn btn-solid" href="register.html">Sign up for tryouts</a><a class="btn btn-line" href="' + sms(C.phone) + '">Text a question</a></div>' +
+      '<div class="btn-row"><a class="btn btn-solid" href="register.html">Sign up for tryouts</a><a class="btn btn-line" href="calendar.html">See the calendar</a><a class="btn btn-line" href="' + sms(C.phone) + '">Text a question</a></div>' +
       '</div></section>' +
 
       '<section class="sec sec-tint"><div class="wrap">' + secHead('Before you come', 'What to know') +
@@ -981,27 +1227,37 @@
       '</div></section>' + cta('Let us know you are coming', 'It takes two minutes and it helps the coaches plan the groups.');
   };
 
+  /* Tryout sign up: the player, then the tryouts that fit that player (from js/data.js), then a confirmation.
+     A sample: nothing typed is sent or stored. There is no form element, so nothing can submit. */
   P.register = function () {
     var T = D.tryouts;
-    var f = function (id, label, type, extra) { return '<div class="fld"><label for="' + id + '">' + label + '</label><input id="' + id + '" name="' + id + '" type="' + (type || 'text') + '" required' + (extra || '') + '></div>'; };
-    var sel = function (id, label, opts) { return '<div class="fld"><label for="' + id + '">' + label + '</label><select id="' + id + '" name="' + id + '" required><option value="">Choose</option>' + opts.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select></div>'; };
-    var when = [];
-    T.sessions.forEach(function (s) { s.days.forEach(function (d) { when.push('Tryout ' + s.n + ', ' + d.who.toLowerCase() + ': ' + d.date + ' at ' + D.gyms[s.gym].short); }); });
-    when.push('Both tryouts');
+    var f = function (id, label, type, extra) { return '<div class="fld"><label for="' + id + '">' + label + '</label><input id="' + id + '" type="' + (type || 'text') + '" aria-describedby="' + id + '-e"' + (extra || '') + '><p class="err" id="' + id + '-e" hidden></p></div>'; };
+    var grades = [4, 5, 6, 7, 8, 9, 10, 11, 12];
     return pageHead('Tryout sign up', 'Let us know you want to try out', 'Tell the club you are coming and a coach will come watch you play on your high school or feeder team before tryouts start.') +
-      '<section class="sec"><div class="wrap form-wrap">' +
-      '<form class="form" id="reg" novalidate>' +
-      '<p class="form-flag">Sample form. Nothing you type here is sent or saved.</p>' +
-      '<fieldset><legend>Player</legend><div class="fgrid">' + f('pf', 'Player first name') + f('pl', 'Player last name') + f('city', 'City or high school') +
-      sel('grade', 'Grade level and team', T.grades) + f('num', 'Preferred jersey number', 'text', ' inputmode="numeric" maxlength="2"') + sel('shirt', 'T-shirt size', T.shirts) + '</div></fieldset>' +
-      '<fieldset><legend>Parent or guardian</legend><div class="fgrid">' + f('gf', 'Parent first name') + f('gl', 'Parent last name') + f('em', 'Contact email', 'email', ' autocomplete="email"') + f('ph', 'Phone', 'tel', ' autocomplete="tel"') + '</div></fieldset>' +
-      '<fieldset><legend>Tryout</legend><div class="fgrid">' + sel('when', 'Which tryout will you attend?', when) + sel('pay', 'Tryout fee, ' + T.fee, ['Venmo ' + C.venmo + ' before tryouts', 'Cash at the door']) + '</div>' +
-      '<label class="check"><input type="checkbox" id="waiver" required><span>I am the player\'s parent or legal guardian, and I have read and agree to the club\'s tryout liability waiver.</span></label></fieldset>' +
-      '<button class="btn btn-solid btn-big" type="submit">Send my sign up</button>' +
-      '<div class="ok" id="ok" role="status" tabindex="-1" hidden><strong>This is a sample.</strong><p>On your real site this goes straight to the club, and the family gets a confirmation with their tryout time. Nothing was sent and nothing was saved.</p></div>' +
-      '</form>' +
+      '<section class="sec" id="signup"><div class="wrap form-wrap">' +
+      '<div class="reg">' +
+      '<ol class="stepper" id="stepper"><li class="on" aria-current="step"><b>1</b>The player</li><li><b>2</b>Your tryouts</li><li><b>3</b>Signed up</li></ol>' +
+
+      '<div class="step" id="r1"><h2 tabindex="-1">The player</h2>' +
+      '<div class="fgrid">' + f('r-first', 'Player first name', 'text', ' autocomplete="off"') + f('r-last', 'Player last name', 'text', ' autocomplete="off"') + '</div>' +
+      '<h3 class="h3" id="who-h">Boy or girl</h3><div class="picks picks-2" role="radiogroup" aria-labelledby="who-h" aria-describedby="who-e">' +
+      '<label class="pick"><input type="radio" name="who" value="B" id="r-boy"><span><strong>Boy</strong></span></label>' +
+      '<label class="pick"><input type="radio" name="who" value="G" id="r-girl"><span><strong>Girl</strong></span></label></div>' +
+      '<p class="err" id="who-e" hidden></p>' +
+      '<div class="fgrid reg-more"><div class="fld"><label for="r-grade">Grade this year</label><select id="r-grade" aria-describedby="r-grade-e"><option value="">Choose</option>' +
+      grades.map(function (g) { return '<option value="' + g + '">' + g + 'th grade</option>'; }).join('') + '</select><p class="err" id="r-grade-e" hidden></p></div>' +
+      f('r-school', 'Current school or club team, if any', 'text', ' autocomplete="off"') + '</div>' +
+      '<h3 class="h3">Parent or guardian</h3><div class="fgrid">' + f('r-parent', 'Parent or guardian name', 'text', ' autocomplete="name"') + f('r-email', 'Email', 'email', ' autocomplete="email"') + f('r-phone', 'Mobile', 'tel', ' autocomplete="tel"') + '</div>' +
+      '<div class="btn-row"><button type="button" class="btn btn-solid btn-big" id="r-to2">See my tryouts</button></div></div>' +
+
+      '<div class="step" id="r2" hidden><h2 tabindex="-1">Your tryouts</h2><div id="r-slots"></div><p class="err" id="slots-e" hidden></p>' +
+      '<div class="btn-row"><button type="button" class="btn btn-line" id="r-back">Back</button><button type="button" class="btn btn-solid btn-big" id="r-go">Sign up</button></div></div>' +
+
+      '<div class="step" id="r3" hidden></div>' +
+      '<p class="snote"><strong>Sample form.</strong> Nothing you type here is sent or saved.</p></div>' +
+
       '<aside class="form-side"><div class="note"><strong>What happens next</strong><p>Come to at least one tryout. Coaches call on Thursday and Friday, and teams are posted by Saturday morning.</p></div>' +
-      '<div class="note"><strong>Bring</strong><p>A reversible jersey, a water bottle, your own ball, and ' + T.fee + ' if you have not paid by Venmo.</p></div>' +
+      '<div class="note"><strong>Bring</strong><p>A reversible jersey, a water bottle, your own ball, and ' + T.fee + ' if you have not paid ahead.</p></div>' +
       '<a class="tlink" href="tryouts.html">Tryout dates and times ' + ARROW + '</a></aside>' +
       '</div></section>';
   };
@@ -1068,7 +1324,7 @@
     return pageHead('Sample', title, SS.length + ' invented teams and ' + sCount() + ' invented players. Every record, average and leader on their pages is added up from box scores.') +
       '<section class="sec"><div class="wrap">' +
       '<p class="hub-p">The club\'s real teams are on this site by name only, because names are all the club publishes. So the ' + (['', 'one team', 'two teams', 'three teams'][SS.length] || SS.length + ' teams') + ' below ' + (SS.length === 1 ? 'is' : 'are') + ' invented, to show what a full team page and a full player page look like. Your real rosters and results drop in the same way.</p>' +
-      '<div class="hteams">' + SS.map(function (S) {
+      '<div class="hteams" id="teams">' + SS.map(function (S) {
         var T = S.team, X = S.x;
         return '<div class="hteam">' + shot(S.photo, T.name + ' team photo', 'Team photo') +
           '<div class="hteam-b"><p class="kick">' + qball('', 'qb-xs') + esc(T.sub) + stag() + '</p><h2>' + esc(T.name) + '</h2>' +
@@ -1146,8 +1402,10 @@
 
   P.checkout = function () {
     if (!ST) return storeDown('Check out');
-    var ship = qs.get('ship') === '1';
-    var head = storeHead('Check out', '<a href="store.html">Store</a> / <a href="bag.html">Bag</a> / Check out');
+    var gear = hasGear(), ship = gear && qs.get('ship') === '1';
+    /* a bag with only the tryout fee or a training plan is not a store order, so the top of the page says so */
+    var head = gear || !bagGet().length ? storeHead('Check out', '<a href="store.html">Store</a> / <a href="bag.html">Bag</a> / Check out')
+      : storeHead('Check out', '<a href="bag.html">Bag</a> / Check out', 'Tryouts and training');
     if (!bagGet().length) return head + '<section class="sec"><div class="wrap"><div class="empty">Your bag is empty, so there is nothing to check out.</div><div class="btn-row"><a class="btn btn-solid" href="store.html">Back to the store</a></div></div></section>';
     var f = function (id, label, type, extra) { return '<div class="fld"><label for="' + id + '">' + label + '</label><input id="' + id + '" type="' + (type || 'text') + '" aria-describedby="' + id + '-e"' + (extra || '') + '><p class="err" id="' + id + '-e" hidden></p></div>'; };
     return head +
@@ -1158,11 +1416,11 @@
       '<div class="step" id="s1"><h2 tabindex="-1">Who is this for</h2><div class="fgrid">' +
       f('c-parent', 'Parent or guardian name', 'text', ' autocomplete="name"') + f('c-email', 'Email', 'email', ' autocomplete="email"') +
       f('c-phone', 'Mobile', 'tel', ' autocomplete="tel"') + f('c-player', 'Player name', 'text', ' autocomplete="off"') +
-      '<div class="fld"><label for="c-team">Player\'s team</label><select id="c-team" aria-describedby="c-team-e"><option value="">Choose</option>' +
+      '<div class="fld"><label for="c-team">Player\'s team</label><select id="c-team" aria-describedby="c-team-e"><option value="">Choose</option><option value="none">Not on a team yet</option>' +
       D.teams.map(function (t) { return '<option value="' + t.id + '">' + esc(t.name) + '</option>'; }).join('') + '</select><p class="err" id="c-team-e" hidden></p></div></div>' +
-      '<h3 class="h3">Pick up or shipping</h3>' + delivery(ship) +
-      '<div class="fgrid addr" id="addr"' + (ship ? '' : ' hidden') + '>' + f('c-street', 'Street address', 'text', ' autocomplete="street-address"') + f('c-city', 'City', 'text', ' autocomplete="address-level2"') +
-      f('c-state', 'State', 'text', ' autocomplete="address-level1" maxlength="2" autocapitalize="characters"') + f('c-zip', 'ZIP code', 'text', ' autocomplete="postal-code" inputmode="numeric" maxlength="5"') + '</div>' +
+      (gear ? '<h3 class="h3">Pick up or shipping</h3>' + delivery(ship) +
+        '<div class="fgrid addr" id="addr"' + (ship ? '' : ' hidden') + '>' + f('c-street', 'Street address', 'text', ' autocomplete="street-address"') + f('c-city', 'City', 'text', ' autocomplete="address-level2"') +
+        f('c-state', 'State', 'text', ' autocomplete="address-level1" maxlength="2" autocapitalize="characters"') + f('c-zip', 'ZIP code', 'text', ' autocomplete="postal-code" inputmode="numeric" maxlength="5"') + '</div>' : '') +
       '<div class="btn-row"><button type="button" class="btn btn-solid btn-big" id="to2">Continue to payment</button></div></div>' +
 
       '<div class="step" id="s2" hidden><h2 tabindex="-1">Payment</h2>' +
@@ -1178,9 +1436,68 @@
       '<div class="step" id="s3" hidden><h2 tabindex="-1">Review</h2><div id="rev"></div>' +
       '<div class="btn-row"><button type="button" class="btn btn-line" id="back2">Back</button><button type="button" class="btn btn-solid btn-big" id="place">Place sample order</button></div></div>' +
 
-      '<div class="step" id="done" hidden></div>' + storeLine('snote') + '</div>' +
+      '<div class="step" id="done" hidden></div>' + storeLine('snote') + realNote() + '</div>' +
 
       '<aside class="sum" id="side"><h2>Your order</h2><div id="side-in">' + bagLines(false) + totals(ship) + '</div></aside>' +
+      '</div></section>';
+  };
+
+  /* the calendar: the club's posted dates, and a practice week, for everyone or for one team */
+  P.calendar = function () {
+    var t = team(qs.get('team'));
+    return pageHead('Calendar', 'Tryouts, dues dates and practice nights', 'All of it as the club posts it. Pick a team to see only what applies to that player, then put it in your phone.') +
+      '<section class="cal-top"><div class="wrap"><div class="fld"><label for="cal-team">Find my team</label><select id="cal-team"><option value="">All teams</option>' +
+      D.teams.map(function (x) { return '<option value="' + x.id + '"' + (x === t ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select></div></div></section>' +
+      '<div id="cal">' + calBody(t) + '</div>';
+  };
+
+  /* A page for the club director only: where the best parts are, and what is real. It is not in the menu. */
+  P.tour = function () {
+    var hsS = SS.filter(function (S) { return S.team.level === 'hs'; })[0] || SS[0];
+    var mine = team('b17-stohl') || D.teams[0];
+    var stops = [
+      ['Your story, from second grade to the Super 24', 'A timeline of your career on the Coaches page, with its sources underneath.', 'coaches.html#story'],
+      ['Your row in the top 25 shooters list', 'Seven rows of the ranking picture from your About page, rebuilt as a real table, with your row in purple.', 'coaches.html#ranking'],
+      [D.alumni.length + ' alumni, with college photos and results', 'Every name from your alumni page, ' + D.alumni.filter(function (a) { return a.photo; }).length + ' of them with a college roster photo, and results where the school posts them.', 'alumni.html#classes'],
+      ['Your own 17U team, roster and practice times', 'Each of your ' + D.teams.length + ' teams has a page like this one, and every player on it has a page too.', 'team.html?id=' + mine.id + '#roster'],
+      ['A calendar that goes straight into a phone', 'Tryout days, dues dates and practice nights, each with an Add to my calendar button.', 'calendar.html#dates'],
+      ['A tryout sign up that knows the real slots', 'A family picks boy or girl and a grade, and sees only the tryout times that fit.', 'register.html#signup'],
+      ['Training sign up at your real prices', 'Your two monthly plans, each with a Sign up button that leads into the checkout.', 'training.html#plans']
+    ];
+    if (ST) stops.push(['A team store with a bag and checkout', ST.items.length + ' sample items, a bag, and a three step checkout that takes no card.', 'store.html']);
+    if (hsS) {
+      stops.push(['Two sample teams, completely filled in', 'Box scores, leaders and a three point board, so you can see a full team page.', 'sample.html#teams']);
+      stops.push(['A player page with a shot chart', 'Season averages, shooting splits and a zone shot chart for one sample player.', plink(hsS.x.lead.tpp) + '#shots']);
+    }
+    stops.push(['All Net Shooting Lab, linked from your site', 'The lab has its own sample site, and the Training page sends people to it.', 'training.html#lab']);
+    var real = [
+      'The ' + D.teams.length + ' teams, and which coach has each one',
+      'The rosters, by name only: ' + PLAYERS.length + ' players',
+      'The coaches, and the club\'s note on each',
+      'The ' + D.alumni.length + ' alumni, their colleges and their college results',
+      'Tryout days, times and gyms, and the ' + D.tryouts.fee + ' fee',
+      'Practice and training times, and the home gym',
+      'The two dues dates and the dues',
+      'The two training plans and their prices',
+      'Your story and your Portland numbers',
+      'The photos: from your site, your training page on Instagram and each college\'s roster page'
+    ];
+    var fake = [];
+    if (SS.length) fake.push('The ' + (SS.length === 2 ? 'two' : SS.length) + ' sample teams and their ' + sCount() + ' players: names, portraits, scores and every stat',
+      'The tournaments, opponents and results on the sample team pages', 'The Only Makes tracker numbers on the girls sample pages');
+    if (ST) fake.push('The ' + ST.items.length + ' store items, their pictures and the gear prices', 'The ' + usd(ST.ship.fee) + ' shipping fee');
+    fake.push('Every checkout, sign up form and order number. Nothing is sent and no card is charged',
+      'The week the practice calendar file starts. The club posts the nights and the times, not the first date');
+    return pageHead('For the director', 'A two minute tour', 'This page is for the club director. It is not part of the public site.') +
+      '<section class="sec"><div class="wrap">' + secHead('The tour', stops.length + ' stops') +
+      '<p class="lead">Tap a stop. Each one opens the exact part of the site it describes.</p>' +
+      '<ol class="tour">' + stops.map(function (x, k) {
+        return '<li><a href="' + x[2] + '"><b>' + (k + 1) + '</b><span class="tour-m"><strong>' + esc(x[0]) + '</strong><span>' + esc(x[1]) + '</span></span>' + ARROW + '</a></li>';
+      }).join('') + '</ol></div></section>' +
+      '<section class="sec sec-tint"><div class="wrap two">' +
+      '<div>' + secHead('Your facts', 'Real, from your site and public pages') + ticks(real) + '</div>' +
+      '<div>' + secHead('Made up', 'Sample, made up to show the page') + ticks(fake) +
+      '<p class="fine">Every sample part carries a "Sample" tag on the page itself.</p></div>' +
       '</div></section>';
   };
 
@@ -1279,15 +1596,157 @@
     });
   }
 
-  if (page === 'register') {
-    var form = document.getElementById('reg'), ok = document.getElementById('ok');
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      /* sample only: nothing is sent and nothing is stored */
-      if (!form.checkValidity()) { form.classList.add('tried'); form.reportValidity(); return; }
-      form.reset(); form.classList.remove('tried');
-      ok.hidden = false; ok.focus();
+  /* the home screen card: phones only (css), not when the site already runs from the home screen, not after "Not now" */
+  if (page === 'home') {
+    (function () {
+      var card = document.getElementById('a2hs'), no = false;
+      if (!card) return;
+      var alone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+      try { no = window.sessionStorage.getItem('d1home') === '1'; } catch (e) { no = false; }
+      card.hidden = alone || no;
+      document.getElementById('a2hs-x').addEventListener('click', function () {
+        card.hidden = true;
+        try { window.sessionStorage.setItem('d1home', '1'); } catch (e) { /* hidden for this page at least */ }
+      });
+    })();
+  }
+
+  if (page === 'calendar') {
+    var calSel = document.getElementById('cal-team');
+    var calDraw = function () { document.getElementById('cal').innerHTML = calBody(team(calSel.value)); };
+    calSel.addEventListener('change', function () {
+      calDraw();
+      /* keep the choice in the address, so a reload or a shared link shows the same team. The page does not reload. */
+      try { window.history.replaceState(null, '', 'calendar.html' + (team(calSel.value) ? '?team=' + calSel.value : '')); } catch (e) { /* the page still works */ }
     });
+    /* a browser can bring the page back with the old choice still in the box: draw what the box says */
+    if (window.addEventListener) window.addEventListener('pageshow', function () { if ((team(calSel.value) || null) !== (calNow || null)) calDraw(); });
+  }
+
+  /* Tryout sign up. What is typed is kept in one variable while the page is open, and forgotten at the end. Nothing is sent. */
+  if (page === 'register') {
+    (function () {
+      var el = function (id) { return document.getElementById(id); };
+      var kid = null;
+      var show = function (n) {
+        ['r1', 'r2', 'r3'].forEach(function (id, k) { el(id).hidden = k !== n - 1; });
+        document.querySelectorAll('#stepper li').forEach(function (li, k) {
+          li.className = k === n - 1 ? 'on' : (k < n - 1 ? 'done' : '');
+          if (k === n - 1) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+        });
+        var h = el('r' + n).querySelector('h2');
+        if (h) h.focus();
+      };
+      var picked = function (box) { box.parentNode.className = 'pick' + (box.checked ? ' on' : ''); };
+      document.querySelectorAll('input[name="who"]').forEach(function (r) {
+        r.addEventListener('change', function () { picked(el('r-boy')); picked(el('r-girl')); el('who-e').hidden = true; });
+      });
+      /* a browser can bring the page back with a choice still ticked: show it */
+      if (window.addEventListener) window.addEventListener('pageshow', function () { picked(el('r-boy')); picked(el('r-girl')); });
+
+      /* step 1: the player, then the slots that fit */
+      el('r-to2').addEventListener('click', function () {
+        var v = {}, bad = null;
+        var chk = function (id, test, msg) {
+          var x = el(id).value.trim();
+          v[id] = x;
+          if (!mark(id, test(x), msg) && !bad) bad = el(id);
+        };
+        chk('r-first', function (x) { return x.length > 0; }, 'Enter the player\'s first name.');
+        chk('r-last', function (x) { return x.length > 1; }, 'Enter the player\'s last name.');
+        v.g = el('r-boy').checked ? 'B' : (el('r-girl').checked ? 'G' : '');
+        el('who-e').textContent = v.g ? '' : 'Choose boy or girl.'; el('who-e').hidden = !!v.g;
+        if (!v.g && !bad) bad = el('r-boy');
+        chk('r-grade', function (x) { return /^\d+$/.test(x); }, 'Choose the grade.');
+        chk('r-parent', function (x) { return x.length > 1; }, 'Enter the parent or guardian\'s name.');
+        chk('r-email', function (x) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x); }, 'Enter an email address, like name@example.com.');
+        chk('r-phone', function (x) { var d = x.replace(/\D/g, ''); return d.length === 10 || (d.length === 11 && d.charAt(0) === '1'); }, 'Enter a 10 digit mobile number.');
+        if (bad) { bad.focus(); return; }
+        kid = v;
+        var slots = slotsFor(v.g, +v['r-grade']), kids = v.g === 'G' ? 'girls' : 'boys';
+        el('r-slots').innerHTML = slots.length
+          ? '<p>' + esc(D.tryouts.know[0][1]) + '</p><p class="fine">From the club\'s tryout notes. These are the times for ' + kids + ' in ' + v['r-grade'] + 'th grade.</p>' +
+            '<div class="picks" role="group" aria-label="Your tryouts">' + slots.map(function (x) {
+              return '<label class="pick"><input type="checkbox" value="' + x.key + '" id="slot-' + x.key + '"><span><strong>Tryout ' + x.n + ': ' + esc(x.date) + '</strong>' +
+                '<em>' + esc(x.time) + ', ' + esc(x.label) + '.<br>' + esc(x.gym.name) + ', ' + esc(x.gym.town) + '.</em></span></label>';
+            }).join('') + '</div>'
+          : '<div class="empty">The club has not posted a tryout time for ' + kids + ' in ' + v['r-grade'] + 'th grade. Text Jared and he will tell you where to go.</div>' +
+            '<div class="btn-row"><a class="btn btn-line" href="' + sms(C.phone) + '">Text ' + esc(C.phone) + '</a></div>';
+        el('r-go').hidden = !slots.length;
+        el('slots-e').hidden = true;
+        show(2);
+      });
+      el('r-slots').addEventListener('change', function (e) {
+        if (e.target.type === 'checkbox') { picked(e.target); el('slots-e').hidden = true; }
+      });
+      el('r-back').addEventListener('click', function () { show(1); });
+
+      /* step 2: at least one tryout, then the confirmation */
+      el('r-go').addEventListener('click', function () {
+        var mine = [], T = D.tryouts, fee = svc('tryout-fee');
+        document.querySelectorAll('#r-slots input').forEach(function (c) { if (c.checked) mine.push(trySlot(c.value)); });
+        if (!mine.length) {
+          el('slots-e').textContent = 'Pick at least one tryout. The club requires one.'; el('slots-e').hidden = false;
+          document.querySelector('#r-slots input').focus();
+          return;
+        }
+        el('r3').innerHTML = '<p class="kick">' + qball('', 'qb-xs') + 'Signed up' + stag('Sample form') + '</p><h2 tabindex="-1">' + esc(kid['r-first']) + ' is on the list</h2>' +
+          '<p class="done-p">This is a sample. On your real site this goes straight to the club, and the family gets a confirmation with their tryout time. Nothing was sent and nothing was saved.</p>' +
+          '<h3 class="h3">' + (mine.length > 1 ? 'Your tryouts' : 'Your tryout') + '</h3><ul class="cal-slots">' + mine.map(function (x) {
+            return '<li><span><strong>Tryout ' + x.n + ': ' + esc(x.date) + '</strong>' + esc(x.time) + ', ' + esc(x.gym.name) + ', ' + esc(x.gym.town) + '</span>' + tryLink(x) + '</li>';
+          }).join('') + '</ul>' +
+          '<dl class="rows"><div><dt>' + esc(T.know[2][0]) + '</dt><dd>' + esc(T.know[2][1]) + '</dd></div><div><dt>' + esc(T.know[3][0]) + '</dt><dd>' + esc(T.know[3][1]) + '</dd></div>' +
+          '<div><dt>The fee</dt><dd>' + T.fee + ' at the door, or pay ahead.</dd></div></dl>' +
+          /* the button only shows when the price in js/store.js is the club's posted fee */
+          (fee && usd(fee.price) === T.fee ? '<div class="btn-row"><a class="btn btn-solid" id="payfee" href="checkout.html">Pay the ' + T.fee + ' fee ahead</a></div>' +
+            '<p class="fine">The ' + T.fee + ' is the club\'s real tryout fee. The checkout it opens is a sample, so nothing is charged.</p>' : '');
+        /* forget what was typed */
+        ['r-first', 'r-last', 'r-grade', 'r-school', 'r-parent', 'r-email', 'r-phone'].forEach(function (id) { el(id).value = ''; });
+        el('r-boy').checked = false; el('r-girl').checked = false; picked(el('r-boy')); picked(el('r-girl'));
+        el('r-slots').innerHTML = '';
+        kid = null;
+        /* the fee goes in the bag as the link is followed. The bag keeps the line, never the player. */
+        if (el('payfee')) el('payfee').addEventListener('click', function () { bagService('tryout-fee', ''); });
+        show(3);
+      });
+      el('r1').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'radio') { e.preventDefault(); el('r-to2').click(); }
+      });
+    })();
+  }
+
+  /* Training page: sign up on a plan, and the "tell me" form. Both are samples. Nothing is sent. */
+  if (page === 'training') {
+    document.querySelectorAll('.plan').forEach(function (box) {
+      var id = box.getAttribute('data-plan'), when = '';
+      var err = document.getElementById(id + '-e'), ok = document.getElementById(id + '-ok');
+      box.querySelectorAll('.mo').forEach(function (b) {
+        b.addEventListener('click', function () {
+          box.querySelectorAll('.mo').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+          b.setAttribute('aria-pressed', 'true'); when = b.getAttribute('data-m');
+          err.hidden = true;
+        });
+      });
+      box.querySelector('[data-sign]').addEventListener('click', function () {
+        if (!when) { err.hidden = false; ok.hidden = true; box.querySelector('.mo').focus(); return; }
+        bagService(id, when);
+        ok.querySelector('p').textContent = lineName({ id: id, when: when }) + ', ' + usd(svc(id).price) + '. Your bag now holds ' + items(bagCount()) + '.';
+        ok.hidden = false; ok.focus();
+      });
+    });
+    (function () {
+      var go = document.getElementById('n-go'), name = document.getElementById('n-name'), how = document.getElementById('n-how'), done = document.getElementById('n-ok');
+      if (!go) return;
+      go.addEventListener('click', function () {
+        var h = how.value.trim(), d = h.replace(/\D/g, '');
+        var okN = mark('n-name', name.value.trim().length > 1, 'Enter your name.');
+        var okH = mark('n-how', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(h) || (!/@/.test(h) && (d.length === 10 || (d.length === 11 && d.charAt(0) === '1'))), 'Enter an email address or a 10 digit mobile number.');
+        if (!okN || !okH) { done.hidden = true; (okN ? how : name).focus(); return; }
+        /* a sample: forget it straight away */
+        name.value = ''; how.value = '';
+        done.hidden = false; done.focus();
+      });
+    })();
   }
 
   /* ---------- store wiring ---------- */
@@ -1397,7 +1856,7 @@
   if (page === 'checkout' && ST && bagGet().length) {
     (function () {
       var el = function (id) { return document.getElementById(id); };
-      var gym = D.gyms.mphs, ship = qs.get('ship') === '1', pay = '';
+      var gym = D.gyms.mphs, gear = hasGear(), ship = gear && qs.get('ship') === '1', pay = '';
       /* what was typed, kept only in this variable while the page is open. It is never written anywhere. */
       var who = null;
       var FIELDS = ['c-parent', 'c-email', 'c-phone', 'c-player', 'c-team', 'c-street', 'c-city', 'c-state', 'c-zip'];
@@ -1412,10 +1871,23 @@
         var h = el(n > 3 ? 'done' : 's' + n).querySelector('h2');
         if (h) h.focus();
       };
+      /* where the gear goes. Nothing is said about pickup when the bag holds no gear. */
       var where = function (t) {
-        return ship
-          ? '<div><dt>Ship to</dt><dd>' + esc(who['c-street']) + '<br>' + esc(who['c-city']) + ', ' + esc(who['c-state'].toUpperCase()) + ' ' + esc(who['c-zip']) + '</dd></div>'
-          : '<div><dt>Pick up</dt><dd>At your team\'s next practice at ' + esc(gym.name) + ', ' + esc(gym.town) + '.<br>' + esc(t.name) + ' practices ' + esc(D.blocks[t.block].practice) + '.</dd></div>';
+        if (!gear) return '';
+        if (ship) return '<div><dt>Ship to</dt><dd>' + esc(who['c-street']) + '<br>' + esc(who['c-city']) + ', ' + esc(who['c-state'].toUpperCase()) + ' ' + esc(who['c-zip']) + '</dd></div>';
+        return '<div><dt>Pick up</dt><dd>' + (t
+          ? 'At your team\'s next practice at ' + esc(gym.name) + ', ' + esc(gym.town) + '.<br>' + esc(t.name) + ' practices ' + esc(D.blocks[t.block].practice) + '.'
+          : 'At practice at ' + esc(gym.name) + ', ' + esc(gym.town) + ', once the player is on a team.') + '</dd></div>';
+      };
+      /* a line for the tryout fee and for each training plan, in the club's own terms */
+      var extras = function () {
+        return bagGet().map(function (l) {
+          var sv = svc(l.id);
+          if (!sv) return '';
+          return sv.month
+            ? '<div><dt>Training</dt><dd>' + esc(sv.plan) + ', ' + monthName(l.when) + '.<br>Training days and times for the month post later.</dd></div>'
+            : '<div><dt>Tryout fee</dt><dd>For one player. Paying ahead skips the line at the door.</dd></div>';
+        }).join('');
       };
       var paid = function () {
         return '<div><dt>Payment</dt><dd>' + (pay === 'card' ? 'Card. This sample takes no card.' : 'Venmo to ' + esc(C.venmo) + '. This is a sample, so nothing is sent.') + '</dd></div>';
@@ -1442,7 +1914,7 @@
         chk('c-email', function (x) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x); }, 'Enter an email address, like name@example.com.');
         chk('c-phone', function (x) { var d = x.replace(/\D/g, ''); return d.length === 10 || (d.length === 11 && d.charAt(0) === '1'); }, 'Enter a 10 digit mobile number.');
         chk('c-player', function (x) { return x.length > 1; }, 'Enter the player\'s name.');
-        chk('c-team', function (x) { return !!team(x); }, 'Choose the player\'s team.');
+        chk('c-team', function (x) { return x === 'none' || !!team(x); }, 'Choose the player\'s team.');
         if (ship) {
           chk('c-street', function (x) { return x.length > 3; }, 'Enter the street address.');
           chk('c-city', function (x) { return x.length > 1; }, 'Enter the city.');
@@ -1470,7 +1942,7 @@
         if (!pay) { el('pay-e').textContent = 'Choose how you will pay.'; el('pay-e').hidden = false; el('pay-card').focus(); return; }
         var t = team(who['c-team']);
         el('rev').innerHTML = '<dl class="rows"><div><dt>Parent</dt><dd>' + esc(who['c-parent']) + '<br>' + esc(who['c-email']) + '<br>' + esc(who['c-phone']) + '</dd></div>' +
-          '<div><dt>Player</dt><dd>' + esc(who['c-player']) + '<br>' + esc(t.name) + '</dd></div>' + where(t) + paid() + '</dl>' +
+          '<div><dt>Player</dt><dd>' + esc(who['c-player']) + '<br>' + esc(t ? t.name : 'Not on a team yet') + '</dd></div>' + where(t) + extras() + paid() + '</dl>' +
           '<h3 class="h3">The order</h3>' + bagLines(false) + totals(ship);
         show(3);
       });
@@ -1481,12 +1953,12 @@
         var t = team(who['c-team']), order = 'D1-' + String(Math.floor(10000 + Math.random() * 90000));
         el('done').innerHTML = '<p class="kick">' + qball('', 'qb-xs') + 'Sample order' + stag('Sample store') + '</p><h2 tabindex="-1">Order ' + order + '</h2>' +
           '<p class="done-p">Thanks, ' + esc(first(who['c-parent'])) + '. This was a sample. Nothing was ordered and nothing was charged.</p>' +
-          '<dl class="rows">' + where(t) + paid() + '</dl>' +
+          '<dl class="rows">' + where(t) + extras() + paid() + '</dl>' +
           '<h3 class="h3">What was ordered</h3>' + bagLines(false) + totals(ship) +
           '<div class="btn-row"><a class="btn btn-solid" href="store.html">Back to the store</a></div>';
         /* the order is over: empty the bag, clear every field and forget what was typed */
         bagSet([]);
-        FIELDS.forEach(function (id) { el(id).value = ''; });
+        FIELDS.forEach(function (id) { if (el(id)) el(id).value = ''; });
         el('rev').innerHTML = '';
         who = null;
         show(4);

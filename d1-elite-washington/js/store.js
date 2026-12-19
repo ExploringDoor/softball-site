@@ -1,6 +1,7 @@
-/* D-1 Elite Washington sample site. SAMPLE STORE, kept apart from js/data.js.
-   The items, the prices and the shipping fee in this file are invented for the sample. The club's real store is run by
-   GearUp Sports (club.gearStore in js/data.js). Pictures go in img/store/<id>.jpg, square. js/site.js draws the pages. */
+/* D-1 Elite Washington sample site. SAMPLE STORE, kept apart from js/data.js. Every price on the site lives in this file.
+   The 12 gear items, their prices and the shipping fee are invented for the sample. The club's real store is run by
+   GearUp Sports (club.gearStore in js/data.js). Pictures go in img/store/<id>.jpg, square. js/site.js draws the pages.
+   The three prices under "services" at the bottom are different: they are the club's real prices. */
 window.D1STORE = {
   /* The one line every store page carries. */
   line: 'Sample store. The items, prices and checkout were made for this sample site. Nothing is ordered and no card is charged. Your real gear, prices and payment company drop in the same way.',
@@ -47,5 +48,16 @@ window.D1STORE = {
       text: 'A backpack for shoes, a ball and a water bottle. Add the player\'s number so bags do not get mixed up at tournaments.' },
     { id: 'bottle', name: 'Water bottle', group: 'gear', price: 18, sizes: [],
       text: 'A water bottle with the club mark. The club\'s tryout notes ask every player to bring their own.' }
+  ],
+
+  /* Things a family can pay for that are not gear. These three prices are the CLUB'S REAL PRICES, not sample prices:
+     the tryout fee is tryouts.fee in js/data.js ($10), and the two training plans are the ones on the club's training page
+     (four trainings a month for $100, unlimited up to 12 a month for $200).
+     A line like this has no size and no jersey number, its quantity is always one, and there is nothing to pick up or ship.
+     month: true means the family picks the month the plan is for.  plan: the plan's name as the club's training page gives it. */
+  services: [
+    { id: 'tryout-fee', name: 'Tryout fee', price: 10 },
+    { id: 'training-4', name: 'Skills training, four a month', plan: 'Four trainings a month', price: 100, month: true },
+    { id: 'training-12', name: 'Skills training, unlimited, up to 12 a month', plan: 'Unlimited, up to 12 a month', price: 200, month: true }
   ]
 };

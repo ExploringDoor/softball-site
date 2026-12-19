@@ -129,3 +129,35 @@ A sample store, built to show what a store on the club's own site could look lik
 - What the browser keeps: the bag only, under one `sessionStorage` key (`d1bag`), as a list of lines with the item id, the size, the quantity, the jersey number and the last name. It is gone when the tab is closed, and it is emptied when a sample order is placed. The pickup or shipping choice travels from the bag to the checkout as `?ship=1` in the address. The names, email, mobile number and street address typed into the checkout are never stored and never leave the page.
 - The sample order number on the confirmation screen is a random number. No order exists.
 - Pictures go in `img/store/<id>.jpg`, one square picture per item. They are generated pictures, not photographs of real club gear. If a file is missing the page shows a tile with the quartered ball mark and the item name in its place.
+
+## Added December 18, 2026, round 5: calendar, sign ups that end in the checkout, home screen, the tour
+This round adds pages that reuse real club facts already in `js/data.js`. No new date, price or count was invented, and nothing new was read from the web. Where the club has not posted something, the page says it posts later.
+
+### Real club facts, and where each one sits in the data
+- Tryout days, grade groups, times and gyms on `calendar.html`, `register.html` and in every tryout calendar file: `tryouts.sessions` in `js/data.js` (source: https://www.d1elite.com/tryouts, listed above). The gyms are `gyms.mghs` (Tryout 1) and `gyms.mphs` (Tryout 2).
+- The year 2027: the club's page gives weekdays and dates but no year. As noted above under Tryouts, those four weekdays fit 2027, so the site puts every date in 2027. The code checks each weekday against 2027 before it will build a calendar file for that day.
+- "One tryout is required. The club recommends both...", what to wear, what to bring and "Coaches call on Thursday and Friday...": `tryouts.know`, word for word.
+- The $10 tryout fee: `tryouts.fee`. It is also the price of the "Tryout fee" line in `js/store.js` (`services`), and the "Pay the $10 fee ahead" button only shows while those two agree.
+- Which tryout slot a player belongs in: the grade groups in `tryouts.sessions`. Boys in 9th to 12th grade go in the "High school" slot. The club posts no time for girls in 10th to 12th grade, so the sign up says so and offers a text to Jared.
+- Which tryout slot a team's players came through, on the calendar: the team's `g` (boys or girls) and its grade (`mark`, or `level: 'hs'` for the high school teams).
+- Practice nights, practice times and Wednesday training times: `blocks`, by each team's `block`. The home gym: `gyms.mphs`.
+- The two dues dates (March 15 and May 1) and the dues: `season.duesYouth`. The circuit teams' dues: `season.duesTravel`. The club has not posted payment dates for those, and the calendar says so.
+- The season window ("Mid March through June... High school teams take June off... tournaments in July"): `season.shape`. Tournaments: `season.tournaments`.
+- "No team practice in June, only Wednesday training" for the Boys 16U team: that team's `note`.
+- The two training plans and their prices (four trainings a month for $100, unlimited up to 12 a month for $200) and "Only 30 spots are offered": https://www.d1elite.com/trainings, listed above under Training. The two prices now live in `js/store.js` (`services`) so that every price on the site is in one file, and the Training page reads them from there. They are marked in that file, on the Training page, in the bag and in the checkout as the club's real prices.
+- The 14 team names in "Find my team": `teams`.
+- Counts on the tour page (teams, players, alumni, alumni with photos, store items) are added up from the data when the page is drawn.
+
+### Sample, made for this site
+- Every sign up and every checkout. The tryout sign up, the training "Sign up" buttons, the "Tell me when the next series opens" form and the checkout send nothing anywhere and have no form element. What a family types is held only while the page is open and is cleared when the confirmation shows.
+- The week the practice calendar file starts. The club posts practice nights and times, not the date of the first practice. The file starts the week of March 15, 2027 (the first dues date, and "mid March" in the season window) and says so next to the button and inside each event. It runs to the end of June for 4th to 8th grade teams, and through May and again in July for the high school teams. It does not know the dates of Marysville spring break, when the club says there is no practice, and says that too.
+- The months offered for a training plan are the next three months from the day the page is opened. The club has not posted which months have open spots, and the page shows no "spots left" number.
+- "Training days and times for the month post later" on the checkout: the club's training page gives the plans and prices, not a monthly schedule.
+- The gear in the store, the gear prices and the $8 shipping fee are still sample, as in round 4.
+- The home screen card and `manifest.webmanifest` are about the sample site itself. There is no service worker and nothing is cached for offline use.
+- The tour page (`tour.html`) is written for the club director. It is linked from the strip at the top of every page and from the footer, and is not in the menu.
+
+### What the browser keeps
+- The bag, under the `sessionStorage` key `d1bag`, as before. A gear line still holds five fields (id, size, qty, num, last). A line that is not gear holds three: `id` (`tryout-fee`, `training-4` or `training-12`), `qty` (always 1) and `when` (the month for a training plan, as `2027-03`, or empty for the tryout fee). No name, email, mobile number or address is ever written.
+- One more key, `d1home`, set to `1` when "Not now" is pressed on the home screen card, so the card stays away for that visit.
+- The calendar files are built in the page and handed over as `data:` links. No file is requested from anywhere.
