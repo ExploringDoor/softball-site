@@ -62,6 +62,120 @@
     document.getElementById('gb-clear').addEventListener('click', function () { gIds.forEach(function (i) { document.getElementById(i).value = ''; }); gbGo(); });
   }
 
+  // ---------------------------------------------------------------- shared: timelines and calendar files
+  var MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var longD = function (d) { return MN[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear(); };
+  var plus = function (d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); };
+  var t0 = new Date(); t0 = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate());
+  // items: [date or null, title, text, label when there is no date]
+  var timeline = function (L) {
+    return '<ol class="dtl">' + L.map(function (x) {
+      var past = x[0] && x[0] < t0;
+      return '<li class="' + (past ? 'past' : '') + '"><b>' + (x[0] ? longD(x[0]) + (past ? ' <i>passed</i>' : '') : x[3]) + '</b><h3>' + x[1] + '</h3><p>' + x[2] + '</p></li>';
+    }).join('') + '</ol>';
+  };
+  var plain = function (h) { var d = document.createElement('div'); d.innerHTML = h; return d.textContent; };
+  var saveIcs = function (L, file) {
+    var ymd = function (d) { return d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2); };
+    var safe = function (t) { return plain(t).replace(/([,;\\])/g, '\\$1'); };
+    var o = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kasmer Benefits Consulting//Dates//EN', 'CALSCALE:GREGORIAN'];
+    L.filter(function (x) { return x[0] && x[0] >= t0; }).forEach(function (x, i) {
+      o.push('BEGIN:VEVENT', 'UID:kasmer-' + file + '-' + i + '-' + ymd(x[0]) + '@kasmerbenefits.com', 'DTSTAMP:' + ymd(t0) + 'T000000Z', 'DTSTART;VALUE=DATE:' + ymd(x[0]), 'DTEND;VALUE=DATE:' + ymd(plus(x[0], 1)), 'SUMMARY:' + safe(x[1]), 'DESCRIPTION:' + safe(x[2]) + ' Gary Kasmer (610) 246-6768', 'BEGIN:VALARM', 'TRIGGER:-P7D', 'ACTION:DISPLAY', 'DESCRIPTION:' + safe(x[1]), 'END:VALARM', 'END:VEVENT');
+    });
+    o.push('END:VCALENDAR');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([o.join('\r\n')], { type: 'text/calendar;charset=utf-8' })); a.download = file + '.ics';
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  };
+  var mailTo = function (subj, body) { return 'mailto:Gary@kasmerbenefits.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body); };
+  var asText = function (L) { return L.map(function (x) { return (x[0] ? longD(x[0]) : x[3]) + ': ' + plain(x[1]); }).join('\n'); };
+
+  // ---------------------------------------------------------------- losing job coverage
+  var lc = document.getElementById('lc');
+  if (lc) {
+    var lcL = [];
+    var lcGo = function () {
+      var v = document.getElementById('lc-d').value.split('-'), out = document.getElementById('lc-out'), btns = document.getElementById('lc-btns');
+      if (v.length !== 3 || +v[0] < 2000) { out.innerHTML = '<p class="calc-empty">Pick your last day of coverage to see your deadlines.</p>'; btns.hidden = true; return; }
+      var d = new Date(+v[0], +v[1] - 1, +v[2]), old = lc.querySelector('input[name=lc-a]:checked').value === 'o', size = lc.querySelector('input[name=lc-s]:checked').value;
+      var next1 = new Date(d.getFullYear(), d.getMonth() + 1, 1), L = [];
+      var endOfMonth = plus(d, 1).getDate() === 1;
+      if (old) {
+        L.push([d, 'Have Medicare Part B ready by this day', 'Sign up for Medicare Part A and Part B the month before this, so nothing is uncovered.']);
+        L.push([new Date(d.getFullYear(), d.getMonth() + 3, 0), 'Last day to join a drug plan or Advantage plan', 'Your window runs 2 full months after the month coverage ends. Advantage needs both Part A and Part B.']);
+        L.push([plus(d, 63), 'Last day for certain supplement rights', 'If you already had Part B and the job plan paid second, you can buy certain supplements up to 63 days after it ends, whatever your health. New to Part B? You get 6 months from your Part B start instead.']);
+        L.push([new Date(d.getFullYear(), d.getMonth() + 9, 0), 'Last day to sign up for Part B without a penalty', 'You get 8 months after the job or the coverage ends, whichever comes first. If you stopped working earlier, count from then. COBRA does not extend this.']);
+      } else {
+        L.push([d, 'Choose a Pennie plan by this day', 'Coverage can then start ' + longD(next1) + (endOfMonth ? ', with no gap.' : '. Your coverage ends mid month, so ask about the days in between.') + ' You can apply up to 60 days ahead.']);
+        L.push([plus(d, 60), 'Last day to choose a Pennie plan', 'Losing job coverage gives you 60 days. After that you wait for open enrollment. Plans start the 1st of the month after you choose.']);
+      }
+      if (size !== 's') L.push([plus(d, 60), 'Last day to choose COBRA' + (size === 'x' ? ', if the employer has 20 or more' : ''), 'You get 60 days from the day coverage ends or the day you get the notice, whichever is later. After you choose, you have 45 days to make the first payment.' + (old ? ' At 65 or older, get Medicare in place first.' : '')]);
+      L.sort(function (a, b) { return a[0] - b[0]; });
+      if (size !== 'b') L.push([null, 'Last day to choose Pennsylvania mini COBRA' + (size === 'x' ? ', if the employer has 2 to 19' : ''), 'This one is short. You have 30 days from the day you get the notice, so open that letter right away.', '30 days after your notice']);
+      lcL = L; out.innerHTML = timeline(L); btns.hidden = false;
+      document.getElementById('lc-cal').hidden = !L.some(function (x) { return x[0] && x[0] >= t0; });
+      document.getElementById('lc-send').href = mailTo('I am losing my job coverage', 'Hi Gary,\n\nMy job coverage ends ' + longD(d) + '. I will be ' + (old ? '65 or older' : 'under 65') + '.\n\nMy dates from your website:\n' + asText(L) + '\n\nCould you help me compare my options?\n\nName:\nPhone:\n');
+    };
+    lc.addEventListener('input', lcGo); lc.addEventListener('change', lcGo);
+    document.getElementById('lc-cal').addEventListener('click', function () { saveIcs(lcL, 'coverage-deadlines'); });
+  }
+
+  // ---------------------------------------------------------------- business renewal planner (suggested timeline)
+  var rp = document.getElementById('rp-m');
+  if (rp) {
+    var rpL = [];
+    rp.addEventListener('change', function () {
+      var out = document.getElementById('rp-out'), btns = document.getElementById('rp-btns');
+      if (rp.value === '') { out.innerHTML = '<p class="calc-empty">Choose your renewal month to see a suggested timeline.</p>'; btns.hidden = true; return; }
+      var d = new Date(t0.getFullYear(), +rp.value, 1); if (d <= t0) d = new Date(t0.getFullYear() + 1, +rp.value, 1);
+      rpL = [[plus(d, -120), 'Gather the basics', 'Employee ages and ZIP codes, who is enrolled, and what the business pays today.'],
+        [plus(d, -90), 'Talk about what worked', 'Which doctors matter, what people complained about, and what you want to spend.'],
+        [plus(d, -60), 'Compare the renewal', 'Put your renewal offer next to other plans and carriers.'],
+        [plus(d, -45), 'Decide', 'Pick the plans and what the business will pay toward them.'],
+        [plus(d, -30), 'Tell your team', 'Hold a meeting, answer questions and collect enrollment forms.'],
+        [d, 'New plan year starts', 'New cards in hand, changes set up in payroll.']];
+      out.innerHTML = timeline(rpL) + '<p class="small tl-n">A suggested pace, not carrier deadlines. Running late? Call anyway.</p>'; btns.hidden = false;
+      document.getElementById('rp-send').href = mailTo('Our group plan renews ' + longD(d), 'Hi Gary,\n\nOur group plan renews ' + longD(d) + '. Could you review it with us?\n\nBusiness name:\nNumber of employees:\nCurrent carrier:\nName:\nPhone:\n');
+    });
+    document.getElementById('rp-cal').addEventListener('click', function () { saveIcs(rpL, 'renewal-timeline'); });
+  }
+
+  // ---------------------------------------------------------------- Plan G or Plan N
+  var gnf = document.getElementById('gnf');
+  if (gnf) {
+    var gnGo = function () {
+      var g = amt('gn-g'), n = amt('gn-n'), v = amt('gn-v'), er = amt('gn-e'), o = document.getElementById('gn-out');
+      if (!g || !n) { o.innerHTML = '<p class="calc-empty">Put in both premiums to see which one costs less for you.</p>'; return; }
+      var yg = g * 12, yn = n * 12 + v * 20 + er * 50, gap = (g - n) * 12, be = Math.floor(gap / 20);
+      var tip = g <= n ? 'Plan G costs the same or less here and covers more, so it is the easy pick.'
+        : yn < yg ? '<strong>Plan N</strong> comes out about <strong>' + dol(yg - yn) + ' a year</strong> lower at these numbers.'
+        : yn > yg ? '<strong>Plan G</strong> comes out about <strong>' + dol(yn - yg) + ' a year</strong> lower at these numbers.' : 'They cost the same at these numbers.';
+      o.innerHTML = '<div class="res"><div><b>' + dol(yg) + '</b><span>Plan G, per year</span></div><div><b>' + dol(yn) + '</b><span>Plan N, per year, with the full copay every time</span></div><p class="res-note">' + tip +
+        (g > n ? ' Plan N stays ahead until about ' + be + ' office visit' + (be === 1 ? '' : 's') + ' a year.' : '') + ' Either way you also pay the $292 Part B deductible. Switching later may mean health questions, so think past this year.</p></div>';
+    };
+    gnf.addEventListener('input', function () { setTimeout(gnGo, 0); });
+  }
+
+  // ---------------------------------------------------------------- yearly plan checkup
+  var pc = document.getElementById('pc');
+  if (pc) {
+    var when = document.getElementById('pc-when'), md = (t0.getMonth() + 1) * 100 + t0.getDate();
+    when.innerHTML = md >= 1015 && md <= 1207 ? '<b>You can switch now.</b> Annual Enrollment runs through December 7.'
+      : md <= 331 ? '<b>On an Advantage plan?</b> You can make one change through March 31. Drug plans on their own can change starting October 15.'
+      : md > 1207 ? '<b>Next chance:</b> Advantage plans can change once from January 1 to March 31. Everyone can switch starting October 15.'
+      : '<b>Next chance:</b> Annual Enrollment, October 15 to December 7. Some life events open a window sooner.';
+    pc.addEventListener('change', function () {
+      var on = [];
+      pc.querySelectorAll('li').forEach(function (li) {
+        var c = li.querySelector('input'), p = li.querySelector('p'); p.hidden = !c.checked; li.classList.toggle('on', c.checked);
+        if (c.checked) { on.push(c.dataset.t); if (c.dataset.h && !p.querySelector('a')) p.insertAdjacentHTML('beforeend', ' <a href="' + c.dataset.h + '">' + c.dataset.l + '</a>.'); }
+      });
+      document.getElementById('pc-c').textContent = on.length; document.getElementById('pc-w').textContent = on.length === 1 ? 'thing to look at' : 'things to look at';
+      document.getElementById('pc-m').textContent = !on.length ? 'Tick what applies to you.' : on.length < 3 ? 'Worth a short call.' : 'Worth a full plan review.';
+      var b = document.getElementById('pc-send'); b.hidden = !on.length;
+      b.href = mailTo('Plan checkup', 'Hi Gary,\n\nI did the yearly plan checkup on your website. These are true for me:\n\n- ' + on.join('\n- ') + '\n\nCould we go over my plan?\n\nName:\nPhone:\n');
+    });
+  }
+
   // ---------------------------------------------------------------- Pennsylvania savings check
   var pah = document.getElementById('pah');
   if (pah) {

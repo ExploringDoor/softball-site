@@ -22,7 +22,7 @@ MED_TABS = [('medicare.html', 'Basics'), ('which-path.html', 'Which path?'), ('t
             ('working-past-65.html', 'Still working?'), ('medicare-costs.html', '2027 costs'), ('medicare-supplement-plans.html', 'Supplement plans'),
             ('my-medicines.html', 'Medicine list'), ('medicare-mail.html', 'Mail decoder'), ('helping-a-parent.html', 'Helping a parent'),
             ('medicare-glossary.html', 'Glossary')]
-MED_PAGES = [h for h, _ in MED_TABS] + ['compare-costs.html', 'pennsylvania-help.html']
+MED_PAGES = [h for h, _ in MED_TABS] + ['compare-costs.html', 'pennsylvania-help.html', 'plan-checkup.html']
 SITE = 'https://kasmer-benefits.vercel.app'  # planned address, used for the text message preview picture
 JSONLD = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"InsuranceAgency","name":"Kasmer Benefits Consulting",'
           '"telephone":"+1-610-246-6768","email":"Gary@kasmerbenefits.com","address":{"@type":"PostalAddress","postOfficeBoxNumber":"821",'
@@ -216,6 +216,10 @@ def photo_side(img, alt):
     return f'<div class="ph-photo"><img src="img/{img}" srcset="img/{sm} 700w, img/{img} 1400w" sizes="(max-width:1140px) 92vw, 480px" alt="{e(alt)}" width="1400" height="933"></div>'
 
 
+def mfld(i, lab, hint, ph, per):
+    return (f'<label class="fld"><span>{lab}</span><span class="money-in money-sm"><b>$</b><input id="{i}" data-money inputmode="numeric" autocomplete="off" placeholder="{ph}"><em>{per}</em></span><small>{hint}</small></label>')
+
+
 def sechead(num, title, sub=''):
     s = f'<p>{sub}</p>' if sub else ''
     return f'<div class="sh"><span class="sh-n">{num}</span><div><h2>{title}</h2>{s}</div></div>'
@@ -240,7 +244,10 @@ def cta(title='Get started with a benefits review.', sub='Tell us what you have 
 
 
 def faq(items):
-    return '<div class="faq">' + ''.join(
+    import json as _j, re as _r, html as _h
+    strip = lambda x: _r.sub(r'\s+', ' ', _h.unescape(_r.sub(r'<[^>]+>', ' ', x))).strip()
+    ld = _j.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': strip(q), 'acceptedAnswer': {'@type': 'Answer', 'text': strip(a)}} for q, a in items]}, ensure_ascii=False)
+    return f'<script type="application/ld+json">{ld}</script>' + '<div class="faq">' + ''.join(
         f'<details><summary><span>{q}</span><i aria-hidden="true"></i></summary><div class="faq-a">{a}</div></details>' for q, a in items) + '</div>'
 
 
@@ -366,7 +373,8 @@ MOMENTS = [
     ('helping-a-parent.html', 'I am helping a parent', 'What to gather, how to get permission to speak for them, and the dates worth putting on your calendar.'),
     ('pennsylvania-help.html', 'I need help with costs', 'PACE, PACENET, Extra Help and other Pennsylvania programs, with the income limits.'),
     ('business-benefits.html', 'I run a small business', 'Medical, dental, life and disability for your team, with a real review before every renewal.'),
-    ('individual-health.html', 'I am leaving a job or on COBRA', 'Your own plan, a Pennie marketplace plan, or something to bridge you to Medicare.'),
+    ('losing-coverage.html', 'I am losing my job coverage', 'Type your last day and see every deadline for COBRA, Pennie and Medicare.'),
+    ('individual-health.html', 'I need a plan of my own', 'Self employed, retiring early or covering a family, through Pennie or a private plan.'),
     ('life-and-long-term-care.html', 'I want to protect my family', 'Term, whole life and final expense policies, plus traditional long term care.'),
 ]
 moments = ''.join(f'<a class="mo" href="{h}"><span class="mo-n">0{i + 1}</span><span class="mo-t">{t}</span><span class="mo-d">{d}</span><span class="mo-a">{ARROW}</span></a>' for i, (h, t, d) in enumerate(MOMENTS))
@@ -411,7 +419,7 @@ home = f'''<section class="hero">
   <div class="wrap">
     {sechead('01', 'Where are you right now?', 'Start with what is going on in your life. Each one leads to a page written for exactly that.')}
     <div class="moments">{moments}</div>
-    <p class="more-link all-tools"><a href="tools.html">See all 15 free tools{ARROW}</a></p>
+    <p class="more-link all-tools"><a href="tools.html">See all 19 free tools{ARROW}</a></p>
   </div>
 </section>
 
@@ -822,6 +830,21 @@ medigap = pagehead('Medicare Supplement plans', 'Same letter,<br><em>same benefi
   </div>
 </section>
 
+<section class="sec sec-ink" id="gn">
+  <div class="wrap calc">
+    <div class="calc-intro">
+      <div class="sh sh-light"><span class="sh-n">G / N</span><div><h2>Plan G or Plan N?</h2></div></div>
+      <p>They cover nearly the same things. Plan N usually has a lower premium, and in return you pay up to $20 for some office visits and up to $50 for an emergency room visit that does not admit you.</p>
+      <p>The other difference, excess charges, does not come up in Pennsylvania, where doctors may not bill them. It can in some other states.</p>
+    </div>
+    <form class="calc-box" id="gnf" onsubmit="return false">
+      <div class="two">{mfld('gn-g', 'Plan G premium', 'From your quote', '0', 'a month')}{mfld('gn-n', 'Plan N premium', 'From your quote', '0', 'a month')}</div>
+      <div class="two"><label class="fld"><span>Office visits a year</span><input id="gn-v" inputmode="numeric" autocomplete="off" placeholder="8"></label><label class="fld"><span>ER visits a year</span><input id="gn-e" inputmode="numeric" autocomplete="off" placeholder="0"></label></div>
+      <div class="calc-out" id="gn-out" aria-live="polite"><p class="calc-empty">Put in both premiums to see which one costs less for you.</p></div>
+    </form>
+  </div>
+</section>
+
 <section class="sec sec-cream">
   <div class="wrap split">
     <div>
@@ -844,6 +867,7 @@ page('medicare-supplement-plans.html', 'Medicare Supplement Plans Compared (2027
 # ================================================================= SERVICE PAGES
 
 
+RENEW = ''.join(f'<option value="{i}">{m} 1</option>' for i, m in enumerate(MONTHS))
 business = pagehead('Business benefits', 'Benefits your team<br><em>will actually use.</em>',
                     'Let us help you make informed decisions and provide your employees with the coverage they deserve. We represent the leading carriers and work for you, not for any one of them.',
                     photo_side('business.webp', 'Small business team in a meeting')) + f'''
@@ -893,9 +917,17 @@ business = pagehead('Business benefits', 'Benefits your team<br><em>will actuall
     </form>
   </div>
 </section>
+<section class="sec sec-cream" id="renewal">
+  <div class="wrap">
+    {sechead('05', 'Plan your renewal', 'The best renewals start early. Pick the date your plan renews and we will work backward.')}
+    <label class="fld rp-f"><span>Our plan renews on</span><select id="rp-m"><option value="">Choose a month</option>{RENEW}</select></label>
+    <div class="tl-box" id="rp-out" aria-live="polite"><p class="calc-empty">Choose your renewal month to see a suggested timeline.</p></div>
+    <div class="tl-btns" id="rp-btns" hidden><a class="btn btn-ink" id="rp-send" href="contact.html">{MAIL_ICON}Ask Gary to review ours</a><button class="btn btn-line" type="button" id="rp-cal">{CAL_ICON}Add to my calendar</button></div>
+  </div>
+</section>
 <section class="sec">
   <div class="wrap narrow">
-    {sechead('05', 'Questions owners ask')}
+    {sechead('06', 'Questions owners ask')}
     {faq([
         ('Our renewal just came in high. Is it too late to shop?', '<p>Usually not. Send us the renewal and your current plan summary and we will tell you quickly what is possible before your deadline.</p>'),
         ('We are a very small business. Is this worth it for us?', '<p>Yes. Small groups often have the fewest people to help them sort out plan choices, which is exactly why we do it.</p>'),
@@ -914,7 +946,7 @@ individual = pagehead('Individual health insurance', 'Coverage of your own,<br><
   <div class="wrap">
     {sechead('01', 'Who we usually help')}
     <div class="tiles">
-      <div class="tile"><b>Coming off COBRA</b><p>COBRA is expensive and it ends. We help you move to your own plan without a gap.</p></div>
+      <div class="tile"><b>Coming off COBRA</b><p>COBRA is expensive and it ends. We help you move to your own plan without a gap. <a href="losing-coverage.html">See your deadlines</a>.</p></div>
       <div class="tile"><b>Self employed</b><p>Business owners, contractors and freelancers who need a plan of their own.</p></div>
       <div class="tile"><b>Retiring before 65</b><p>Coverage that bridges the years between your last job and Medicare.</p></div>
       <div class="tile"><b>Families</b><p>Plans for you, your spouse and kids, with the doctors you already use.</p></div>
@@ -1376,9 +1408,6 @@ first = pagehead('First meeting checklist', 'What to bring<br><em>to your first 
 page('first-meeting.html', 'What to Bring to Your First Meeting', 'A printable checklist of what to bring to a first meeting with Kasmer Benefits Consulting for Medicare, individual health, business benefits or life insurance.', first)
 
 # ================================================================= GOOD YEAR, BAD YEAR
-def mfld(i, lab, hint, ph, per):
-    return (f'<label class="fld"><span>{lab}</span><span class="money-in money-sm"><b>$</b><input id="{i}" data-money inputmode="numeric" autocomplete="off" placeholder="{ph}"><em>{per}</em></span><small>{hint}</small></label>')
-
 compare = pagehead('Good year, bad year', 'What would each path<br><em>really cost you?</em>',
                    'A low premium looks great in a healthy year. The question is what happens in a bad one. Put in the prices you have been quoted and see both years for both paths.') + f'''
 <section class="sec sec-ink">
@@ -1453,6 +1482,74 @@ pahelp = pagehead('Help paying for it', 'Pennsylvania help<br><em>many people mi
 {cta('Not sure how this fits with your plan?', 'Call Gary. A drug plan that works well with PACE or Extra Help can be a different pick than one that does not.')}'''
 page('pennsylvania-help.html', 'Pennsylvania Programs That Lower Medicare Costs: PACE, PACENET, Extra Help', 'PACE, PACENET, Extra Help and Medicare Savings Programs in Pennsylvania: 2026 income limits, what each one pays for, and who to call.', pahelp)
 
+# ================================================================= LOSING JOB COVERAGE
+losing = pagehead('Losing job coverage', 'Leaving a job?<br><em>Know your deadlines.</em>',
+                  'When coverage from work ends, several clocks start at once, and they do not all run the same length. Put in your last day of coverage and see every date in order.') + f'''
+<section class="sec sec-ink">
+  <div class="wrap calc">
+    <div class="calc-intro">
+      <div class="sh sh-light"><span class="sh-n">01</span><div><h2>Your dates</h2></div></div>
+      <p>Use the last day your <strong>coverage</strong> works, which may be later than your last day of work. Many plans run to the end of the month. Ask HR if you are not sure.</p>
+      <p class="small">Nothing you type here is saved or sent.</p>
+    </div>
+    <form class="calc-box" id="lc" onsubmit="return false">
+      <label class="fld"><span>Last day of your job coverage</span><input id="lc-d" type="date"></label>
+      <fieldset><legend>Your age when it ends</legend><div class="seg"><label><input type="radio" name="lc-a" value="u" checked><span>Under 65</span></label><label><input type="radio" name="lc-a" value="o"><span>65 or older</span></label></div></fieldset>
+      <fieldset><legend>How big is the employer?</legend><div class="seg seg3"><label><input type="radio" name="lc-s" value="b" checked><span>20 or more</span></label><label><input type="radio" name="lc-s" value="s"><span>2 to 19</span></label><label><input type="radio" name="lc-s" value="x"><span>Not sure</span></label></div></fieldset>
+    </form>
+  </div>
+  <div class="wrap"><div class="tl-box" id="lc-out" aria-live="polite"><p class="calc-empty">Pick your last day of coverage to see your deadlines.</p></div>
+  <div class="tl-btns" id="lc-btns" hidden><a class="btn btn-gold" id="lc-send" href="contact.html">{MAIL_ICON}Send my dates to Gary</a><button class="btn btn-ghost" type="button" id="lc-cal">{CAL_ICON}Add to my calendar</button></div></div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    {sechead('02', 'COBRA or your own plan?', 'You do not have to take COBRA. Here is what to weigh before you decide.')}
+    <div class="warns">
+      <div class="warn"><span>1</span><h3>COBRA keeps the same plan</h3><p>Same doctors, same card, and what you already paid toward this year&rsquo;s deductible still counts. You pay the whole premium, including the part your employer used to pay.</p></div>
+      <div class="warn"><span>2</span><h3>Pennie may cost less</h3><p>Depending on your income, financial help can lower the premium. It is a new plan, so the deductible starts over. We are a Pennie Certified Broker and can price it for you.</p></div>
+      <div class="warn"><span>3</span><h3>Dropping COBRA early can leave you stuck</h3><p>If you take COBRA and simply stop paying, that does not open a new window to buy a Pennie plan. You could have to wait for open enrollment. Compare before you choose.</p></div>
+      <div class="warn"><span>4</span><h3>Close to 65? Call first</h3><p>COBRA does not count as job coverage for Medicare. Counting on it past 65 is how people end up with a lifelong penalty. <a href="working-past-65.html">Read the still working guide</a>.</p></div>
+    </div>
+  </div>
+</section>
+<section class="sec sec-cream">
+  <div class="wrap narrow">
+    {sechead('03', 'Common questions')}
+    {faq([
+        ('How long does COBRA last?', '<p>Usually up to 18 months when you leave a job with 20 or more employees. Pennsylvania mini COBRA, for employers with 2 to 19 employees on an insured plan, runs up to 9 months.</p>'),
+        ('What does COBRA cost?', '<p>Up to 102% of the full premium under federal COBRA, and up to 105% under Pennsylvania mini COBRA. That is the whole premium, your share and the employer&rsquo;s, plus a small fee.</p>'),
+        ('Can I wait and see if I need it?', '<p>For a short while. Federal COBRA gives you at least 60 days to choose, and coverage goes back to the day you lost it if you pay for that time. Mini COBRA gives you 30 days from the notice. Do not let either date pass without a plan.</p>'),
+    ])}
+    <p class="small mail-src">Rules come from the U.S. Department of Labor, the Pennsylvania Insurance Department, Pennie and Medicare.gov. Your own notices have the final dates.</p>
+  </div>
+</section>
+{cta('Want to see both prices side by side?', 'Send Gary your COBRA notice and he will compare it with plans on your own.')}'''
+page('losing-coverage.html', 'Losing Job Health Coverage: COBRA, Pennie and Medicare Deadlines', 'Type your last day of job coverage and see every deadline: COBRA, Pennsylvania mini COBRA, Pennie, and Medicare Part B, Part D and supplement windows.', losing)
+
+# ================================================================= YEARLY PLAN CHECKUP
+CHECK = [
+    ('My prescriptions changed this year', 'New medicines can land on a higher price tier, or off your plan&rsquo;s list. Update your list and have it priced again.', 'my-medicines.html', 'Update my medicine list'),
+    ('I paid more at the pharmacy than I expected', 'Another drug plan, or just another pharmacy in your plan, may price the same medicines lower.', 'my-medicines.html', 'Update my medicine list'),
+    ('A doctor I like left my plan, or might', 'Networks change. Check next year&rsquo;s directory before your next chance to switch.', '', ''),
+    ('My premium went up', 'For a supplement, the same letter from another company pays the same benefits. In Pennsylvania, most companies can ask health questions when you switch, so never cancel first.', 'medicare-supplement-plans.html', 'See supplement plans'),
+    ('I moved, or I am about to', 'Moving out of your plan&rsquo;s area opens a special window to change Advantage and drug plans.', '', ''),
+    ('My income went down', 'You may be able to lower an income surcharge, or qualify for help with costs.', 'pennsylvania-help.html', 'Check Pennsylvania programs'),
+    ('I have not compared plans in over a year', 'Drug plans change their prices and lists every January, even if you change nothing.', 'compare-costs.html', 'Compare a good and bad year'),
+    ('My spouse turns 65 in the next year', 'Spouses each have their own dates and can be on different plans.', 'turning-65.html', 'Get their dates'),
+]
+chk = ''.join(f'<li><label><input type="checkbox" data-t="{q}" data-h="{h}" data-l="{l}"><span>{q}</span></label><p hidden>{a}</p></li>' for q, a, h, l in CHECK)
+checkup = pagehead('Yearly plan checkup', 'Is your plan<br><em>still the right one?</em>',
+                   'Plans change every year, and so do you. Tick anything that is true for you and see what it means.') + f'''
+<section class="sec">
+  <div class="wrap pc">
+    <form id="pc" onsubmit="return false"><ul class="chk pc-l">{chk}</ul></form>
+    <aside class="pc-side" id="pc-out" aria-live="polite"><p class="pc-n"><b id="pc-c">0</b> <span id="pc-w">things to look at</span></p><p id="pc-m">Tick what applies to you.</p><p class="pc-when" id="pc-when"></p>
+      <a class="btn btn-gold" id="pc-send" href="contact.html" hidden>{MAIL_ICON}Send these to Gary</a></aside>
+  </div>
+</section>
+{cta('Nothing to tick? Good.', 'A quick look each fall keeps it that way. Call Gary any time before December 7.')}'''
+page('plan-checkup.html', 'Yearly Medicare Plan Checkup', 'Is your Medicare plan still right for you? Tick what changed this year and see what to look at, when you can switch, and what to ask.', checkup)
+
 # ================================================================= HANDOUTS
 def sheet(i, title, sub, body):
     return f'''<article class="sheet" id="sheet-{i}">
@@ -1504,15 +1601,19 @@ TOOLS = [
         ('medicare-supplement-plans.html', 'Supplement plans side by side', 'Tap a letter to see what it pays.'),
         ('medicare.html#year', 'The Medicare year', 'Tap a month to see what is open.'),
         ('medicare-mail.html', 'Mail decoder', 'What that letter is and what to do with it.'),
+        ('losing-coverage.html', 'Losing job coverage', 'Your last day in, every deadline out.'),
+        ('plan-checkup.html', 'Yearly plan checkup', 'Is your plan still the right one?'),
         ('business-benefits.html#rules', 'Which rules apply to my business?', 'COBRA and health law rules by headcount.')]),
     ('Run the numbers', [
         ('compare-costs.html', 'Good year, bad year', 'Plan G against Advantage, with your own quotes.'),
+        ('medicare-supplement-plans.html#gn', 'Plan G or Plan N?', 'How many visits before G wins.'),
         ('medicare-costs.html#calc', 'Your 2027 premium', 'Part B and Part D by income.'),
         ('turning-65.html#penalty', 'Late penalty', 'What waiting would add every month.'),
         ('pennsylvania-help.html', 'Pennsylvania savings check', 'PACE, PACENET, Extra Help and more.'),
         ('life-and-long-term-care.html#need', 'Life insurance need', 'How much would your family need?')]),
     ('Get ready to talk', [
         ('my-medicines.html', 'My medicine list', 'Fill it in, then email or print it.'),
+        ('business-benefits.html#renewal', 'Business renewal planner', 'Work back from your renewal date.'),
         ('first-meeting.html', 'What to bring', 'A checklist for your first meeting.'),
         ('handouts.html', 'Printable handouts', 'Four large print pages for the fridge.'),
         ('medicare-glossary.html', 'Glossary', 'Medicare words in plain English.')]),
@@ -1588,6 +1689,9 @@ SEARCH += [
     ['IRMAA premium calculator', 'medicare-costs.html', 'Your Part B and Part D premium by income, 2027 and 2026.', '2027 2026 irmaa income premium higher bracket'],
     ['Good year, bad year comparison', 'compare-costs.html', 'Plan G against Medicare Advantage with your own quotes.', 'compare cost supplement advantage out of pocket maximum moop'],
     ['PACE and PACENET', 'pennsylvania-help.html', 'Pennsylvania prescription help and its income limits.', 'pace pacenet low income assistance lottery msp savings program'],
+    ['Losing job coverage deadlines', 'losing-coverage.html', 'COBRA, Pennie and Medicare dates from your last day.', 'cobra laid off quit retire job loss special enrollment'],
+    ['Plan G or Plan N?', 'medicare-supplement-plans.html#gn', 'How many office visits before Plan G costs less.', 'plan g plan n compare copay excess charges'],
+    ['Business renewal planner', 'business-benefits.html#renewal', 'A timeline that works back from your renewal date.', 'renewal group plan timeline'],
     ['Life insurance need calculator', 'life-and-long-term-care.html#need', 'How much life insurance do I need?', 'life insurance how much coverage'],
     ['Which rules apply to my business?', 'business-benefits.html#rules', 'COBRA, mini COBRA and large employer rules by headcount.', 'cobra aca employees headcount fte employer'],
     ['The Medicare year, month by month', 'medicare.html#year', 'Every enrollment window in one wheel.', 'calendar enrollment periods aep oep annual open general'],
