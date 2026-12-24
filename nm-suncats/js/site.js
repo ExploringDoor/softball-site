@@ -84,6 +84,8 @@
   function titleCards(list) {
     return '<div class="titles">' + list.map(function (t) { return '<div class="title' + (t.photo[1] / t.photo[2] > 1.15 ? ' title--wide' : '') + '">' + pic(t.photo[0], t.photo[1], t.photo[2], t.title + ', ' + t.year, true) + '<div class="title__tx"><small>' + t.year + '</small><h3>' + t.title + '</h3><p>' + t.note + '</p></div></div>'; }).join('') + '</div>';
   }
+  function capPic(id) { return '<div>' + gpic(id, true) + '<p class="cap">' + gphoto(id)[3] + '</p></div>'; }
+  function seasonRows() { return '<div class="rows">' + D.season.map(function (r) { return '<div class="row"><b>' + r[0] + '</b><span>' + r[1] + '<small>' + r[2] + '</small></span></div>'; }).join('') + '</div><p class="note" style="margin-top:12px">From the club\'s Facebook page.</p>'; }
   var SAMPLE_PLAYER = { id: 'sample', name: 'Sample Player', num: '00', cls: '2028', pos: 'SS/2B', bt: 'R/R', team: '16u-gandert-gold', photo: '', sample: true };
 
   var P = {};
@@ -98,6 +100,9 @@
       '<div class="hero__photo">' + pic('champs3', 1080, 688, 'The 14U, 16U and 18U Suncats with their 2024 state championship plaques', false, true) +
       '<div class="hero__cap">' + rays() + '<span>2024 New Mexico state champions at 14U, 16U and 18U</span></div></div>' +
       '</div></section>' +
+
+      sec('', shd('This season', 'Suncats, <em>right now</em>', '', '<a class="more" href="photos.html">All photos</a>') +
+        '<div class="season">' + capPic('team-utep-915-flag') + capPic('team-14u-jaramillo-pacheco') + '</div>' + seasonRows()) +
 
       sec('sec--sand', factsBlock()) +
 
@@ -128,7 +133,7 @@
     out += phero(tname(t), t.alt ? 'Also listed by the club as ' + t.alt + '.' : 'New Mexico Suncats, ' + t.age + ' fastpitch.', ['teams.html', 'All teams'], 'Suncats ' + t.age);
     if (t.photo || t.honors) {
       out += sec('', '<div class="split">' + (t.photo ? '<div>' + pic(t.photo[0], t.photo[1], t.photo[2], t.photo[3], true, true) + '<p class="cap">' + t.photo[3] + '</p></div>' : '') +
-        (t.honors ? '<div>' + eyebrow('Highlights') + '<ul class="hon">' + t.honors.map(function (h) { return '<li>' + h + '</li>'; }).join('') + '</ul><p class="note" style="margin-top:14px">Results shown are highlights from the club\'s team page.</p></div>' : '<div><p class="quote">' + C.quote + '</p></div>') + '</div>');
+        (t.honors ? '<div>' + eyebrow('Highlights') + '<ul class="hon">' + t.honors.map(function (h) { return '<li>' + h + '</li>'; }).join('') + '</ul><p class="note" style="margin-top:14px">Results shown are highlights from ' + (t.src || 'the club\'s team page') + '.</p></div>' : '<div><p class="quote">' + C.quote + '</p></div>') + '</div>');
     }
     if (r && t.cards) {
       out += sec('sec--sand', shd('Roster', 'The <em>' + t.name + '</em> roster', 'Photos, numbers and classes as posted on the club\'s team page. Tap a 2027 or 2028 player for her recruiting page.') +
@@ -195,6 +200,7 @@
   P.schedule = function () {
     return phero('Schedule and results', 'College camps, scrimmages against college programs, league championships and showcases.') +
       sec('navy', shd('Results', 'Titles and <em>top finishes</em>', 'Results shown are highlights, taken from the club\'s own team pages.') + titleCards(D.titles)) +
+      sec('', shd('This season', 'Results and <em>what is next</em>', '') + seasonRows()) +
       sec('sec--sand', shd('Fall 2024', 'What a Suncats <em>fall</em> looks like', 'The last full program the club posted: its Fall 2024 schedule.') +
         '<div class="rows">' + D.fall2024.map(function (r) { return '<div class="row"><b>' + r[0] + '</b><span><span class="tag">' + r[2] + '</span><br>' + r[1] + '</span></div>'; }).join('') + '</div>') +
       sec('', shd('Next up ' + smp(), 'A live <em>calendar</em>', 'These rows are made up. They show how the next season would read once the club enters real dates.') +
@@ -204,7 +210,7 @@
   P.tryouts = function () {
     return phero('Tryouts', 'Girls from 8U to 18U who want to compete, and who take school as seriously as softball.') +
       sec('', '<div class="split"><div>' + eyebrow('What we look for') + '<p class="quote">' + C.quote + '</p><ul class="ticks"><li>A 3.6 GPA requirement for all members</li><li>College preparatory organization in the Alliance RMFL Fastpitch League</li><li>Over 28 coaches, licensed, insured and Alliance members</li><li>Thirteen teams from 8U to 18U</li></ul></div><div>' + gpic('huddle-teal', true) + '</div></div>') +
-      sec('navy', '<div class="split" style="align-items:start"><div>' + eyebrow('Sign up') + '<h2 style="font-size:clamp(30px,8vw,46px);margin-bottom:12px">Ask for a <em>tryout</em></h2><p>The club has not posted tryout dates on its site. The date below is a placeholder.</p><div class="total" style="margin-top:14px"><span>Next open tryout ' + smp() + '</span><b style="font-size:19px;white-space:nowrap">Sat, Jan 16, 2027</b></div><p class="cap" style="margin-top:12px">Questions first? Write to <a href="mailto:' + C.email + '">' + C.email + '</a>.</p></div>' +
+      sec('navy', '<div class="split" style="align-items:start"><div>' + eyebrow('Sign up') + '<h2 style="font-size:clamp(30px,8vw,46px);margin-bottom:12px">Ask for a <em>tryout</em></h2><p>The most recent tryout was at Bernalillo High School, 11 AM to 2 PM, for 2032 grad year and older. The next date has not been posted yet, so send a request and the club can follow up.</p><div class="total" style="margin-top:14px"><span>Most recent tryout</span><b style="font-size:19px;white-space:nowrap">Sat, Dec 19, 2026</b></div><p class="cap" style="margin-top:12px">Date from the club\'s Facebook page.</p><p class="cap" style="margin-top:12px">Questions first? Write to <a href="mailto:' + C.email + '">' + C.email + '</a>.</p></div>' +
         '<form class="form form--card sample-form" data-what="tryout request">' +
         '<div class="step"><b>1</b><span>Age group</span></div><div class="seg" style="grid-template-columns:repeat(3,1fr)" role="radiogroup" aria-label="Age group">' + ['8U', '10U', '12U', '14U', '16U', '18U'].map(function (a, i) { return '<label><input type="radio" name="age" value="' + a + '"' + (i === 3 ? ' checked' : '') + '><span>' + a + '</span></label>'; }).join('') + '</div>' +
         '<div class="step"><b>2</b><span>Player</span></div><div class="two">' + field('t_player', 'Player name', 'text', 'required autocomplete="off"') + field('t_class', 'Grad year', 'text', 'inputmode="numeric" placeholder="2030"') + '</div>' + field('t_pos', 'Positions', 'text', 'placeholder="P, SS, OF"') +
@@ -261,6 +267,7 @@
 
   P.about = function () {
     return phero('About the club', 'A 501(c)(3) nonprofit, college preparatory softball organization, established in Albuquerque in 2018.') +
+      sec('sec--top', capPic('program-group-photo')) +
       sec('', '<div class="split"><div>' + eyebrow('Who we are') + '<p class="lead">' + C.about + '</p><p>' + C.vision + '</p></div><div>' + gpic('huddle-turf', true) + '</div></div>') +
       sec('sec--sand', factsBlock()) +
       sec('', shd('Co-founders', 'The coaches who <em>started it</em>', C.coachesLine) + '<div class="people">' + D.founders.map(person).join('') + '</div>', 'coaches') +
@@ -269,7 +276,7 @@
   };
 
   P.photos = function () {
-    return phero('Photos', 'Game days, rings and dugouts. Every picture here comes from the club\'s own site.') +
+    return phero('Photos', 'Game days, rings and dugouts. Every picture here comes from the club\'s own site or Facebook page.') +
       sec('', '<div class="gal">' + D.gallery.map(function (g) { return pic(g[0], g[1], g[2], g[3], true); }).join('') + '</div><p class="note" style="margin-top:12px">Tap any photo to see it full size.</p>');
   };
 

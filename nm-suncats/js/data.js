@@ -1,4 +1,4 @@
-/* New Mexico Suncats sample site content. Everything here came from the club's own pages at nmsuncats.com unless it is marked sample. */
+/* New Mexico Suncats sample site content. Everything here came from the club's own pages at nmsuncats.com or its Facebook page unless it is marked sample. */
 window.NMS = {
   club: {
     name: 'New Mexico Suncats',
@@ -76,7 +76,9 @@ window.NMS = {
         ['9', 'Madisyn Likar', 'MI/OF', '2028'], ['28', 'Kianna "Kiki" Lambert', 'OF/UT', '2028'], ['21', 'Hannah Cantwell', '2B/OF', '2030'], ['25', 'Sophia Gomez', '1B/OF', '2029'],
         ['22', 'Chloe Nevarez', 'OF', '2028'], ['23', 'Jenessa Purcella', '3B/OF', '2028'], ['16', 'Taylor Hogan', 'C/OF', '2028'], ['1', 'Karolina "Beans" Ruiz', 'MI/OF', '2029']
       ] },
-    { id: '14u-jaramillo', age: '14U', name: 'Jaramillo' },
+    { id: '14u-jaramillo', age: '14U', name: 'Jaramillo', alt: '14U Jaramillo / Pacheco', src: 'the club\'s Facebook page',
+      photo: ['team-14u-jaramillo-pacheco', 1228, 772, '14U Jaramillo / Pacheco, September 2026'],
+      honors: ['1st place at 16U, Fall Harvest Tournament: 6-0, 67 runs scored, 8 allowed', '3rd place at 16U, USSSA Labor Day Invitational'] },
     { id: '14u-ortiz', age: '14U', name: 'Ortiz' },
     { id: '16u-black-gandert', age: '16U', name: 'Black / Gandert' },
     { id: '16u-gandert-gold', age: '16U', name: 'Gandert Gold',
@@ -136,6 +138,13 @@ window.NMS = {
     { year: '2024', title: 'Alliance Fastpitch Championship Series', note: '14U Hunt earned its berth.', photo: ['afcs-berth', 872, 872] },
     { year: '2023', title: 'PG Loretta B. Smith Showcase', note: '14U champions, in Colorado.', photo: ['pg-champs', 810, 810] },
     { year: '2024', title: 'Alliance Fastpitch Open Nationals', note: 'Suncats gold, medals on, at the 2024 AFON.', photo: ['afon-medals', 846, 677] }
+  ],
+
+  /* This season, read off the club's Facebook page Dec 24 2026. */
+  season: [
+    ['1st place', 'Fall Harvest Tournament, 16U', 'Jaramillo / Pacheco. 6-0, 67 runs scored, 8 allowed.'],
+    ['3rd place', 'USSSA Labor Day Invitational, 16U', 'Jaramillo / Pacheco.'],
+    ['June 2027', 'The Western Cup, California', 'National Gandert / Jones 14U qualified in Arizona.']
   ],
 
   /* The last full program the club posted: its Fall 2024 schedule. */
@@ -211,6 +220,9 @@ window.NMS = {
   ],
 
   gallery: [
+    ['team-utep-915-flag', 1000, 560, 'Suncats with the 915 flag at a UTEP camp, September 2026'],
+    ['team-14u-jaramillo-pacheco', 1228, 772, '14U Jaramillo / Pacheco, September 2026'],
+    ['program-group-photo', 1332, 819, 'Suncats players together under the lights, 2023'],
     ['champs3', 1080, 688, 'The 14U, 16U and 18U state champions together, 2024'],
     ['dugout', 1536, 1027, 'Game day in the dugout'],
     ['afon-medals', 846, 677, 'Medals at the 2024 Alliance Fastpitch Open Nationals'],
