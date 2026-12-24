@@ -169,10 +169,14 @@
     var classes = []; AL.forEach(function (a) { if (classes.indexOf(a.cls) < 0) classes.push(a.cls); });
     return ph('Next level', 'Commits and alumni', AL.length + ' Ohio Future players on the club\'s alumni list have gone on to play in college since 2017. The class of 2027 is next.') +
       '<section class="sec"><div class="wrap"><div class="kick">Class of 2027</div><h2>Committed</h2><div class="cgrid" style="margin:16px 0 30px">' + commits.map(offerCard).join('') + '</div><h2>Holding offers</h2><div class="cgrid" style="margin-top:16px">' + offered.map(offerCard).join('') + '</div><p class="note" style="margin-top:12px">From the club\'s own announcements on X, Facebook and Instagram, fall 2026.</p></div></section>' +
-      '<section class="sec" style="padding-top:0"><div class="wrap"><div class="head"><div><div class="kick">Alumni</div><h2>Playing in college</h2></div><span class="note">Tap Photo to see each player\'s signing graphic</span></div><div class="algrid">' + classes.map(function (c) {
+      '<section class="sec" style="padding-top:0"><div class="wrap"><div class="head"><div><div class="kick">Alumni</div><h2>Playing in college</h2></div><span class="note">Tap a player to see the club\'s signing graphic</span></div>' + classes.map(function (c) {
         var l = AL.filter(function (a) { return a.cls === c; });
-        return '<div class="cls"><h3>Class of ' + c + '<small>' + l.length + (l.length === 1 ? ' player' : ' players') + '</small></h3>' + l.map(function (a) { return '<div class="al"><span><b>' + esc(a.name) + '</b> <span class="col">' + esc(a.college) + '</span>' + (a.pro ? ' <span class="tag c">Pro: ' + esc(a.pro) + '</span>' : '') + '</span><span class="hs">' + esc(a.hs) + '</span><button type="button" data-lb="' + a.img + '" data-cap="' + esc(a.name + ', ' + a.college + '. From the club\'s alumni page.') + '">Photo</button></div>'; }).join('') + '</div>';
-      }).join('') + '</div></div></section>';
+        return '<div class="acls"><h3>Class of ' + c + '<small>' + l.length + (l.length === 1 ? ' player' : ' players') + '</small></h3><div class="agrid">' + l.map(function (a) {
+          return '<button type="button" class="acard" data-lb="' + (a.graphic || a.img) + '" data-cap="' + esc(a.name + ', ' + a.college + '. From the club\'s alumni page.') + '" aria-label="' + esc(a.name + ', ' + a.college + '. Open the club\'s graphic') + '">' +
+            (a.face ? '<span class="pic" style="aspect-ratio:4/5"><img src="' + a.face + '" alt="' + esc(a.name) + '" loading="lazy" width="400" height="500"></span>' : '<span class="pic aini" style="aspect-ratio:4/5"><span>' + initials(a.name) + '</span></span>') +
+            '<span class="ab"><b>' + esc(a.name) + '</b><span class="col">' + esc(a.college) + '</span>' + (a.pro ? '<span class="tag c">Pro: ' + esc(a.pro) + '</span>' : '') + '<span class="hs">' + esc(a.hs) + ' &middot; ' + a.cls + '</span></span></button>';
+        }).join('') + '</div></div>';
+      }).join('') + '<p class="note" style="margin-top:6px">Photos are cropped from the signing graphics on the club\'s alumni page, or are the player\'s official college roster headshot.</p></div></section>';
   };
 
   P.schedule = function () {
