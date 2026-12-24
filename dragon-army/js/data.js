@@ -147,6 +147,11 @@ window.DAB = {
     ['Joe Miller', '', 'Tulane University', 2020], ['Cam Burke', 'Club Basketball', 'University of South Carolina', 2020]
   ],
 
+  /* REAL: official roster headshots from each player's college athletics site, used only where the name and school
+     match the club's list exactly. Files are img/alumni/<name-slug>.webp. Held back (name spelled differently on the
+     college roster, not shown): Jon Nsenkyire, Vinny Rizzi, Megan Gentile, Sean Lyght, Zach MacFarland, Meja Jaegerskog. */
+  alumniPhotos: ['TJ Halloran', 'Ryan Leskauskas', 'Greg Jones', 'Nasir Wheeler', 'Logan Howland', 'Sean Logan', 'Chase Clarke', 'Steve Angeli', 'Ethan Stoute', 'Christian Cevis', 'Jordan Thompson', 'Jon Nsenkyire', 'Vinny Rizzi', 'Megan Gentile', 'Sean Lyght', 'Zach MacFarland'],
+
   /* REAL: the club's own Instagram posts, with its own words quoted */
   news: [
     { date: '2026-11-20', title: 'Winter tryouts start tonight', body: 'Tryouts opened at Newark Academy for 2nd through 8th grade. In the club\'s words: "2 practices per week, extra weekend clinics, more time in the gym to GET BETTER."', link: 'tryouts.html', cta: 'Tryout details', img: 'img/flyers/tryouts.webp', flyer: true },
