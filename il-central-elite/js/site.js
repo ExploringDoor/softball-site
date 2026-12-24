@@ -20,11 +20,13 @@
   function gp(id) { return D.gallery.filter(function (g) { return g[0] === id; })[0]; }
   function team(id) { return D.teams.filter(function (t) { return t.id === id; })[0]; }
   function coach(id) { return D.coaches.filter(function (c) { return c.id === id; })[0]; }
+  /* a gallery entry with a 6th value keeps its own path (photos from the club's Facebook page) */
+  function psrc(id, small) { return (gp(id)[5] || 'img/photos/' + id) + (small ? '-s' : '') + '.webp'; }
   /* photo box. ratio "w/h" or null for the photo's own shape. small=true uses the 720px file. */
   function pic(id, ratio, pos, cls, small, eager) {
     var g = gp(id);
     return '<div class="pic ' + (cls || '') + '" style="aspect-ratio:' + (ratio || (g[1] + '/' + g[2])) + '" data-full="' + id + '" tabindex="0" role="button" aria-label="Open photo: ' + esc(g[3]) + '">' +
-      '<img src="img/photos/' + id + (small ? '-s' : '') + '.webp" alt="' + esc(g[3]) + ' (' + g[4] + ')" ' + (eager ? 'fetchpriority="high"' : 'loading="lazy"') + ' width="' + g[1] + '" height="' + g[2] + '"' + (pos ? ' style="object-position:' + pos + '"' : '') + '></div>';
+      '<img src="' + psrc(id, small) + '" alt="' + esc(g[3]) + ' (' + g[4] + ')" ' + (eager ? 'fetchpriority="high"' : 'loading="lazy"') + ' width="' + g[1] + '" height="' + g[2] + '"' + (pos ? ' style="object-position:' + pos + '"' : '') + '></div>';
   }
   function face(c, cls) { return '<div class="pic ' + (cls || '') + '"><img src="img/coaches/' + c.id + '.webp" alt="' + esc(c.name) + '" loading="lazy" style="object-position:' + (c.pos || '50% 30%') + '"></div>'; }
   function eyebrow(t) { return '<p class="eyebrow">' + t + '</p>'; }
@@ -87,15 +89,15 @@
   var P = {};
 
   P.home = function () {
-    var h = gp('hero');
+    var h = gp('fb7s'), champs = ['fb8s', 'fb8b', 'fb11s'];
     var rail = ['nat17', 'state19', 'nsc20', 'zg21', 's22i', 'jhe20', 'tipoff19', 'fin21'];
     return '<section class="hero">' +
-      '<div class="pic hero__pic" data-full="hero" tabindex="0" role="button" aria-label="Open photo: ' + esc(h[3]) + '"><img src="img/photos/hero.webp" alt="ICE team in white and Carolina blue uniforms with medals, spring 2022 champions" fetchpriority="high" width="' + h[1] + '" height="' + h[2] + '" style="object-position:50% 30%"></div>' +
+      '<div class="pic hero__pic" data-full="fb7s" tabindex="0" role="button" aria-label="Open photo: ' + esc(h[3]) + '"><img src="' + psrc('fb7s') + '" alt="ICE 7th Grade Silver team in white and Carolina blue uniforms with their medals" fetchpriority="high" width="' + h[1] + '" height="' + h[2] + '"></div>' +
       '<div class="hero__txt"><div class="hero__where"><span>Gurnee</span><span>Niles</span><span>Boys 2nd to 12th grade</span></div>' +
       '<h1>Welcome to <em>ICE Nation</em></h1>' +
       '<p class="hero__sub">Illinois Central Elite AAU travel teams are for players who want to get better: skills and basketball IQ. Every ICE player trains with the Optimum Performance staff.</p>' +
       '<div class="btns"><a class="btn btn--ball" href="tryouts.html">Tryouts</a><a class="btn btn--ice" href="teams.html">Teams and rosters</a></div>' +
-      '<p class="hero__cap">Photo: ICE Spring Teams 2022 Champions, from the club\'s trophy case.</p></div></section>' +
+      '<p class="hero__cap">Photo: 7th Grade Silver, Culver\'s Shootout champions, September 2025.</p></div></section>' +
 
       sec('', '<div class="facts">' +
         '<div class="fact"><b>2017</b><p>10U AAU National Champions, Division II<small>4th Grade National Team</small></p></div>' +
@@ -104,7 +106,10 @@
         '<div class="fact"><b>' + D.alumni.length + '</b><p>Alumni listed playing college basketball<small>NCAA D3, NAIA and NJCAA programs</small></p></div>' +
         '</div>') +
 
-      sec('sec--frost', head('What is next', 'Tryouts, camps, lessons') + '<div class="next">' +
+      sec('sec--champs', head('Recent champions', '2025 and 2026 titles', 'Team photos from the club\'s Facebook page.', ['photos.html', 'All photos']) +
+        '<div class="champs">' + champs.map(function (id) { var g = gp(id); return '<figure style="--r:' + (g[1] / g[2]).toFixed(3) + '">' + pic(id, null, null, '', false) + '<figcaption class="cap">' + esc(g[3]) + '</figcaption></figure>'; }).join('') + '</div>') +
+
+      sec('sec--frost', head('What is next', 'Tryouts, camps, lessons', 'New for 2027: ICE has been accepted to the New Balance Circuit, with teams on P32, E32 and Jr. P32. <a href="news.html">Read the news</a>') + '<div class="next">' +
         '<div class="next__card"><h3>Spring 2027 tryouts</h3><p>Dates are coming. Last spring, tryouts ran from the last weekend of February into the first week of March in Niles, Highwood and Gurnee.</p><a class="more" href="tryouts.html#signup">Get on the tryout list</a></div>' +
         '<div class="next__card"><h3>OP camps and clinics</h3><p>Optimum Performance runs breakfast clubs, ball handling camps and holiday clinics for boys and girls all year. $25 to $40 a session.</p><a class="more" href="camps.html">See camps and sign up</a></div>' +
         '<div class="next__card"><h3>One on one lessons</h3><p>One hour lessons with OP and ICE coaches in Gurnee, Niles and Highwood. $100 an hour or five for $400.</p><a class="more" href="training.html">Book training</a></div>' +
@@ -143,7 +148,8 @@
     var hist = t.group === 'North' ? ['fin21', 'b2s21'] : ['val21', 'phh21'];
     var others = D.teams.filter(function (x) { return x.group === t.group; });
     return '<section class="ph dark facets"><div class="wrap"><p class="crumb"><a href="teams.html">&larr; All teams</a></p><div class="teamhd"><div class="teamhd__n">' + gradeBig(t.grade) + '</div><div><h1>' + esc(t.title) + '</h1><div class="chips"><span class="chip">Fall 2026</span><span class="chip">' + t.group + '</span><span class="chip">ICE ' + t.color + '</span></div></div></div></div></section>' +
-      sec('', '<div class="cols"><div>' + eyebrow('Roster') + '<h2>' + t.roster.length + ' players</h2><ul class="roster" style="margin-top:18px">' + t.roster.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' +
+      (t.photo ? sec('sec--tphoto', '<div class="split"><div>' + pic(t.photo, null, null, '', false, true) + '</div><div>' + eyebrow('Champions') + '<h2>' + esc(t.photoH) + '</h2><p style="margin-top:14px">' + esc(t.photoP) + '</p><p class="cap">Photo from the club\'s Facebook page. The roster below is the fall 2026 team.</p></div></div>') : '') +
+      sec(t.photo ? 'sec--frost' : '', '<div class="cols"><div>' + eyebrow('Roster') + '<h2>' + t.roster.length + ' players</h2><ul class="roster" style="margin-top:18px">' + t.roster.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' +
         '<p class="note" style="margin-top:12px">Roster as published on the club\'s team page. ' + (t.note ? esc(t.note) + ' ' : '') + 'Some players may play on other ICE teams.</p>' +
         (t.hs ? '<p style="margin-top:14px"><a class="more" href="players.html">High school players board</a></p>' : '') + '</div>' +
         '<div>' + eyebrow(cs.length > 1 ? 'Head coaches' : 'Coach') + cs.map(function (c) { return '<a class="mini" href="coaches.html#' + c.id + '">' + face(c) + '<div><b>' + esc(c.name) + '</b><span>' + esc(c.role === 'Coach' ? 'Coach bio' : c.role) + '</span></div></a>'; }).join('') +
@@ -151,7 +157,7 @@
         '<div class="btns" style="margin-top:18px"><a class="btn btn--ball" href="register.html">Player confirmation</a></div></div></div>') +
       sec('sec--frost', head('Schedule and scores', 'Game days', 'The fall season has wrapped up. Next season\'s game days will show here with gym directions and same day scores.') +
         '<p style="margin-bottom:8px">' + smp('Sample schedule') + '</p><ul class="rows">' + D.sampleSched.map(function (g) { return '<li>' + dtile(g[0]) + '<div><h3>' + esc(g[1]) + '</h3><p>' + esc(g[2]) + '. Game times and scores post here.</p></div></li>'; }).join('') + '</ul>') +
-      sec('', head('From the trophy case', 'ICE ' + t.color + ' teams in past seasons', 'These are earlier ' + t.group + ' teams, not this roster. A current team photo goes at the top of this page.') +
+      sec('', head('From the trophy case', 'ICE ' + t.color + ' teams in past seasons', 'These are earlier ' + t.group + ' teams, not this roster.') +
         '<div class="pair">' + hist.map(function (id) { var g = gp(id); return '<figure style="margin:0">' + pic(id, '4/3', '50% 35%', 'pic--cut', true) + '<figcaption class="cap">' + g[4] + '. ' + esc(g[3]) + '</figcaption></figure>'; }).join('') + '</div>' +
         '<div style="margin-top:34px">' + eyebrow('All ' + t.group + ' teams') + '<div class="tiles' + (t.group === 'Far-North' ? ' tiles--fn' : '') + '">' + others.map(tile).join('') + '</div></div>');
   };
@@ -165,7 +171,7 @@
         '<table class="tbl" id="board"><thead><tr><th>Player</th><th>Team</th><th>Coach</th></tr></thead><tbody>' + rows.map(function (r) { var t = r[1]; return '<tr data-t="' + t.id + '"><td><b>' + esc(r[0]) + '</b></td><td><a href="team.html?id=' + t.id + '">' + esc(t.label) + '</a></td><td>' + t.coaches.map(function (c) { return esc(coach(c).name); }).join(', ') + '</td></tr>'; }).join('') + '</tbody></table>' +
         '<p class="note" style="margin-top:14px">Names and teams are from the club\'s published Fall 2026 rosters. Position, height and graduation year can be added for each player.</p>') +
       sec('sec--frost', '<div class="split"><div>' + eyebrow('Recruiting pages') + '<h2>A page for every player</h2><p style="margin-top:14px">Each high school player can have a page a college coach can open from a text: class, position, measurables, film, schedule and the right coach to call. Here is one filled in with sample details.</p><div class="btns" style="margin-top:18px"><a class="btn btn--ball" href="player.html">Open the sample player page</a></div></div>' +
-        '<div>' + pic('s22e', '4/3', '50% 35%', 'pic--cut', true) + '<p class="cap">ICE Spring Teams 2022 Champions.</p></div></div>');
+        '<div>' + pic('fb11s', null, null, '', true) + '<p class="cap">11th Grade Silver, Go-Live Fall Shootout champions, September 2025. From the club\'s Facebook page.</p></div></div>');
   };
 
   P.player = function () {
@@ -340,7 +346,7 @@
     years.sort(function (a, b) { return b - a; });
     function camp(x) { return x[0] === 'camp26' || x[0] === 'opskills' ? 1 : 0; }
     g = g.slice().sort(function (a, b) { return camp(a) - camp(b) || b[4] - a[4]; });
-    return ph('Photos', 'Champion team photos from the club\'s own trophy case. Tap any photo to see it full size.') +
+    return ph('Photos', 'Champion team photos from the club\'s own trophy case and Facebook page. Tap any photo to see it full size.') +
       sec('', '<div class="filter" role="group" aria-label="Filter by year"><button type="button" aria-pressed="true" data-y="all">All</button>' + years.map(function (y) { return '<button type="button" aria-pressed="false" data-y="' + y + '">' + y + '</button>'; }).join('') + '</div>' +
         '<div class="gal" id="gal">' + g.map(function (x, i) { return '<figure data-y="' + x[4] + '">' + pic(x[0], null, null, '', true, i < 4) + '<figcaption>' + x[4] + '. ' + esc(x[3]) + '</figcaption></figure>'; }).join('') + '</div>' +
         '<p class="note" style="margin-top:16px">More recent photos are on the club\'s <a href="' + C.fb + '" target="_blank" rel="noopener">Facebook</a> and <a href="' + C.ig + '" target="_blank" rel="noopener">Instagram</a>.</p>');
@@ -349,7 +355,7 @@
   P.news = function () {
     return ph('News', 'Tryouts, camps and results from the club\'s own posts, newest first.') +
       sec('', D.news.map(function (n) {
-        var media = n.flyer ? '<button class="fly" type="button" data-fly="' + n.flyer + '" data-cap="' + esc(n.t) + '" aria-label="Open flyer: ' + esc(n.t) + '"><div class="pic"><img src="img/flyers/' + n.flyer + '.webp" alt="' + esc(n.t) + ' flyer" loading="lazy"></div></button>' : pic(n.photo, '4/3', '50% 35%', '', true);
+        var media = n.flyer ? '<button class="fly" type="button" data-fly="' + n.flyer + '" data-cap="' + esc(n.t) + '" aria-label="Open flyer: ' + esc(n.t) + '"><div class="pic"><img src="img/flyers/' + n.flyer + '.webp" alt="' + esc(n.t) + ' flyer" loading="lazy"></div></button>' : n.logo ? '<div class="newslogo"><img src="img/logo.png" alt="Illinois Central Elite logo" width="512" height="512" loading="lazy"></div>' : pic(n.photo, '4/3', '50% 35%', '', true);
         return '<article class="newsitem"><div>' + media + '</div><div><time datetime="' + n.d + '">' + longDate(n.d) + '</time><h3>' + esc(n.t) + '</h3><p>' + esc(n.p) + '</p>' + (n.flyer ? '<p style="margin-top:10px">' + flyBtn(n.flyer, n.t) + '</p>' : '') + '</div></article>';
       }).join(''));
   };
@@ -377,7 +383,7 @@
   function lbOpen(list, i) { lbList = list; lbI = i; lbShow(); lb.classList.add('is-open'); document.body.style.overflow = 'hidden'; lb.querySelector('.lb__x').focus(); }
   function lbClose() { lb.classList.remove('is-open'); document.body.style.overflow = ''; lbImg.removeAttribute('src'); }
   function photoList() { var ids = []; document.querySelectorAll('.pic[data-full]').forEach(function (p) { if (p.offsetParent !== null && ids.indexOf(p.getAttribute('data-full')) < 0) ids.push(p.getAttribute('data-full')); }); return ids; }
-  function openPhoto(el) { var ids = photoList(), id = el.getAttribute('data-full'); lbOpen(ids.map(function (x) { var g = gp(x); return ['img/photos/' + x + '.webp', g[4] + '. ' + g[3]]; }), Math.max(0, ids.indexOf(id))); }
+  function openPhoto(el) { var ids = photoList(), id = el.getAttribute('data-full'); lbOpen(ids.map(function (x) { var g = gp(x); return [psrc(x), g[4] + '. ' + g[3]]; }), Math.max(0, ids.indexOf(id))); }
   document.addEventListener('click', function (e) {
     var p = e.target.closest('.pic[data-full]'); if (p) { openPhoto(p); return; }
     var f = e.target.closest('[data-fly]'); if (f) { lbOpen([['img/flyers/' + f.getAttribute('data-fly') + '.webp', f.getAttribute('data-cap') + ' (the club\'s own flyer)']], 0); return; }

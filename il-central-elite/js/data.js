@@ -175,6 +175,9 @@ window.ICE = {
   },
   {
    "id": "fn7",
+   "photo": "fb7s",
+   "photoH": "Culver's Shootout champions",
+   "photoP": "The 7th Grade Silver team from September 2025, with their medals.",
    "grade": "7",
    "label": "7th Far-North",
    "group": "Far-North",
@@ -203,6 +206,9 @@ window.ICE = {
   },
   {
    "id": "fn8",
+   "photo": "fb8s",
+   "photoH": "PHH Sunday Showdown Shootout champions",
+   "photoP": "The Far-North 8th Grade Silver team from April 2026, with their medals.",
    "grade": "8",
    "label": "8th Far-North",
    "group": "Far-North",
@@ -1219,6 +1225,7 @@ window.ICE = {
    "flyer": "holiday26",
    "p": "Two holiday break sessions with Optimum Performance at Golf Maine Park District in Niles: Monday, December 21 and Wednesday, December 23. Grades 3 to 12, boys and girls. $40 a day or $75 for both, no registration required."
   },
+  {"d": "2026-11-25", "t": "ICE joins the 2027 New Balance Circuit", "logo": true, "p": "Illinois Central Elite has been accepted to the 2027 New Balance Circuit, with teams on P32, E32 and Jr. P32. The club says tryout information is coming soon. From the club's Facebook page, November 25, 2026."},
   {
    "d": "2026-10-09",
    "t": "Winter 2026 tryouts",
@@ -1269,6 +1276,10 @@ window.ICE = {
   }
  ],
  "gallery": [
+  ["fb7s", 1088, 840, "7th Grade Silver, Culver's Shootout champions, September 2025", 2025, "img/fb/team-7th-grade-silver-champions"],
+  ["fb8s", 1066, 840, "8th Grade Silver (Far-North), PHH Sunday Showdown Shootout champions, April 2026", 2026, "img/fb/team-8th-grade-silver-champions"],
+  ["fb8b", 1200, 840, "8th Grade Blue (Far-North), PHH Spring Tip-Off Shootout champions, April 2026", 2026, "img/fb/team-8th-grade-blue-champions"],
+  ["fb11s", 958, 895, "11th Grade Silver, Go-Live Fall Shootout champions, September 2025", 2025, "img/fb/team-11th-grade-silver-champions"],
   [
    "hero",
    1600,
