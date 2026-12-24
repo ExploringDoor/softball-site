@@ -14,11 +14,12 @@
   function initials(n) { return n.split(' ').map(function (w) { return w[0]; }).slice(0, 2).join(''); }
   function rain() { return '<div class="rain" aria-hidden="true"></div>'; }
   function kicker(t) { return '<p class="kick"><i aria-hidden="true"></i>' + t + '</p>'; }
+  function src(id) { return D.src[id] || 'img/photos/' + id; }
   function pic(id, ratio, cls, pos, zoom) {
     var d = D.dims[id], r = ratio || (d[0] + '/' + d[1]);
-    return '<div class="pic ' + (cls || '') + '" style="aspect-ratio:' + r + '"' + (zoom ? ' data-full="img/photos/' + id + '.webp" tabindex="0" role="button" aria-label="Open photo"' : '') + '><img src="img/photos/' + id + (zoom || cls === 'pic--big' ? (zoom ? '-s' : '') : '-s') + '.webp" alt="' + esc(D.alt[id] || 'Waco Storm baseball') + '" loading="lazy"' + (pos ? ' style="object-position:' + pos + '"' : '') + '></div>';
+    return '<div class="pic ' + (cls || '') + '" style="aspect-ratio:' + r + '"' + (zoom ? ' data-full="' + src(id) + '.webp" tabindex="0" role="button" aria-label="Open photo"' : '') + '><img src="' + src(id) + (zoom || cls === 'pic--big' ? (zoom ? '-s' : '') : '-s') + '.webp" alt="' + esc(D.alt[id] || 'Waco Storm baseball') + '" loading="lazy"' + (pos ? ' style="object-position:' + pos + '"' : '') + '></div>';
   }
-  function big(id, ratio, pos) { var d = D.dims[id]; return '<div class="pic" style="aspect-ratio:' + (ratio || d[0] + '/' + d[1]) + '"><img src="img/photos/' + id + '.webp" alt="' + esc(D.alt[id]) + '" loading="lazy"' + (pos ? ' style="object-position:' + pos + '"' : '') + '></div>'; }
+  function big(id, ratio, pos) { var d = D.dims[id]; return '<div class="pic" style="aspect-ratio:' + (ratio || d[0] + '/' + d[1]) + '"><img src="' + src(id) + '.webp" alt="' + esc(D.alt[id]) + '" loading="lazy"' + (pos ? ' style="object-position:' + pos + '"' : '') + '></div>'; }
   function face(st, cls) {
     var f = st.teaches ? st.photo : st.id;
     return f ? '<div class="face ' + (cls || '') + '"><img src="img/coaches/' + f + '.webp" alt="' + esc(st.name) + '" loading="lazy"></div>' : '<div class="face face--init ' + (cls || '') + '" aria-hidden="true"><span>' + initials(st.name) + '</span></div>';
@@ -67,6 +68,10 @@
     return '<section class="cta"><div class="wrap cta__in"><img src="img/logo-badge.png" alt="Waco Storm Baseball" width="698" height="800" loading="lazy"><div><h2>Come be a part of the Storm family</h2><p>All players are required to try out to make a Waco Storm team.</p><div class="btns"><a class="btn btn--navy" href="tryouts.html">Tryout sign up</a><a class="btn btn--line" href="contact.html">Contact the club</a></div></div></div></section>';
   }
 
+  /* the whole 2026 champions photo, never cropped */
+  function champs(cls) {
+    return sec('champs ' + cls, head('2026 champions', 'Five Tool Baseball Champions') + pic('champs26', null, '', '', true).replace('-s.webp', '.webp') + '<p class="src">The Storm high school team with the Five Tool Baseball Champions 2026 banner. Photo from the club\'s Facebook page.</p>');
+  }
   var P = {};
 
   /* ---------- HOME ---------- */
@@ -78,11 +83,14 @@
       '<div class="btns"><a class="btn btn--sky" href="tryouts.html">' + T.season + ' tryouts</a><a class="btn btn--ghost" href="teams.html">Teams</a></div></div></section>' +
       '<section class="proof"><div class="wrap proof__in">' + C.proof.map(function (p) { return '<div><b>' + p[0] + '</b><span>' + p[1] + '</span></div>'; }).join('') + '</div></section>' + rain() +
 
-      sec('sec--paper', '<div class="try"><div class="try__l">' + kicker(T.season + ' tryouts') + '<h2>8U to 14U tryouts</h2><p class="try__date">' + T.day.label + ' ' + smp('Sample date') + '</p>' +
-        '<ul class="blocks">' + T.blocks.map(function (b) { return '<li><b>' + b[1] + '</b><span>' + b[0] + '</span></li>'; }).join('') + '</ul>' +
-        '<p class="try__where"><a href="' + C.map + '" target="_blank" rel="noopener">' + C.address + '</a></p><p>All players must preregister before the tryout.</p>' +
-        '<div class="btns"><a class="btn btn--navy" href="tryouts.html#signup">Register to try out</a><a class="btn btn--line" href="tryouts.html">Tryout details</a></div></div>' +
-        '<div class="try__r">' + pic('p04', '4/3', '', '50% 30%') + '</div></div>') +
+      champs('sec--navy') +
+
+      sec('sec--paper', '<div class="try"><div class="try__l">' + kicker(T.season + ' tryouts') + '<h2>High school tryouts</h2><p class="try__date">' + T.hs.label + '</p>' +
+        '<ul class="blocks"><li><b>' + T.hs.time + '</b><span>High school players</span></li></ul>' +
+        '<p class="try__where"><a href="' + T.hs.map + '" target="_blank" rel="noopener">' + T.hs.place + ', ' + T.hs.addr + '</a></p><p>All players must preregister before the tryout.</p>' +
+        '<div class="btns"><a class="btn btn--navy" href="tryouts.html#signup">Register to try out</a><a class="btn btn--line" href="tryouts.html">Tryout details</a></div>' +
+        '<p class="src">Date, time and place from the club\'s Facebook page. 8U to 14U tryouts were ' + T.youth.held + '.</p></div>' +
+        '<div class="try__r">' + pic('p15', '4/3', '', '50% 60%') + '</div></div>') +
 
       sec('', head('Our teams', 'Find your team', 'Storm teams play at AA, AAA and Majors levels, with a high school program through 18U.') +
         '<div class="find"><div>' + big('p10', '16/9', '50% 40%') + '</div><div><div class="ages">' + D.teams.map(function (t) { return '<a class="age" href="team.html?id=' + t.id + '"><b>' + t.age + '</b><span>' + esc(t.hs ? 'High school' : t.name) + '</span></a>'; }).join('') + '</div>' +
@@ -184,14 +192,17 @@
 
   /* ---------- TRYOUTS ---------- */
   P.tryouts = function () {
-    var T = D.tryouts, ages = ['8U', '9U', '10U', '11U', '12U', '13U', '14U', 'High school (15U to 18U)'];
+    var T = D.tryouts, ages = ['High school (15U to 18U)', '8U', '9U', '10U', '11U', '12U', '13U', '14U'];
     return ph(T.season + ' tryouts', 'All players are required to try out to make a Waco Storm team. All players must preregister before the tryout.', 'Join the Storm', 'p10') +
-      sec('', '<div class="team"><div class="team__main">' + head('8U to 14U', T.day.label + ' ' + smp('Sample date')) +
-        '<ul class="blocks blocks--big">' + T.blocks.map(function (b) { return '<li><b>' + b[1] + '</b><span>' + b[0] + '</span></li>'; }).join('') + '</ul>' +
-        '<h3 class="sub">Makeup tryout: ' + T.makeup.label + ' ' + smp('Sample date') + '</h3><ul class="blocks">' + T.makeup.blocks.map(function (b) { return '<li><b>' + b[1] + '</b><span>' + b[0] + '</span></li>'; }).join('') + '</ul>' +
-        '<p class="src">Age blocks, times and the field are the ones the club used for its last posted tryout. The 2027 dates are placeholders until the club sets them.</p>' +
+      sec('', '<div class="team"><div class="team__main">' + head('High school', T.hs.label) +
+        '<ul class="blocks blocks--big"><li><b>' + T.hs.time + '</b><span>High school players</span></li></ul>' +
+        '<p><a class="tlink" href="' + T.hs.map + '" target="_blank" rel="noopener">' + T.hs.place + ', ' + T.hs.addr + '</a></p>' +
+        '<p class="src">Date, time and place from the club\'s Facebook page.</p>' +
+        '<h3 class="sub">8U to 14U tryouts were ' + T.youth.held + '</h3><p>They were at the Storm Complex, ' + C.address + ', with a makeup date of ' + T.youth.makeup + '. As of December 20, the 12U team has 9 players and is looking for one or two more, and a 9U / 10U development team is forming. Sign up below or call the club.</p><p class="src">From the club\'s Facebook page.</p>' +
+        '<h3 class="sub">How a youth tryout day runs</h3><ul class="blocks">' + T.blocks.map(function (b) { return '<li><b>' + b[1] + '</b><span>' + b[0] + '</span></li>'; }).join('') + '</ul>' +
+        '<p class="src">Age blocks and times are from the club\'s June 28, 2025 tryout.</p>' +
         '<div class="two"><div><h3>State / National teams</h3><p>Players are selected based on complete skill level and baseball IQ. We look for the top 1% of players from Central Texas willing to train at a high level.</p></div><div><h3>Majors / AAA / AA teams</h3><p>The Waco Storm has filled teams of all skill sets since 2004. Teams play between 8 and 10 tournaments in the Spring Season depending on team level.</p></div></div>' +
-        '</div><aside class="team__side"><div class="card"><h3>Where</h3><p>' + C.address + '</p><a class="tlink" href="' + C.map + '" target="_blank" rel="noopener">Open in Maps</a></div>' +
+        '</div><aside class="team__side"><div class="card"><h3>Where</h3><p><b>High school</b><br>' + T.hs.place + '<br>' + T.hs.addr + '</p><a class="tlink" href="' + T.hs.map + '" target="_blank" rel="noopener">Open in Maps</a></div>' +
         '<div class="card"><h3>Questions</h3>' + C.contacts.map(function (c) { return '<p><b>' + c.name + '</b><br>' + c.role + '<br><a href="' + tel(c.phone) + '">' + c.phone + '</a></p>'; }).join('') + '</div>' +
         '<div class="card card--sky"><h3>High school players</h3><p>For the high school program, contact Coach Brewer directly.</p><a class="tlink" href="high-school.html">High school program</a></div></aside></div>') +
       sec('sec--paper', '<div class="formwrap">' + head('Preregister', 'Tryout sign up') +
@@ -239,6 +250,7 @@
   P.highschool = function () {
     return ph('High school program', 'Our mission is to have our players ready to make their high school varsity team as early as possible once they enter their freshman year.', '15U to 18U', 'p01') +
       sec('', '<div class="split"><div>' + kicker('The next step') + '<h2>Built for exposure</h2><p>The Waco Storm was created to develop young players into top regional and national high school players. The high school program is the next step, and the focus shifts to achieving the player\'s goals during high school and after.</p><p>The high school teams compete in tournaments and showcases through PG, VTool, PBR and Texas Premier. The program also attends private showcases at times for direct interaction with a specific college program.</p><div class="btns"><a class="btn btn--navy" href="players.html">Players board</a><a class="btn btn--line" href="team.html?id=high-school">Roster</a></div></div><div>' + big('p13', '16/9') + '</div></div>') +
+      champs('sec--paper') +
       sec('sec--navy', head('Storm College Development Program', 'Six steps to a college roster', 'Over 400 Central Texas players have reached their collegiate and professional baseball goals since 2004.') + '<ol class="steps">' + D.steps.map(function (s) { return '<li><b>' + s[0] + '</b><span>' + s[1] + '</span></li>'; }).join('') + '</ol>') +
       sec('', head('For players and parents', 'College scholarship actions') + '<div class="acts">' + D.actions.map(function (a, i) { return '<div class="act"><span>' + (i + 1) + '</span><div><h3>' + a[0] + '</h3><p>' + a[1] + '</p></div></div>'; }).join('') + '</div>') +
       sec('sec--paper', head('Know the numbers', 'College baseball scholarships') + '<div class="tbl-w"><table class="tbl tbl--lv"><thead><tr><th>Level</th><th>Programs</th><th>Scholarships</th></tr></thead><tbody>' + D.levels.map(function (l) { return '<tr><td><b>' + l[0] + '</b></td><td>' + l[1] + '</td><td>' + l[2] + '</td></tr>'; }).join('') + '</tbody></table></div><p class="src">Figures as the club lists them on its High School Program page.</p>' +
@@ -273,7 +285,7 @@
   /* ---------- PHOTOS ---------- */
   P.photos = function () {
     return ph('Photos', 'Storm baseball, from the cage to the mound.', 'Gallery') +
-      sec('', '<div class="gal">' + D.gallery.map(function (g) { var d = D.dims[g]; return pic(g, d[0] + '/' + d[1], d[0] > d[1] * 2 ? 'gal__wide' : '', '', true); }).join('') + '</div><p class="src">Photos from the club\'s own website.</p>');
+      sec('', '<div class="gal">' + D.gallery.map(function (g) { var d = D.dims[g]; return pic(g, d[0] + '/' + d[1], d[0] > d[1] * 2 ? 'gal__wide' : '', '', true); }).join('') + '</div><p class="src">Photos from the club\'s own website and Facebook page.</p>');
   };
 
   /* ---------- NEWS ---------- */
@@ -322,10 +334,10 @@
   function on(id, fn) { var f = document.getElementById(id); if (f) f.addEventListener('submit', function (e) { e.preventDefault(); if (valid(f)) showDone(f, fn()); }); }
 
   var ageSel = document.getElementById('age'), slot = document.getElementById('slot');
-  function slotFor(a) { var T = D.tryouts, n = parseInt(a, 10); if (isNaN(n)) return null; return n <= 10 ? T.blocks[0] : n <= 12 ? T.blocks[1] : T.blocks[2]; }
-  function drawSlot() { var b = slotFor(ageSel.value); slot.innerHTML = b ? '<b>Your tryout time</b><span>' + D.tryouts.day.label + ' at ' + b[1] + ' (' + b[0] + ')</span>' : '<b>High school players</b><span>Coach Brewer will contact you directly about a workout.</span>'; }
+  function isYouth() { return !isNaN(parseInt(ageSel.value, 10)); }
+  function drawSlot() { var T = D.tryouts; slot.innerHTML = isYouth() ? '<b>8U to 14U players</b><span>Tryouts were ' + T.youth.held + '. The club would contact you about open spots.</span>' : '<b>Your tryout time</b><span>' + T.hs.label + ' at ' + T.hs.time + ', ' + T.hs.place + '</span>'; }
   if (ageSel) { ageSel.addEventListener('change', drawSlot); drawSlot(); }
-  on('tryForm', function () { var b = slotFor(ageSel.value); return done('You are on the list, ' + v('pf'), [b ? v('pf') + ' ' + v('pl') + ' is set for the ' + b[0] + ' tryout: ' + D.tryouts.day.label + ' at ' + b[1] + '.' : 'Coach Brewer will contact you about a high school workout.', C.address]); });
+  on('tryForm', function () { var T = D.tryouts, n = v('pf') + ' ' + v('pl'); return done('You are on the list, ' + v('pf'), isYouth() ? ['The club would contact you about an open ' + esc(ageSel.value) + ' spot for ' + n + '.', C.address] : [n + ' is set for the high school tryout: ' + T.hs.label + ' at ' + T.hs.time + '.', T.hs.place + ', ' + T.hs.addr]); });
   on('regForm', function () { return done('Registration received', [v('rpf') + ' ' + v('rpl') + ' is registered for ' + v('rt') + '.', 'Your coach confirms dues for the season.']); });
   on('fForm', function () { return done('Thank you, ' + v('fn'), ['The Storm Foundation would follow up about: ' + v('fi') + '.']); });
   on('cForm', function () { return done('Thanks, ' + v('cn'), ['A Storm director would get back to you about: ' + v('ct') + '.']); });

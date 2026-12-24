@@ -82,12 +82,12 @@ window.STORM = {
     { date: '2027-06-12', end: '2027-06-13', what: 'Spring season finale', where: 'Waco, TX', who: '8U to 14U', sanction: 'Perfect Game' }
   ],
 
-  /* SAMPLE spring tryout dates. Age blocks, times and place repeat the club's last posted tryout (Fall 2025, held June 28, 2025). */
+  /* Real tryout dates from the club's Facebook page (read Dec 24, 2026). Youth age blocks and times are from the club's June 28, 2025 tryout. */
   tryouts: {
-    season: 'Spring 2027',
-    day: { date: '2027-01-09', label: 'Saturday, January 9, 2027' },
-    blocks: [['8U to 10U', '9:00 AM'], ['11U to 12U', '10:30 AM'], ['13U to 14U', '12:00 PM']],
-    makeup: { label: 'Tuesday, January 12, 2027', blocks: [['8U to 10U', '5:00 PM'], ['11U to 14U', '6:00 PM']] }
+    season: '2027',
+    hs: { label: 'Sunday, January 10, 2027', time: '1:00 PM', place: 'McLennan Community College', addr: '1400 College Drive, Waco', map: 'https://www.google.com/maps/search/?api=1&query=McLennan+Community+College+1400+College+Drive+Waco+TX' },
+    youth: { held: 'December 5, 2026', makeup: 'December 12, 2026' },
+    blocks: [['8U to 10U', '9:00 AM'], ['11U to 12U', '10:30 AM'], ['13U to 14U', '12:00 PM']]
   },
 
   staff: [
@@ -170,17 +170,19 @@ window.STORM = {
   ],
 
   news: [
+    { id: 'hs-tryouts', date: 'January 10, 2027', title: 'High school tryouts are January 10 at MCC', photo: 'p01', real: true,
+      body: ['High school tryouts are Sunday, January 10, 2027 at 1:00 PM at McLennan Community College, 1400 College Drive, Waco.', 'From the club\'s Facebook page.'], link: ['tryouts.html', 'Tryout details'] },
     { id: 'letter', date: 'From the founder', title: 'A note to Storm parents from Billy Brewer', photo: 'p33', real: true,
       body: ['As we continue our season, we are preparing to field competitive teams from 8U to 18U across all levels: AA, AAA, and Majors. Our goal is to build strong teams capable of competing at State and National levels.', 'Thank you for trusting us with your son\'s development. Whether he is just starting select baseball or is a seasoned player, we have a place for him. Our mission is to support players at all levels with a strong, team first environment.', 'Our coaching staff consists of experienced coaches who have played or coached at the collegiate level or higher. Their focus is on providing solid instruction, game knowledge, and player development.'], sign: 'Billy Brewer, Retired MLB Pitcher, Founder, Waco Storm Baseball Club' },
     { id: 'utd', date: 'July 2026', title: 'High school group goes 3-1 at the UT Dallas Summer Bash', photo: 'p19', real: true,
       body: ['The Storm 2027 / 2028 team went 3-1 at the Five Tool Texas UT Dallas Summer Bash, played July 10, 2026 in the 17U / 18U division.', 'Result as listed on the team\'s public Five Tool page.'] },
     { id: 'foundation', date: 'Storm Foundation', title: 'How the Foundation Dinner can offset your dues', photo: 'p03', real: true,
-      body: ['The Storm Foundation is a registered 501c3 charity built to support the facility, infrastructure and equipment needs of the Waco Storm and its players. It also runs a player scholarship program for players who may need financial assistance to play select baseball.', 'In the Spring Season players have the option to sell tickets to the Storm Foundation Dinner, which can offset some or all of the player\'s seasonal dues.'], link: ['foundation.html', 'About the Storm Foundation'] },
-    { id: 'sample-tryouts', date: 'Sample post', title: 'Spring 2027 tryout dates are set', photo: 'p04', real: false,
-      body: ['This is a sample post to show how the club could announce tryouts. The dates on the Tryouts page are placeholders until the club sets them.'], link: ['tryouts.html', 'See the Tryouts page'] }
+      body: ['The Storm Foundation is a registered 501c3 charity built to support the facility, infrastructure and equipment needs of the Waco Storm and its players. It also runs a player scholarship program for players who may need financial assistance to play select baseball.', 'In the Spring Season players have the option to sell tickets to the Storm Foundation Dinner, which can offset some or all of the player\'s seasonal dues.'], link: ['foundation.html', 'About the Storm Foundation'] }
   ],
 
-  gallery: ['p01', 'p04', 'p05', 'p07', 'p08', 'p09', 'p03', 'p06', 'p13', 'p17', 'p10', 'p18', 'p19', 'p14', 'p21', 'p22', 'p12', 'p15', 'p20', 'p16', 'p11', 'p26', 'p23', 'p30', 'p31', 'p32', 'p02', 'p33'],
-  dims: { p01: [1600, 1067], p02: [1067, 1600], p03: [1600, 1068], p04: [1600, 993], p05: [1600, 1138], p06: [1600, 1068], p07: [1600, 1068], p08: [1600, 1068], p09: [1600, 1068], p10: [1600, 1068], p11: [1600, 1067], p12: [1600, 568], p13: [1600, 694], p14: [1600, 1067], p15: [1600, 1067], p16: [1067, 1600], p17: [1600, 1067], p18: [1600, 1067], p19: [1600, 1088], p20: [1067, 1600], p21: [1600, 1068], p22: [1600, 1068], p23: [1600, 1067], p26: [1067, 1600], p30: [1600, 1068], p31: [1068, 1600], p32: [1068, 1600], p33: [1124, 1600] },
-  alt: { p01: 'Storm high school players throwing before a game', p02: 'Storm high school players throwing before a game', p03: 'Storm players and coaches meet on the mound', p04: 'Three Storm players running off the field', p05: 'Storm hitter swinging at sunset', p06: 'Storm hitter at the plate at dusk', p07: 'Storm pitcher throwing under the lights', p08: 'Storm infielder flipping the ball at night', p09: 'Storm catcher reaching for a throw', p10: 'Storm players in a throwing drill', p11: 'Coach hitting fungo', p12: 'Storm player throwing across the infield', p13: 'Storm pitcher delivering from the mound', p14: 'Storm pitcher on the mound at night', p15: 'Storm pitcher in his leg kick', p16: 'Storm pitcher in his windup', p17: 'Storm pitcher at night', p18: 'Storm pitcher following through under the lights', p19: 'Storm runner coming home', p20: 'Storm hitter in the cage', p21: 'Batting cage work at sunset', p22: 'Storm infielder throwing, black and white', p23: 'Storm infielder fielding a ground ball', p26: 'Storm infielder throwing on the run', p30: 'Storm player on the bag', p31: 'Storm player throwing', p32: 'Coach working with an infielder', p33: 'Coach and player at practice' }
+  /* photos that live outside img/photos */
+  src: { champs26: 'img/fb/team-five-tool-champions-2026' },
+  gallery: ['champs26', 'p01', 'p04', 'p05', 'p07', 'p08', 'p09', 'p03', 'p06', 'p13', 'p17', 'p10', 'p18', 'p19', 'p14', 'p21', 'p22', 'p12', 'p15', 'p20', 'p16', 'p11', 'p26', 'p23', 'p30', 'p31', 'p32', 'p02', 'p33'],
+  dims: { champs26: [1068, 370], p01: [1600, 1067], p02: [1067, 1600], p03: [1600, 1068], p04: [1600, 993], p05: [1600, 1138], p06: [1600, 1068], p07: [1600, 1068], p08: [1600, 1068], p09: [1600, 1068], p10: [1600, 1068], p11: [1600, 1067], p12: [1600, 568], p13: [1600, 694], p14: [1600, 1067], p15: [1600, 1067], p16: [1067, 1600], p17: [1600, 1067], p18: [1600, 1067], p19: [1600, 1088], p20: [1067, 1600], p21: [1600, 1068], p22: [1600, 1068], p23: [1600, 1067], p26: [1067, 1600], p30: [1600, 1068], p31: [1068, 1600], p32: [1068, 1600], p33: [1124, 1600] },
+  alt: { champs26: 'Waco Storm high school team behind a Five Tool Baseball Champions 2026 banner', p01: 'Storm high school players throwing before a game', p02: 'Storm high school players throwing before a game', p03: 'Storm players and coaches meet on the mound', p04: 'Three Storm players running off the field', p05: 'Storm hitter swinging at sunset', p06: 'Storm hitter at the plate at dusk', p07: 'Storm pitcher throwing under the lights', p08: 'Storm infielder flipping the ball at night', p09: 'Storm catcher reaching for a throw', p10: 'Storm players in a throwing drill', p11: 'Coach hitting fungo', p12: 'Storm player throwing across the infield', p13: 'Storm pitcher delivering from the mound', p14: 'Storm pitcher on the mound at night', p15: 'Storm pitcher in his leg kick', p16: 'Storm pitcher in his windup', p17: 'Storm pitcher at night', p18: 'Storm pitcher following through under the lights', p19: 'Storm runner coming home', p20: 'Storm hitter in the cage', p21: 'Batting cage work at sunset', p22: 'Storm infielder throwing, black and white', p23: 'Storm infielder fielding a ground ball', p26: 'Storm infielder throwing on the run', p30: 'Storm player on the bag', p31: 'Storm player throwing', p32: 'Coach working with an infielder', p33: 'Coach and player at practice' }
 };
