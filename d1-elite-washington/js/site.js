@@ -7,6 +7,8 @@
   var qs = new URLSearchParams(location.search);
 
   /* ---------- helpers ---------- */
+  /* js/live.js wraps words in unseen marks while someone is changing a page. raw() takes them off before a word is read for its meaning. */
+  function raw(s) { return String(s).replace(/[\uE000-\uE01F]/g, ''); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function tel(p) { return 'tel:+1' + p.replace(/[^0-9]/g, ''); }
@@ -18,7 +20,7 @@
   function gword(t) { return t.g === 'G' ? 'Girls' : 'Boys'; }
   function coachNames(t) { return t.coaches.length ? t.coaches.map(function (id) { return coach(id).name; }).join(' and ') : 'Coach to be named'; }
   function teamsOf(cid) { return D.teams.filter(function (t) { return t.coaches.indexOf(cid) > -1; }); }
-  function maps(g) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(g.name + ', ' + (g.addr || g.town)); }
+  function maps(g) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(raw(g.name + ', ' + (g.addr || g.town))); }
   var ARROW = '<svg class="arr" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11M10.5 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   /* every rostered player, built once from the team rosters */
@@ -637,7 +639,7 @@
   var BYDAY = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
   function p2(n) { return (n < 10 ? '0' : '') + n; }
   /* "Saturday, January 30" */
-  function dayOf(s) { var a = /^(\w+), (\w+) (\d+)$/.exec(s); return { dow: a[1], m: MON.indexOf(a[2]) + 1, d: +a[3] }; }
+  function dayOf(s) { var a = /^(\w+), (\w+) (\d+)$/.exec(raw(s)); return { dow: a[1], m: MON.indexOf(a[2]) + 1, d: +a[3] }; }
   /* "7:20 to 8:30 PM" gives [[19, 20], [20, 30]] */
   function hours(s) {
     var a = /(\d+):(\d+) to (\d+):(\d+) (AM|PM)/.exec(s), half = a[5] === 'PM' ? 12 : 0;
@@ -690,6 +692,9 @@
      its own "Add to Calendar" sheet. They are written from ics() below by the make-cal tool: run it again
      whenever tryout dates, practice times or teams change. */
   function calLink(file, events, label, say, cls) {
+    /* The club changed a date, a time, a gym or a team name on the site after the files in cal/ were written.
+       A stale file would put the wrong night in a phone, so the link is left out until make-cal is run again. */
+    if (window.D1E && window.D1E.calStale) return '';
     return '<a class="' + (cls || 'cal-add') + '" href="cal/' + file + '.ics" type="text/calendar" aria-label="' + esc(label + ': ' + say) + '">' +
       CAL_SVG + label + '</a>';
   }
@@ -827,7 +832,7 @@
     var chip = function (t) { return '<a class="tchip" href="team.html?id=' + t.id + '"><b>' + esc(t.mark) + '</b><span>' + esc(t.id === 'b17-dobler' ? 'Team Dobler' : t.id === 'b17-stohl' ? 'Team Stohl' : (t.super24 ? 'Super 24' : 'Grade')) + '</span></a>'; };
     var sample = rosterOf('b17-stohl').slice(0, 6);
     var colleges = [];
-    D.alumni.forEach(function (a) { a.college.split(' and ').forEach(function (c) { if (colleges.indexOf(c) < 0) colleges.push(c); }); });
+    D.alumni.forEach(function (a) { raw(a.college).split(' and ').forEach(function (c) { if (colleges.indexOf(c) < 0) colleges.push(c); }); });
     var s1 = D.tryouts.sessions[0], s2 = D.tryouts.sessions[1];
     return '<section class="hero"><div class="wrap hero-grid">' +
       '<div class="hero-copy"><img class="hero-logo" src="img/logo.png" width="568" height="308" alt="D-1 Elite Washington">' +
