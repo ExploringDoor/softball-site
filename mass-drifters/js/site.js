@@ -89,7 +89,7 @@
       '<h1>Drifters<br><em>Together.</em></h1>' +
       '<p class="hero__lede">Over 50 years of championship softball in New England. Ten teams from 10U through 18U Showcase, one club, one clubhouse on Ryan Drive.</p>' +
       '<div class="hero__btns"><a class="btn btn--orange" href="tryouts.html">Join the tryout list</a><a class="btn btn--line" href="teams.html">See all 10 teams</a></div></div>' +
-      '</div>' + (hero ? '<div class="wrap">' + photo(hero, 'hero__pic') + '</div>' : '') + '</section>' +
+      '</div>' + (hero ? '<div class="wrap">' + photo(hero, 'hero__pic') + '</div>' : '') + '</section>' + (D.photos.gallery.length ? '<section class="sec" style="padding-top:22px;padding-bottom:6px"><div class="wrap"><div class="gal">' + D.photos.gallery.slice(0, 2).map(function (p) { return photo(p, 'gal__i', p.w, p.h); }).join('') + '</div></div></section>' : '') +
       '<section class="facts"><div class="wrap facts__in">' +
       '<div><b>50+</b><span>years of Drifters softball</span></div><div><b>10</b><span>teams this season</span></div><div><b>10U<i>to</i>18U</b><span>plus two College Showcase teams</span></div>' +
       '</div></section>' + seam() +

@@ -26,7 +26,11 @@ window.MD = {
   },
 
   /* Photo slots. Leave null or empty and nothing is drawn. Each photo: { src:'img/x.webp', w:1600, h:1067, alt:'', pos:'50% 30%' } */
-  photos: { hero: null, about: null, facility: null, teams: {}, gallery: [] },
+  photos: { hero: null, about: { src: 'img/photos/orange.webp', w: 1232, h: 826, alt: 'Mass Drifters team in orange after a tournament win' }, facility: null, teams: {}, gallery: [
+    { src: 'img/photos/trophies-1.webp', w: 1230, h: 825, alt: 'Mass Drifters team holding up tournament trophies' },
+    { src: 'img/photos/trophies-2.webp', w: 922, h: 836, alt: 'Mass Drifters team with trophies under the trees' },
+    { src: 'img/photos/orange.webp', w: 1232, h: 826, alt: 'Mass Drifters team in orange after a tournament win' }
+  ] },
 
   board: [
     { name: 'Casey Butler', role: 'President' },
