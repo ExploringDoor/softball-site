@@ -20,6 +20,8 @@
     return '<div class="pic ' + (cls || '') + '"' + (ratio ? ' style="aspect-ratio:' + ratio + '"' : '') + (zoom ? ' data-full="img/' + f + '.webp" data-cap="' + esc(alt) + '" tabindex="0" role="button" aria-label="Open photo"' : '') + '><img src="img/' + f + '.webp" alt="' + esc(alt || '') + '" loading="lazy"' + (pos ? ' style="object-position:' + pos + '"' : '') + '></div>';
   }
   function photo(f) { for (var i = 0; i < D.photos.length; i++) if (D.photos[i].f === f) return D.photos[i]; return null; }
+  /* Team photos keep their own shape so nobody is cropped out. Everything else sits in a 3 by 2 box. */
+  function shape(f) { var p = photo(f); return p && p.team ? p.w + '/' + p.h : '3/2'; }
   /* The club mark is a slider leaving a trail of baseballs. This draws that trail. */
   function trail(cls) {
     var pts = [[8, 46, 3], [30, 38, 4], [56, 31, 5], [86, 26, 6.5], [121, 24, 8], [161, 26, 10], [206, 33, 12.5], [257, 47, 16]];
@@ -72,7 +74,7 @@
     var d1 = {}, n1 = 0; G.levels[0].schools.forEach(function (s) { s.p.forEach(function (p) { if (!d1[p[0]]) { d1[p[0]] = 1; n1++; } }); });
     var c27 = G.classes[0];
     var showTeams = G.teams.filter(function (t) { return t.rec; });
-    var h = '<section class="hero"><div class="hero-pic">' + pic('pitcher', 'A South Texas Sliders pitcher delivers in the home white and orange', '', '60% 40%') + '</div>' +
+    var h = '<section class="hero"><div class="hero-pic">' + pic('fb/team-high-school-hankersley-field', 'South Texas Sliders high school players in orange lined up at Hankersley Baseball Field', '', '50% 45%').replace(' loading="lazy"', '') + '</div>' +
       '<div class="hero-txt"><div class="hero-in">' + eyebrow('Established 2003 | San Antonio, Texas') +
       '<h1>South Texas <em>Sliders</em></h1>' +
       '<p class="hero-sub">Select baseball from 8U through 18U, with teams and tryouts in San Antonio, Boerne, Houston and the Rio Grande Valley.</p>' +
@@ -85,6 +87,9 @@
       '<a href="about.html"><b>2003</b><span>the year the program started</span></a>' +
       '</div></section>';
 
+    h += '<section class="sec alt"><div class="wrap"><div class="sec-hd">' + eyebrow('Champions') + '<h2>Recent hardware</h2><a class="more" href="photos.html">Photos</a></div><div class="band duo">' +
+      [['fb/team-11u-fall-league-champions', '11U, 2026', 'San Antonio Fall League end of season champions.'], ['fb/team-2025-houston-super-regional-champions', 'Houston, 2025', 'Houston Super Regional NIT champions.']].map(function (x) { return '<div class="band-i">' + pic(x[0], photo(x[0]).cap, '', '', shape(x[0]), true) + '<p><b>' + x[1] + '</b>' + x[2] + '</p></div>'; }).join('') + '</div><p class="fine">Photos from the club\'s Facebook page.</p></div></section>';
+
     h += '<section class="sec"><div class="wrap"><div class="sec-hd">' + eyebrow('2026 summer') + '<h2>High school teams</h2><a class="more" href="teams.html">All teams</a></div><div class="tgrid">' +
       G.teams.map(teamCard).join('') + '</div><p class="fine">Records are 2026 summer results on the Five Tool circuit. Results shown are highlights.</p></div></section>';
 
@@ -96,13 +101,13 @@
     h += '<section class="sec"><div class="wrap two"><div>' + eyebrow('Class of 2027') + '<h2>Committed</h2><p class="lead">The newest names on a list that goes back to the class of 2004.</p><a class="btn btn-n" href="commits.html">Alumni and commitments</a></div><div class="ccards">' +
       c27.p.map(function (p) { return commitCard(p[0], p[1], '2027'); }).join('') + '</div></div></section>';
 
-    h += '<section class="sec alt"><div class="wrap"><div class="sec-hd">' + eyebrow('Banner summers') + '<h2>What a Sliders July looks like</h2><a class="more" href="photos.html">Photos</a></div><div class="band">' +
-      [['champs-2019', 2, '50% 40%'], ['mayer-2019', 0, '50% 35%'], ['lynch-2019', 4, '50% 40%']].map(function (x) { var f = D.finishes[x[1]]; return '<div class="band-i">' + pic(x[0], photo(x[0]).cap, '', x[2], '3/2', true) + '<p><b>' + esc(f.t) + '</b>' + esc(f.d) + '</p></div>'; }).join('') + '</div></div></section>';
+    h += '<section class="sec alt"><div class="wrap"><div class="sec-hd">' + eyebrow('From the archive') + '<h2>Banner summers</h2><a class="more" href="photos.html">Photos</a></div><div class="band">' +
+      [['fb/team-premier-junior-champions', { t: 'Junior Champions', d: 'Premier Baseball Junior Champions, Joplin, Missouri.' }], ['champs-2019', D.finishes[2]], ['lynch-2019', D.finishes[4]]].map(function (x) { var f = x[1]; return '<div class="band-i">' + pic(x[0], photo(x[0]).cap, '', '', shape(x[0]), true) + '<p><b>' + esc(f.t) + '</b>' + esc(f.d) + '</p></div>'; }).join('') + '</div></div></section>';
 
     h += '<section class="sec"><div class="wrap two try"><div>' + eyebrow('Become a Slider') + '<h2>Tryouts in four parts of Texas</h2><p class="lead">High school tryouts at Trinity University in San Antonio, Rice University in Houston and San Juan Municipal Ballpark in the Valley. Youth tryouts in Boerne and San Antonio.</p><div class="hero-cta"><a class="btn btn-o" href="tryouts.html">Sign up for a tryout</a><a class="btn btn-n" href="register.html">Register a player</a></div></div>' +
-      pic('batter', photo('batter').cap, 'try-pic', '38% 35%', '4/3') + '</div></section>';
+      pic('fb/team-youth-two-squads', photo('fb/team-youth-two-squads').cap, 'try-pic', '', shape('fb/team-youth-two-squads'), true) + '</div></section>';
 
-    h += '<section class="sec alt"><div class="wrap"><div class="sec-hd">' + eyebrow('News') + '<h2>Latest</h2><a class="more" href="news.html">All news</a></div><div class="ngrid">' + D.news.slice(0, 3).map(newsCard).join('') + '</div></div></section>';
+    h += '<section class="sec alt"><div class="wrap"><div class="sec-hd">' + eyebrow('News') + '<h2>Latest</h2><a class="more" href="news.html">All news</a></div><div class="ngrid">' + D.news.filter(function (n) { return n.home !== false; }).slice(0, 3).map(newsCard).join('') + '</div></div></section>';
 
     h += '<section class="aff"><div class="wrap"><p>Sponsors and affiliates</p><ul>' + D.affiliates.map(function (a) { return '<li>' + a + '</li>'; }).join('') + '</ul></div></section>';
     return h;
@@ -115,15 +120,16 @@
     return '<div class="ccard">' + avatar(n, ph) + '<div><b>' + esc(n) + '</b><span>' + esc(col) + '</span>' + (y ? '<i>Class of ' + y + '</i>' : '') + '</div></div>';
   }
   function newsCard(n) {
-    return '<a class="ncard" href="news.html#' + n.id + '">' + (n.photo ? pic(n.photo, n.title, '', photo(n.photo).pos, '3/2') : '<div class="ncard-blank">' + trail() + '</div>') + '<div class="ncard-b"><i>' + (n.date ? longDate(n.date).split(', ').slice(1).join(', ') : 'Sample post. ' + n.src) + '</i><h3>' + esc(n.title) + '</h3></div></a>';
+    return '<a class="ncard" href="news.html#' + n.id + '">' + (n.photo ? pic(n.photo, n.title, '', photo(n.photo).pos, shape(n.photo)) : '<div class="ncard-blank">' + trail() + '</div>') + '<div class="ncard-b"><i>' + (n.date ? longDate(n.date).split(', ').slice(1).join(', ') : 'Sample post. ' + n.src) + '</i><h3>' + esc(n.title) + '</h3></div></a>';
   }
 
   /* ---------- TEAMS ---------- */
   P.teams = function () {
     var h = hero('2026 summer', 'Teams', 'Sliders high school teams that played the 2026 Five Tool summer circuit, 15U through 18U. Youth and middle school teams play out of San Antonio, Boerne and Houston.');
     h += '<section class="sec"><div class="wrap"><div class="sec-hd"><h2>High school</h2></div><div class="tgrid">' + G.teams.map(teamCard).join('') + '</div><p class="fine">Team names, coaches, rosters and records are from each team\'s public Five Tool page for the 2026 summer. Results shown are highlights.</p></div></section>';
-    h += '<section class="sec alt"><div class="wrap"><div class="sec-hd"><h2>Youth and middle school</h2></div><p class="lead narrow">8U through 14U, with tryouts in Boerne, San Antonio, Houston and the Rio Grande Valley. These are the teams on the club\'s posted spring and summer schedule page.</p><div class="ygrid">' +
-      D.youth.map(function (y) { return '<div class="ycard"><b>' + y.n + '</b><span>' + y.c + '</span></div>'; }).join('') + '</div><p class="fine">Team list as posted by the club for 2025. Rosters for 14U and younger are not shown on this site.</p><div class="hero-cta"><a class="btn btn-o" href="tryouts.html">Youth tryouts</a></div></div></section>';
+    h += '<section class="sec alt"><div class="wrap"><div class="sec-hd"><h2>Youth and middle school</h2></div><p class="lead narrow">8U through 14U, with tryouts in Boerne, San Antonio, Houston and the Rio Grande Valley. These are the teams on the club\'s posted spring and summer schedule page.</p><div class="band duo yband">' +
+      ['fb/team-11u-fall-league-champions', 'fb/team-youth-two-squads'].map(function (f) { return '<figure>' + pic(f, photo(f).cap, '', '', shape(f), true) + '<figcaption>' + esc(photo(f).cap) + '</figcaption></figure>'; }).join('') + '</div><div class="ygrid">' +
+      D.youth.map(function (y) { return '<div class="ycard"><b>' + y.n + '</b><span>' + y.c + '</span></div>'; }).join('') + '</div><p class="fine">Team list as posted by the club for 2025. The club posted its 12U Kitchens roster for spring 2027 on Facebook on December 17, 2026. Rosters for 14U and younger are not shown on this site.</p><div class="hero-cta"><a class="btn btn-o" href="tryouts.html">Youth tryouts</a></div></div></section>';
     return h;
   };
   P.team = function () {
@@ -136,7 +142,6 @@
     if (t.events.length) {
       h += '<section class="sec alt"><div class="wrap"><div class="sec-hd"><h2>2026 summer highlights</h2></div><ul class="evs">' + t.events.map(function (e) { return '<li>' + tile(e[0]) + '<div><b>' + esc(e[1]) + '</b><span>' + esc(e[2]) + ' division</span></div><strong>' + e[3] + '</strong></li>'; }).join('') + '</ul><p class="fine">Win, loss and tie records by event from Five Tool. Results shown are highlights.</p></div></section>';
     }
-    if (false) h += '<section class="sec"><div class="wrap gap"><div class="gapbox"><h3>Team photo goes here</h3><p>The club has not posted a 2026 photo of this team. A wide team photo and a few action shots drop into this space.</p></div></div></section>';
     return h;
   };
 
@@ -314,7 +319,7 @@
     var M = D.mission;
     var h = hero('Established 2003', 'About the Sliders', M.lead);
     h += '<section class="sec"><div class="wrap"><div class="goals">' + M.goals.map(function (g, i) { return '<div class="goal"><span>' + (i + 1) + '</span><h3>' + g.h + '</h3><p>' + esc(g.t) + '</p></div>'; }).join('') + '</div><div class="two stds">' + [M.young, M.old].map(function (s) { return '<div class="note-card"><h3>' + s.h + '</h3><ul class="plain ticks">' + s.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div></div></section>';
-    h += '<section class="sec navy" id="titles"><div class="wrap two"><div>' + eyebrow('Championships') + '<h2>Nine banners</h2><p>Eight Premier Baseball national championships and the 2019 Texas Premier 16U West title.</p>' + pic('champs-2019', photo('champs-2019').cap, 'titles-pic', '50% 40%', '3/2', true) + '</div><ol class="titles">' + D.titles.map(function (t) { return '<li><b>' + t.y + '</b><span>' + esc(t.t) + '</span></li>'; }).join('') + '</ol></div></section>';
+    h += '<section class="sec navy" id="titles"><div class="wrap two"><div>' + eyebrow('Championships') + '<h2>Nine banners</h2><p>Eight Premier Baseball national championships and the 2019 Texas Premier 16U West title.</p>' + pic('fb/team-premier-junior-champions', photo('fb/team-premier-junior-champions').cap, 'titles-pic', '', shape('fb/team-premier-junior-champions'), true) + '<p class="fine">Premier Baseball Junior Champions, Joplin, Missouri. From the club\'s Facebook page.</p>' + '</div><ol class="titles">' + D.titles.map(function (t) { return '<li><b>' + t.y + '</b><span>' + esc(t.t) + '</span></li>'; }).join('') + '</ol></div></section>';
     h += '<section class="sec" id="coaches"><div class="wrap"><div class="sec-hd">' + eyebrow('Staff') + '<h2>Coaches</h2></div><div class="coaches">' + coachList().map(function (c) { return '<div class="coach">' + avatar(c.n) + '<div><b>' + esc(c.n) + '</b><span>' + esc(c.r) + '</span></div></div>'; }).join('') + '</div><p class="fine">High school staff as listed on each team\'s public Five Tool page for the 2026 summer. Tryout contacts are from the club\'s tryout page. Coach photos and bios drop in here.</p></div></section>';
     h += '<section class="sec alt"><div class="wrap"><div class="sec-hd"><h2>Top finishes</h2></div><ul class="fin wide">' + D.finishes.map(function (f) { return '<li><b>' + esc(f.t) + '</b>' + esc(f.d) + '</li>'; }).join('') + '</ul></div></section>';
     h += '<section class="aff"><div class="wrap"><p>Sponsors and affiliates</p><ul>' + D.affiliates.map(function (a) { return '<li>' + a + '</li>'; }).join('') + '</ul></div></section>';
@@ -330,8 +335,8 @@
 
   /* ---------- PHOTOS ---------- */
   P.photos = function () {
-    var h = hero('Photos', 'Sliders baseball', 'Photos from the club\'s own site. Tap one to open it.');
-    h += '<section class="sec"><div class="wrap"><div class="gal">' + D.photos.map(function (p) { return '<figure class="' + (p.w / p.h > 1.6 ? 'wide' : '') + '">' + pic(p.f, p.cap, '', p.pos, '3/2', true) + '<figcaption>' + esc(p.cap) + '</figcaption></figure>'; }).join('') + '</div><div class="gapbox"><h3>2026 photos go here</h3><p>The club\'s site has not added photos since 2019. Team photos and action shots from the club\'s Facebook page drop into this gallery.</p></div></div></section>';
+    var h = hero('Photos', 'Sliders baseball', 'Photos from the club\'s Facebook page and its own site. Tap one to open it.');
+    h += '<section class="sec"><div class="wrap"><div class="gal">' + D.photos.map(function (p) { return '<figure class="' + (p.w / p.h > 1.6 ? 'wide' : '') + '">' + pic(p.f, p.cap, '', p.pos, shape(p.f), true) + '<figcaption>' + esc(p.cap) + '</figcaption></figure>'; }).join('') + '</div></div></section>';
     return h;
   };
 
@@ -339,7 +344,7 @@
   P.news = function () {
     var h = hero('News', 'Sliders news', 'The club\'s own posts, plus three sample posts written from its lists and public results.');
     h += '<section class="sec"><div class="wrap narrow-col">' + D.news.map(function (n) {
-      return '<article class="post" id="' + n.id + '">' + (n.photo ? pic(n.photo, n.title, '', photo(n.photo).pos, '3/2', true) : '') + '<i>' + (n.date ? longDate(n.date).split(', ').slice(1).join(', ') : 'Sample post. ' + n.src) + '</i><h2>' + esc(n.title) + '</h2>' + n.body.map(function (b) { return '<p>' + esc(b) + '</p>'; }).join('') + (n.link ? '<a class="more" href="' + n.link[0] + '">' + n.link[1] + '</a>' : '') + '</article>';
+      return '<article class="post" id="' + n.id + '">' + (n.photo ? pic(n.photo, n.title, '', photo(n.photo).pos, shape(n.photo), true) : '') + '<i>' + (n.when ? esc(n.when) : n.date ? longDate(n.date).split(', ').slice(1).join(', ') : 'Sample post. ' + n.src) + '</i><h2>' + esc(n.title) + '</h2>' + n.body.map(function (b) { return '<p>' + esc(b) + '</p>'; }).join('') + (n.link ? '<a class="more" href="' + n.link[0] + '">' + n.link[1] + '</a>' : '') + '</article>';
     }).join('') + '</div></section>';
     return h;
   };

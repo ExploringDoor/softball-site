@@ -48,16 +48,22 @@ window.SLIDERS = {
     { t: '17U Lynch', d: 'Won the consolation championship at the 2019 Premier Baseball National Championship in Joplin, finishing the week 7-1.' }
   ],
 
+  /* team: true shows the photo whole, at its own shape. The fb/ files are from the club's Facebook page. */
   photos: [
+    { f: 'fb/team-high-school-hankersley-field', w: 1230, h: 556, team: true, cap: 'Sliders high school players at Hankersley Baseball Field, posted July 2026', pos: '50% 50%' },
+    { f: 'fb/team-11u-fall-league-champions', w: 1278, h: 840, team: true, cap: '11U, San Antonio Fall League end of season champions, 2026', pos: '50% 50%' },
+    { f: 'fb/team-youth-two-squads', w: 1200, h: 840, team: true, cap: 'Two Sliders youth squads together, posted July 2026', pos: '50% 50%' },
+    { f: 'fb/team-2025-houston-super-regional-champions', w: 1200, h: 840, team: true, cap: '2025 Houston Super Regional NIT champions', pos: '50% 50%' },
+    { f: 'fb/team-premier-junior-champions', w: 1048, h: 700, team: true, cap: 'Premier Baseball Junior Champions, Joplin, Missouri', pos: '50% 50%' },
     { f: 'pitcher', w: 1024, h: 683, cap: 'On the mound in the home whites', pos: '62% 40%' },
-    { f: 'champs-2019', w: 679, h: 453, cap: '16U O\'Hara, 2019 Texas Premier 16U West champions, Albuquerque', pos: '50% 40%' },
+    { f: 'champs-2019', team: true, w: 679, h: 453, cap: '16U O\'Hara, 2019 Texas Premier 16U West champions, Albuquerque', pos: '50% 40%' },
     { f: 'batter', w: 1600, h: 1067, cap: 'Number 21 turns on one', pos: '40% 40%' },
-    { f: 'mayer-2019', w: 683, h: 414, cap: '17U Mayer, third place at the 2019 Perfect Game WWBA National Championship, Atlanta', pos: '50% 35%' },
-    { f: 'horner-2019', w: 1600, h: 1200, cap: '16U Horner after the 2019 Premier National Tournament, Lubbock', pos: '50% 45%' },
+    { f: 'mayer-2019', team: true, w: 683, h: 414, cap: '17U Mayer, third place at the 2019 Perfect Game WWBA National Championship, Atlanta', pos: '50% 35%' },
+    { f: 'horner-2019', team: true, w: 1600, h: 1200, cap: '16U Horner after the 2019 Premier National Tournament, Lubbock', pos: '50% 45%' },
     { f: 'runner', w: 1024, h: 683, cap: 'Rounding second', pos: '75% 40%' },
-    { f: 'lynch-2019', w: 1600, h: 900, cap: '17U Lynch, consolation champions at the 2019 Premier Baseball National Championship, Joplin', pos: '50% 40%' },
+    { f: 'lynch-2019', team: true, w: 1600, h: 900, cap: '17U Lynch, consolation champions at the 2019 Premier Baseball National Championship, Joplin', pos: '50% 40%' },
     { f: 'hitter', w: 1024, h: 683, cap: 'In the box', pos: '42% 45%' },
-    { f: 'koehl-2019', w: 750, h: 541, cap: '15U Koehl, runner-up at the 2019 Texas Premier State Tournament', pos: '50% 30%' },
+    { f: 'koehl-2019', team: true, w: 750, h: 541, cap: '15U Koehl, runner-up at the 2019 Texas Premier State Tournament', pos: '50% 30%' },
     { f: 'catcher', w: 1024, h: 683, cap: 'Behind the plate', pos: '50% 45%' },
     { f: 'handshake', w: 1600, h: 1067, cap: 'Good inning', pos: '70% 35%' }
   ],
@@ -105,6 +111,7 @@ window.SLIDERS = {
 
   /* News. The 2019 items are the club's own posts. Items marked gen are written for this sample from public results and the club's own lists. */
   news: [
+    { id: 'fall-league-2026', home: false, date: '', when: 'November 2026, from the club\'s Facebook page', title: '11U wins the San Antonio Fall League', photo: 'fb/team-11u-fall-league-champions', body: ['The Sliders 11U team took home rings and the banner as 2026 end of season champions of the San Antonio Fall League, run by Five Tool Youth.'] },
     { id: 'commits-2027', gen: true, src: 'From the club\'s commitments list', date: '', title: 'Eight from the 2027 class are committed', photo: '', body: ['The club lists eight college commitments from the 2027 class so far: David Alanis (Brookhaven College), Jack Wells (University of Texas-Arlington), Cannon Cox (Webster University), Carter Peel (Texas Lutheran University), Caden Ramsey (Catawba Valley CC), Cain Chapman (Odessa Junior College), Mateo Zuniga (Ottawa University) and Kris Cruz (Our Lady of the Lake University).', 'The club\'s college lists going back to 2004 are on the alumni page.'], link: ['commits.html', 'See the alumni page'] },
     { id: 'willingham-2026', gen: true, src: 'From public Five Tool results', date: '', title: '18U Willingham goes 17-4-1 on the 2026 Five Tool summer circuit', photo: '', body: ['18U Willingham finished the 2026 Five Tool summer at 17-4-1, including a 5-0 run at the South Texas Summer Show in San Antonio and a 4-0 run at the Houston Space City Show.', 'Results are from the team\'s public Five Tool page.'], link: ['team.html?id=18u-willingham', 'Team page'] },
     { id: 'navy15-2026', gen: true, src: 'From public Five Tool results', date: '', title: '15U Navy finishes the 2026 Five Tool summer 12-4-1', photo: '', body: ['15U Navy went 4-1 at the Alex Bregman 15U World Series in Melissa, 5-2 in the Five Tool Club League and 3-1-1 playing up at the Texas 16U World Series in Franklin.', 'Results are from the team\'s public Five Tool page.'], link: ['team.html?id=15u-navy', 'Team page'] },
