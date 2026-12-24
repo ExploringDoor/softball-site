@@ -213,6 +213,10 @@ window.LLBC = {
     { f: 'w17-09', w: 960, h: 898 }, { f: 'w17-10', w: 640, h: 640 }, { f: 'w17-11', w: 960, h: 940 }, { f: 'w17-13', w: 960, h: 860 }, { f: 'w17-03', w: 960, h: 960 },
     { f: 'w17-05', w: 750, h: 750 }, { f: 'w17-07', w: 960, h: 518 }, { f: 'w17-12', w: 960, h: 960 }
   ],
+  /* REAL: home page lead. Players-only crop of the club's own Wall of Legends photo summer-sizzler-2019-b. full = the uncropped original. */
+  heroPhoto: { src: 'img/photos/hero-champions.webp', w: 820, h: 472, cap: 'Summer Sizzler, August 3 to 4, 2019', full: 'img/wall/summer-sizzler-2019-b.webp', wall: 'summer-sizzler-2019-b' },
+  /* REAL: from the club's own Facebook page. Event, date and team are not known, so the caption does not say. */
+  medals: { src: 'img/fb/medals.webp', w: 1178, h: 836, cap: 'Number one', alt: 'Living Legends team in white jerseys wearing medals around a trophy at night, holding up number one fingers' },
   /* REAL: album covers from the club's photo page, with the club's own album names. */
   albums: [
     { f: 'alb-14u-gray', cap: '14U Gray' }, { f: 'alb-14u-black', cap: '14U Black' }, { f: 'alb-13u-gray', cap: '13U Gray' }, { f: 'alb-12u-gray', cap: '12U Gray' },

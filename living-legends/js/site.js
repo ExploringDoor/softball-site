@@ -15,7 +15,8 @@
   function slug(n) { return n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function initials(n) { return n.split(' ').map(function (x) { return x.charAt(0); }).slice(0, 2).join(''); }
   function money(n) { return '$' + n.toLocaleString('en-US'); }
-  function pic(src, w, h, alt, cls, full) { return '<div class="pic ' + (cls || '') + '" style="aspect-ratio:' + w + '/' + h + '"' + (full ? ' data-full="' + full + '" data-cap="' + esc(alt || '') + '" tabindex="0" role="button" aria-label="Open photo"' : '') + '><img src="' + src + '" alt="' + esc(alt || '') + '" loading="lazy"></div>'; }
+  function pic(src, w, h, alt, cls, full, longAlt) { return '<div class="pic ' + (cls || '') + '" style="aspect-ratio:' + w + '/' + h + '"' + (full ? ' data-full="' + full + '" data-cap="' + esc(alt || '') + '" tabindex="0" role="button" aria-label="Open photo"' : '') + '><img src="' + src + '" alt="' + esc(longAlt || alt || '') + '" loading="lazy"></div>'; }
+  function medalsPic() { var m = D.medals; return pic(m.src, m.w, m.h, m.cap, '', m.src, m.alt); }
   function badge(cls) { return '<span class="badge ' + (cls || '') + '"><img src="img/badge.png" alt="Living Legends LL logo"></span>'; }
   function eyebrow(t) { return '<p class="eyebrow">' + t + '</p>'; }
   function head(title, sub, eb) { return '<section class="phead stripes"><div class="wrap">' + (eb ? eyebrow(eb) : '') + '<h1>' + title + '</h1>' + (sub ? '<p class="phead__sub">' + sub + '</p>' : '') + '</div></section>'; }
@@ -56,7 +57,8 @@
 
   /* ---------- HOME ---------- */
   P.home = function () {
-    var strip = D.wall.slice(0, 9).map(function (w) { return '<figure class="wallcard">' + pic('img/wall/' + w.f + '.webp', w.w, w.h, w.cap || 'Wall of Legends', '', 'img/wall/' + w.f + '.webp') + '<figcaption>' + esc(w.cap || 'Wall of Legends') + '</figcaption></figure>'; }).join('');
+    var H = D.heroPhoto, pgn = D.numbers[2];
+    var strip = D.wall.filter(function (w) { return w.f !== H.wall; }).slice(0, 9).map(function (w) { return '<figure class="wallcard">' + pic('img/wall/' + w.f + '.webp', w.w, w.h, w.cap || 'Wall of Legends', '', 'img/wall/' + w.f + '.webp') + '<figcaption>' + esc(w.cap || 'Wall of Legends') + '</figcaption></figure>'; }).join('');
     var nums = D.numbers.map(function (n) { return '<div class="num"><b>' + n.n + '</b><span>' + n.label + '</span><i>' + n.src + '</i></div>'; }).join('');
     var news = D.news.slice(0, 3).map(newsCard).join('');
     var ages = {}; D.teams.forEach(function (t) { (ages[t.age] = ages[t.age] || []).push(t); });
@@ -65,12 +67,14 @@
     var stars = ['Preston Jetson', 'Shaurya Jain', 'Hayden Griep', 'Joseph Murai', 'Eliah Laureles', 'Julian Valadez'].map(function (n) { var p = playerByName(n); return '<a class="starrow" href="player.html?id=' + p.id + '"><b>' + esc(p.name) + '</b><span>' + p.pos + (p.pos2 ? ' / ' + p.pos2 : '') + ' &middot; Class of ' + p.cls + '</span><i>PG all-tournament' + (D.honors[n].length > 1 ? ' x' + D.honors[n].length : '') + '</i></a>'; }).join('');
     var staff = D.coaches.filter(function (c) { return !c.nophoto; }).slice(0, 6).map(function (c) { return '<a class="staffmini" href="coaches.html#' + c.id + '">' + coachFace(c) + '<b>' + esc(c.name) + '</b><span>' + esc(c.role) + '</span></a>'; }).join('');
     return '<section class="hero stripes"><div class="wrap hero__in">' +
-      '<div class="hero__mark">' + badge('badge--xl') + '<p class="hero__tag"><b>Santa Clara, California</b><span>Travel baseball, 10U to 18U</span><span>Since 2015</span></p></div>' +
-      '<div class="hero__txt">' + eyebrow('Santa Clara, California &middot; Travel baseball, 10U to 18U') +
+      '<figure class="hero__photo">' + pic(H.src, H.w, H.h, H.cap, '', H.full, 'Living Legends players in champions shirts and medals with their trophy, holding up number one fingers').replace('loading="lazy"', 'fetchpriority="high"') + '<figcaption>' + esc(H.cap) + '</figcaption></figure>' +
+      '<div class="hero__mark">' + badge('badge--xl') + '<a class="hero__num" href="championships.html"><b>' + pgn.n + '</b><span>' + pgn.label + '</span></a></div>' +
+      '<div class="hero__txt">' + eyebrow('Santa Clara, California &middot; Travel baseball, 10U to 18U &middot; Since 2015') +
       '<h1>Play like a Legend.<br>Live like a Legend.</h1>' +
       '<p class="hero__lead">A tougher brand of baseball in a fun, positive, family-friendly program. Invite only.</p>' +
       '<div class="hero__btns"><a class="btn btn--ink" href="tryouts.html">Request a tryout ' + arrow() + '</a><a class="btn btn--line" href="teams.html">See the teams</a></div></div>' +
       '</div></section>' +
+      '<section class="sec feat"><div class="wrap feat__in"><figure class="feat__pic">' + medalsPic() + '</figure><div><h2>' + esc(D.medals.cap) + '</h2><p>Medals on, trophy up front.</p><a class="more" href="photos.html">More photos ' + arrow() + '</a><p class="note">Photo from the club\'s Facebook page.</p></div></div></section>' +
       '<section class="wallstrip"><div class="wrap wallstrip__hd"><h2>Wall of Legends</h2><a class="more" href="championships.html">Every title ' + arrow() + '</a></div><div class="wallstrip__row" tabindex="0" aria-label="Championship team photos, scroll sideways">' + strip + '</div></section>' +
       '<section class="nums stripes stripes--dark"><div class="wrap nums__in">' + nums + '</div></section>' +
       '<section class="sec"><div class="wrap"><div class="sec__hd"><h2>Latest</h2><a class="more" href="news.html">All news ' + arrow() + '</a></div><div class="newsgrid">' + news + '</div></div></section>' +
@@ -192,7 +196,7 @@
       '<section class="nums stripes stripes--dark"><div class="wrap nums__in">' + D.numbers.slice(0, 3).map(function (n) { return '<div class="num"><b>' + n.n + '</b><span>' + n.label + '</span><i>' + n.src + '</i></div>'; }).join('') + '</div></section>' +
       '<section class="sec"><div class="wrap"><div class="sec__hd"><h2>Recent top three finishes</h2></div><ul class="pglist">' + pg + '</ul><p class="note">From the club\'s Perfect Game organization page, which lists 93 top three finishes in all: 15 titles, 27 runner up and 51 third place.</p></div></section>' +
       '<section class="sec sec--fog"><div class="wrap"><div class="sec__hd"><h2>Title games by year</h2><div class="seg" id="ytabs" role="group" aria-label="Year">' + tabs + '</div></div>' + panes + '<p class="note">Lists and MVPs are the club\'s own, from its 2017, 2018 and Spring 2019 championship pages.</p></div></section>' +
-      '<section class="sec"><div class="wrap"><div class="sec__hd"><h2>The Wall</h2></div><div class="gal">' + gal + '</div><p class="note">Team photos from the club\'s Wall of Legends, 2017 to 2019. Tap a photo to open it.</p></div></section>' + cta();
+      '<section class="sec"><div class="wrap"><div class="sec__hd"><h2>The Wall</h2></div><figure class="gitem gitem--lead">' + medalsPic() + '<figcaption>' + esc(D.medals.cap) + '. From the club\'s Facebook page.</figcaption></figure><div class="gal">' + gal + '</div><p class="note">All other team photos are from the club\'s Wall of Legends, 2017 to 2019. Tap a photo to open it.</p></div></section>' + cta();
   };
 
   /* ---------- SCHEDULE ---------- */
@@ -352,8 +356,8 @@
     var fl = D.fields.map(function (a) { return '<figure class="gitem">' + pic('img/photos/' + a.f + '.webp', 16, 9, a.cap, '', 'img/photos/' + a.f + '.webp') + '<figcaption>' + esc(a.cap) + '</figcaption></figure>'; }).join('');
     var gal = D.wall.map(function (w) { return '<figure class="gitem">' + pic('img/wall/' + w.f + '.webp', w.w, w.h, w.cap || 'Wall of Legends', '', 'img/wall/' + w.f + '.webp') + (w.cap ? '<figcaption>' + esc(w.cap) + '</figcaption>' : '') + '</figure>'; }).join('');
     return head('Photos', 'Title teams, team albums and days at the field. Tap any photo to open it.', 'Gallery') +
-      '<section class="sec"><div class="wrap"><div class="sec__hd"><h2>Wall of Legends</h2></div><div class="gal">' + gal + '</div></div></section>' +
-      '<section class="sec sec--fog"><div class="wrap"><div class="sec__hd"><h2>Team albums</h2></div><div class="gal gal--even">' + alb + '</div><div class="sec__hd sec__hd--gap"><h2>At the field</h2></div><div class="gal gal--wide">' + fl + '</div><p class="note">All photos are from the club\'s own site. Album names are the club\'s.</p></div></section>' + cta();
+      '<section class="sec"><div class="wrap"><figure class="gitem gitem--lead">' + medalsPic() + '<figcaption>' + esc(D.medals.cap) + '. From the club\'s Facebook page.</figcaption></figure><div class="sec__hd sec__hd--gap"><h2>Wall of Legends</h2></div><div class="gal">' + gal + '</div></div></section>' +
+      '<section class="sec sec--fog"><div class="wrap"><div class="sec__hd"><h2>Team albums</h2></div><div class="gal gal--even">' + alb + '</div><div class="sec__hd sec__hd--gap"><h2>At the field</h2></div><div class="gal gal--wide">' + fl + '</div><p class="note">All photos are from the club\'s own site, apart from the one at the top, which is from its Facebook page. Album names are the club\'s.</p></div></section>' + cta();
   };
   P.news = function () {
     var id = qs('id'), n = D.news.filter(function (x) { return x.id === id; })[0];
