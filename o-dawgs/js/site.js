@@ -102,7 +102,7 @@
       '<div class="hero__txt"><p class="kick kick--w">Opelika, Alabama · 7U to 15U</p><h1>Opelika\'s travel ball club</h1>' +
       '<p class="hero__sub">Nine teams. Four tournament titles this fall. Started in Opelika with one 9U team, and still here to teach the game.</p>' +
       '<div class="btns"><a class="btn btn--red" href="tryouts.html">Tryouts</a><a class="btn btn--line" href="teams.html">Our teams</a></div></div>' +
-      (ph ? '<div class="hero__pic">' + pic(ph, 16, 9, 'O Dawgs Baseball') + '</div>' : '') +
+      (ph ? '<div class="hero__pic">' + pic(ph, 3, 2, 'O Dawgs players showing their championship rings') + '</div>' : '') +
       '</div></section>' + trim() +
       sec('sec--tight', numbers()) +
       sec('sec--ink', kicker('Fall 2026') + '<h2>Four titles in six weeks</h2><p class="lede">From the 8U team in Auburn to the 15U team in LaGrange, four O Dawgs teams won a Perfect Game tournament between September 27 and November 8.</p><div class="wins">' + champTeams().map(titleCard).join('') + '</div><p class="more"><a href="schedule.html">All results and titles ' + arrow() + '</a></p>') +
@@ -213,8 +213,8 @@
   P.tryouts = function () {
     var S = D.tryouts.sessions, ages = D.teams.map(function (t) { return t.name; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
     return phead('Tryouts', 'Seven years old to fifteen. Tell us who is coming and we will have a spot for him.', 'Be a Dawg') +
-      sec('', '<div class="split"><div><h2>Sessions ' + smp() + '</h2><p class="lede">The club has not posted tryout dates. These are placeholders to show how sign up works.</p><div class="up">' + S.map(function (s) {
-        return '<div class="up__row">' + tile(s.date) + '<div><b>' + s.ages + '</b><span>' + s.time + ' · ' + esc(s.place) + '</span></div>' + smp() + '</div>';
+      sec('', '<div class="split"><div><h2>Spring 2027 tryouts</h2><p class="lede">West Ridge Park, 1600 Covington Ave, Opelika. Age group is set by the player\'s age on May 1, 2027. 13U to 16U tryouts come in April, after school ball.</p><div class="up">' + S.map(function (s) {
+        return '<div class="up__row">' + tile(s.date) + '<div><b>' + s.ages + '</b><span>' + s.time + ' · ' + esc(s.place) + '</span></div></div>';
       }).join('') + '</div><h3 class="h3">What to bring</h3><ul class="ticks">' + D.tryouts.bring.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul>' +
         '<p>Questions before you sign up? Email <a href="mailto:' + C.email + '">' + C.email + '</a>.</p></div>' +
         '<div><form class="form" id="tryForm" novalidate><h2>Sign up</h2>' +

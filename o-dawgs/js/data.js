@@ -24,8 +24,8 @@ window.ODAWGS = {
 
   /* Lead: add photos here. hero = one wide photo (1600x900 or so). gallery = [file, width, height, caption]. */
   photos: {
-    hero: '',
-    gallery: []
+    hero: 'img/photos/rings.webp',
+    gallery: [['rings.webp', 1232, 826, 'Showing off the rings'], ['state.webp', 1232, 826, 'USSSA Fall State champions'], ['pg-champs.webp', 1216, 826, 'Perfect Game tournament champions']]
   },
 
   /* Perfect Game organization page totals (real). */
@@ -260,13 +260,16 @@ window.ODAWGS = {
     ]
   },
 
-  /* SAMPLE: the club does not post tryout dates or fees. */
+  /* REAL: spring 2027 tryout dates from the club's own flyer on its Facebook page. */
   tryouts: {
-    sample: true,
+    sample: false,
     sessions: [
-      { date: '2027-01-09', time: '9:00 AM', ages: '7U to 10U', place: 'Field to be announced, Opelika' },
-      { date: '2027-01-09', time: '1:00 PM', ages: '11U to 13U', place: 'Field to be announced, Opelika' },
-      { date: '2027-01-10', time: '2:00 PM', ages: '14U and 15U', place: 'Field to be announced, Opelika' }
+      { date: '2027-01-09', time: '2:00 PM', ages: '7U, also January 10', place: 'Field 1, West Ridge Park' },
+      { date: '2027-01-09', time: '2:00 PM', ages: '8U, also January 10', place: 'Field 2, West Ridge Park' },
+      { date: '2027-01-10', time: '2:00 PM', ages: '10U, also January 17', place: 'Field 4, West Ridge Park' },
+      { date: '2027-01-16', time: '2:00 PM', ages: '9U, also January 17', place: 'Field 3, West Ridge Park' },
+      { date: '2027-01-16', time: '2:00 PM', ages: '11U, also January 17', place: 'Field 6, West Ridge Park' },
+      { date: '2027-01-16', time: '2:00 PM', ages: '12U, also January 17', place: 'Field 7, West Ridge Park' }
     ],
     bring: ['Glove, bat, helmet and cleats', 'Baseball pants and a water bottle', 'Catchers: your own gear if you have it', 'A parent or guardian to sign you in']
   },
