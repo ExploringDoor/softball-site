@@ -74,7 +74,7 @@
       '<div><h4>Club</h4><a href="teams.html">Teams</a><a href="players.html">Players</a><a href="alumni.html">Alumni</a><a href="coaches.html">Coaches</a><a href="sample.html">Sample teams</a></div>' +
       '<div><h4>Join</h4><a href="tryouts.html">Tryouts</a><a href="register.html">Tryout sign up</a><a href="calendar.html">Calendar</a><a href="training.html">Training</a><a href="gyms.html">Gyms and practice</a></div>' +
       '<div><h4>More</h4><a href="about.html">About</a><a href="super24.html">Super 24</a><a href="store.html">Team store</a><a href="photos.html">Photos</a><a href="contact.html">Contact</a><a href="tour.html">Take the tour</a></div>' +
-      '</div><div class="wrap foot-base"><span>D-1 Elite Washington, 2026</span><span>Sample site. Club facts read from d1elite.com on ' + esc(C.asOf) + '.</span></div></footer>';
+      '</div><div class="wrap foot-base"><span>D-1 Elite Washington, 2026</span><span>Sample site. Club facts read from d1elite.com on ' + esc(C.asOf) + '.</span><a class="foot-admin" href="edit.html">Admin</a></div></footer>';
   }
 
   function pageHead(kicker, title, sub, crumb) {
