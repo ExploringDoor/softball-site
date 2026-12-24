@@ -20,7 +20,6 @@
     var g = gp(id);
     return '<div class="pic ' + (cls || '') + '" style="aspect-ratio:' + (ratio || (g[1] + '/' + g[2])) + '"' + (zoom === false ? '' : ' data-full="img/photos/' + id + '.webp" data-cap="' + esc(g[4]) + '" tabindex="0" role="button" aria-label="Open photo: ' + esc(g[3]) + '"') + '><img src="img/photos/' + id + '.webp" alt="' + esc(g[3]) + '" loading="lazy" width="' + g[1] + '" height="' + g[2] + '"' + (pos ? ' style="object-position:' + pos + '"' : '') + '></div>';
   }
-  function eager(h) { return h.replace('loading="lazy"', 'fetchpriority="high"'); }
   function team(id) { return D.teams.filter(function (t) { return t.id === id; })[0]; }
   function tel(p) { return 'tel:' + p.replace(/\D/g, ''); }
   function map(a) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(a); }
@@ -66,6 +65,16 @@
       '</div><p class="ft__note">Sample site built for CT Northstars by Main Line Web Design. Not the club\'s official site.</p></div></footer>';
   }
 
+  /* ---------- Result tiles (the club's own Facebook graphics) ---------- */
+  var FB = 'From the club\'s Facebook page';
+  function rtile(r, now) {
+    return '<div class="pic rtile" style="aspect-ratio:' + r.w + '/' + r.h + '" data-full="img/fb/' + r.img + '.webp" data-cap="' + FB + '" tabindex="0" role="button" aria-label="Open photo: ' + esc(r.alt) + '"><img src="img/fb/' + r.img + '.webp" alt="' + esc(r.alt + '. ' + r.rec + ', champions') + '" ' + (now ? 'fetchpriority="high"' : 'loading="lazy"') + ' width="' + r.w + '" height="' + r.h + '"></div>';
+  }
+  function rrows(list) {
+    return '<ul class="res">' + list.map(function (r) { return '<li><div><b>' + r.cls + ' ' + r.side + '</b><span>' + r.event + ' &middot; Coach Katie</span></div><p><b>' + r.rec + '</b><span>Champions</span></p></li>'; }).join('') + '</ul><p class="cap">' + FB + '.</p>';
+  }
+  function rfor(id) { return D.results.filter(function (r) { return r.group === id; }); }
+
   /* ---------- Shared blocks ---------- */
   function teamCard(t) {
     return '<a class="tcard" href="team.html?id=' + t.id + '">' + pic(t.photo, '4/3', t.id === 'girls-hs' ? '50% 0' : '50% 50%', '', false) + '<div class="tcard__b"><span class="tcard__s">' + t.side + '</span><span class="tcard__g">' + t.grade + '</span><span class="tcard__c">' + t.circuit + '</span><span class="tcard__go">Team page</span></div></a>';
@@ -102,12 +111,15 @@
     return '<section class="hero"><div class="wrap hero__in">' +
       '<div><p class="hero__kick">AAU basketball &middot; Canton and Hartford, Connecticut</p>' +
       '<h1>Connecticut\'s <em>longest running</em> AAU program.</h1></div>' +
-      '<div class="hero__pic">' + eager(pic('girls-black-2017', '4/3', '50% 30%')) + '<p class="hero__tag"><b>30th year.</b> Boys and girls, 3rd to 12th grade.</p></div>' +
+      '<div class="hero__pic"><div class="rcluster">' + D.results.slice(0, 5).filter(function (r) { return r.img !== '2029-junior-hoophall'; }).map(function (r) { return rtile(r, 1); }).join('') + '</div><p class="hero__tag"><b>30th year.</b> Boys and girls, 3rd to 12th grade.</p></div>' +
       '<div><p class="hero__sub">Thirty years of boys and girls basketball. Elite teams on the UA Rise, ZGXL and Hoop Group circuits, younger teams learning the game the right way, and a home court of our own at the Northstars SportsPlex in Canton.</p>' +
       '<div class="btns"><a class="btn btn--red" href="tryouts.html#signup">Tryout sign up</a><a class="btn btn--line" href="camps.html">Clinics and camps</a></div>' +
       '<a class="hero__next" href="tournaments.html">' + tile('2026-12-26') + '<div><b>Holiday Shootout</b><span>December 26 to 27 at the SportsPlex. Boys and girls, 3rd to 8th grade.</span></div></a></div>' +
       '</div></section>' +
       '<div class="circ"><div class="circ__in"><small>2026-27 circuits</small><span>' + STAR + 'UA Rise</span><span>' + STAR + 'ZGXL</span><span>' + STAR + 'Hoop Group</span></div></div>' + slash() +
+
+      sec('sec--mist', head('Recent results', 'Seven brackets, seven titles', 'Northstars teams by class year, from 2028 down to 2035.', ['schedule.html#recent', 'Schedule and results']) +
+        '<div class="rgrid">' + D.results.map(function (r) { return rtile(r); }).join('') + '<a class="rmore" href="tryouts.html#signup"><b>Be on the next one</b><span>Tryout sign up</span></a></div>' + rrows(D.results), 'recent') +
 
       sec('', head('Teams', 'Find your group', 'Northstars teams run from 3rd grade through 12th grade for girls and boys, in four seasons a year. Tap a group for its page.', ['teams.html', 'All teams']) +
         '<div class="tgrid">' + D.teams.map(teamCard).join('') + '</div>') +
@@ -130,35 +142,36 @@
 
       sec('', head('Who runs it', 'The DaCostas', 'Katie and Ray DaCosta direct the program and still coach in it.', ['coaches.html', 'Coaches and about']) + '<div class="dir">' + dirCard(D.directors[0], C.katie, 1) + dirCard(D.directors[1], C.ray, 1) + '</div>') +
 
-      sec('sec--ink', head('Photos', 'Champions in red and black', 'Club photos from the 2017 and 2018 seasons.', ['photos.html', 'All photos']) +
-        '<div class="strip">' + ['girls-trophy-2017', 'boys-vertical-2018', 'girls-fusion-2018', 'boys-trophy-2017'].map(function (i) { return pic(i, '4/3', i === 'girls-fusion-2018' ? '50% 0' : '50% 50%'); }).join('') + '</div>') +
+      sec('sec--ink', head('Photos', 'From the archive', 'Club photos from the 2017 and 2018 seasons.', ['photos.html', 'All photos']) +
+        '<div class="strip">' + ['girls-black-2017', 'boys-vertical-2018', 'girls-fusion-2018', 'boys-trophy-2017'].map(function (i) { return pic(i, '4/3', i === 'girls-fusion-2018' ? '50% 0' : '50% 50%'); }).join('') + '</div>') +
 
       cta('Come be part of the family', 'Tryouts are $20 and you only need to attend one.');
   };
 
   P.teams = function () {
     return ph('Teams', 'Girls and boys, 3rd grade through 12th grade, in four seasons a year.') +
-      sec('', '<div class="tgrid">' + D.teams.map(teamCard).join('') + '</div><p class="cap" style="margin-top:14px">These are the four groups the club holds tryouts for. The club\'s site has not posted its 2026-27 team by team list, so this sample does not guess at one. Each team gets its own page with roster, coach and schedule once the list is in.</p>') +
-      sec('sec--mist', head('Two levels', 'Elite teams and State teams', 'High school age players are placed at one of two levels after tryouts.') +
+      sec('', '<div class="tgrid">' + D.teams.map(teamCard).join('') + '</div><p class="cap" style="margin-top:14px">These are the four groups the club holds tryouts for. Each team gets its own page with roster, coach and schedule.</p>') +
+      sec('sec--mist', head('Teams by class', 'Recent champions', 'Class years, records and results from the club\'s own graphics.') + '<div class="rgrid rgrid--7">' + D.results.map(function (r) { return rtile(r); }).join('') + '</div>' + rrows(D.results)) +
+      sec('', head('Two levels', 'Elite teams and State teams', 'High school age players are placed at one of two levels after tryouts.') +
         '<div class="cards"><div class="card"><h3>Northstars Elite</h3><p class="when">Circuit teams</p><p>Girls play the UA Rise Circuit at 15U, 16U and 17U. Boys play the ZGXL Circuit and the Hoop Group Circuit. Eleven spring tournaments, two practices a week, and college showcase weekends.</p></div>' +
         '<div class="card"><h3>Northstars State</h3><p class="when">State and regional teams</p><p>Eight spring tournaments and two practices a week, with the same coaching and the same uniforms and backpacks.</p></div></div>' +
         '<p style="margin-top:22px;font-weight:700">College showcase tournaments on the club\'s list</p><ul class="ticks" style="grid-template-columns:1fr 1fr">' + D.showcases.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul>') +
-      sec('', head('Seasons', 'Year round', 'What each season includes, as the club posts it.') + '<div class="cards cards--4">' + D.seasons.map(function (s) { return '<div class="card"><h3>' + s.name + '</h3><p class="when">' + s.when + '</p><ul class="ticks">' + s.lines.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>') +
+      sec('sec--mist', head('Seasons', 'Year round', 'What each season includes, as the club posts it.') + '<div class="cards cards--4">' + D.seasons.map(function (s) { return '<div class="card"><h3>' + s.name + '</h3><p class="when">' + s.when + '</p><ul class="ticks">' + s.lines.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>') +
       cta('Ready to try out?', 'Pre-register online. $20, and you only have to attend one date.');
   };
 
   P.team = function () {
-    var t = team(qs('id')) || D.teams[0], hs = /hs/.test(t.id);
+    var t = team(qs('id')) || D.teams[0], hs = /hs/.test(t.id), rs = rfor(t.id);
     document.title = 'CT Northstars ' + t.short + ' | Sample site';
     return ph(t.side + '<br><span class="red">' + t.grade + '</span>', t.blurb, ['teams.html', 'All teams']) +
-      sec('', '<div class="split"><div>' + pic(t.pics[0]) + '<p class="cap">' + gp(t.pics[0])[4] + '</p></div><div>' + eyebrow('How it works') + '<h2>' + t.short + '</h2>' +
+      sec('', '<div class="split"><div>' + eyebrow('Recent results') + '<div class="' + (rs.length > 1 ? 'rcluster' : 'rone') + '">' + rs.map(function (r) { return rtile(r, 1); }).join('') + '</div>' + rrows(rs) + '</div><div>' + eyebrow('How it works') + '<h2>' + t.short + '</h2>' +
         '<div class="cards" style="margin-top:18px;grid-template-columns:1fr">' + t.levels.map(function (l) { return '<div class="card"><h3>' + l[0] + '</h3><p>' + l[1] + '</p></div>'; }).join('') + '</div>' +
         '<div class="btns"><a class="btn btn--red" href="tryouts.html#signup">Tryout sign up</a>' + (hs ? '<a class="btn btn--line" href="players.html">Players board</a>' : '<a class="btn btn--line" href="camps.html">Clinics</a>') + '</div></div></div>') +
       sec('sec--mist', head('Roster', 'This season\'s roster', 'The club has not published 2026-27 rosters, so no player names are shown here.') +
         '<div class="tblw"><table class="tbl"><thead><tr><th>No.</th><th>Player</th><th>' + (hs ? 'Class' : 'Grade') + '</th><th>Pos.</th></tr></thead><tbody><tr><td colspan="4" style="font-weight:400;white-space:normal;color:#5c5c61">Roster goes here: number, name, ' + (hs ? 'grad year' : 'grade') + ' and position, one tap from the coach\'s phone. ' + (hs ? 'High school players can each get a recruiting page like the <a href="player.html">Sample Player</a>.' : 'For 3rd to 8th grade teams we show first name and last initial only.') + '</td></tr></tbody></table></div>' +
         '<p class="cap">Team by team pages (coach, practice nights, tournament schedule) are built from the same list.</p>') +
       sec('', '<div class="split"><div>' + head('Results', 'Titles and medals', 'Highlights from the standings the club has posted. Not every result is listed.') + '<ul class="ticks">' + t.titles.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><p style="margin-top:20px"><a class="more" href="schedule.html#results">All posted results</a></p></div>' +
-        '<div class="strip" style="grid-template-columns:1fr 1fr">' + t.pics.slice(1).map(function (i) { return '<div>' + pic(i, '4/3', /fusion-2018|classic-2018|huddle|team-2017/.test(i) ? '50% 0' : '50% 50%') + '<p class="cap">' + gp(i)[4] + '</p></div>'; }).join('') + '</div></div>') +
+        '<div class="strip" style="grid-template-columns:1fr 1fr">' + t.pics.map(function (i, n) { return n === 0 ? '<div style="grid-column:1/-1">' + pic(i) + '<p class="cap">' + gp(i)[4] + '</p></div>' : '<div>' + pic(i, '4/3', /fusion-2018|classic-2018|huddle|team-2017/.test(i) ? '50% 0' : '50% 50%') + '<p class="cap">' + gp(i)[4] + '</p></div>'; }).join('') + '</div></div>') +
       cta('Play for the Northstars', 'Tryouts are $20. You only have to attend one.');
   };
 
@@ -201,7 +214,8 @@
         '<div class="tblw"><table class="tbl"><thead><tr><th>2026</th><th>Tournament</th><th>Grades</th></tr></thead><tbody>' + D.tournaments.map(function (t) { return '<tr><td>' + t.date + '</td><td>' + esc(t.name) + '</td><td>' + t.grades + '</td></tr>'; }).join('') + '</tbody></table></div>') +
       sec('', head('Team schedules', 'Your team\'s weekends', 'Each team page carries its own practice nights and tournament weekends. The layout below is a sample.') +
         '<div class="dates"><div>' + tile('2027-04-10') + '<div><b class="t">Sample tournament weekend ' + smp() + '</b><span class="s">Pool games Saturday, bracket Sunday. Gym address opens in maps.</span></div></div><div>' + tile('2027-04-13') + '<div><b class="t">Practice ' + smp() + '</b><span class="s">Northstars SportsPlex, 310 Albany Turnpike, Canton</span></div></div></div>') +
-      sec('sec--mist', head('Results', 'Titles and medals', 'Highlights from the state tournament and tournament standings the club has posted. Results shown are highlights, not a full record.') +
+      sec('sec--mist', head('Recent results', 'Current teams', 'Class years and records as the club posted them. The graphics give no dates, so none are shown.') + '<div class="rgrid rgrid--7">' + D.results.map(function (r) { return rtile(r); }).join('') + '</div>' + rrows(D.results), 'recent') +
+      sec('', head('Results', 'Titles and medals', 'Highlights from the state tournament and tournament standings the club has posted. Results shown are highlights, not a full record.') +
         '<div>' + D.history.map(function (y) { return '<div class="yr"><b>' + y[0] + '</b><ul>' + y[1].map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>', 'results') +
       cta('See you at the SportsPlex', '310 Albany Turnpike, Canton.');
   };
@@ -313,15 +327,16 @@
   };
 
   P.photos = function () {
-    return ph('Photos', 'Club photos from the Northstars\' own site. Tap any photo to open it.') +
-      sec('', '<div class="gal">' + D.gallery.map(function (g) { return pic(g[0]); }).join('') + '</div><p class="cap" style="margin-top:10px">Team photos are from the 2017 and 2018 seasons, the most recent the club has on its site. New season albums upload from a phone.</p>') +
+    return ph('Photos', 'Team photos from the club\'s Facebook page and its own site. Tap any photo to open it.') +
+      sec('sec--mist', head('Recent', 'Current teams by class') + '<div class="rgrid rgrid--7">' + D.results.map(function (r) { return rtile(r); }).join('') + '</div><p class="cap">' + FB + '.</p>') +
+      sec('', head('Archive', '2017 and 2018') + '<div class="gal">' + D.gallery.map(function (g) { return pic(g[0]); }).join('') + '</div><p class="cap" style="margin-top:10px">Archive team photos are from the club\'s own site. New season albums upload from a phone.</p>') +
       sec('sec--mist', head('Flyers', 'From the club', 'The club\'s current flyers, full size.') + '<div class="btns" style="margin-top:0">' + [['holiday-shootout', 'Holiday Shootout'], ['winter-league', 'Winter League'], ['open-gym', 'Friday open gym'], ['tryouts-hs', 'High school tryouts'], ['tryouts-38', '3rd to 8th tryouts'], ['fall-tryouts', 'Fall tryouts'], ['tournaments-2026', '2026 tournaments']].map(function (f) { return '<button type="button" class="btn btn--line btn--sm" data-full="img/flyers/' + f[0] + '.webp" data-cap="The club\'s own flyer">' + f[1] + '</button>'; }).join('') + '</div>');
   };
 
   P.news = function () {
     return ph('News', 'From the club\'s own announcements.') +
       sec('', '<div class="cards">' + D.news.map(function (n) { return '<article class="card"><span class="pill' + (n.tag === 'Program' || n.tag === 'Award' ? '' : ' pill--ink') + '">' + n.tag + '</span><h3>' + esc(n.t) + '</h3><p>' + esc(n.b) + '</p></article>'; }).join('') + '</div><p class="cap" style="margin-top:14px">Written from announcements on the club\'s site. On the live site a director posts news from a phone, with a photo, in about a minute.</p>') +
-      sec('sec--mist', '<div class="split"><div>' + pic('fusion-banner-2018') + '<p class="cap">' + gp('fusion-banner-2018')[4] + '</p></div><div>' + eyebrow('Results') + '<h2>Every title in one place</h2><p class="lead" style="margin-top:14px">State medals and tournament wins the club has posted, by year.</p><div class="btns"><a class="btn btn--ink" href="schedule.html#results">Titles and medals</a></div></div></div>');
+      sec('sec--mist', '<div class="split"><div>' + '<div class="pic rsmall" style="aspect-ratio:304/290"><img src="img/fb/photo-2029-hoophall.webp" alt="Class of 2029 girls in black champions shirts with a trophy" loading="lazy" width="304" height="290"></div><p class="cap">Class of 2029 Girls. ' + FB + '.</p></div><div>' + eyebrow('Results') + '<h2>Every title in one place</h2><p class="lead" style="margin-top:14px">Recent tournament titles by class, plus the state medals and tournament wins the club has posted by year.</p><div class="btns"><a class="btn btn--ink" href="schedule.html#recent">Recent results</a><a class="btn btn--line" href="schedule.html#results">Titles and medals</a></div></div></div>');
   };
 
   P.contact = function () {

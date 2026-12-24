@@ -35,7 +35,20 @@ window.CNS = {
     ['clinic-sportsplex', 1179, 566, 'Players in defensive stance during a clinic at the Northstars SportsPlex', 'Clinic at the Northstars SportsPlex, Canton']
   ],
 
-  /* Program groups: exactly the four groups the club holds tryouts for. The club's site does not post a 2026-27 team list. */
+  /* Result tiles from the club's own Facebook graphics. Class, record, result and coach are printed on each tile.
+     The tiles were cropped below the event name, so check `event` against the original post before changing it.
+     The graphics give no dates, so none are shown. group = team page the class year belongs to. */
+  results: [
+    { img: '2029-junior-hoophall', w: 336, h: 390, cls: 'Class of 2029', side: 'Girls', event: 'Junior HoopHall', rec: '3-0', group: 'girls-hs', alt: 'Class of 2029 girls in black champions shirts with a trophy' },
+    { img: '2029-boys-battle-belt', w: 332, h: 382, cls: 'Class of 2029', side: 'Boys', event: 'ZG Battle For the Belt', rec: '3-1', group: 'boys-hs', alt: 'Class of 2029 boys in white ZG champions shirts holding a championship belt' },
+    { img: '2028-grand-finale', w: 340, h: 390, cls: 'Class of 2028', side: 'Girls', event: 'ZG NY Grand Finale', rec: '3-0', group: 'girls-hs', alt: 'Class of 2028 girls in black Northstars uniforms' },
+    { img: '2034-2035-battle-belt', w: 332, h: 384, cls: 'Class of 2034 and 2035', side: 'Boys', event: 'ZG Battle For the Belt', rec: '5-0', group: 'boys-38', alt: 'Class of 2034 and 2035 boys in white ZG champions shirts holding a championship belt' },
+    { img: '2032-clash-of-champions', w: 332, h: 382, cls: 'Class of 2032', side: 'Girls', event: 'ZG Clash of Champions', rec: '4-0', group: 'girls-38', alt: 'Class of 2032 girls in orange shirts in front of the Northstars mural' },
+    { img: '2029-girls-battle-belt', w: 332, h: 382, cls: 'Class of 2029', side: 'Girls', event: 'ZG Battle For the Belt', rec: '4-0', group: 'girls-hs', alt: 'Class of 2029 girls in white ZG champions shirts with a championship belt in front of the Northstars mural' },
+    { img: '2029-clash-of-champions', w: 330, h: 382, cls: 'Class of 2029', side: 'Girls', event: 'ZG Clash of Champions', rec: '3-0', group: 'girls-hs', alt: 'Class of 2029 girls in black Northstars uniforms on the court' }
+  ],
+
+  /* Program groups: exactly the four groups the club holds tryouts for. */
   teams: [
     { id: 'girls-hs', side: 'Girls', grade: '9th to 12th Grade', short: 'High School Girls', photo: 'girls-fusion-2018',
       circuit: 'UA Rise Circuit', levels: [['Elite teams', 'UA Rise Circuit at 15U, 16U and 17U, plus college showcase tournaments.'], ['State teams', 'Connecticut and New England tournaments.']],
