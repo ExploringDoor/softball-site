@@ -116,6 +116,7 @@
       '<p class="hero__sub">AAU teams for boys and girls, 3rd through 8th grade. Fall, winter and spring seasons, with gyms in Folsom, El Dorado Hills and Rancho Cordova.</p>' +
       '<div class="btns"><a class="btn btn--red" href="teams.html">Winter teams and rosters</a><a class="btn btn--line" href="tryouts.html">Spring tryouts</a></div></div>' +
       '</div></section>' +
+      '<section class="shots"><div class="wrap"><div class="shots__g">' + D.gallery.map(function (g) { return '<a href="photos.html"><img src="img/photos/' + g[0] + '.webp" alt="' + esc(g[3]) + '" width="' + g[1] + '" height="' + g[2] + '"></a>'; }).join('') + '</div><p class="shots__n">Sample photos. Your team and game pictures go here.</p></div></section>' +
       '<section class="facts"><div class="wrap"><ul>' +
       '<li><b>2010</b><span>Founded by Mike Wall and Todd Bragonier</span></li>' +
       '<li><b>18</b><span>Teams this winter, boys and girls</span></li>' +
@@ -321,7 +322,7 @@
 
   P.photos = function () {
     if (D.gallery.length) {
-      return ph('Photos', 'Tap a photo to see it full size.') + sec('', '<div class="gal">' + D.gallery.map(function (g) { return '<button class="gal__i" data-full="img/photos/' + g[0] + '.webp" style="aspect-ratio:' + g[1] + '/' + g[2] + '"><img src="img/photos/' + g[0] + '.webp" alt="' + esc(g[3]) + '" loading="lazy" width="' + g[1] + '" height="' + g[2] + '"></button>'; }).join('') + '</div>');
+      return ph('Photos', 'Sample photos showing how the page looks. The club\'s own pictures replace these. Tap one to see it full size.') + sec('', '<div class="gal">' + D.gallery.map(function (g) { return '<button class="gal__i" data-full="img/photos/' + g[0] + '.webp" style="aspect-ratio:' + g[1] + '/' + g[2] + '"><img src="img/photos/' + g[0] + '.webp" alt="' + esc(g[3]) + '" loading="lazy" width="' + g[1] + '" height="' + g[2] + '"></button>'; }).join('') + '</div>');
     }
     return ph('Photos', 'Team photos, tournament Saturdays and banner days.') +
       sec('', '<div class="empty"><div class="empty__logo">' + LOGO + '</div><h2>The photo wall is ready for your pictures</h2><p class="lede">This sample was built from the club\'s public website, which has no team or game photos on it yet. Send over team pictures and tournament shots and this page fills in: one album per team, tap any photo to see it full size.</p><div class="btns"><a class="btn btn--navy" href="contact.html">Send photos to the club</a><a class="btn btn--line" href="teams.html">See the teams</a></div></div>') +

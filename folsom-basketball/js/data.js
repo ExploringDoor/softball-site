@@ -148,5 +148,5 @@ window.FEBA = {
     ['FEBA HS Hoops Program', 'Refunds will only be given in the eventuality of an injury that ends participation for the remainder of the Fall season. The refund will be prorated with a maximum of 50% of the registration price.']
   ],
 
-  gallery: []
+  gallery: [['sample-game', 1400, 933, 'Sample photo: game day'], ['sample-practice', 1400, 933, 'Sample photo: girls practice'], ['sample-team', 1400, 933, 'Sample photo: team picture']]
 };
