@@ -12,7 +12,9 @@ export default async function handler(req, res) {
     }
     // The browser always asks again. Only Vercel's edge keeps a copy, for a few seconds.
     res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
-    res.setHeader("Vercel-CDN-Cache-Control", "max-age=5, stale-while-revalidate=60");
+    // A stale copy is handed out while a fresh one is fetched, so no visitor waits on this.
+    // js/edit.js asks for this file right after every save, which is what refreshes the copy.
+    res.setHeader("Vercel-CDN-Cache-Control", "max-age=5, stale-while-revalidate=600");
   } catch {
     res.setHeader("Cache-Control", "no-store");
   }

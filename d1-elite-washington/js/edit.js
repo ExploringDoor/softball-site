@@ -20,7 +20,11 @@
     return fetch('/api/content', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-key': key || X.get(X.LS, 'd1e_key') || '' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (j) { j.status = r.status; return j; }, function () { return { status: r.status, error: 'save_failed' }; }); });
   }
-  function keep(out) { if (out && out.content && out.at) X.set(X.LS, 'd1e_doc', JSON.stringify({ data: out.content.data, text: out.content.text, at: out.at })); }
+  function keep(out) {
+    if (out && out.content && out.at) X.set(X.LS, 'd1e_doc', JSON.stringify({ data: out.content.data, text: out.content.text, at: out.at }));
+    /* ask for the public copy of the changes, so the next visitor gets the new one */
+    try { fetch('/api/live', { cache: 'no-store', keepalive: true }).catch(function () {}); } catch (e) {}
+  }
   function textNodes(root) {
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), out = [], n;
     while ((n = w.nextNode())) out.push(n);
