@@ -4,6 +4,8 @@
 
    doc.text: { "index.1x2y3z": "new words" }
              the page's name (data-page on <body>), a dot, then a short hash of the words as the page was built.
+   doc.img:  { "1ab2cd3": "https://...blob.vercel-storage.com/anl/files/p-....jpg" }
+             a short hash of a picture's address as the site was built, then the address of the lab's own picture.
    js/edit.js puts the new words on the page, and draws the sign in strip and the dotted boxes. */
 (function () {
   'use strict';
@@ -20,6 +22,7 @@
   } catch (e) {}
   doc = doc && typeof doc === 'object' ? doc : {};
   doc.text = doc.text && typeof doc.text === 'object' ? doc.text : {};
+  doc.img = doc.img && typeof doc.img === 'object' ? doc.img : {};
 
   var signedIn = !!get(LS, 'anle_key');
   var editing = signedIn && get(SS, 'anle_edit') === '1';

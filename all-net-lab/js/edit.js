@@ -1,7 +1,13 @@
-/* Changing the words right on the page. Loaded last, after the page's own scripts have drawn.
-   Everyone:   words the lab has changed (doc.text) are put over the words the page was built with.
+/* Changing the words and pictures right on the page. Loaded last, after the page's own scripts have drawn.
+   Everyone:   words the lab has changed (doc.text) are put over the words the page was built with,
+               and pictures the lab has replaced (doc.img) are shown in place of the built ones, on every page.
    Signed in:  a small strip at the bottom: Change this page, Undo last change, Sign out.
    Changing:   every piece of wording that can be changed sits in a dotted box. Tap it and type. Nothing is saved until Save.
+               Every picture that can be changed has a dotted edge. Tap it and pick a new one from the phone.
+   Pictures:   a concept picture carries the label "Concept picture. The lab is not built yet." That label cannot be typed over.
+               Once the lab puts its own picture in that spot the label no longer describes it, so it is not shown for that
+               picture. Undo brings back the concept picture and its label together. The sample member's face cannot be
+               replaced: the member is invented, and a real face must never sit beside invented stats.
    What can be changed: wording written in the page itself, inside <main>. Never buttons, form questions, the menu,
    numbers a tool works out, or anything that tells a visitor a part is a sample or a concept picture.
    js/live.js explains where the changes are kept. */
@@ -24,7 +30,7 @@
       .then(function (r) { return r.json().then(function (j) { j.status = r.status; return j; }, function () { return { status: r.status, error: 'save_failed' }; }); });
   }
   function keep(out) {
-    if (out && out.content && out.at) X.set(X.LS, 'anle_doc', JSON.stringify({ text: out.content.text, at: out.at }));
+    if (out && out.content && out.at) X.set(X.LS, 'anle_doc', JSON.stringify({ text: out.content.text, img: out.content.img, at: out.at }));
     /* ask for the public copy of the changes, so the next visitor gets the new one */
     try { fetch('/api/live', { cache: 'no-store', keepalive: true }).catch(function () {}); } catch (e) {}
   }
@@ -34,6 +40,40 @@
     return out;
   }
   function inSvg(el) { return !!(el.closest && el.closest('svg')); }
+
+  /* ---------- pictures ---------- */
+  /* a picture's own address as the site was built, without the site name or a ?v= on the end */
+  function srcPath(img) {
+    var s = img.getAttribute('data-ed-src') || img.getAttribute('src') || '';
+    if (!s || /^data:/.test(s)) return '';
+    try { var u = new URL(s, location.href); s = u.origin === location.origin ? u.pathname : u.origin + u.pathname; } catch (e) {}
+    return s;
+  }
+  function srcKey(img) { var s = srcPath(img); return s ? hash(s) : ''; }
+  /* never the logo, an icon, or the sample member's face. Only pictures in the body of the page. */
+  function canSwap(img) {
+    if (!main || !main.contains(img) || img.closest('button, svg, nav, header, .face, .ed-bar')) return false;
+    var s = srcPath(img);
+    return !!s && !/\/(logo|icon)[^\/]*$/i.test(s) && !/\/img\/members\//i.test(s);
+  }
+  function showImg(img, url) {
+    if (!img.hasAttribute('data-ed-src')) img.setAttribute('data-ed-src', img.getAttribute('src') || '');
+    img.removeAttribute('srcset'); img.removeAttribute('sizes');
+    /* the new picture is never stretched. Where the box has a fixed shape it is filled, keeping the top of the picture. */
+    if (!img.style.objectFit) { img.style.objectFit = 'cover'; img.style.objectPosition = 'center 25%'; }
+    img.src = url;
+    /* the lab's own picture is not a concept picture: the concept label and description go with the picture they describe */
+    var fig = img.closest('figure.concept');
+    if (fig) fig.classList.add('ed-real');
+    if (/^(concept picture|made up)/i.test(img.alt || '')) img.alt = 'Picture added by the lab.';
+  }
+  function swapAll(extra) {
+    $$('img', main).forEach(function (img) {
+      if (!canSwap(img)) return;
+      var k = srcKey(img), u = k && ((extra && extra[k]) || doc.img[k]);
+      if (u && img.getAttribute('src') !== u) { X.changed++; showImg(img, u); }
+    });
+  }
 
   /* ---------- the sign in page ---------- */
   if (page === 'signin') {
@@ -67,11 +107,13 @@
     });
   }
 
+  var hasImg = !X.skipped && Object.keys(doc.img).length > 0;
   if (!X.editing) {
     overlay();
-    if (hasText && window.MutationObserver) {
+    if (hasImg) swapAll();
+    if ((hasText || hasImg) && window.MutationObserver) {
       var t0 = 0;
-      new MutationObserver(function () { clearTimeout(t0); t0 = setTimeout(overlay, 30); }).observe(main, { childList: true, subtree: true });
+      new MutationObserver(function () { clearTimeout(t0); t0 = setTimeout(function () { overlay(); if (hasImg) swapAll(); }, 30); }).observe(main, { childList: true, subtree: true });
     }
     if (X.signedIn) strip();
     return;
@@ -109,7 +151,7 @@
 
   /* ---------- changing this page ---------- */
   var MODE = (function () { var d = document.createElement('div'); try { d.contentEditable = 'plaintext-only'; return d.contentEditable === 'plaintext-only' ? 'plaintext-only' : 'true'; } catch (e) { return 'true'; } })();
-  var dirty = false;
+  var dirty = false, uploading = 0, newImg = {}, target = null;
   var built = null;   /* the hash of every piece of wording written in this page's own file. Only those can be changed. */
   function box(text, h) {
     var s = document.createElement('x-ed');   /* its own tag, so no style written for a span lands on it */
@@ -117,11 +159,22 @@
     s.contentEditable = MODE; s.spellcheck = true;
     return s;
   }
+  function pics() {
+    swapAll(newImg);
+    $$('img', main).forEach(function (img) {
+      if (img.classList.contains('ed-pic') || !canSwap(img)) return;
+      if (img.getAttribute('width') && +img.getAttribute('width') < 48) return;
+      img.classList.add('ed-pic'); img.setAttribute('data-ed-k', srcKey(img));
+      img.setAttribute('tabindex', '0'); img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', 'Change this picture' + (img.alt ? ': ' + img.alt : ''));
+    });
+  }
   function sweep() {
+    pics();
     if (!built) return;
     textNodes(main).forEach(function (n) {
       var p = n.parentNode, v = n.nodeValue; if (!p || !p.closest) return;
-      if (PLAIN[p.nodeName] || p.closest(KEEP)) return;
+      if (PLAIN[p.nodeName] || (p.closest(KEEP) && !p.closest('.their-plan figcaption'))) return;   /* the plan's caption can change with its picture */
       var t = norm(v); if (t.length < 2 || !/[A-Za-z]{2}/.test(t) || LABEL.test(t)) return;
       var h = hash(t); if (!built[h]) return;
       var now = doc.text[page + '.' + h] || t;
@@ -137,10 +190,12 @@
   var bar = document.createElement('div');
   bar.className = 'ed-bar ed-live';
   bar.innerHTML = '<div class="ed-in"><p id="ed-say">Getting the page ready.</p>' +
-    '<div class="ed-btns"><button type="button" id="ed-save">Save my changes</button><button type="button" class="ed-q" id="ed-cancel">Cancel</button></div></div>';
+    '<div class="ed-btns"><button type="button" id="ed-save">Save my changes</button><button type="button" class="ed-q" id="ed-cancel">Cancel</button></div>' +
+    '<input type="file" id="ed-file" accept="image/jpeg,image/png,image/webp,image/heic,image/*" hidden></div>';
   document.body.appendChild(bar);
   document.body.classList.add('ed-on', 'ed-editing');
-  var say = $('#ed-say');
+  var say = $('#ed-say'), fileIn = $('#ed-file');
+  pics();
 
   /* read this page's own file, to know which words were written in it and which a tool worked out */
   fetch(location.pathname + '?ed=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
@@ -148,7 +203,8 @@
     built = {};
     if (m) textNodes(m).forEach(function (n) { var t = norm(n.nodeValue); if (t.length >= 2) built[hash(t)] = 1; });
     sweep();
-    say.textContent = $('.ed', main) ? 'Tap any words in a dotted box and type. Nothing changes on the site until you press Save.' : 'There are no words to change on this page.';
+    say.textContent = $('img.ed-pic', main) ? 'Tap words in a dotted box and type. Tap a picture with a dotted edge to pick a new one. Nothing changes on the site until you press Save.' :
+      $('.ed', main) ? 'Tap any words in a dotted box and type. Nothing changes on the site until you press Save.' : 'There is nothing to change on this page.';
     if (window.MutationObserver) {
       var t1 = 0, mo = new MutationObserver(function () { clearTimeout(t1); t1 = setTimeout(function () { mo.disconnect(); sweep(); watch(); }, 40); });
       var watch = function () { mo.observe(main, { childList: true, subtree: true }); };
@@ -176,16 +232,52 @@
   /* a tap on words inside a link or a question is a tap to change the words, not to follow the link */
   document.addEventListener('click', function (e) {
     if (!e.target.closest) return;
+    var pic = e.target.closest('img.ed-pic');
+    if (pic) { e.preventDefault(); e.stopPropagation(); pick(pic); return; }
     var ed = e.target.closest('.ed');
     if (ed && e.target.closest('a, summary')) { e.preventDefault(); e.stopPropagation(); ed.focus(); return; }
     var a = e.target.closest('a'); if (!a || a.closest('.ed-bar')) return;
     if (dirty) { e.preventDefault(); e.stopPropagation(); say.textContent = 'Press Save or Cancel before you go to another page.'; }
   }, true);
   window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+  main.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('ed-pic')) { e.preventDefault(); pick(e.target); }
+  });
+
+  /* ---------- pictures: shrink on the phone, send, show ---------- */
+  function pick(img) { if (uploading) { say.textContent = 'One picture is still on its way. Give it a moment.'; return; } target = img; fileIn.value = ''; fileIn.click(); }
+  function shrink(file) {
+    return new Promise(function (ok, no) {
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        var MAX = 1600, s = Math.min(1, MAX / Math.max(im.naturalWidth, im.naturalHeight));
+        var c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s);
+        var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        ok(c.toDataURL('image/jpeg', 0.84));
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); no(new Error('not_a_picture')); };
+      im.src = url;
+    });
+  }
+  fileIn.addEventListener('change', function () {
+    var file = fileIn.files && fileIn.files[0], img = target; if (!file || !img) return;
+    uploading++; say.textContent = 'Sending the picture.'; img.classList.add('ed-wait');
+    shrink(file).then(function (dataUrl) { return api({ action: 'upload', type: 'image/jpeg', data: dataUrl }); }).then(function (j) {
+      uploading--; img.classList.remove('ed-wait');
+      if (j.status === 401) { say.textContent = 'The password has changed. Sign in again in another tab, then pick the picture again.'; return; }
+      if (!j.url) { say.textContent = j.error === 'too_big' ? 'That picture is too big to send. Try a different one.' : 'The picture did not go through. Try it again.'; return; }
+      var k = img.getAttribute('data-ed-k');
+      newImg[k] = j.url; dirty = true;
+      $$('img.ed-pic', main).forEach(function (o) { if (o.getAttribute('data-ed-k') === k) { showImg(o, j.url); o.classList.add('ed-ch'); } });
+      say.textContent = 'New picture is in place. Press Save to keep it.';
+    }, function () { uploading--; img.classList.remove('ed-wait'); say.textContent = 'That file could not be read as a picture. Try a different one.'; });
+  });
 
   function stop(s, text) { say.textContent = text; s.classList.add('ed-bad'); s.scrollIntoView({ block: 'center' }); }
 
   $('#ed-save').addEventListener('click', function () {
+    if (uploading) { say.textContent = 'One picture is still on its way. Give it a moment, then press Save.'; return; }
     var text = {}, bad = false;
     $$('.ed-bad', main).forEach(function (s) { s.classList.remove('ed-bad'); });
     $$('.ed', main).forEach(function (s) {
@@ -196,9 +288,9 @@
       text[page + '.' + s.getAttribute('data-h')] = v;
     });
     if (bad) return;
-    if (!Object.keys(text).length) { leave(); return; }
+    if (!Object.keys(text).length && !Object.keys(newImg).length) { leave(); return; }
     say.textContent = 'Saving.'; $('#ed-save').disabled = true;
-    api({ action: 'save', text: text, page: page }).then(function (j) {
+    api({ action: 'save', text: text, img: newImg, page: page }).then(function (j) {
       $('#ed-save').disabled = false;
       if (j.status === 401) { say.textContent = 'The password has changed. Your typing is still here. Sign in again in another tab, then press Save.'; return; }
       if (j.error) { say.textContent = 'That did not save. Check your connection and press Save again.'; return; }
@@ -206,7 +298,7 @@
     }, function () { $('#ed-save').disabled = false; say.textContent = 'That did not save. Check your connection and press Save again.'; });
   });
   $('#ed-cancel').addEventListener('click', function () {
-    if (dirty && !window.confirm('Leave without saving what you typed?')) return;
+    if (dirty && !window.confirm('Leave without saving your changes?')) return;
     leave();
   });
   function leave() { dirty = false; X.set(X.SS, 'anle_edit', null); location.reload(); }

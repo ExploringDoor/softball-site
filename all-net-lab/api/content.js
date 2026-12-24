@@ -1,12 +1,15 @@
-// /api/content : the words the lab changes right on the page.
+// /api/content : the words and pictures the lab changes right on the page.
 // POST (header x-admin-key = ADMIN_PASSWORD), body { action, ... }
 //   check                       is the password right
 //   get                         the newest saved changes, never from a cache
 //   save   { text, page }       words changed on a page. Merged into what is saved, on the server,
 //                               so a stale phone screen can never wipe out another change.
+//   upload { type, data }      one picture (jpeg, png or webp, base64) -> { url }
 //   history                     the last saves
 //   undo   { id? }              put back the save before the newest (or a chosen one)
 import * as store from "./_store.js";
+
+const MAX_UPLOAD = 3.2 * 1024 * 1024;
 
 function ctEq(a, b) {
   a = String(a || ""); b = String(b || "");
@@ -30,13 +33,23 @@ export default async function handler(req, res) {
       case "check": return res.status(200).json({ ok: true });
       case "get": { const cur = await store.latest(); return res.status(200).json({ content: cur.content, id: cur.id, at: cur.at }); }
       case "save": {
-        const inc = store.shape({ text: b.text });
-        if (!Object.keys(inc.text).length) return res.status(200).json({ same: true });
+        const inc = store.shape({ text: b.text, img: b.img });
+        if (!Object.keys(inc.text).length && !Object.keys(inc.img).length) return res.status(200).json({ same: true });
         const page = String(b.page || "a page").replace(/[^a-z0-9 -]/gi, "").slice(0, 40);
         const cur = await store.latest();
         const next = structuredClone(cur.content);
-        Object.assign(next.text, inc.text);
-        return res.status(200).json(await store.publish(next, `Changed words on the ${page} page`, cur.id));
+        Object.assign(next.text, inc.text); Object.assign(next.img, inc.img);
+        const what = Object.keys(inc.img).length ? (Object.keys(inc.text).length ? "words and pictures" : "pictures") : "words";
+        return res.status(200).json(await store.publish(next, `Changed ${what} on the ${page} page`, cur.id));
+      }
+      case "upload": {
+        if (!store.fileExt(b.type)) return res.status(400).json({ error: "bad_type" });
+        const data = String(b.data || "").replace(/^data:[^,]*,/, "");
+        if (!/^[A-Za-z0-9+/=]+$/.test(data)) return res.status(400).json({ error: "bad_data" });
+        const buf = Buffer.from(data, "base64");
+        if (!buf.length || buf.length > MAX_UPLOAD) return res.status(413).json({ error: "too_big" });
+        const r = await store.saveFile(b.type, buf);
+        return res.status(200).json({ url: r.url });
       }
       case "history": return res.status(200).json({ versions: await store.history(25) });
       case "undo": {
