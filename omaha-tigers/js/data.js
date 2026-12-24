@@ -63,6 +63,11 @@ window.OT = {
     ['ls-black', 'New Balance Activate LS Tech Tee', '37.25'], ['raglan', 'Bella+Canvas 3/4 Sleeve Baseball Tee', '33.75'], ['hoodie-white', 'A4 Sprint Performance Fleece Hoodie', '38.50'], ['tee-red', 'A4 Youth Sprint Performance Tee', '17.00']
   ],
   photos: [
+    ['img/teams/11u-black-champs.jpg', 976, 638, '11U Black, Millard United Spring Showdown champions, 2025'],
+    ['img/teams/14u-white-champs.jpg', 948, 606, '14U White, winners of the NGS Early Bird Qualifier'],
+    ['img/teams/11u-white-champs.jpg', 798, 566, '11U White, tournament winners'],
+    ['img/teams/11u-black-blue.jpg', 704, 576, '11U Black, runner up at the Chris Gradoville Memorial'],
+    ['img/teams/tigers-night.jpg', 1215, 959, 'Tigers after a night game'],
     ['img/facility/interior.jpg', 900, 313, 'The turf at Ultimate Baseball Academy, with the Tigers banner on the wall'],
     ['img/facility/exterior.jpg', 1500, 1500, 'Ultimate Baseball Academy, 4225 S 121st Plaza'],
     ['img/facility/uba-etc.jpg', 1500, 844, 'UBA and Elkhorn Training Camp, home of the Elkhorn Tigers'],

@@ -75,7 +75,7 @@
       '<p class="kicker kicker--light">Omaha, Nebraska &middot; 7U to 14U</p><h1>Omaha Tigers<br><span>Baseball</span></h1>' +
       '<p class="hero__sub">' + D.teams.length + ' select teams that train all year inside Ultimate Baseball Academy, the largest indoor baseball and softball building in Nebraska.</p>' +
       '<div class="hero__cta"><a class="btn btn--red" href="teams.html">Find your team</a><a class="btn btn--ghost" href="tryouts.html">Tryouts</a></div></div>' +
-      '<figure class="hero__pic">' + pic('img/facility/interior.jpg', 900, 313, 'The turf at Ultimate Baseball Academy with the Tigers banner on the wall') + '<figcaption>Home turf. The Tigers banner hangs over the quads at UBA.</figcaption></figure></div></section>' +
+      '<figure class="hero__pic">' + pic('img/teams/14u-white-champs.jpg', 948, 606, 'Omaha Tigers 14U White with their championship rings') + '<figcaption>14U White, winners of the NGS Early Bird Qualifier.</figcaption></figure></div></section>' +
       '<section class="facts"><div class="wrap facts__in">' +
       '<a href="teams.html"><b>' + D.teams.length + '</b><span>teams listed by the club, 7U to 14U</span></a>' +
       '<a href="schedule.html#results"><b>' + t26 + '</b><span>USSSA tournament titles in the 2026 season</span></a>' +
@@ -208,7 +208,7 @@
   };
 
   P.photos = function () {
-    return head('Gallery', 'Photos', 'The building, the turf and the gear. Tap a photo to open it.') +
+    return head('Gallery', 'Photos', 'Teams, titles and the building. Tap a photo to open it.') +
       '<section class="sec"><div class="wrap"><div class="gal">' + D.photos.map(function (p) { return '<figure class="' + (p[1] / p[2] > 2 ? 'gal--wide' : '') + '">' + pic(p[0], p[1], p[2], p[3], '', true) + '<figcaption>' + p[3] + '</figcaption></figure>'; }).join('') + '</div><div class="empty"><b>Team photos go here</b><p>Each team gets its own album for team pictures and championship photos, added from a phone by the coach or team parent.</p></div></div></section>';
   };
 
