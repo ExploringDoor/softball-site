@@ -95,7 +95,14 @@ window.SQZ = {
           'Players and families are welcome from Fort Myers, Cape Coral, Naples, Bonita Springs, North Fort Myers, Lehigh Acres, Estero, Gateway, San Carlos Park, Punta Gorda and nearby.',
           'Questions: call Coach Artie at 772-584-7388 or email help@southernsqueeze.org.'] }
   ],
+  results: [
+    { t: '12U Layne', r: 'Runner-up, USSSA Wreaking Havoc' },
+    { t: '12U Prell', r: 'Runner-up, USSSA Harvest Cup' }
+  ],
   photos: [
+    { f: 'team-huddle', c: 'Players together in a huddle', r: 'rhud' },
+    { f: 'camp-group', c: 'Camp group with instructors at the indoor facility', r: 'r32' },
+    { f: 'indoor-facility', c: 'Players training at the indoor facility', r: 'r32' },
     { f: 'trophy-raise', c: 'Fort Myers players celebrating with their championship trophy', tall: 1 },
     { f: 'prell-12u', c: 'Southern Squeeze Prell 12U in the teal SQZ jerseys' },
     { f: 'black-jerseys', c: 'Players and coaches in the black team jerseys' },
