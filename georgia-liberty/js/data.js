@@ -13,13 +13,20 @@ window.GL = {
   quote: { text: 'My son has been with Georgia Liberty for only two seasons, but I can already tell he\u2019s developed so much. At first he struggled with hitting and his confidence, but now he\u2019s confident at the plate!', by: '15U Georgia Liberty parent' },
   teams: [
     { id: '14u-krock', num: '14', tag: 'Krock', name: '14U Krock', group: '14U', img: 'cages-lane', w: 1500, h: 1125, pgid: 321056, note: '' },
-    { id: '14u-premier', num: '14', tag: 'Premier', name: '14U Premier', group: '14U', img: 'huddle', w: 1800, h: 1398, pgid: 297060, note: 'The 2026 14U Premier team won the PG Mother\u2019s Day Bash and finished the season 10-8 in Perfect Game events.' },
+    { id: '14u-premier', num: '14', tag: 'Premier', name: '14U Premier', group: '14U', img: 'fall-14u-premier', w: 1000, h: 580, pgid: 297060, cap: '14U Premier, Back to School Bash champions. From the club\u2019s Facebook page.', note: 'Went 3-0 with 26 runs to win the Back to School Bash this fall. The 2026 14U Premier team won the PG Mother\u2019s Day Bash and finished the season 10-8 in Perfect Game events.' },
     { id: '15u-premier', num: '15', tag: 'Premier', name: '15U Premier', group: 'High school', img: 'pitcher', w: 2000, h: 1333, pgid: 297066, note: 'Five players made the all tournament team at the PG SEC Georgia Fall State Tournament in October.' },
     { id: '16u-premier', num: '16', tag: 'Premier', name: '16U Premier', group: 'High school', img: 'team-16u', w: 722, h: 1400, pgid: 297178, note: '' },
     { id: '17u-premier', num: '17', tag: 'Premier', name: '17U Premier', group: 'High school', img: 'red-helmet', w: 1280, h: 1600, pgid: 297179, note: 'Seven all tournament picks this fall across two Perfect Game events in Marietta.' },
     { id: '18u-premier', num: '18', tag: 'Premier', name: '18U Premier', group: 'High school', img: 'liberty-33', w: 994, h: 1600, pgid: 297180, note: 'Opened the fall at the PG WWBA Southeast Jupiter Qualifier. Pitcher Michael Purvis is committed to Thomas University.' },
     { id: '18u-scout', num: '18', tag: 'Scout', name: '18U Scout', group: 'High school', img: 'team-scout', w: 982, h: 1400, pgid: 317919, note: 'The 2026 Scout team was runner up at the PG Battle of the Southeast in June and went 10-9-1. The 2023 Scout team went 11-2 and won the PG East World Series.' },
     { id: 'upperclass', num: '18', tag: 'Upperclass', name: 'Upperclass', group: 'High school', img: 'team-upper', w: 933, h: 1400, pgid: 297181, note: '' }
+  ],
+  /* From the club's Facebook page, August to November 2026. Months are when the club posted. */
+  fall: [
+    { img: 'fall-13u-premier', h: 580, team: '13U Premier', res: 'Champions', name: 'Southern Sports Strike Out Cancer', when: 'October 2026' },
+    { img: 'fall-14u-premier', h: 580, team: '14U Premier', res: 'Champions', name: 'Back to School Bash', when: 'September 2026', rec: '3-0, 26 runs' },
+    { img: 'fall-15u-select', h: 580, team: '15U Select', res: 'Champions', name: 'Atlanta Fall Kickoff', when: 'August 2026', rec: '2-0-1, 31 runs' },
+    { img: 'fall-15u-select-2', h: 530, team: '15U Select', res: 'Finalists', name: 'Grand Slam tournament', when: 'November 2026' }
   ],
   events: [
     { team: '14u-premier', name: 'PG SEC Fall Sunday Series at The Grove', date: 'Sep 13', place: 'Covington, GA' },
@@ -83,5 +90,5 @@ window.GL = {
     { date: 'May 9, 2026', title: '14U Premier wins the Mother\u2019s Day Bash', text: 'Three games, three wins: 11-4, 13-1 and 5-2 over the Evans Aces in the final. Brayden Robertson was the MVP.', link: ['schedule.html', 'All titles'], img: ['photos/huddle-s', 'Georgia Liberty team in a huddle'] },
     { date: 'Class of 2026', title: 'Four more signing graphics', text: 'AJ Cantrell to Middle Georgia State, Tres Criste to Brewton-Parker, David Perkins to Coastal Alabama, and EJ Hannah committed as well.', link: ['commits.html', 'All commits'], img: ['alumni/aj-cantrell', 'AJ Cantrell'] }
   ],
-  gallery: [['liberty-33', 994, 1600], ['pitcher', 2000, 1333], ['red-helmet', 1280, 1600], ['huddle', 1800, 1398], ['team-scout', 982, 1400], ['team-16u', 722, 1400], ['team-upper', 933, 1400], ['cages-inside', 1500, 1125], ['cages-lane', 1500, 1125]]
+  gallery: [['liberty-33', 994, 1600], ['home-plate', 984, 880, 'Georgia Liberty players celebrate at home plate'], ['fall-15u-select', 1000, 580, '15U Select, Atlanta Fall Kickoff champions'], ['fall-13u-premier', 1000, 580, '13U Premier, Strike Out Cancer champions'], ['fall-14u-premier', 1000, 580, '14U Premier, Back to School Bash champions'], ['fall-15u-select-2', 1000, 530, '15U Select, Grand Slam tournament finalists'], ['pitcher', 2000, 1333], ['red-helmet', 1280, 1600], ['huddle', 1800, 1398], ['team-scout', 982, 1400], ['team-16u', 722, 1400], ['team-upper', 933, 1400], ['cages-inside', 1500, 1125], ['cages-lane', 1500, 1125]]
 };
