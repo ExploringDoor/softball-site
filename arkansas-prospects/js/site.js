@@ -76,6 +76,7 @@
     return '<section class="hero"><div class="hero__img"><img src="img/fac/wide.webp" alt="Inside the Arkansas Prospects training facility in Sherwood" width="1600" height="899" fetchpriority="high"></div><div class="hero__shade" aria-hidden="true"></div><div class="hero__stripes" aria-hidden="true"></div>' +
       '<div class="wrap hero__in"><img class="hero__logo" src="img/logo.png" alt="Arkansas Prospects" width="400" height="364">' +
       '<p class="hero__k">Sherwood, Arkansas &middot; Since 2011</p><h1>Where<br>Prospects<br><em>Play</em></h1>' +
+      '<div class="hero__team">' + pic('fb/youth-group', 692, 320, 'Young players on the turf') + '</div>' +
       '<p class="hero__p">Youth teams from 7 to 14. High school showcase teams from 15 to 18. One training facility built for both.</p>' +
       '<div class="hero__btns"><a class="btn btn--red" href="tryouts.html">Try out</a><a class="btn btn--ghost" href="teams.html">See the teams</a></div></div></section>' +
 
@@ -84,6 +85,9 @@
       '<a href="players.html"><b>Tryout results</b><span>Summer tryout testing results</span></a>' +
       '<a href="training.html"><b>Memberships</b><span>From $39 a month</span></a>' +
       '</div></section>' +
+
+      sec('sec--bone', '<div class="split feat"><div class="feat__pic">' + pic('fb/rings', 692, 836, 'Prospects with their championship rings') + '</div><div>' +
+        head('On the field', 'Prospects with their championship rings', 'From the club\'s Facebook page.') + '<a class="btn btn--ink" href="photos.html">See more photos</a></div></div>') +
 
       sec('', head('Draft picks', 'Where pros played first', 'Nine Prospects taken in the first nine rounds of the MLB Draft, as posted by the club.', ['alumni.html', 'All pros and commits']) +
         '<div class="pros">' + D.pros.slice(0, 6).map(proCard).join('') + '</div>') +
@@ -115,7 +119,9 @@
   P.teams = function () {
     return banner('Teams', 'Youth teams for ages 7 to 14. High school showcase teams for ages 15 to 18. Both play spring and fall and travel to top events around the country.', 'Arkansas Prospects') +
       sec('', head('Youth', 'Fall 2025 rosters', 'The six rosters posted on the club\'s Current Teams page. Tap a team for its players.') +
-        '<div class="tgrid">' + D.youth.map(function (t) { return teamCard(t, 'y'); }).join('') + '</div>') +
+        '<div class="tgrid">' + D.youth.map(function (t) { return teamCard(t, 'y'); }).join('') + '</div>' +
+        '<div class="yphotos"><figure>' + pic('fb/youth-group', 692, 320, 'Young players on the turf') + '<figcaption>Young players on the turf. From the club\'s Facebook page.</figcaption></figure>' +
+        '<figure>' + pic('fb/rings', 692, 836, 'Prospects with their championship rings') + '<figcaption>Prospects with their championship rings. From the club\'s Facebook page.</figcaption></figure></div>') +
       sec('sec--bone', head('High school showcase', 'Summer teams', 'Team names from the 2026 summer schedule, from the club\'s media library. Tap a team for where it played.') +
         '<div class="tgrid">' + D.hs.map(function (t) { return teamCard(t, 'h'); }).join('') + '</div>') +
       sec('', '<div class="split"><div>' + head('The goal', 'What each program is for') +

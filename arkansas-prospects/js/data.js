@@ -154,6 +154,8 @@ window.AP = {
   },
 
   gallery: [
+    ['fb/rings', 692, 836, 'Prospects with their championship rings'],
+    ['fb/youth-group', 692, 320, 'Young players on the turf'],
     ['fac/wide', 1600, 899, 'The training floor in Sherwood'],
     ['ph/lineup', 1081, 720, 'Prospects in the lineup'],
     ['fac/trophies', 1400, 787, 'Hardware at the facility'],
