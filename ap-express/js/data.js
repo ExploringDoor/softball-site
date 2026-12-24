@@ -11,7 +11,7 @@ window.AP = {
     phone: '281-635-2206',
     email: 'info@atp-llc.com',
     sponsorEmail: 'jburks@atp-llc.com',
-    facebook: 'https://www.facebook.com/104217052310839',
+    facebook: 'https://www.facebook.com/APExpressBaseball',
     instagram: 'https://www.instagram.com/expressap',
     map: 'https://www.google.com/maps/search/?api=1&query=15130+Rabon+Chapel+Road+Montgomery+TX+77316',
     motto: ['Train', 'Develop', 'Compete', 'Lead', 'Succeed'],
@@ -59,16 +59,16 @@ window.AP = {
       run: 'blackard-bts' },
     { slug: '14u-kettner', age: '14U', coach: 'Kettner', cls: 'AA',
       roster: [[12,'Shawn A.','OF',2031],[14,'Carter C.','OF',2031],[2,'Bryse E.','LHP',2031],[0,'Antonio F.','3B',2031],[11,'Jace F.','SS',2031],[3,'Elijah F.','MIF',2031],[44,'Ethan G.','1B',2030],[34,'Noah G.','2B',2031],[27,'Austin K.','SS',2031],[5,'Lane K.','SS',2031],[50,'Daniel K.','SS',2032],[2,'Josiah N.','SS',2032],[23,'Jacob P.','1B',2031],[30,'Carter W.','1B',2031],[7,'Eli W.','3B',2031],[33,'Eli W.','C',2030]] },
-    { slug: '14u-harughty', age: '14U', coach: 'Harughty', cls: 'Majors', photo: 'harughty-13u',
+    { slug: '14u-harughty', age: '14U', coach: 'Harughty', cls: 'Majors', photo: 'harughty-13u', honors: ['Perfect Game tournament champions as 13U Harughty, Spring 2026'],
       roster: [[10,'Braddock A.','C',2031],[1,'Landen B.','C',2031],[23,'Samuel G.','RHP',2031],[12,'Cason H.','OF',2031],[4,'Emmett H.','OF',2031],[11,'Jagger J.','OF',2031],[27,'Austin K.','SS',2031],[3,'Ethan R.','2B',2031],[33,'Easton S.','OF',2031],[11,'Blake S.','3B',2031],[31,'Deakon T.','OF',2031],[22,'Colton W.','3B',2031],[7,'Kemper Y.','1B',2031]] }
   ],
 
   /* Club photos with the club's own captions (Photo Gallery page). w/h keep every box the photo's own shape. */
   photos: {
-    'thompson-10u': { w: 1024, h: 768, team: '10U Thompson', cap: 'DH League Champs', when: 'Fall 2026', title: true },
+    'thompson-10u': { w: 1232, h: 834, team: '10U Thompson', cap: 'DH League Champs', when: 'Fall 2026', title: true },
     'white-11u': { w: 1600, h: 1200, team: '11U White', cap: 'PG 2nd Place', when: 'Fall 2026', title: true },
     'harughty-13u': { w: 1200, h: 1600, team: '13U Harughty', cap: 'PG Champs', when: 'Spring 2026', title: true },
-    'sidney-11u': { w: 1600, h: 1200, team: '11U Sidney', cap: 'PG Champs', when: 'Spring 2026', title: true },
+    'sidney-11u': { w: 1600, h: 1200, team: '10U Sidney', cap: 'PG Champs', when: 'Spring 2026', title: true },
     'turley-12u': { w: 1600, h: 1200, team: '12U Turley', cap: 'Rocker B Ranch', when: 'Spring 2026' },
     'burks-8u': { w: 1600, h: 1200, team: '8U Burks', cap: 'Cancer Awareness Jerseys', when: 'Fall 2026' },
     'facility': { w: 1600, h: 1200, team: 'AP Express Facility', cap: 'Indoor turf and cages', when: 'Montgomery, TX' }
@@ -119,10 +119,10 @@ window.AP = {
   },
 
   titles: [
-    { photo: 'thompson-10u', head: 'League champions', team: '10U Thompson', text: 'Fall 2026 Sunday Double Header League. 11 wins, no losses.', link: 'team.html?t=10u-thompson' },
-    { photo: 'white-11u', head: 'PG finalists', team: '11U White', text: 'Perfect Game Battle of the Big Dawgs, Fall 2026.', link: 'team.html?t=11u-white' },
-    { photo: 'sidney-11u', head: 'PG champions', team: '11U Sidney', text: 'Perfect Game tournament champions, Spring 2026.', link: 'photos.html' },
-    { photo: 'harughty-13u', head: 'PG champions', team: '13U Harughty', text: 'Perfect Game tournament champions, Spring 2026.', link: 'photos.html' }
+    { fall: true, photo: 'thompson-10u', head: 'League champions', team: '10U Thompson', text: 'Fall 2026 Sunday Double Header League. 11 wins, no losses.', link: 'team.html?t=10u-thompson' },
+    { fall: true, photo: 'white-11u', head: 'PG finalists', team: '11U White', text: 'Perfect Game Battle of the Big Dawgs, Fall 2026.', link: 'team.html?t=11u-white' },
+    { photo: 'sidney-11u', head: 'PG champions', team: '10U Sidney', text: 'Perfect Game tournament champions, Spring 2026.', link: 'photos.html' },
+    { photo: 'harughty-13u', head: 'PG champions', team: '13U Harughty', text: 'Perfect Game tournament champions, Spring 2026.', link: 'team.html?t=14u-harughty' }
   ],
 
   /* Instructors: names, bios and call or text numbers as printed on the club's Professional Instructors page. */
@@ -235,17 +235,20 @@ window.AP = {
       link: ['Alumni and scholarships', 'alumni.html'] }
   ],
 
+  /* Spring 2027 tryouts, from the club's Facebook page (read Dec 24, 2026). */
+  tryouts: [
+    ['6U to 8U', 'December 7, 2026', '5:00 to 7:00 PM'],
+    ['9U and 10U', 'December 8, 2026', '5:00 to 6:00 PM'],
+    ['11U and 12U', 'December 8, 2026', '6:00 to 7:00 PM'],
+    ['13U and 14U', 'December 8, 2026', '7:00 to 8:00 PM']
+  ],
+
   /* SAMPLE content: made up to show a feature. Always labelled Sample on the page. */
   sampleSchedule: [
     ['Feb 20 to 21', 'Sample Spring Opener', 'Houston, TX', '9U to 14U'],
     ['Mar 6 to 7', 'Sample March Classic', 'Tomball, TX', '7U to 11U'],
     ['Mar 27 to 28', 'Sample Super NIT', 'Katy, TX', '13U and 14U'],
     ['Apr 17 to 18', 'Sample Spring Championships', 'Willis, TX', 'All teams']
-  ],
-  sampleTryouts: [
-    ['7U to 9U', 'Saturday, May 15', '9:00 AM'],
-    ['10U and 11U', 'Saturday, May 15', '11:00 AM'],
-    ['12U to 14U', 'Sunday, May 16', '1:00 PM']
   ],
   samplePlayer: {
     name: 'Sample Player', team: '14U', number: 0, cls: 2031, pos: 'SS / RHP', bt: 'R / R',

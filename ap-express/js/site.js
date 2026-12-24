@@ -176,6 +176,12 @@
   /* ---------- pages ---------- */
   var P = {};
 
+  function titleCard(t) {
+    var p = D.photos[t.photo], cap = esc(capOf(t.photo));
+    return '<article class="title-card"><button class="pic" data-lb="img/photos/' + t.photo + '.webp" data-cap="' + cap + '" style="aspect-ratio:' + p.w + '/' + p.h + '" aria-label="Open photo: ' + cap + '"><img src="img/photos/' + t.photo + '.webp" alt="' + cap + '" loading="lazy" width="' + p.w + '" height="' + p.h + '"></button>' +
+      '<a class="title-b" href="' + t.link + '"><span class="tagg">' + t.head + '</span><b>' + t.team + '</b><i>' + t.text + '</i></a></article>';
+  }
+
   P.index = function () {
     var ages = []; D.teams.forEach(function (t) { if (ages.indexOf(t.age) < 0) ages.push(t.age); });
     var camp = D.camp;
@@ -185,6 +191,12 @@
       '<p class="lead">13 teams from 7U to 14U, three fields, and an 11,500 sq. ft. indoor facility with instructors who pitched, played and scouted in pro ball.</p>' +
       '<div class="cta"><a class="btn" href="camps.html">January camp sign up</a><a class="btn ghost" href="teams.html">Spring 2027 teams</a></div></div>' +
       '<div class="track" aria-hidden="true"></div></section>' +
+
+      '<section class="sec dark champs"><div class="wrap"><p class="eyebrow">Fall 2026</p><h2>Rings this fall</h2>' +
+      '<div class="titles">' + D.titles.filter(function (t) { return t.fall; }).map(titleCard).join('') + '</div>' +
+      '<h3>Champions last spring</h3>' +
+      '<div class="titles">' + D.titles.filter(function (t) { return !t.fall; }).map(titleCard).join('') + '</div>' +
+      '<p class="note-l">Photos from the club\'s gallery and Facebook page. <a href="schedule.html">See results</a></p></div></section>' +
 
       '<section class="facts"><div class="wrap facts-in">' + D.facts.map(function (f) { return '<div><b>' + f[0] + '</b><span>' + f[1] + '</span></div>'; }).join('') + '</div></section>' +
 
@@ -196,13 +208,6 @@
       '<div class="split-b"><div class="coach-row">' + D.staff.filter(function (s) { return s.img && camp.coaches.indexOf(s.name) >= 0; }).map(function (s) {
         return '<a class="coach-mini" href="coaches.html"><span class="pic r45"><img src="img/staff/' + s.img + '.webp" alt="' + esc(s.name) + '" loading="lazy"></span><b>' + esc(s.name) + '</b><i>' + esc(s.tags[0]) + '</i></a>';
       }).join('') + '</div></div></div></section>' +
-
-      '<section class="sec dark"><div class="wrap"><p class="eyebrow">Hardware</p><h2>Titles and top finishes</h2>' +
-      '<div class="titles">' + D.titles.map(function (t) {
-        var p = D.photos[t.photo];
-        return '<article class="title-card"><button class="pic" data-lb="img/photos/' + t.photo + '.webp" data-cap="' + esc(capOf(t.photo)) + '" style="aspect-ratio:' + p.w + '/' + p.h + '" aria-label="Open photo: ' + esc(capOf(t.photo)) + '"><img src="img/photos/' + t.photo + '.webp" alt="' + esc(capOf(t.photo)) + '" loading="lazy" width="' + p.w + '" height="' + p.h + '"></button>' +
-          '<a class="title-b" href="' + t.link + '"><span class="tagg">' + t.head + '</span><b>' + t.team + '</b><i>' + t.text + '</i></a></article>';
-      }).join('') + '</div><p class="note-l">Photos and captions from the club\'s own gallery. Results shown are highlights. <a href="schedule.html">See results</a></p></div></section>' +
 
       '<section class="sec"><div class="wrap"><p class="eyebrow">Spring 2027</p><h2>13 teams, 7U to 14U</h2>' +
       '<div class="agegrid">' + ages.map(function (a) {
@@ -318,12 +323,12 @@
   };
 
   P.tryouts = function () {
-    return pageHead('Join us', 'Tryouts', 'AP Express fields teams from 7U to 14U. Spring 2027 rosters are set; tell us about your player and we will reach out when a spot or the next tryout opens.') +
+    return pageHead('Join us', 'Tryouts', 'Spring 2027 tryouts were held December 7 and 8. Missed them? Makeups are private tryouts. Tell us about your player and we will reach out.') +
       '<section class="sec"><div class="wrap split"><div class="split-a"><p class="eyebrow">What to expect</p><h2>How tryouts work</h2>' +
       '<ul class="plain"><li>Register online first so coaches know who is coming.</li><li>Bring a glove, bat, helmet, cleats and water. Catchers bring gear.</li><li>Not sure which age group? Use the USSSA age calculator the club links to, or ask us.</li></ul>' +
-      '<h3>Next tryout dates ' + sampleTag() + '</h3><div class="tscroll"><table class="tbl"><thead><tr><th>Ages</th><th>Date</th><th>Time</th></tr></thead><tbody>' + D.sampleTryouts.map(function (r) { return '<tr class="smp"><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') + '</tbody></table></div><p class="note-d">Sample dates. The club has not posted its next tryout dates.</p></div>' +
+      '<h3>Spring 2027 tryouts</h3><div class="tscroll"><table class="tbl"><thead><tr><th>Ages</th><th>Date</th><th>Time</th></tr></thead><tbody>' + D.tryouts.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') + '</tbody></table></div><p class="note-d">These dates have passed. Makeups are private tryouts. 6U rostered players never pay dues. From the club\'s Facebook page.</p></div>' +
       '<div class="split-a"><p class="eyebrow">Sign up</p><h2>Tryout registration</h2>' +
-      simpleForm('tryoutForm', [['player', 'Player name'], ['dob', 'Date of birth', 'date'], ['age', 'Age group', 'select', true, ['7U', '8U', '9U', '10U', '11U', '12U', '13U', '14U']], ['pos', 'Positions'], ['parent', 'Parent or guardian'], ['phone', 'Parent phone', 'tel'], ['email', 'Parent email', 'email'], ['notes', 'Current team and anything we should know', 'textarea', false]], 'Register for tryouts') +
+      simpleForm('tryoutForm', [['player', 'Player name'], ['dob', 'Date of birth', 'date'], ['age', 'Age group', 'select', true, ['6U', '7U', '8U', '9U', '10U', '11U', '12U', '13U', '14U']], ['pos', 'Positions'], ['parent', 'Parent or guardian'], ['phone', 'Parent phone', 'tel'], ['email', 'Parent email', 'email'], ['notes', 'Current team and anything we should know', 'textarea', false]], 'Register for tryouts') +
       '</div></div></section>';
   };
 
@@ -414,7 +419,7 @@
   };
 
   P.photos = function () {
-    return pageHead('Gallery', 'Photos', 'Team photos from the club\'s own gallery, with the club\'s captions. Tap any photo to open it.') +
+    return pageHead('Gallery', 'Photos', 'Team photos from the club\'s own gallery and Facebook page. Tap any photo to open it.') +
       '<section class="sec"><div class="wrap"><div class="gal">' + D.photoOrder.map(function (k) { return pic(k); }).join('') + '</div>' +
       '<h2 class="mt">Flyers</h2><div class="flyers"><button class="flyer" data-lb="img/photos/camp-flyer.webp" data-cap="The club\'s own camp flyer"><img src="img/photos/camp-flyer.webp" alt="AP Express Baseball Camp flyer" loading="lazy" width="1199" height="1312"><span>January camp flyer</span></button>' +
       '<button class="flyer" data-lb="img/photos/sponsor-flyer.webp" data-cap="The club\'s own sponsorship flyer"><img src="img/photos/sponsor-flyer.webp" alt="AP Express sponsorship flyer" loading="lazy" width="944" height="1665"><span>Sponsorship flyer</span></button></div>' +
