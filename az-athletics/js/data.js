@@ -266,6 +266,9 @@ window.AZA = {
   ],
 
   photos: [
+    { f: 'fb/team-2026s-gray-jerseys.webp', cap: 'Athletics 2026s', yr: 'July 2022', wide: true },
+    { f: 'fb/team-2026s-white-pinstripes.webp', cap: 'Athletics 2026s in pinstripes', yr: 'July 2022', c26: true },
+    { f: 'fb/team-2026s-central-field.webp', cap: 'Athletics 2026s at the Central Wildcats field', yr: 'July 2022', c26: true },
     { f: 'hs-2018.webp', cap: 'Athletics high school team', yr: '2018', wide: true },
     { f: '14u-nextgen-2018.webp', cap: '14U, NextGen West National champions', yr: '2018' },
     { f: '14u-duel-2018.webp', cap: '14U, USSSA Duel in the Desert champions', yr: 'May 2018' },

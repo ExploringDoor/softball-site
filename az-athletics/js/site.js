@@ -46,8 +46,8 @@
   function sample(t) { return '<span class="sample">Sample' + (t ? ': ' + t : '') + '</span>'; }
   function src(t) { return '<p class="src">' + t + '</p>'; }
   function av(n, cls) { return '<div class="av ' + (cls || '') + '" aria-hidden="true">' + initials(n) + '</div>'; }
-  function pic(f, alt, w, h, cls) { return '<figure class="pic ' + (cls || '') + '" style="aspect-ratio:' + w + '/' + h + '"><img src="img/photos/' + f + '" alt="' + esc(alt) + '" loading="lazy" data-zoom></figure>'; }
-  var DIM = { 'hero.webp': [1280, 750], 'hs-2018.webp': [1600, 820], '14u-duel-2018.webp': [1600, 1200], '14u-nextgen-2018.webp': [1094, 801], '10u-bestwest-2018.webp': [640, 480], '13u-futures-2018.webp': [602, 438], '12u-winterblast-2018.webp': [640, 480], '10u-winterblast-2018.webp': [960, 720], '13u-orange-2019.webp': [640, 600] };
+  function pic(f, alt, w, h, cls) { return '<figure class="pic ' + (cls || '') + '" style="aspect-ratio:' + w + '/' + h + '"><img src="img/' + (f.indexOf('/') < 0 ? 'photos/' : '') + f + '" alt="' + esc(alt) + '" loading="lazy" data-zoom></figure>'; }
+  var DIM = { 'fb/team-2026s-gray-jerseys.webp': [1200, 840], 'fb/team-2026s-white-pinstripes.webp': [1200, 840], 'fb/team-2026s-central-field.webp': [1200, 840], 'hs-2018.webp': [1600, 820], '14u-duel-2018.webp': [1600, 1200], '14u-nextgen-2018.webp': [1094, 801], '10u-bestwest-2018.webp': [640, 480], '13u-futures-2018.webp': [602, 438], '12u-winterblast-2018.webp': [640, 480], '10u-winterblast-2018.webp': [960, 720], '13u-orange-2019.webp': [640, 600] };
   function photo(p, cls) { var d = DIM[p.f]; return '<div class="shot ' + (cls || '') + '">' + pic(p.f, p.cap + ', ' + p.yr, d[0], d[1]) + '<p><b>' + esc(p.cap) + '</b><span>' + p.yr + '</span></p></div>'; }
 
   function teamCard(t) {
@@ -69,7 +69,7 @@
   P.home = function () {
     var top = D.teams[0], ev = top.events[0];
     document.title = 'Arizona Athletics Baseball | Marucci Athletics | Peoria, Arizona';
-    return '<section class="hero"><div class="hero-pic"><figure class="pic" style="aspect-ratio:1280/750"><img src="img/photos/hero.webp" alt="Arizona Athletics players in white Athletics jerseys" fetchpriority="high"></figure><span class="cap">Athletics archive, 2018</span></div>' +
+    return '<section class="hero"><div class="hero-pic"><figure class="pic" style="aspect-ratio:1200/840"><img src="img/fb/team-2026s-gray-jerseys.webp" alt="Athletics 2026s team photo in gray A\'s jerseys" fetchpriority="high"></figure><span class="cap">Athletics 2026s, summer 2022</span></div>' +
       '<div class="hero-txt"><img class="hero-logo" src="img/logo.png" alt="Athletics Baseball A\'s logo" width="400" height="366">' +
       '<p class="kick">Peoria, Arizona &middot; 9U to 18U</p><h1>Arizona<br>Athletics<br>Baseball</h1>' +
       '<p class="lede">Home of the Marucci Athletics. High school varsity coaches developing players and getting them in front of college and pro scouts.</p>' +
@@ -91,7 +91,7 @@
       '<section class="sec"><div class="wrap two"><div><p class="kick">What the name stands for</p><h2>A.T.H.L.E.T.I.C.S.</h2><p class="body">' + esc(C.standard[1]) + '</p><a class="more" href="about.html">About the club</a></div>' +
       '<ol class="acro">' + C.values.map(function (v, i) { return '<li><b>' + 'ATHLETICS'[i] + '</b><span>' + v + '</span></li>'; }).join('') + '</ol></div></section>' +
 
-      '<section class="sec alt"><div class="wrap"><div class="sec-h"><div><p class="kick">Banner days</p><h2>From the photo archive</h2></div><a class="more" href="photos.html">All photos</a></div><div class="shots3">' + [D.photos[1], D.photos[2], D.photos[3]].map(function (p) { return photo(p); }).join('') + '</div></div></section>' +
+      '<section class="sec alt"><div class="wrap"><div class="sec-h"><div><p class="kick">Banner days</p><h2>From the photo archive</h2></div><a class="more" href="photos.html">All photos</a></div><div class="shots3">' + ['fb/team-2026s-white-pinstripes.webp', '14u-nextgen-2018.webp', '12u-winterblast-2018.webp'].map(function (f) { return D.photos.filter(function (p) { return p.f === f; })[0]; }).map(function (p) { return photo(p); }).join('') + '</div></div></section>' +
 
       '<section class="sec"><div class="wrap"><div class="sec-h"><div><p class="kick">Latest</p><h2>Club news</h2></div><a class="more" href="news.html">All news</a></div><div class="ngrid">' + D.news.slice(0, 3).map(newsCard).join('') + '</div></div></section>' +
 
@@ -170,7 +170,8 @@
       '<h2 class="h-sm">MLB Draft selections</h2><div class="tbl"><table><thead><tr><th>Player</th><th>Class</th><th>Team</th><th>Rd</th><th>Year</th></tr></thead><tbody>' + D.draft.map(function (d) { return '<tr><td>' + d[0] + '</td><td>' + d[1] + '</td><td>' + d[2] + '</td><td>' + d[3] + '</td><td>' + d[4] + '</td></tr>'; }).join('') + '</tbody></table></div>' +
       '<p class="src">Big leaguers and draft picks as listed on the Marucci Athletics organization page on Perfect Game, December 2026. That page counts 27 draft selections in all; the nine players it showed are listed here.</p></div></section>' +
       '<section class="sec alt"><div class="wrap"><p class="kick">On this year\'s rosters</p><h2>Current commitments</h2><div class="agrid">' + cur.map(function (p) { return '<a class="acard" href="player.html?p=' + p.id + '">' + av(p.name) + '<b>' + esc(p.name) + '</b><span>' + esc(p.commit) + '</span><i>' + p.pos + ' &middot; ' + p.cls + '</i></a>'; }).join('') + '</div>' + src('As listed on Perfect Game rosters, December 2026.') + '</div></section>' +
-      '<section class="sec"><div class="wrap"><p class="kick">Classes of 2014 to 2023</p><h2>College commitments</h2><div class="filters" id="af"><button data-c="all" class="on">All</button>' + years.map(function (y) { return '<button data-c="' + y + '">' + y + '</button>'; }).join('') + '</div>' +
+      '<section class="sec"><div class="wrap"><p class="kick">Class of 2026</p><h2>The 2026s, summer 2022</h2><p class="body">The Athletics team built around the 2026 graduating class, coached by Erik McMahon.</p><div class="gal">' + D.photos.filter(function (p) { return p.c26; }).map(function (p) { return photo(p); }).join('') + '</div>' + src('From the team\'s Facebook page. Not a current roster.') + '</div></section>' +
+      '<section class="sec alt"><div class="wrap"><p class="kick">Classes of 2014 to 2023</p><h2>College commitments</h2><div class="filters" id="af"><button data-c="all" class="on">All</button>' + years.map(function (y) { return '<button data-c="' + y + '">' + y + '</button>'; }).join('') + '</div>' +
       '<div class="agrid" id="al">' + D.alumni.map(function (a) { return '<div class="acard" data-c="' + a[1] + '">' + (a[4] ? '<div class="av ph"><img src="img/alumni/' + a[4] + '" alt="' + esc(a[0]) + '" loading="lazy"></div>' : av(a[0])) + '<b>' + esc(a[0]) + '</b><span>' + esc(a[3]) + '</span><i>' + (a[2] ? a[2] + ' &middot; ' : '') + a[1] + '</i></div>'; }).join('') + '</div>' +
       src('All 110 commitments are the ones posted by the club on azathleticsbaseball.com. Cards show initials where no verified photo exists. Brandon Compton\'s photo is his Arizona State roster headshot.') + '</div></section>';
   };
@@ -248,9 +249,9 @@
   };
 
   P.photos = function () {
-    return head('Photos', 'Banner days', 'Team photos from the club\'s own archive. Tap a photo to see it full size.') +
+    return head('Photos', 'Banner days', 'Team photos from the club\'s website and Facebook page. Tap a photo to see it full size.') +
       '<section class="sec"><div class="wrap"><div class="gal">' + D.photos.map(function (p) { return photo(p, p.wide ? 'wide' : ''); }).join('') + '</div>' +
-      src('All photos are from azathleticsbaseball.com and date from 2018 and 2019. Newer photos from this season go here.') + '</div></section>';
+      src('The 2026s photos are from that team\'s Facebook page, summer 2022. The rest are from azathleticsbaseball.com and date from 2018 and 2019.') + '</div></section>';
   };
 
   P.news = function () {
