@@ -8,7 +8,7 @@ export default async function handler(req, res) {
   try {
     if (store.configured()) {
       const cur = await store.latest();
-      if (cur.id) doc = { data: cur.content.data, text: cur.content.text, at: cur.at };
+      if (cur.id) doc = { data: cur.content.data, text: cur.content.text, img: cur.content.img, at: cur.at };
     }
     // The browser always asks again. Only Vercel's edge keeps a copy, for a few seconds.
     res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");

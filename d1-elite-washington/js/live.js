@@ -5,6 +5,7 @@
    doc.data: { "D1.coaches.#joe-fridrich.line": "new words", "D1.teams.#b7.roster": ["a", "b"] }
              a path into window.D1 or window.D1STORE. "#id" picks the list entry with that id.
    doc.text: words typed over text that is written in js/site.js itself. js/edit.js puts those on after the draw.
+   doc.img:  { "hash of a picture's address as the site was built": "the new picture's address" }. js/edit.js swaps those after the draw.
 
    When someone signed in is changing a page, every word that comes from the data is wrapped in two unseen marks
    so js/edit.js can tell exactly which piece of data each word on the screen came from. */
@@ -24,6 +25,7 @@
   doc = doc && typeof doc === 'object' ? doc : {};
   doc.data = doc.data && typeof doc.data === 'object' ? doc.data : {};
   doc.text = doc.text && typeof doc.text === 'object' ? doc.text : {};
+  doc.img = doc.img && typeof doc.img === 'object' ? doc.img : {};
 
   var ROOTS = { D1: window.D1, D1STORE: window.D1STORE };
   var signedIn = !!get(LS, 'd1e_key');

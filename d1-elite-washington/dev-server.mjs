@@ -30,6 +30,13 @@ http.createServer(async (req, res) => {
       res.send = (s) => res.end(s);
       return await mod.default(req, res);
     }
+    if (p.startsWith("/_store/d1/files/")) {
+      const dir = path.join(process.env.LOCAL_STORE_DIR, "d1", "files");
+      const f = path.join(dir, path.basename(p));
+      const buf = await fs.readFile(f);
+      res.writeHead(200, { "Content-Type": TYPES[path.extname(f).toLowerCase()] || "application/octet-stream", "Cache-Control": "no-store" });
+      return res.end(buf);
+    }
     if (p.endsWith("/")) p += "index.html";
     const f = path.join(ROOT, path.normalize(p));
     if (!f.startsWith(ROOT) || /\/(\.local-store|api|node_modules)\//.test(f)) throw new Error("no");

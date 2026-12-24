@@ -13,14 +13,16 @@ const VER = "d1/v/";
 const TOP = 9999999999999;
 async function blob() { return import("@vercel/blob"); }
 
-async function putFile(name, body) {
+async function putFile(name, body, contentType = "application/json") {
   if (useLocal()) {
     const f = path.join(LOCAL_DIR, name);
     await fs.mkdir(path.dirname(f), { recursive: true });
-    return fs.writeFile(f, body);
+    await fs.writeFile(f, body);
+    return { url: `/_store/${name}` };
   }
   const { put } = await blob();
-  await put(name, body, { access: "public", addRandomSuffix: false, contentType: "application/json" });
+  const r = await put(name, body, { access: "public", addRandomSuffix: false, contentType });
+  return { url: r.url };
 }
 async function listVersions(limit) {
   if (useLocal()) {
@@ -40,7 +42,7 @@ async function readVersion(v) {
 }
 const idOf = (name) => name.replace(/\.json$/, "");
 
-export const EMPTY = () => ({ v: 1, data: {}, text: {} });
+export const EMPTY = () => ({ v: 1, data: {}, text: {}, img: {} });
 
 export async function latest() {
   const vs = await listVersions(1);
@@ -72,11 +74,21 @@ export async function publish(content, note, afterId) {
   return { content: doc, id: idOf(name), at: doc.at };
 }
 
-// ---- only plain words are ever stored: no tags, no odd characters ----
+// ---- pictures: each one is a new file under d1/files/, never written over ----
+const FILE_TYPES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+export const fileExt = (type) => FILE_TYPES[String(type || "")] || "";
+export async function saveFile(type, buf) {
+  const name = `d1/files/p-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}.${fileExt(type)}`;
+  return putFile(name, buf, type);
+}
+// A picture address is only kept if it points into this site's own store.
+const okUrl = (u) => (typeof u === "string" && /^(https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/|\/_store\/)d1\/files\/[A-Za-z0-9._-]{1,80}$/.test(u) ? u : "");
+
+// ---- only plain words and our own picture addresses are ever stored: no tags, no odd characters ----
 const words = (v, n) => (typeof v === "string" ? v.replace(/[<>\u0000-\u001f-]/g, "").replace(/\s+/g, " ").trim().slice(0, n) : "");
 export function shape(c) {
   c = c && typeof c === "object" && !Array.isArray(c) ? c : {};
-  const data = {}, text = {};
+  const data = {}, text = {}, img = {};
   for (const [k, v] of Object.entries(c.data && typeof c.data === "object" ? c.data : {}).slice(0, 4000)) {
     if (!/^(D1|D1STORE)(\.[A-Za-z0-9#_-]{1,60}){1,8}$/.test(k)) continue;
     if (Array.isArray(v)) data[k] = v.slice(0, 60).map((x) => words(x, 200)).filter(Boolean);
@@ -86,5 +98,10 @@ export function shape(c) {
     if (!/^[a-z0-9]{1,20}\.[a-z0-9]{1,16}$/.test(k)) continue;
     const s = words(v, 3000); if (s) text[k] = s;
   }
-  return { v: 1, data, text };
+  // img: "hash of the picture's address as the site was built" -> the new picture's address
+  for (const [k, v] of Object.entries(c.img && typeof c.img === "object" && !Array.isArray(c.img) ? c.img : {}).slice(0, 400)) {
+    if (!/^[a-z0-9]{1,16}$/.test(k)) continue;
+    const u = okUrl(v); if (u) img[k] = u;
+  }
+  return { v: 1, data, text, img };
 }
