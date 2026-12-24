@@ -26,6 +26,13 @@ window.NR = {
     { id: '12u-wacker-wadell', age: '12U', name: '12U Wacker/Wadell', back: 'WACKER/WADELL', level: '', kit: 'blue', head: ['CarLee Wadell', 'Curtis Wacker'], asst: [], photo: '' },
     { id: '10u-jonas', age: '10U', name: '10U Jonas', back: 'JONAS', level: '', kit: 'white', head: ['Paul Jonas'], asst: ['Taylor Fegley'], photo: '' }
   ],
+  /* Real photos from the club's own Facebook page, saved Dec 24 2026: file, width, height, alt text, caption. */
+  pics: {
+    banner: ['img/fb/players-reign-banner.webp', 673, 895, 'Five Nebraska Reign players in blue pinstripes in front of the club banner', 'Reign players with the club banner, January 2026'],
+    uniform: ['img/fb/team-uniform-day-fun.webp', 673, 565, 'Eleven Nebraska Reign players being silly for the camera on uniform day', 'Uniform day, January 2026'],
+    training: ['img/fb/players-indoor-training.webp', 582, 430, 'Nebraska Reign players in uniform, with gloves and bats, inside the training building', 'Reign players indoors on the turf'],
+    staff: ['img/fb/coaching-staff-2025.webp', 1200, 550, 'Group photo of the Nebraska Reign coaching staff', 'The Reign coaching staff, August 2025']
+  },
   tryoutAges: ['8U', '10U', '12U', '14U', '16U', '18U'],
   tryouts2026: [['June 15, 16 and 17', '8U, 10U, 12U', '5:00 to 6:30 PM'], ['June 15, 16 and 17', '14U, 16U, 18U', '6:30 to 8:00 PM'], ['June 22, 23 and 24', '8U, 10U, 12U', '5:00 to 6:30 PM'], ['June 22, 23 and 24', '14U, 16U, 18U', '6:30 to 8:00 PM']],
   why: [

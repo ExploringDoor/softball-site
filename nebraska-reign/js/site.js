@@ -85,6 +85,10 @@
   var boardName = { '18u-national': '18U National', '18u-regional': '18U Regional', '16u-national': '16U National', '14u-flores-parsons': '16U Flores/Parsons', '14u-gentry': '16U Gentry' };
   var newsCard = function (n) { return '<article class="nw" id="' + n.id + '"><p class="nw__m">' + n.tag + '<span>' + n.d + '</span></p><h3>' + n.t + '</h3>' + n.p.map(function (x) { return '<p>' + x + '</p>'; }).join('') + (n.a ? '<a class="more" href="' + n.a[0] + '">' + n.a[1] + '</a>' : '') + '</article>'; };
 
+  /* real photos, always shown whole; a pair sits side by side at equal height on wide screens */
+  var fig = function (k) { var p = D.pics[k]; return '<figure style="--r:' + (p[1] / p[2]).toFixed(3) + '"><button type="button" data-lb="' + p[0] + '" data-alt="' + p[3] + '"><img src="' + p[0] + '" width="' + p[1] + '" height="' + p[2] + '" alt="' + p[3] + '" loading="lazy"></button><figcaption>' + p[4] + '</figcaption></figure>'; };
+  var duo = function (a, b) { return '<div class="duo">' + fig(a) + fig(b) + '</div>'; };
+
   /* ---------- pages ---------- */
   var P = {};
   P.home = function () {
@@ -92,6 +96,8 @@
       '<svg class="hero__ne" viewBox="0 0 640 132" aria-hidden="true"><path id="heroarc" d="M24 122 Q320 62 616 122" fill="none"/><text font-family="Grenze, Georgia, serif" font-weight="800" font-size="108" text-anchor="middle" fill="#fff" stroke="#d6a22a" stroke-width="9" paint-order="stroke" stroke-linejoin="round" textLength="584" lengthAdjust="spacing"><textPath href="#heroarc" startOffset="50%">NEBRASKA</textPath></text></svg>' +
       '<img class="hero__re" src="img/script-jersey.webp" width="1422" height="984" alt="" fetchpriority="high"></h1></div></section>' + belt +
       '<section class="intro"><div class="wrap intro__in"><div><p class="tag">' + C.tag + '</p><p class="intro__p">Girls travel softball, 10U to 18U, based in Valley, just outside Omaha.</p></div><div class="btns"><a class="btn btn--gold" href="tryouts.html">2027 tryouts</a><a class="btn btn--line" href="teams.html">See the teams</a></div></div></section>' +
+
+      '<section class="sec wht"><div class="wrap"><h2>Meet the Reign</h2>' + duo('banner', 'uniform') + '<p class="note">From the club\'s Facebook page. <a href="photos.html">All photos</a></p></div></section>' +
 
       '<section class="sec"><div class="wrap"><h2>Eight teams under one crown</h2><p class="lede">From 10U Jonas to 18U National. Tap a jersey for the team page.</p></div><div class="wrap">' + rail(D.teams) + '</div></section>' +
 
@@ -162,7 +168,7 @@
       '<div class="tot" aria-live="polite"></div>' +
       '<div class="fg">' + f('Player name', 'player', 'text', 1) + '<label class="f"><span>Team</span><select name="team">' + D.teams.map(function (t) { return '<option>' + t.name + '</option>'; }).join('') + '<option>Not on a Reign team</option></select></label></div>' + parent() +
       '<p class="err" role="alert" hidden></p><button class="btn btn--gold" type="submit">Request these times</button><p class="fine">' + S + ' The $' + RATE + ' rate and the open times are made up to show how booking works. This form sends nothing.</p></form></div></section>' +
-      '<section class="sec"><div class="wrap"><h2>Instruction by position</h2><p class="lede">Taught by instructors with real-world experience at the collegiate and national levels. Ask the club about times.</p><ul class="pos">' + ['Pitching', 'Catching', 'Fielding', 'Hitting'].map(function (p) { return '<li><a href="contact.html?about=' + p + '+instruction"><b>' + p + '</b><span>Ask about ' + p.toLowerCase() + '</span></a></li>'; }).join('') + '</ul><ul class="fc fc--2 mt">' + face('John Parsons') + face('Samantha Hislop') + '</ul></div></section>' +
+      '<section class="sec"><div class="wrap"><div class="split2 mb"><div><h2>Instruction by position</h2><p class="lede">Taught by instructors with real-world experience at the collegiate and national levels. Ask the club about times.</p></div>' + fig('training') + '</div><ul class="pos">' + ['Pitching', 'Catching', 'Fielding', 'Hitting'].map(function (p) { return '<li><a href="contact.html?about=' + p + '+instruction"><b>' + p + '</b><span>Ask about ' + p.toLowerCase() + '</span></a></li>'; }).join('') + '</ul><ul class="fc fc--2 mt">' + face('John Parsons') + face('Samantha Hislop') + '</ul></div></section>' +
       '<section class="sec wht"><div class="wrap split2"><div><h2>What every player works on</h2></div><ul class="ticks">' + D.dev.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></section>';
   };
   P.training.after = function () {
@@ -234,6 +240,7 @@
   P.about = function () {
     return head('Our club', 'Elite athletes are built. Legacies are earned.') +
       '<section class="sec"><div class="wrap split2"><h2>Our mission</h2><p class="big">To empower young athletes through elite-level training, unwavering mentorship, and a championship-driven culture that transcends the game of softball.</p></div></section>' +
+      '<section class="sec wht"><div class="wrap">' + fig('staff') + '<p class="note">From the club\'s Facebook page.</p></div></section>' +
       '<section class="sec blk"><div class="wrap"><h2>Who runs the Reign</h2><ul class="stf">' + D.staff.map(function (s) { return '<li><h3>' + s[0] + '</h3><p>' + s[1] + '</p>' + (s[3] ? '<p class="stf__c">' + s[3] + '</p>' : '') + '<a href="' + tel(s[2]) + '">' + s[2] + '</a></li>'; }).join('') + '</ul></div></section>' +
       '<section class="sec wht"><div class="wrap"><h2>On the field with your daughter</h2><ul class="fc">' + Object.keys(D.coaches).map(function (n) { return face(n); }).join('') + '</ul></div></section>' +
       '<section class="sec rec"><div class="wrap"><h2>John Parsons, by the numbers</h2><ul class="nums">' + D.coaches['John Parsons'].rec.map(function (x) { return '<li><b>' + x[0] + '</b><span>' + x[1] + '</span></li>'; }).join('') + '</ul><p class="nums__n">Highlights from his own coach page on FieldLevel. The record is listed there as Class A/USA-ES.</p></div></section>' +
@@ -244,7 +251,7 @@
   P.photos = function () {
     var ps = posters();
     return head('Photos', '') + (ps.length ? '<section class="sec"><div class="wrap pst">' + ps.map(function (t) { return '<figure><button type="button" data-lb="' + t.photo + '" data-alt="' + t.name + ' 2026"><img src="' + t.photo + '" width="1498" height="748" alt="Nebraska Reign ' + t.name + ', 2026 team photo" loading="lazy"></button><figcaption>' + t.name + '</figcaption></figure>'; }).join('') + '</div></section>' : '') +
-      '<section class="sec"><div class="wrap gal"><figure><button type="button" data-lb="img/shirt.webp" data-alt="Reign black and gold dry fit shirt"><img src="img/shirt.webp" width="1496" height="1500" alt="Reign black and gold dry fit shirt"></button><figcaption>The black and gold dry fit</figcaption></figure><figure><button type="button" data-lb="img/tryout-flyer-2026.webp" data-alt="Open tryouts flyer, June 2026"><img src="img/tryout-flyer-2026.webp" width="1148" height="1370" alt="Open tryouts flyer, June 2026"></button><figcaption>Open tryouts, June 2026</figcaption></figure></div>' +
+      '<section class="sec"><div class="wrap">' + duo('banner', 'uniform') + duo('training', 'staff') + '<p class="note mb">From the club\'s Facebook page. Tap a photo to see it larger.</p></div><div class="wrap gal"><figure><button type="button" data-lb="img/shirt.webp" data-alt="Reign black and gold dry fit shirt"><img src="img/shirt.webp" width="1496" height="1500" alt="Reign black and gold dry fit shirt"></button><figcaption>The black and gold dry fit</figcaption></figure><figure><button type="button" data-lb="img/tryout-flyer-2026.webp" data-alt="Open tryouts flyer, June 2026"><img src="img/tryout-flyer-2026.webp" width="1148" height="1370" alt="Open tryouts flyer, June 2026"></button><figcaption>Open tryouts, June 2026</figcaption></figure></div>' +
       (ps.length ? '' : '<div class="wrap"><div class="cred"><h2>2026 team photos</h2><p>All eight 2026 team photos were shot by Casey Fritton Photography. See them on the club\'s teams page.</p><a class="btn btn--ink" href="' + C.site + '/about-1">2026 team photos</a></div></div>') + '</section>' +
       '<section class="sec wht"><div class="wrap split"><div><h2>Got a good one?</h2><p>Parents can send game photos to the club to be added here, sorted by team.</p></div><a class="btn btn--ink" href="contact.html?about=Photos">Send photos</a></div></section>';
   };
