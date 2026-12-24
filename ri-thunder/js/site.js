@@ -93,7 +93,7 @@
   P.home = function () {
     var d1 = ALUMNI.filter(function (a) { return a[4] === 'D1'; }).length, cols = {}; ALUMNI.forEach(function (a) { cols[a[2]] = 1; });
     var com = hsPlayers().filter(function (o) { return o.p.c && o.p.c !== 'Committed' && o.p.ph; });
-    var show = ['18u-national-lotti-lexitomaselli', '18u-national-lotti-alexisnisyrios', '18u-national-lotti-bellabourque', '18u-national-lotti-adriannacondrad', '16u-national-lotti-josefinalieto', '16u-national-lotti-lydiarocky', '16u-national-hopkins-lotti-matteamello', '18u-gold-wilson-lucykaiser'];
+    var show = ['18u-national-lotti-lillianolaughlin', '18u-national-lotti-sophiagutierrez', '18u-national-lotti-pamelaperez', '18u-gold-wilson-lucykaiser', '18u-gold-wilson-carysgugliotta', '18u-gold-wilson-clairekaija', '18u-premier-oates-taylynnrobinson', '18u-premier-oates-fionapennino'];
     var picks = show.map(function (id) { return com.filter(function (o) { return o.p.id === id; })[0]; }).filter(Boolean);
     var up = D.events.filter(function (e) { return !e.past; }).slice(0, 4);
     return '<section class="hero"><div class="wrap hero__in"><div class="hero__copy"><img class="hero__logo" src="img/logo.png" alt="Rhode Island Thunder Gold" width="1000" height="337">' +
