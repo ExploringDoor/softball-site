@@ -114,7 +114,7 @@
     var yrs = [2028, 2027, 2026];
     return head('Alumni', 'Thirteen players who wore Team Florida between 9U and 13U are committed to college programs.') +
       yrs.map(function (y, i) { return sec(i % 2 ? '' : 'mist', '<h2>Class of ' + y + '</h2><div class="al">' + D.alumni.filter(function (a) { return a[2] === y; }).map(alCard).join('') + '</div>'); }).join('') +
-      sec('ink', '<div class="two"><div><h2>22 Perfect Game championships</h2><p>Most of them came from two teams that grew up together: the Ruff Ryders and the Pirates.</p><p class="fine">Commitments, rosters and titles as listed by Perfect Game on December 24, 2026.</p></div><div>' + photo('super-nit-2022') + '</div></div><ol class="tt">' + D.titles.map(function (t) { return '<li><i>' + t[0] + '</i><b>' + t[1] + '</b><span>' + t[2] + '</span></li>'; }).join('') + '</ol>', 'titles');
+      sec('ink', '<div class="two"><div><h2>22 Perfect Game championships</h2><p>Most of them came from two teams that grew up together: the Ruff Ryders and the Pirates.</p><p class="fine">Commitments, rosters and titles as listed by Perfect Game on December 24, 2026.</p></div><div class="ttp">' + photo('winter-classic-2023') + photo('super-nit-2022') + '</div></div><ol class="tt">' + D.titles.map(function (t) { return '<li><i>' + t[0] + '</i><b>' + t[1] + '</b><span>' + t[2] + '</span></li>'; }).join('') + '</ol>', 'titles');
   };
 
   P.schedule = function () {

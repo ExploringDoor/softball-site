@@ -129,7 +129,7 @@ window.TF = (function () {
     { d: 'Sep 20, 2026', t: 'AG plays for gold at the Fall World Series', p: 'After an 11 to 0 semifinal win, 14U AG lost the Gold bracket final by one run, 5 to 4.', img: 'jersey/team-florida-turquoise-jersey', l: ['team.html?t=14u-ag', 'See 14U AG'] }
   ];
 
-  D.photos = [['state-champs-full', 1600, 900, 'Champions, Fall 2025 GSA State Championship, Plant City'], ['los-ninos-champs', 800, 600, 'Los Niños, Total Domination NIT champions'], ['beach-finalist', 800, 600, 'Finalists, CFL USSSA Beach Strike Out'], ['trophy-line', 800, 600, 'On the line with the trophy'], ['super-nit-2022', 800, 600, 'USSSA Super NIT champions, 2022'], ['sunset', 800, 600, 'Rings on, end of the day']];
+  D.photos = [['state-champs-full', 1600, 900, 'Champions, Fall 2025 GSA State Championship, Plant City'], ['los-ninos-champs', 800, 600, 'Los Niños, Total Domination NIT champions'], ['beach-finalist', 800, 600, 'Finalists, CFL USSSA Beach Strike Out'], ['trophy-line', 800, 600, 'On the line with the trophy'], ['winter-classic-2023', 806, 600, '12U PG East Winter Classic champions, 2023'], ['super-nit-2022', 800, 600, 'USSSA Super NIT champions, 2022'], ['sunset', 800, 600, 'Rings on, end of the day']];
 
   D.faq = [
     ['How much does it cost?', 'Team costs vary by age group, team, season, tournament schedule and coaching expenses. Families receive the exact fees and payment schedule before accepting a roster position.'],
