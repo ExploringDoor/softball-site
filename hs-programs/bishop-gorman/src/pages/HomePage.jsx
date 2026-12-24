@@ -3,14 +3,15 @@
 import { useEffect, useState } from "react";
 import { site, flags, homeFeature } from "../data/site";
 import { titles } from "../data/titles";
+import { headCoach } from "../data/coaches";
 import { college, pros, alumniAsOf } from "../data/alumni";
 import { press } from "../data/press";
 import { news } from "../data/news";
-import { wall, bannerPhoto } from "../data/photos";
+import { wall, bannerPhoto, teamPhoto } from "../data/photos";
 import { CountUp, TeamMark, Sample } from "../shared/ui";
 import {
   fmt, fmtTime, fmtDay, gameTime, nextGame, upcomingGames, lastResult, seasonRecord, isWin, versus, where, placeOf, scoreText,
-  tickerItems, countUpItems, chaseItems, nextMoment, levelOf, titleCounts, pageOn, MONTHS, plural,
+  tickerItems, countUpItems, chaseItems, nextMoment, levelOf, titleCounts, pageOn, MONTHS, plural, coachRecord,
 } from "../lib/derive";
 
 const H = flags.home;
@@ -76,6 +77,7 @@ export default function HomePage() {
   const tick = H.ticker ? tickerItems() : [];
   const nums = H.countUp ? countUpItems() : [];
   const chase = H.chase ? chaseItems() : [];
+  const coachRec = coachRecord();
   const moment = H.onThisDate ? nextMoment() : null;
   const banners = titles.filter((t) => t.level === "state").sort((a, b) => a.year - b.year);
   const faces = pros.filter((p) => p.photo).slice(0, 6);
@@ -110,6 +112,17 @@ export default function HomePage() {
           <NextTicket next={next} rec={rec} />
         </div>
       </section>
+
+      {teamPhoto && (
+        <section className="section home-team">
+          <div className="wrap">
+            <figure>
+              <img src={teamPhoto.src} alt={teamPhoto.alt} width={teamPhoto.w} height={teamPhoto.h} />
+              <figcaption><b>{teamPhoto.caption}</b><span>Photo: {teamPhoto.credit}</span>{pageOn("roster") && <a className="btn btn-line btn-sm" href="/roster">Meet the roster</a>}</figcaption>
+            </figure>
+          </div>
+        </section>
+      )}
 
       {H.lastResult && last && (
         <div className="result">
@@ -230,6 +243,20 @@ export default function HomePage() {
                   <div className="row-main"><div className="label">Latest, {fmtDay(story.date, { month: "short", day: "numeric" })}</div><div className="row-title" style={{ marginTop: 4 }}>{story.title}</div><div className="row-meta">{story.body[0]}</div></div>
                 </a>
               )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {headCoach && headCoach.name && pageOn("coach") && (
+        <section className="section">
+          <div className={`wrap${headCoach.photo ? " home-coach" : ""}`}>
+            {headCoach.photo && <a href="/coach"><img src={headCoach.photo} alt={headCoach.name} loading="lazy" width="250" height="300" /></a>}
+            <div>
+              <div className="kicker">{headCoach.title || "Head Coach"}</div>
+              <h2 className="h2" style={{ margin: "8px 0 0" }}>{headCoach.name}</h2>
+              <p>{headCoach.since ? `Leading the ${site.mascot} since ${headCoach.since}.` : ""}{coachRec ? ` ${coachRec.w.toLocaleString()} wins and counting.` : ""}</p>
+              <div className="btn-row" style={{ marginTop: 16 }}><a className="btn" href="/coach">Coach {headCoach.name.split(" ").slice(-1)[0]}'s page</a>{pageOn("coaching") && <a className="btn btn-line" href="/coaching">The staff</a>}</div>
             </div>
           </div>
         </section>

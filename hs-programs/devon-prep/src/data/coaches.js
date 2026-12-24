@@ -9,6 +9,9 @@ export const headCoach = {
   since: "2013-14",
   photo: "/photos/coach-fisher.jpg",
   photoPos: "50% 12%",
+  // Home page block: his portrait from the school's faculty directory.
+  homePhoto: "/photos/staff/fisher.jpg",
+  homeLine: "Fourteenth season leading the Tide. Four PIAA state championships in the last five years, and the state's Coach of the Year in his class each time.",
   bio: [
     "Jason Fisher took over the Devon Prep program in the 2013-14 season. The Tide moved into the Philadelphia Catholic League in 2018-19 and have since won four PIAA state championships: Class 3A in 2022 and 2024, Class 4A in 2025 and 2026.",
     "He was named Pennsylvania State Coach of the Year in each of those four seasons, Catholic League Coach of the Year in 2021, and the Daily Local News Head Coach of the Year in 2024 and 2026.",
@@ -34,12 +37,14 @@ export const headCoach = {
   ],
 };
 
-// Assistants as listed on the MaxPreps staff page for 2026-27. The school's team
-// page names the head coach only.
+// Assistants as listed on the MaxPreps staff page for 2026-27. Notes and
+// portraits for Sauer and Brooks are from the school's faculty directory
+// (devonprep.com/faculty), which says Sauer is the JV head coach and a varsity
+// assistant. No photo of Erick Duncan was found on the school's sites.
 export const staff = [
-  { name: "Greg Sauer", role: "Assistant Coach", note: "" },
+  { name: "Greg Sauer", role: "Assistant Coach", note: "Also head coach of the JV team. Teaches mathematics at Devon Prep.", photo: "/photos/staff/sauer.jpg" },
   { name: "Erick Duncan", role: "Assistant Coach", note: "" },
-  { name: "Bryheem Brooks", role: "Assistant Coach", note: "" },
+  { name: "Bryheem Brooks", role: "Assistant Coach", note: "Teaches fitness and weight training at Devon Prep.", photo: "/photos/staff/brooks.jpg" },
   { name: "Reggie Craft", role: "Statistician", note: "" },
 ];
 

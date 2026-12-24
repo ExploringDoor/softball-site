@@ -5,6 +5,7 @@ export const headCoach = {
  "name": "Mike G. Jones III",
  "last": "Jones",
  "title": "Head Coach",
+ "blurb": "Twenty or more wins in each of his first four seasons, with the 2023 Alhambra title and the 2024 Maryland Private Schools title.",
  "since": "2022-23",
  "photo": "/photos/coach.jpg",
  "photoPos": "50% 20%",
@@ -50,21 +51,25 @@ export const headCoach = {
 export const staff = [
  {
   "name": "Isaac McNeil",
+  "photo": "/people/staff-isaac-mcneil.jpg",
   "role": "Associate Head Coach",
   "note": "Came to DeMatha with Coach Jones after 13 years as a varsity assistant at St. Stephen’s and St. Agnes. North Carolina Central graduate from Wilkesboro, N.C."
  },
  {
   "name": "Travis Burgdolf",
+  "photo": "/people/staff-travis-burgdolf.jpg",
   "role": "Assistant Coach",
   "note": "More than 25 years coaching and teaching the game. Military veteran. Five seasons with Coach Jones before DeMatha."
  },
  {
   "name": "Wade Summa",
+  "photo": "/people/staff-wade-summa.jpg",
   "role": "Assistant Coach",
   "note": "Has coached in Texas and Virginia. Works with advanced analytics."
  },
  {
   "name": "Jeffrey Eaton",
+  "photo": "",
   "role": "Assistant Coach",
   "note": "Born and raised in Prince George’s County. More than 10 years coaching in the area."
  }
@@ -87,6 +92,7 @@ export const coachHistory = [
  },
  {
   "name": "Pete Strickland ’75",
+  "photo": "/people/pete-strickland.jpg",
   "years": "2021-22",
   "w": 21,
   "l": 7,
@@ -94,6 +100,7 @@ export const coachHistory = [
  },
  {
   "name": "Mike G. Jones III",
+  "photo": "/people/mike-g-jones.jpg",
   "years": "2022-23 to today",
   "w": 90,
   "l": 41,

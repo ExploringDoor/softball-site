@@ -318,3 +318,76 @@ Added from `_work/champ_src/`, each captioned "Photo: Cobb County School Distric
 - Isaiah Collier's jersey night (`collier_07694`, cropped to the group): Who Wore It (number 4) and Photos. His portrait is a crop of the same photo, 154x192 pixels, so it is small but clean. `collier_07668` is not used (a young child is in the frame).
 - Jaylen Brown in his Wheeler No. 0 uniform (`hof26_brown1`): Who Wore It (number 0) and Photos, captioned "Photo provided by the Wheeler Hall of Fame".
 - Darius Perry: retried once more, Wikimedia answered 429 again. Still no photo.
+
+## 21. Pass 2 (player pages, coach photos, more alumni photos, stats page block, many more photos)
+
+### Player stats: what is published
+- MaxPreps 2026-27 team stats: "Player Stats Not Entered". MaxPreps athlete stats pages (13 players): only Kevin Savage III has one, and it holds one line from 2023-24 (1 game, 0 points, 1 rebound), which is not a usable season line and is not shown. The other 12 athlete stats addresses answer 404.
+- MaxPreps game pages for 2026-27 carry no player lines. Two web searches for box scores or game stories with scorers for the nine games so far found none.
+- Real points on record for current players, all shown on the player pages with their source: Kevin Savage III 19 points in the 2025 state final (MaxPreps story), 1 point in the 2026 state final (AJC); Shamar Madden 6 points in the 2026 state final (AJC).
+- So 2 of 13 current players have any real numbers (points in state finals only), 0 have season stats. The other 11 pages show the real bio, earlier varsity seasons (MaxPreps rosters by year), the team's results so far and the one labelled sample panel (made up player from the stats demo, no jersey number on it).
+- Earlier varsity seasons come from the MaxPreps roster of each year. Cedric Tillis is listed as "CJ Tillis" on the 2023-24 to 2025-26 rosters (same number 23, same class track) and the district preview calls him "senior C.J. Tillis".
+
+### New facts used, with source
+- Kevin Savage signed with Purdue in November 2026: Cobb Schools, "Built for Beyond: 100+ Cobb Athletes Sign to Take the Next Step", December 3, 2026 (cobbk12.org/sports/built-for-beyond-100-cobb-athletes-sign-to-take-the-next-step.141704). The district preview of November 5, 2026 calls him a "four-star, Purdue commit" who "returns to lead the team" and quotes assistant coach Joshua Astarita on Savage and Tillis (cobbk12.org/sports/cobb-boys-basketball-2026-27-season-preview.140496).
+- Georgia Basketball Coaches Association Class 6A honors for 2026, from the program's own graphics in `_work/ig2/` (GBCA logo on each): Coach of the Year Larry Thompson, Player of the Year Colben Landrew, All State Amare James, Kevin Savage III, Jaron Saulsberry, Lamarrion Lewis. Added to the record book, last season, the coach's honors and Savage's page.
+- No. 33 retirement: Cobb Schools story of November 12, 2026 (cobbk12.org/sports/shareef-abdur-rahim-takes-his-place-in-wheeler-basketball-history.140782) says it was unveiled "during halftime of a recent game". No exact date is given, so the site still shows the season only. The same story says the 33 banner hangs across the court from the 11 championship banners, beside Brown and Collier.
+- 2025 send off: Cobb Schools, "Wheeler Heads to Macon with a Huge Sendoff from Cluster Schools" (cobbk12.org/_ci/p/110264): stops at Sedalia Park Elementary, East Cobb Middle and Eastvalley Elementary, then the send off at Wheeler, the day before the final.
+- 2026 semifinal played at Georgia State University on Saturday, March 7, 2026 (Cobb Schools final preview). 2023 quarterfinal at McEachern, 79-71 (Cobb Schools, cobbk12.org/sports/_ci/p/80850).
+
+### Coach and staff photos
+- Larry Thompson: yes. Crop of `img_3732.jpg` from the Wheeler Athletic Association boys basketball page, where the image sits in the same block as "Head Coach Larry Thompson" (184x230 pixels, shown no wider than that). The program's own GBCA graphic naming him shows the same coach.
+- Richarde McCray, Frank Pinson, Joshua Astarita: no individual photos. No source pairs a face with any of the three names. The Cobb Schools photo captioned "Colben Landrew poses with his Wheeler basketball coaches" is on the staff page as a group photo with that caption and no names.
+
+### Alumni photos
+- Added: Shareef Abdur-Rahim (crop of the district's photo of him speaking at the No. 33 ceremony) and Darius Perry (Commons, File:Darius_Perry_(cropped).jpg, SneakinDeacon, CC BY-SA 2.0, cropped; credit added).
+- Still none: Josh Hill (Oakland's only copy is under a path its robots.txt disallows), Richard Howell and Romello White (Commons has only back views), Jelan Kendrick, Jordan Tucker and D.A. Layne (nothing on Commons; no school or district page shows them). Commons was searched again through its HTML search page with a descriptive User-Agent; the API search answered "too busy" for over half an hour.
+
+### Photos added in pass 2 (all read from the page that carries them; district photos credited "Photo: Cobb County School District")
+| Set | Count | Source page |
+|---|---|---|
+| 2026 final: celebration, James at the rim, Landrew interview, athletic director and principal with the trophy | 4 | Wheeler Wildcats Win 11th State Title |
+| 2026 ring | 1 | Cobb Boys Basketball 2026-27 Season Preview |
+| 2026 semifinal against McEachern | 5 | Cobb vs Cobb 6A Basketball Final Will Be Epic Rematch |
+| 2025 send off | 5 | Wheeler Heads to Macon with a Huge Sendoff from Cluster Schools |
+| 2023 quarterfinal at McEachern | 3 | Cobb Advances Two Teams to 7A Final Four |
+| No. 33 ceremony (speech, framed jersey, banner, three banners, current players) | 5 | Shareef Abdur-Rahim Takes His Place in Wheeler Basketball History |
+| Kevin Savage III (two action, signing day, portrait crop) | 4 | season preview and signing day stories |
+| Jaylen Brown as a Wildcat (two more), Hall of Fame wall, classes of 2026 and 2024, Collier's framed jerseys | 6 | Hall of Fame and jersey night stories |
+| Colben Landrew's college day (with family at the table, with teammates, with coaches) | 3 | Wheeler's Colben Landrew Makes His College Commitment Known |
+| Larry Thompson portrait | 1 | Wheeler Athletic Association |
+| Alumni portraits (Abdur-Rahim, Perry) | 2 | above |
+Left out on purpose: frames centred on the other team, the GPB framed graphic that is the cover of the 2023 story, the "UP TEN MEDIA" marked huddle, send off and family frames where small children are the subject, the courtesy NBA photo in the No. 33 story, and every flyer or score graphic.
+
+Counts, before and after pass 2: championship photos 5 to 23; current player photos 0 to 5 (four of Kevin Savage III, one of the current team greeting Abdur-Rahim); alumni portraits 16 to 18; photo files on the site 30 to 69.
+Where the school has nothing more online: no team photo or game photo for the 2020 and 2021 titles or any title before 2023 on the district, association or GHSA pages; no media day set; no photo that names any current player other than Kevin Savage; the Instagram batches on file (`_work/ig/`, `_work/ig2/`) are all graphics. `_work/ig3/` had not arrived when this pass was finished.
+
+### Stats page block
+"Built by a coach who uses it" is on the stats page right after the intro and before the scorer's table, with the owner's exact words and the link to the owner's own program site (new tab). The scrub now reports 12 hits, all of them those words in `src/pages/StatsPage.jsx` and in the built bundle. Nowhere else.
+
+## 22. Pass 2, part 6 with the third Instagram batch (`_work/ig3/`) and the old college roster headshots
+
+### What the batch holds (110 slides, each caption and posting account read from `captions.json`)
+| Posting account | Slides | Used |
+|---|---|---|
+| wheelerhoopsga (the program's own) | 10 | 5: the 2025 champions with their rings on the football field, the ring hands, two freshman and junior varsity award photos, the Tylis Jordan senior spotlight. Not used: three blank dark frames, two summer camp frames where young campers are the subject |
+| cobb_sports (the district's sports account) | 5 | 3 frames from 2: the No. 33 banner unveiling, and one two photo slide split into Abdur-Rahim with a current player and the greeting line. Not used: the title card with lettering, the memorabilia frame, and a repeat of a photo already on the site |
+| A photographer's account that tags the program (35 slides, this season and last) | 35 | 0, photographer's repost |
+| Another photographer's 2026 title set | 12 | 0, photographer's repost |
+| Scouting, event, media and fan accounts, the UConn team account, one player's own account | 48 | 0 |
+Nothing in the batch is from the 2021 or 2020 titles or earlier.
+
+### Names proven by number
+- The district slide of the greeting line on the No. 33 night shows white home jerseys 10 and 11 facing the camera. The published 2026-27 roster has 10 Jeffery Boyce and 11 Zyiear Broomes, so both are named in the caption. Broomes also gets a small portrait cropped from it (160x200). The third player's number is half hidden and the player with Abdur-Rahim in the other frame shows no number, so neither is named.
+- No caption in the batch names an assistant coach.
+
+### Old college roster headshots (lead's ruling), each taken as the roster page embeds it, robots.txt read first
+| Alumnus | Roster page | Image host |
+|---|---|---|
+| Richard Howell | gopack.com/sports/mens-basketball/roster/richard-howell/623 (2011-12) | images.sidearmdev.com, 105x145 |
+| Jelan Kendrick | unlvrebels.com/sports/mens-basketball/roster/2014-15 | images.sidearmdev.com, 105x145 |
+| Romello White | olemisssports.com/sports/mens-basketball/roster/2020-21 | images.sidearmdev.com, 300x425 |
+| Jordan Tucker | butlersports.com/sports/mens-basketball/roster/2019-20 | butlersports.com/images (allowed by its robots.txt) |
+| D.A. Layne | georgiadogs.com roster pages for 1999-00 and 2000-01 open but list no players | none found |
+
+Counts after this step: championship photos 25, current player photos 7 (two players with a portrait, a third named in a group photo), alumni portraits 22, photo files on the site 82.

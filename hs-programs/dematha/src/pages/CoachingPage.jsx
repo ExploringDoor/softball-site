@@ -26,10 +26,11 @@ export default function CoachingPage() {
       </Section>
       <Section title="Staff">
         {staff.length ? (
-          <div className="rows">
+          <div>
             {staff.map((c) => (
-              <div className="row" key={c.name}>
-                <div className="row-main"><div className="row-title">{c.name}</div>{c.note && <div className="row-meta">{c.note}</div>}</div>
+              <div className="pro-row staff-row" key={c.name}>
+                {c.photo ? <img className="face lg" src={c.photo} alt={c.name} loading="lazy" /> : <span className="face none lg" aria-hidden="true">{c.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}</span>}
+                <div><div className="row-title">{c.name}</div>{c.note && <div className="row-meta">{c.note}</div>}</div>
                 <div className="row-end small-end">{c.role}</div>
               </div>
             ))}
@@ -40,11 +41,11 @@ export default function CoachingPage() {
         <Section title="Every head coach">
           <div className="tbl-wrap">
             <table className="tbl">
-              <thead><tr><th>Coach</th><th>Seasons</th><th className="num">Record</th><th>Notes</th></tr></thead>
+              <thead><tr><th></th><th>Coach</th><th>Seasons</th><th className="num">Record</th><th>Notes</th></tr></thead>
               <tbody>
                 {[...coachHistory].reverse().map((c) => (
                   <tr key={c.name} className={c.current ? "us" : ""}>
-                    <td className="strong">{c.name}</td><td style={{ whiteSpace: "nowrap" }}>{c.years}</td>
+                    <td className="facecell">{c.photo ? <img className="face sm" src={c.photo} alt={c.name} loading="lazy" /> : <span className="face none sm" aria-hidden="true">{c.name.replace(/ .\d+$/, "").split(" ").map((w) => w[0]).join("").slice(0, 2)}</span>}</td><td className="strong">{c.name}</td><td style={{ whiteSpace: "nowrap" }}>{c.years}</td>
                     <td className="num">{Number.isFinite(c.w) ? `${c.w}-${c.l}` : "Not found"}</td><td className="muted">{c.note}</td>
                   </tr>
                 ))}

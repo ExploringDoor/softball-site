@@ -2,7 +2,7 @@
 // Pages switch without a reload and every page has a real address (/schedule).
 import { useState, useRef, useEffect } from "react";
 import { site, nav, credit } from "./data/site";
-import { routes, pathFor, idFromPath, titleFor } from "./routes";
+import { routes, pathFor, idFromPath, titleFor, playerOf } from "./routes";
 import { fill, pageOn } from "./lib/derive";
 
 import HomePage from "./pages/HomePage";
@@ -35,6 +35,7 @@ import TeamRoomPage from "./pages/TeamRoomPage";
 import PlaybookPage from "./pages/PlaybookPage";
 import AlertsPage from "./pages/AlertsPage";
 import StatsPage from "./pages/StatsPage";
+import PlayerPage from "./pages/PlayerPage";
 
 const PAGES = {
   home: HomePage, schedule: SchedulePage, roster: RosterPage, coaching: CoachingPage, coach: CoachPage,
@@ -47,7 +48,8 @@ const PAGES = {
 };
 
 const isSeason = (id) => /^season-\d{4}-\d{2}$/.test(id);
-const isPage = (id) => (Object.prototype.hasOwnProperty.call(PAGES, id) || isSeason(id)) && pageOn(id);
+const isPlayer = (id) => !!playerOf(id) && pageOn("roster");
+const isPage = (id) => isPlayer(id) || ((Object.prototype.hasOwnProperty.call(PAGES, id) || isSeason(id)) && pageOn(id));
 const pageFromLocation = () => idFromPath(window.location.pathname);
 
 // The menu with switched off pages removed, and groups that end up empty dropped.
@@ -136,8 +138,8 @@ export default function App() {
   }, [drop]);
 
   const known = isPage(page);
-  const PageComponent = known ? (isSeason(page) ? SeasonPage : PAGES[page]) : null;
-  const groupOn = (item) => (item.id ? item.id === page : item.children.some((c) => c.id && c.id === page));
+  const PageComponent = known ? (isPlayer(page) ? PlayerPage : isSeason(page) ? SeasonPage : PAGES[page]) : null;
+  const groupOn = (item) => (item.id ? item.id === page || (item.id === "roster" && isPlayer(page)) : item.children.some((c) => c.id && c.id === page));
   const label = (id) => footLabel[id] || routes[id].title;
 
   return (

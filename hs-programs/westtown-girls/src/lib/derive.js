@@ -10,6 +10,7 @@ import { college, pros } from "../data/alumni";
 import { moments } from "../data/moments";
 import { series } from "../data/rivalry";
 import { jerseys } from "../data/jerseys";
+import { roster } from "../data/roster";
 
 // ─── Words ───────────────────────────────────────────────────
 // "{mascot}" style tokens in menu labels and headings.
@@ -21,6 +22,11 @@ export const ordinal = (n) => { const s = ["th", "st", "nd", "rd"], v = n % 100;
 export const initials = (name = "", max = 3) =>
   String(name).replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).filter(Boolean).map((w) => (/^\d+$/.test(w) ? w : w[0].toUpperCase())).join("").slice(0, max);
 export const slug = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+// ─── Players ─────────────────────────────────────────────────
+// Every roster row has its own page at /player/first-last.
+export const playerSlug = (name) => slug(name);
+export const playerBySlug = (s) => roster.find((p) => playerSlug(p.name) === s) || null;
 
 // ─── Dates ───────────────────────────────────────────────────
 const TZ = site.timeZone || "America/New_York";
@@ -164,6 +170,7 @@ const needs = {
 export const pageOn = (id) => {
   if (id === "home") return true;
   if (/^season-/.test(id)) return flags.pages.seasons !== false && hasGames(id.slice(7));
+  if (/^player\//.test(id)) return flags.pages.roster !== false && !!playerBySlug(id.slice(7));
   if (!(id in flags.pages) || flags.pages[id] === false) return false;
   return needs[id] ? needs[id]() : true;
 };

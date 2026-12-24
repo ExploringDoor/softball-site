@@ -1,8 +1,9 @@
 // Championships: the banner wall, then every title in a table.
 import { useState } from "react";
 import { site } from "../data/site";
+import { setForTitle, setCredit } from "../data/albums";
 import { titles, levels, deepRuns } from "../data/titles";
-import { PageHead, Section, Stats, Empty, Filter, Banner, PageFigure } from "../shared/ui";
+import { PageHead, Section, Stats, Empty, Filter, Banner, PageFigure, Gallery } from "../shared/ui";
 import { titlesOf, titleCounts, levelOf, pageOn, hasGames, fmtDay } from "../lib/derive";
 
 export default function ChampionshipsPage() {
@@ -30,21 +31,34 @@ export default function ChampionshipsPage() {
               </div>
             </Section>
           ))}
-          {titles.some((t) => t.photo) && (
-            <Section title="The title teams" kicker="Photos from the school">
+          {titles.some((t) => (t.photos || []).length) && (
+            <Section title="Title nights" kicker="Photos from the school">
               <div className="shots">
-                {[...titles].filter((t) => t.photo).sort((a, b) => String(b.date).localeCompare(String(a.date))).map((t) => (
+                {[...titles].filter((t) => (t.photos || []).length).sort((a, b) => String(b.date).localeCompare(String(a.date))).map((t) => (
                   <div className="shot" key={t.year + t.level}>
-                    <figure style={{ maxWidth: t.photo.w }}><img src={t.photo.src} alt={t.photo.alt} width={t.photo.w} height={t.photo.h} loading="lazy" decoding="async" /></figure>
-                    <div>
-                      <div className="kicker">{t.year} {levelOf(t.level).label}</div>
-                      <div className="shot-score">{t.score}</div>
-                      <p>over {t.opponent}{t.site ? `, ${t.site}` : ""}{t.date ? `, ${fmtDay(t.date, { month: "long", day: "numeric", year: "numeric" })}` : ""}.{t.record ? ` Season record ${t.record}.` : ""}</p>
-                      {t.season && hasGames(t.season) && pageOn("seasons") && <a className="btn btn-line btn-sm" style={{ marginTop: 12 }} href={`/season-${t.season}`}>The {t.season} season</a>}
+                    <div className="shot-head">
+                      <div>
+                        <div className="kicker">{t.year} {levelOf(t.level).label}</div>
+                        <div className="shot-score">{t.score}</div>
+                      </div>
+                      <div>
+                        <p>over {t.opponent}{t.site ? `, ${t.site}` : ""}{t.date ? `, ${fmtDay(t.date, { month: "long", day: "numeric", year: "numeric" })}` : ""}.{t.record ? ` Season record ${t.record}.` : ""}</p>
+                        {t.season && hasGames(t.season) && pageOn("seasons") && <a className="btn btn-line btn-sm" style={{ marginTop: 12 }} href={`/season-${t.season}`}>The {t.season} season</a>}
+                      </div>
                     </div>
+                    <div className={`shot-set n${t.photos.length}`}>
+                      {t.photos.map((ph) => (
+                        <figure key={ph.src} style={{ maxWidth: ph.w }}>
+                          <img src={ph.src} alt={ph.alt} width={ph.w} height={ph.h} loading="lazy" decoding="async" />
+                          {ph.caption && <figcaption>{ph.caption}</figcaption>}
+                        </figure>
+                      ))}
+                    </div>
+                    {setForTitle(t) && <div style={{ marginTop: 14 }}><Gallery items={setForTitle(t).photos} credit={setCredit} /></div>}
                   </div>
                 ))}
               </div>
+              <p className="small muted" style={{ marginTop: 12 }}>No photo from the school or the team has been found yet for the 2023 and 2024 titles, the 2020 league title or the 1996 and 1997 teams.</p>
             </Section>
           )}
           <Section title="Every title">

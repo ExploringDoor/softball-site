@@ -630,3 +630,17 @@ New facts, all from the program's own Instagram graphics pulled by the lead (`_w
 Rulings applied: disputed season records use the school's count (the list that adds up to 511-119), so 2010-11 shows 26-6, 2015-16 shows 33-5 and 2016-17 shows 25-9, each marked "Record per the school's count" on the Every Season page. Season pages with a game by game list exist only for seasons where the MaxPreps list adds up to the record shown: 2013-14, 2014-15, 2018-19, 2019-20, 2021-22, 2023-24, 2024-25, plus 2025-26. One score in those lists was changed to match the title source: the 2019 state final is shown as 85-53 (Washington Post) where MaxPreps lists 84-57.
 
 Photo sources are in the build report's photo table and in `_work/photo_map.json`, `_work/commons/_meta.json` (Commons file page, author and license for each portrait) and `_work/college/_meta.json`.
+
+## 18. Pass 2 additions (Dec. 24, 2026, night)
+
+- **Season record correction.** The Stagline (Dec. 7, 2026, https://demathastagline.com/8488/sports/dematha-takes-on-defending-national-champion-paul-vi/) had the Stags 3-1 before the Paul VI game and calls the Nov. 14 game "a preseason win over No. 11 Iowa United, 70-32". MaxPreps counts that game and prints 9-3; High School on SI printed 5-3 on Dec. 14, which also counts it. The site follows the school paper: the Iowa United game is shown as preseason and the record is 8-3. That puts the coach at 98-44 at DeMatha (derived), two wins from 100.
+- The same story names the second Hoophall Puerto Rico opponent: Team Jump, an 86-73 loss. It also prints the first player averages of the season, through four games: Jared Jeffers 20.5 points and 10.8 rebounds, Donovan Wright 15.5 points, Daniel Abass 12.7 points and 8.5 rebounds.
+- The story spells two seniors "Malik Henderson" and "David Barker". The site keeps the MaxPreps spellings by the lead's ruling.
+- The Stagline, May 7, 2026 (https://demathastagline.com/8068/sports/stags-bolster-front-court-with-david-barkers-commitment/): the senior forward listed by MaxPreps as David Braker joined from Wise High School, where he averaged 6.5 points and 3.7 rebounds in 14 games in 2025-26 with a career high of 29.
+- MaxPreps has no player stats for DeMatha: the stats pages say none are entered and the game pages carry team scores only (checked on the Dec. 22 game page).
+- Player numbers on the site therefore come only from The Stagline and from the program's own stat graphics (Jeffers on Dec. 8 and Dec. 20, 2026; Abass and Morgan Brannigan on graphics posted July 2, 2026, whose game is not named).
+- New photos and their sources are in `_work/photo_map.json` and in the pass 2 report.
+
+## 19. Third Instagram batch (Dec. 24, 2026, late)
+
+The third pull (`_work/ig3/`, 147 slides back to Dec. 2024) holds no title night posts: the program won no title in 2025 or 2026 and the pull does not reach March 2024 or March 2023. About 85 of the slides come from outside accounts or photographers and were left out. Used from the program's own posts: named Valentine's cards (Donovan Wright, Isa Camp, Major Jones), named nominee graphics from Jan. 16, 2025 (Kade Sebastian, Cole Bowser, Charles Thomas III), the Dec. 20, 2025 post thanking Justin Moore for speaking to the varsity (three slides; the caption names him), the July 30, 2026 post on Markelle Fultz's camp, and two coach photos from the March 10, 2025 season thank you post. Two June 2025 stat graphics give Daniel Abass lines from DMV Live (15 points, 10 rebounds, 1 assist, 3 steals; 17 points, 6 rebounds).

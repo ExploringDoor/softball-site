@@ -13,7 +13,7 @@ export const college = [
   { name: "RJ Smith", classOf: 2026, school: "La Salle", level: "NCAA Division I", pos: "G", year: "Fr.", line: "6 minutes at BYU", lineDate: "2026-12-22", season: "4.9 points, 1.9 assists per game", url: "https://www.espn.com/mens-college-basketball/player/_/id/5458213/rj-smith" },
   { name: "Bryce Presley", classOf: 2026, school: "Rider", level: "NCAA Division I", pos: "G", year: "Fr.", line: "2 minutes at UConn", lineDate: "2026-11-30", season: "", url: "https://www.espn.com/mens-college-basketball/player/_/id/5455078/bryce-presley" },
   { name: "Anthony Finkley", classOf: null, school: "La Salle", level: "NCAA Division I", pos: "F", year: "Sr.", line: "3 points, 3 rebounds, 2 assists at BYU", lineDate: "2026-12-22", season: "8.9 points, 4.3 rebounds per game", url: "https://www.espn.com/mens-college-basketball/player/_/id/5174634/anthony-finkley" },
-  { name: "Khalil Farmer", classOf: null, school: "Rider", level: "NCAA Division I", pos: "F", year: "Sr.", line: "5 points in 21 minutes at Georgetown", lineDate: "2026-12-09", season: "9.6 points per game", url: "https://www.espn.com/mens-college-basketball/player/_/id/5105717/khalil-farmer" },
+  { name: "Khalil Farmer", classOf: 2022, photo: "/photos/people/khalil-farmer.jpg", school: "Rider", level: "NCAA Division I", pos: "F", year: "Sr.", line: "5 points in 21 minutes at Georgetown", lineDate: "2026-12-09", season: "9.6 points per game", url: "https://www.espn.com/mens-college-basketball/player/_/id/5105717/khalil-farmer" },
 ];
 
 // The school's list of NBA players, plus where each is known to have played.
@@ -50,12 +50,15 @@ export const greats = [
   { name: "Maalik Wayns", classOf: 2009, pos: "", photo: "/photos/people/maalik-wayns.jpg", honors: ["McDonald's All-American, 2009", "Markward Award, 2009", "First team All-City, 2008 and 2009", "1,151 points"], note: "" },
   { name: "Tony Carr", classOf: 2016, pos: "", photo: "/photos/people/tony-carr.jpg", honors: ["State player of the year, 2015 and 2016", "Two PIAA titles", "First team All-City, 2015 and 2016"], note: "Scored 33 in a 2016 state playoff game." },
   { name: "Lamar Stevens", classOf: 2016, pos: "", photo: "/photos/people/lamar-stevens.jpg", honors: ["Daily News Player of the Year, 2016", "27 points in the 2016 state final", "Three NBA teams"], note: "" },
-  { name: "Hakim Hart", classOf: 2019, pos: "", honors: ["Markward Award and city player of the year, 2019", "Won the 2018 final with 1.6 seconds left", "1,035 points"], note: "" },
+  { name: "Hakim Hart", classOf: 2019, pos: "", photo: "/photos/people/hakim-hart.jpg", honors: ["Markward Award and city player of the year, 2019", "Won the 2018 final with 1.6 seconds left", "1,035 points"], note: "" },
   { name: "Lynn Greer III", classOf: 2020, pos: "", honors: ["1,392 points", "First team All-Catholic three times", "State champion, 2018"], note: "" },
   { name: "Dan Skillings", classOf: 2022, pos: "", honors: ["Markward Award and city player of the year, 2022", "31 points and 13 rebounds in the 2022 state final", "First team All-City, 2021 and 2022"], note: "" },
   { name: "Xzayvier Brown", classOf: 2023, pos: "", photo: "/photos/people/xzayvier-brown.jpg", honors: ["1,226 points", "State champion, 2022", "League champion, 2023"], note: "Tied the 2023 final with a three at 2.6 seconds and scored 20 in the overtime win. Now a senior at Oklahoma." },
   { name: "Shareef Jackson", classOf: 2025, pos: "", honors: ["1,301 points", "League champion, 2023 and 2024", "State champion, 2022"], note: "Now a sophomore at Lafayette." },
 ];
 
-// The school has a Sports Hall of Fame but publishes no list of members.
-export const hall = [];
+// The school has a Sports Hall of Fame but publishes no list of members. This one
+// induction is from the team's own post of April 12, 2025.
+export const hall = [
+  { name: "Shep Garner", role: "Class of 2014. 1,437 points, first team All-Catholic three times", inducted: 2025 },
+];

@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 import { site, flags, homeFeature } from "../data/site";
 import { titles } from "../data/titles";
 import { college, alumniAsOf } from "../data/alumni";
+import { headCoach } from "../data/coaches";
 import { press } from "../data/press";
 import { news } from "../data/news";
-import { wall, champPhotos } from "../data/photos";
+import { wall, champPhotos, titleSets } from "../data/photos";
 import { CountUp, TeamMark, Sample, Face } from "../shared/ui";
 import {
   fmt, fmtTime, fmtDay, gameTime, nextGame, upcomingGames, lastResult, seasonRecord, isWin, versus, where, placeOf, scoreText,
@@ -149,6 +150,12 @@ export default function HomePage() {
               </div>
               {pageOn("championships") && <a className="btn btn-line btn-sm" href="/championships">All {titles.length} banners</a>}
             </div>
+            {titleSets && titleSets[0] && (
+              <a className="rafter-photo" href={pageOn("championships") ? "/championships" : "/"}>
+                <img src={titleSets[0].photos[0].src} alt={titleSets[0].photos[0].alt} width={titleSets[0].photos[0].w} height={titleSets[0].photos[0].h} loading="lazy" />
+                <span><b>Title No. 34</b>Catholic League champions, February 26, 2024. {titleSets[0].photos[0].caption}</span>
+              </a>
+            )}
             {champPhotos && champPhotos[0] && (
               <a className="rafter-photo" href={pageOn("championships") ? "/championships" : "/"}>
                 <img src={champPhotos[0].src} alt={champPhotos[0].alt} width={champPhotos[0].w} height={champPhotos[0].h} loading="lazy" />
@@ -190,6 +197,20 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+        </section>
+      )}
+
+      {headCoach && headCoach.name && pageOn("coach") && (
+        <section className="section">
+          <a className="wrap coach-block" href="/coach">
+            {headCoach.photo && <img src={headCoach.photo} alt={headCoach.name} width="400" height="500" loading="lazy" />}
+            <div>
+              <div className="kicker">{headCoach.title || "Head coach"}</div>
+              <h2 className="h2" style={{ margin: "8px 0 10px" }}>{headCoach.name}</h2>
+              <p>A Cahillite coaching Cahillites: 1,306 points and a league title at Roman, an honorable mention All-American season at Pittsburgh, seven seasons in Europe and four in the NBA.</p>
+              <span className="btn btn-line btn-sm" style={{ marginTop: 14 }}>Coach {headCoach.name.split(" ").slice(-1)[0]}'s page</span>
+            </div>
+          </a>
         </section>
       )}
 

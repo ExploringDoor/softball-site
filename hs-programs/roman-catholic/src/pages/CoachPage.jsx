@@ -46,7 +46,7 @@ export default function CoachPage() {
       {((c.bio && c.bio.length > 0) || c.photo) && (
         <Section>
           <div className={`coach-top${c.photo ? "" : " no-photo"}`}>
-            {c.photo && <img src={c.photo} alt={c.name} style={{ objectPosition: c.photoPos || "50% 15%" }} />}
+            {c.photo && <figure className="coach-photo"><img src={c.photo} alt={c.name} style={{ objectPosition: c.photoPos || "50% 15%" }} />{c.photoCaption && <figcaption>{c.photoCaption}</figcaption>}</figure>}
             <div className="prose">
               <h2 className="h2" style={{ marginBottom: 14 }}>About Coach {last}</h2>
               {(c.bio || []).map((p) => <p key={p}>{p}</p>)}

@@ -26,7 +26,7 @@ export const college = [
     line: "7 points, 7 assists, 2 rebounds vs UConn", lineDate: "2026-12-23", pts: 7, reb: 2, ast: 7, min: 33, opp: "UConn", res: "L 79-99",
     season: "11.5 points, 5.2 rebounds, 3.5 assists per game", ppg: 11.5,
     honor: "Big East All-Freshman (unanimous) and All-Defensive teams, 2026. Big 5 Rookie of the Year", url: ESPN + "5312737" },
-  { name: "Olivia Jones", classOf: 2025, school: "Harvard", level: "NCAA Division I", pos: "G", year: "So.",
+  { name: "Olivia Jones", photo: "/photos/alumni/jones.jpg", photoFrom: "Westtown team Instagram, March 2025 (No. 11)", classOf: 2025, school: "Harvard", level: "NCAA Division I", pos: "G", year: "So.",
     line: "13 points, 6 assists, 5 rebounds vs UC Davis", lineDate: "2026-12-20", pts: 13, reb: 5, ast: 6, min: 31, opp: "UC Davis", res: "W 59-49",
     season: "9.8 points, 7.9 rebounds, 3.0 assists per game", ppg: 9.8,
     honor: "Ivy League Rookie of the Year, 2026 (unanimous)", url: ESPN + "5315682" },
@@ -57,7 +57,7 @@ export const college = [
   { name: "Vianna Kanyamiheto-Watson", classOf: 2025, school: "Swarthmore", level: "NCAA Division III", pos: "G", year: "So.",
     line: "15 points, 3 rebounds, 3 assists at Penn State Brandywine", lineDate: "2026-12-08", pts: 15, reb: 3, ast: 3, min: 26, opp: "Penn State Brandywine", res: "W 88-55",
     season: "11.2 points, 4.2 rebounds, 2.2 assists per game", ppg: 11.2, url: "https://swarthmoreathletics.com/sports/womens-basketball/stats/2026-27" },
-  { name: "Helena Lasic", classOf: 2022, school: "Windsor", level: "U Sports (Canada)", pos: "F", year: "",
+  { name: "Helena Lasic", photo: "/photos/alumni/lasic.jpg", photoFrom: "Westtown School signing day photo, December 2021", classOf: 2022, school: "Windsor", level: "U Sports (Canada)", pos: "F", year: "",
     line: "3 points, 6 rebounds vs Western", lineDate: "2026-11-28", pts: 3, reb: 6, ast: 1, min: 19, opp: "Western", res: "L 78-81",
     season: "5.6 points, 5.2 rebounds per game", ppg: 5.6, path: "Penn", url: "https://golancers.ca/sports/womens-basketball/roster" },
 ];
@@ -65,9 +65,9 @@ export const college = [
 // Seniors on this year's team who have signed, as named by the school in its
 // fall 2026 signing day post.
 export const signees = [
-  { name: "Jordyn Palmer", school: "South Carolina" },
-  { name: "Ashley Kreiger", school: "Virginia Tech" },
-  { name: "Lara Csaplar-Nagy", school: "Charleston" },
+  { name: "Jordyn Palmer", school: "South Carolina", photo: "/photos/players/jordyn-palmer.jpg" },
+  { name: "Ashley Kreiger", school: "Virginia Tech", photo: "/photos/players/ashley-kreiger.jpg" },
+  { name: "Lara Csaplar-Nagy", school: "Charleston", photo: "/photos/players/lara-csaplar-nagy.jpg" },
 ];
 
 // College careers that are finished or were not traced.
@@ -82,13 +82,13 @@ export const pros = [];
 
 // All time greats: each honor is from a source in research/REPORT.md.
 export const greats = [
-  { name: "Jordyn Palmer", classOf: 2027, pos: "Forward", honors: ["Gatorade Pennsylvania Player of the Year: 2024, 2025, 2026", "MaxPreps Pennsylvania Player of the Year: 2025, 2026", "Miss Pennsylvania Basketball, 2026", "Four time PAISAA First Team All-State", "USA Basketball gold: 2024 U17 World Cup, 2026 U18 AmeriCup (MVP)", "1,746 points and 894 rebounds through her junior year"], note: "On varsity since eighth grade, when she scored 31 against Paul VI. Three state titles and four league titles in her first four seasons. Signed with South Carolina." },
+  { name: "Jordyn Palmer", photo: "/photos/players/jordyn-palmer.jpg", classOf: 2027, pos: "Forward", honors: ["Gatorade Pennsylvania Player of the Year: 2024, 2025, 2026", "MaxPreps Pennsylvania Player of the Year: 2025, 2026", "Miss Pennsylvania Basketball, 2026", "Four time PAISAA First Team All-State", "USA Basketball gold: 2024 U17 World Cup, 2026 U18 AmeriCup (MVP)", "1,746 points and 894 rebounds through her junior year"], note: "On varsity since eighth grade, when she scored 31 against Paul VI. Three state titles and four league titles in her first four seasons. Signed with South Carolina." },
   { name: "Kaylene Smikle", photo: "/photos/alumni/smikle.jpg", classOf: 2022, pos: "Guard", honors: ["Gatorade Pennsylvania Player of the Year, 2022", "28 points in the 2022 state final", "FSL All-League first team, 2022", "1,000 career points"], note: "Led Westtown to its first state championship, then gave her $11,000 in Gatorade grant money to the Westtown girls basketball program. All-Big Ten first team at Maryland in 2025." },
   { name: "Meliah Van-Otoo", photo: "/photos/alumni/van-otoo.jpg", classOf: 2022, pos: "Point guard", honors: ["Captain of the first state title team", "Go ahead basket with 31 seconds left in the 2022 state final", "16 points in the 2020 league final as a sophomore"], note: "The point guard for Fran Burbidge's first three teams at Westtown." },
   { name: "Grace Sundback", classOf: 2023, pos: "Guard", honors: ["FSL All-League first team, 2022 and 2023", "League and state champion in 2022 and 2023", "Co-captain in 2022, captain in 2023"], note: "Scored 15 in the 2023 national semifinal against Montverde Academy." },
   { name: "Zahra King", photo: "/photos/alumni/king.jpg", classOf: 2024, pos: "Guard", honors: ["FSL All-League first team, 2022 and 2023", "21 points in the 2023 state final", "The rebound at the buzzer that sealed the 2022 state final"], note: "" },
   { name: "Savannah Curry", photo: "/photos/alumni/curry.jpg", classOf: 2024, pos: "Guard", honors: ["FSL All-League first team, 2023; All-League, 2024", "15 points in the 2024 state final", "Team captain"], note: "" },
-  { name: "Olivia Jones", classOf: 2025, pos: "Guard", honors: ["FSL All-League, 2024", "Team captain, 2025", "Ivy League Rookie of the Year at Harvard, 2026"], note: "Broke her tibia 48 seconds into the 2024-25 season and came back for the league semifinals." },
+  { name: "Olivia Jones", photo: "/photos/alumni/jones.jpg", classOf: 2025, pos: "Guard", honors: ["FSL All-League, 2024", "Team captain, 2025", "Ivy League Rookie of the Year at Harvard, 2026"], note: "Broke her tibia 48 seconds into the 2024-25 season and came back for the league semifinals." },
   { name: "Atlee Vanesko", photo: "/photos/alumni/vanesko.jpg", classOf: 2026, pos: "Guard", honors: ["Three year captain", "FSL All-League, 2024", "Three state titles and four league titles"], note: "Signed with Ohio State." },
   { name: "Alexzeya Brooks", classOf: 2021, pos: "Guard", honors: ["20 points in the 2020 league final", "FSL All-League first team, 2020", "1,000 career points"], note: "" },
   { name: "JoJo Lacey", classOf: 2020, pos: "", honors: ["FSL All-League first team, 2019 and 2020", "2020 league champion"], note: "Signed with Boston College." },
@@ -96,3 +96,11 @@ export const greats = [
 
 // Neither the school nor the program lists a hall of fame for girls basketball.
 export const hall = [];
+
+// Photos from the school's own albums that show alumni by name (the names are
+// printed on the certificates or in the school's caption).
+export const albums = [
+  { src: "/photos/all-league-2026.jpg", w: 650, h: 700, caption: "2025-26 winter awards: Jordyn Palmer, Jada Lynch, Ashley Kreiger and Atlee Vanesko, now at Ohio State" },
+  { src: "/photos/all-league-2024.jpg", w: 900, h: 931, caption: "2024 All-League first team: Jordyn Palmer and Savannah Curry, now at South Florida" },
+  { src: "/photos/signees-2027.jpg", w: 1200, h: 901, caption: "Signing day, fall 2026: Lara Csaplar-Nagy, Jordyn Palmer and Ashley Kreiger" },
+];

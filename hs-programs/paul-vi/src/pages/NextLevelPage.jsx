@@ -57,10 +57,8 @@ export default function NextLevelPage() {
       )}
       {collegePast.length > 0 && (
         <Section title="Played Division I">
-          <div className="tbl-wrap">
-            <table className="tbl"><thead><tr><th>Player</th><th>College</th><th>Seasons</th><th className="num">Class</th></tr></thead>
-              <tbody>{collegePast.map((p) => <tr key={p.name}><td className="strong">{p.name}</td><td>{p.school}</td><td>{p.years}</td><td className="num">{p.classOf || ""}</td></tr>)}</tbody>
-            </table>
+          <div className="rows">
+            {collegePast.map((p) => <div className="row prow" key={p.name}><Face name={p.name} photo={p.photo} /><div className="row-main"><div className="row-title">{p.name}</div><div className="row-meta">{p.school}, {p.years}{p.classOf ? `. ${site.schoolShort} class of ${p.classOf}` : ""}</div></div></div>)}
           </div>
           <p className="small muted" style={{ marginTop: 12 }}>The program counts more than 90 players who went on to play in college. This table holds the ones confirmed so far against a college's own records; the full list goes here.</p>
         </Section>

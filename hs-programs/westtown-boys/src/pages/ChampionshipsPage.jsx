@@ -2,10 +2,10 @@
 import { useState } from "react";
 import { site } from "../data/site";
 import { titles, levels, deepRuns } from "../data/titles";
-import { titleShots } from "../data/photos";
+import { titleSets } from "../data/photos";
 import { lastSeason } from "../data/lastSeason";
 import { PageHead, Section, Stats, Empty, Filter, Banner, PageFigure } from "../shared/ui";
-import { titlesOf, titleCounts, levelOf, pageOn, hasGames, fmtDay } from "../lib/derive";
+import { titlesOf, titleCounts, levelOf, pageOn, hasGames, fmtDay, plural } from "../lib/derive";
 
 export default function ChampionshipsPage() {
   const counts = titleCounts();
@@ -32,21 +32,32 @@ export default function ChampionshipsPage() {
               </div>
             </Section>
           ))}
-          {titleShots.length > 0 && (
+          {titleSets.length > 0 && (
             <Section title="The title teams" kicker="Photos from the school">
               <div className="shots">
-                {titleShots.map((t) => (
-                  <div className="shot" key={t.src}>
-                    <figure style={{ maxWidth: t.w }}><img src={t.src} alt={t.alt} width={t.w} height={t.h} loading="lazy" decoding="async" /></figure>
+                {titleSets.map((t) => (
+                  <div className="shot" key={t.kicker}>
+                    <div>
+                      <figure style={{ maxWidth: t.photos[0].w }}><img src={t.photos[0].src} alt={t.photos[0].alt} width={t.photos[0].w} height={t.photos[0].h} loading="lazy" decoding="async" /></figure>
+                      {t.photos.length > 1 && (
+                        <div className="title-set">
+                          {t.photos.slice(1).map((p) => <figure key={p.src} style={{ maxWidth: p.w }}><img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" /></figure>)}
+                        </div>
+                      )}
+                    </div>
                     <div>
                       <div className="kicker">{t.kicker}</div>
                       <div className="shot-score">{t.big}</div>
                       <p>{t.text}</p>
-                      {t.season && hasGames(t.season) && pageOn("seasons") && <a className="btn btn-line btn-sm" style={{ marginTop: 12 }} href={t.season === lastSeason.season && pageOn("lastseason") ? "/lastseason" : `/season-${t.season}`}>The {t.season} season</a>}
+                      <div className="btn-row" style={{ marginTop: 12 }}>
+                        {t.season && hasGames(t.season) && pageOn("seasons") && <a className="btn btn-line btn-sm" href={t.season === lastSeason.season && pageOn("lastseason") ? "/lastseason" : `/season-${t.season}`}>The {t.season} season</a>}
+                        {pageOn("photos") && <a className="btn btn-line btn-sm" href="/photos">{plural(t.photos.length, "photo")}</a>}
+                      </div>
                     </div>
                   </div>
                 ))}
               </div>
+              <p className="small muted" style={{ marginTop: 12 }}>These are the title photos the school has put online. No school photo of the 2016, 2017 or 2020 state title teams, or of the 1986 and 2012 to 2020 league title teams, was found.</p>
             </Section>
           )}
           <Section title="Every title">

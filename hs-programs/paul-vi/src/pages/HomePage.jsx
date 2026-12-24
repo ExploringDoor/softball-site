@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { site, flags, homeFeature } from "../data/site";
 import { titles } from "../data/titles";
 import { college, alumniAsOf } from "../data/alumni";
+import { headCoach } from "../data/coaches";
 import { press } from "../data/press";
 import { news } from "../data/news";
 import { wall, champPhotos } from "../data/photos";
@@ -263,6 +264,22 @@ export default function HomePage() {
                 );
               })}
             </div>
+          </div>
+        </section>
+      )}
+
+      {headCoach && headCoach.name && pageOn("coach") && (
+        <section className="section">
+          <div className="wrap">
+            <a className="coach-strip" href="/coach">
+              <Face name={headCoach.name} photo={headCoach.photo} pos={headCoach.photoPos} size="lg" />
+              <div>
+                <div className="kicker">Head coach, {headCoach.since ? `since ${headCoach.since}` : site.season}</div>
+                <h2 className="h2" style={{ margin: "8px 0 8px" }}>{headCoach.name}</h2>
+                <p style={{ color: "var(--ink-soft)", maxWidth: 640 }}>{(headCoach.honors || []).slice(0, 2).join(". ")}. {counts.filter((c) => MAJOR.includes(c.key)).map((c) => `${c.n} ${c.n === 1 ? c.one : c.plural}`).join(", ")} at {site.schoolShort}.</p>
+              </div>
+              <span className="btn btn-line btn-sm">Coach page</span>
+            </a>
           </div>
         </section>
       )}

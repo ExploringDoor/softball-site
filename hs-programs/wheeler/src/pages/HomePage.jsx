@@ -4,13 +4,14 @@ import { useEffect, useState } from "react";
 import { site, flags, homeFeature, bannerPhoto } from "../data/site";
 import { titles } from "../data/titles";
 import { college, alumniAsOf } from "../data/alumni";
+import { headCoach } from "../data/coaches";
 import { press } from "../data/press";
 import { news } from "../data/news";
 import { wall } from "../data/photos";
 import { CountUp, TeamMark, Sample, Face } from "../shared/ui";
 import {
   fmt, fmtTime, fmtDay, gameTime, nextGame, upcomingGames, lastResult, seasonRecord, isWin, versus, where, placeOf, scoreText,
-  tickerItems, countUpItems, chaseItems, nextMoment, levelOf, titleCounts, pageOn, MONTHS, plural,
+  tickerItems, countUpItems, chaseItems, nextMoment, levelOf, titleCounts, pageOn, MONTHS, plural, coachRecord,
 } from "../lib/derive";
 
 const H = flags.home;
@@ -255,6 +256,20 @@ export default function HomePage() {
               })}
             </div>
           </div>
+        </section>
+      )}
+
+      {headCoach && headCoach.name && pageOn("coach") && (
+        <section className="section">
+          <a className="wrap coach-strip" href="/coach">
+            <Face src={headCoach.photo} name={headCoach.name} size="lg" />
+            <div>
+              <div className="kicker">Head coach</div>
+              <h2 className="h2" style={{ margin: "8px 0 8px" }}>{headCoach.name}</h2>
+              <p>{(() => { const r = coachRecord(); const n = titles.filter((t) => t.coach === headCoach.name).length; return `In charge since ${headCoach.since}.${r ? ` ${r.w} wins at ${site.schoolShort}` : ""}${n ? `${r ? " and" : ""} ${n} state championships.` : "."}`; })()} {headCoach.honors && headCoach.honors[0] ? headCoach.honors[0] + "." : ""}</p>
+            </div>
+            <em>Coach page</em>
+          </a>
         </section>
       )}
 

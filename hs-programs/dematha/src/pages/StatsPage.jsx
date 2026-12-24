@@ -397,6 +397,14 @@ export default function StatsPage() {
       <PageHead id="stats" kicker="Team room" title={site.statsName} sub={"How the " + site.mascot + " managers keep stats at the scorer's table on a phone, and everything the coaches get out of it."}>
         <p className="sample-line"><Sample /> The team, the game and the season on this page are made up. No {site.schoolShort} player is shown.</p>
       </PageHead>
+      <section className="section builtby">
+        <div className="wrap narrow">
+          <div className="kicker">From the builder</div>
+          <h2 className="h2" style={{ margin: "8px 0 14px" }}>Built by a coach who uses it</h2>
+          <p className="lede">I'm Adam Miller. I'm an assistant coach at Lower Merion High School and I built and run aceshoops.com, the Lower Merion Aces basketball site. Our managers keep these stats at every game, and they have become one of the most valuable things our staff has. Before games we use them to get ready. During games the numbers are on our phones at halftime. After games the box score is in our inbox before the bus leaves, and it all adds up over the season. Everything on this page is what we use.</p>
+          <p style={{ marginTop: 14 }}>See it on a real program site: <a href="https://www.aceshoops.com" target="_blank" rel="noopener noreferrer">aceshoops.com</a></p>
+        </div>
+      </section>
 
       <section className="section">
         <div className="wrap st-split">

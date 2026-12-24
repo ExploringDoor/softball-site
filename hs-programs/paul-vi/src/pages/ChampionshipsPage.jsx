@@ -28,20 +28,21 @@ export default function ChampionshipsPage() {
                   {titlesOf(c.key).map((t, i) => <Banner key={t.year} t={t} i={i} level={c} top={c.key === topKey} />)}
                 </div>
               </div>
+              {[...new Set(champPhotos.filter((p) => p.level === c.key).map((p) => p.title))].map((title) => (
+                <div className="title-set" key={title}>
+                  <h3 className="h3">{title}</h3>
+                  <div className="champ-photos">
+                    {champPhotos.filter((p) => p.level === c.key && p.title === title).map((p) => (
+                      <figure key={p.src}>
+                        <img src={p.src} alt={p.alt} loading="lazy" width={p.w || undefined} height={p.h || undefined} />
+                        {p.caption && <figcaption><span>{p.caption}</span></figcaption>}
+                      </figure>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </Section>
           ))}
-          {champPhotos.length > 0 && (
-            <Section kicker="The pictures" title="Title teams">
-              <div className="champ-photos">
-                {champPhotos.map((p) => (
-                  <figure key={p.src}>
-                    <img src={p.src} alt={p.alt} loading="lazy" width={p.w || undefined} height={p.h || undefined} />
-                    <figcaption><b>{p.title}</b>{p.caption ? <span>{p.caption}</span> : null}</figcaption>
-                  </figure>
-                ))}
-              </div>
-            </Section>
-          )}
           <Section title="Every title">
             {counts.length > 1 && <div className="tools"><Filter options={[["all", "All"], ...counts.map((c) => [c.key, c.short])]} value={level} onChange={setLevel} label="Level" /></div>}
             <div className="tbl-wrap">

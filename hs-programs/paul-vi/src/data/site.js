@@ -37,11 +37,11 @@ export const site = {
     line1: "PVI",
     line2: "Hoops",
     tags: ["St. Paul VI Catholic Boys Basketball", "Defending national champions"],
-    photoWide: "",
+    photoWide: "/photos/hero-gym.jpg",      // the home gym and its banner row, cropped from the program's own clinic post of January 2024
     photoTall: "",
-    posWide: "50% 20%",
-    posTall: "50% 20%",
-    alt: "",
+    posWide: "50% 30%",
+    posTall: "50% 30%",
+    alt: "The Paul VI home gym with the championship banners on the far wall",
   },
 
   // Shown in the hero beside this season's record. Time stamped on purpose: update or clear it when the poll moves.

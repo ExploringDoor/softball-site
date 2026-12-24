@@ -2,7 +2,7 @@
 // The viewer never crops: a tall photo is fitted to the screen height.
 import { useEffect, useState } from "react";
 import { site } from "../data/site";
-import { gallery, photoCredit, photoCredits, photoCreditNote } from "../data/photos";
+import { gallery, photoCredit, photoCredits, photoCreditNote, champPhotos } from "../data/photos";
 import { PageHead, Section, Empty } from "../shared/ui";
 import { plural, pageOn } from "../lib/derive";
 
@@ -46,6 +46,20 @@ export default function PhotosPage() {
             {!g.full && <div className="btn-row"><button type="button" className="btn btn-line" onClick={() => setMore({ ...more, [g.se]: true })}>Show all {g.list.length}</button></div>}
           </div>
         ))}
+        {champPhotos.length > 0 && (
+          <div className="month" id="titles" style={{ marginTop: 40 }}>
+            <div className="sec-head"><h2 className="h2">Title trips</h2><span className="label">{plural(champPhotos.length, "photo")}</span></div>
+            <div className="champ-photos">
+              {champPhotos.map((p) => (
+                <figure key={"t" + p.src}>
+                  <img src={p.src} alt={p.alt} loading="lazy" width={p.w || undefined} height={p.h || undefined} />
+                  <figcaption><b>{p.title}</b>{p.caption ? <span>{p.caption}</span> : null}</figcaption>
+                </figure>
+              ))}
+            </div>
+            {pageOn("championships") && <div className="btn-row"><a className="btn btn-line" href="/championships">Championships</a></div>}
+          </div>
+        )}
         {photoCredit && all.length > 0 && <p className="small muted" style={{ marginTop: 12 }}>{photoCredit}</p>}
         {(photoCredits.length > 0 || photoCreditNote) && (
           <div className="month" id="credits" style={{ marginTop: 40 }}>

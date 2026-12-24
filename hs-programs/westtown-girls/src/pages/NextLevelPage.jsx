@@ -3,9 +3,9 @@
 // the college careers that are finished. Every number comes from alumni.js.
 import { useState } from "react";
 import { site } from "../data/site";
-import { college, pros, signees, finished, alumniAsOf } from "../data/alumni";
-import { PageHead, Section, Stats, Empty, Filter, PageFigure, Face } from "../shared/ui";
-import { fmtDay, day, pageOn, plural } from "../lib/derive";
+import { college, pros, signees, finished, alumniAsOf, albums } from "../data/alumni";
+import { PageHead, Section, Stats, Empty, Filter, PageFigure, Face, Album } from "../shared/ui";
+import { fmtDay, day, pageOn, plural, playerSlug } from "../lib/derive";
 
 const D1 = /division i$/i;
 const byLatest = (a, b) => String(b.lineDate || "").localeCompare(String(a.lineDate || "")) || (b.pts || 0) - (a.pts || 0) || a.name.localeCompare(b.name);
@@ -122,10 +122,15 @@ export default function NextLevelPage() {
         <Section title="Signed for next year" kicker={`${site.season} seniors`}>
           <div className="cols-even">
             <div className="rows">
-              {signees.map((p) => <div className="row" key={p.name}><div className="row-main"><div className="row-title">{p.name}</div></div><div className="row-end">{p.school}</div></div>)}
+              {signees.map((p) => <a className="row" key={p.name} href={`/player/${playerSlug(p.name)}`}><Face name={p.name} photo={p.photo} /><div className="row-main"><div className="row-title">{p.name}</div><div className="row-meta">{site.schoolShort} class of 2027</div></div><div className="row-end">{p.school}</div></a>)}
             </div>
             <PageFigure id="nextlevel" />
           </div>
+        </Section>
+      )}
+      {albums.length > 0 && (
+        <Section title="From the school's albums" kicker="Before they left">
+          <Album items={albums.filter((a) => !/signees/.test(a.src))} />
         </Section>
       )}
       {pros.length > 0 && (

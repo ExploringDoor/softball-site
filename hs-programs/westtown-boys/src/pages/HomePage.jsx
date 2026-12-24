@@ -6,7 +6,7 @@ import { titles } from "../data/titles";
 import { college, pros, alumniAsOf } from "../data/alumni";
 import { press } from "../data/press";
 import { news } from "../data/news";
-import { wall, figures } from "../data/photos";
+import { wall, figures, homeShots } from "../data/photos";
 
 const gymBanner = figures && figures.banners;
 import { CountUp, TeamMark, Sample, Face } from "../shared/ui";
@@ -202,6 +202,24 @@ export default function HomePage() {
                 {(homeFeature.buttons || []).filter((b) => pageOn(b.href.replace(/^\//, ""))).map((b, i) => <a key={b.href} className={`btn${i ? " btn-line" : ""}`} href={b.href}>{b.label}</a>)}
               </div>
             </div>
+          </div>
+        </section>
+      )}
+
+      {homeShots && homeShots.length > 0 && (
+        <section className="section">
+          <div className="wrap">
+            <div className="sec-head">
+              <div>
+                <div className="kicker">From the floor</div>
+                <h2 className="h2" style={{ marginTop: 8 }}>Title night and a home win</h2>
+              </div>
+              {pageOn("photos") && <a className="btn btn-line btn-sm" href="/photos">All photos</a>}
+            </div>
+            <div className="md-set">
+              {homeShots.map((p) => <a href={pageOn("photos") ? "/photos" : "/"} key={p.src}><img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" /></a>)}
+            </div>
+            <p className="small muted" style={{ marginTop: 10 }}>The 2026 league final at La Salle and a December 2025 home game. Photos: Westtown School.</p>
           </div>
         </section>
       )}

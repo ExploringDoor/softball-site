@@ -18,14 +18,38 @@ export const titles = [
   { year: 2020, season: "2019-20", level: "state", cls: "Class 7A", coach: "Larry Thompson", record: "24-7", opponent: "Grayson", score: "60-59", site: "Macon Coliseum", date: "March 7, 2020" },
   { year: 2021, season: "2020-21", level: "state", cls: "Class 6A", coach: "Larry Thompson", record: "27-5", opponent: "Kell", score: "71-61", site: "Macon Coliseum", date: "March 12, 2021" },
   { year: 2023, season: "2022-23", level: "state", cls: "Class 7A", coach: "Larry Thompson", record: "27-7", opponent: "Cherokee", score: "78-58", site: "Macon Coliseum", date: "March 11, 2023",
-    photo: { src: "/photos/title-2023-macon.jpg", w: 1066, h: 798, alt: "The 2023 Wheeler team, coaches and staff with the trophy and the GHSA Champions sign on the Macon Coliseum floor", caption: "2023 state champions, Macon Coliseum. Photo: Cobb County School District." } },
+    photo: { src: "/photos/title-2023-macon.jpg", w: 1066, h: 798, alt: "The 2023 Wheeler team, coaches and staff with the trophy and the GHSA Champions sign on the Macon Coliseum floor", caption: "2023 state champions, Macon Coliseum. Photo: Cobb County School District." },
+    more: [
+      {"src": "/photos/title-2023-collier-quarterfinal.jpg", "w": 1400, "h": 932, "alt": "Isaiah Collier, No. 4, holds the ball at the free throw line in a navy Wheeler uniform", "caption": "Quarterfinal at McEachern: Isaiah Collier (4). Wheeler won 79-71. Photo: Cobb County School District."},
+      {"src": "/photos/title-2023-huddle.jpg", "w": 1400, "h": 787, "alt": "Wheeler players in navy huddle in front of a packed stand at McEachern", "caption": "The huddle in front of a sold out gym. Photo: Cobb County School District."},
+      {"src": "/photos/title-2023-tipoff.jpg", "w": 1400, "h": 933, "alt": "The opening tip of the 2023 quarterfinal under the McEachern scoreboard", "caption": "The opening tip of the quarterfinal. Photo: Cobb County School District."},
+    ] },
   { year: 2025, season: "2024-25", level: "state", cls: "Class 6A", coach: "Larry Thompson", record: "29-3", opponent: "Newton", score: "61-56", site: "Macon Coliseum", date: "March 8, 2025",
-    photo: { src: "/photos/title-2025-macon.jpg", w: 986, h: 555, alt: "The 2025 Wheeler team in white uniforms with the trophy under the GHSA Champions sign at the Macon Coliseum", caption: "2025 state champions, Macon Coliseum. Photo: Cobb County School District." } },
+    photo: { src: "/photos/title-2025-macon.jpg", w: 986, h: 555, alt: "The 2025 Wheeler team in white uniforms with the trophy under the GHSA Champions sign at the Macon Coliseum", caption: "2025 state champions, Macon Coliseum. Photo: Cobb County School District." },
+    more: [
+      {"src": "/photos/title-2025-sendoff-walk.jpg", "w": 1400, "h": 787, "alt": "Wheeler players in black warmups walk between lines of cheering classmates outside the school", "caption": "The send off at Wheeler before the trip to Macon, March 2025. Photo: Cobb County School District."},
+      {"src": "/photos/title-2025-sendoff-line.jpg", "w": 1400, "h": 787, "alt": "Students line both sides of the drive outside Wheeler as the team walks out", "caption": "The whole school turned out. Photo: Cobb County School District."},
+      {"src": "/photos/title-2025-sendoff-library.jpg", "w": 1400, "h": 787, "alt": "The 2025 Wheeler team in black warmups stands in a school library", "caption": "The team stopped at Sedalia Park Elementary, East Cobb Middle and Eastvalley Elementary on the way out of town. Photo: Cobb County School District."},
+      {"src": "/photos/title-2025-sendoff-team.jpg", "w": 1370, "h": 650, "alt": "The 2025 Wheeler team and coaches pose in a school hallway", "caption": "A stop on the send off tour. Photo: Cobb County School District."},
+      {"src": "/photos/title-2025-sendoff-posters.jpg", "w": 1400, "h": 787, "alt": "Hand painted posters on a school wall read Go Wildcats and Go Champs", "caption": "Posters from the cluster schools. Photo: Cobb County School District."},
+      {"src": "/photos/title-2025-rings-field.jpg", "w": 1080, "h": 620, "alt": "The 2025 Wheeler state champions in white State Champions shirts line up on the football field at night", "caption": "The 2025 champions with their rings on the football field. Photo: Wheeler basketball."},
+      {"src": "/photos/title-2025-rings-hands.jpg", "w": 720, "h": 510, "alt": "A circle of hands wearing 2025 state championship rings in front of a State Champions shirt", "caption": "Ten titles, and the rings to show for it. Photo: Wheeler basketball."},
+    ] },
   { year: 2026, season: "2025-26", level: "state", cls: "Class 6A", coach: "Larry Thompson", record: "27-6", opponent: "Pebblebrook", score: "62-52", site: "Macon Coliseum", date: "March 14, 2026",
     photo: { src: "/photos/state-champions-macon.jpg", w: 640, h: 402, alt: "The 2026 Wheeler team, coaches and staff with the trophy and the GHSA Champions sign on the Macon Coliseum floor", caption: "2026 state champions, Macon Coliseum. Photo: Wheeler Athletic Association." },
     more: [
-      { src: "/photos/title-2026-trophy.jpg", w: 1400, h: 787, alt: "Amare James, No. 11, holds the state championship trophy between two members of the Wheeler staff", caption: "Amare James (11) with the state championship trophy, March 14, 2026. Photo: Cobb County School District." },
-      { src: "/photos/title-2026-landrew-dunk.jpg", w: 900, h: 1599, alt: "Colben Landrew, No. 3, rises for a dunk in the 2026 state final", caption: "Colben Landrew (3) in the 2026 final: 29 points, 12 rebounds. Photo: Cobb County School District." },
+      {"src": "/photos/title-2026-celebration.jpg", "w": 1260, "h": 900, "alt": "Wheeler players and a coach crowd around the state championship trophy, index fingers raised", "caption": "The celebration with the trophy, Macon Coliseum, March 14, 2026. Photo: Cobb County School District."},
+      {"src": "/photos/title-2026-trophy.jpg", "w": 1400, "h": 787, "alt": "Amare James, No. 11, holds the state championship trophy between two members of the Wheeler staff", "caption": "Amare James (11) with the state championship trophy. Photo: Cobb County School District."},
+      {"src": "/photos/title-2026-landrew-dunk.jpg", "w": 900, "h": 1599, "alt": "Colben Landrew, No. 3, rises for a dunk in the 2026 state final", "caption": "Colben Landrew (3) in the final: 29 points, 12 rebounds. Photo: Cobb County School District."},
+      {"src": "/photos/title-2026-james-rim.jpg", "w": 800, "h": 450, "alt": "Amare James, No. 11, goes up at the rim between two Pebblebrook players with the scoreboard behind", "caption": "Amare James (11) goes up at the rim in the fourth quarter of the final. Photo: Cobb County School District."},
+      {"src": "/photos/title-2026-landrew-interview.jpg", "w": 1080, "h": 900, "alt": "Colben Landrew speaks into a television microphone on the floor after the final", "caption": "Colben Landrew on television after the final. Photo: Cobb County School District."},
+      {"src": "/photos/title-2026-trophy-school.jpg", "w": 1270, "h": 900, "alt": "Athletic director Barry Bowdre and principal Sara Fetterman hold the state championship trophy", "caption": "Athletic director Barry Bowdre and principal Sara Fetterman with the trophy. Photo: Cobb County School District."},
+      {"src": "/photos/title-2026-ring.jpg", "w": 1400, "h": 786, "alt": "A hand wearing a 2026 Wheeler state championship ring", "caption": "The 2026 championship ring. The players received their rings in the fall of 2026. Photo: Cobb County School District."},
+      {"src": "/photos/semi-2026-lewis.jpg", "w": 1400, "h": 787, "alt": "Lamarrion Lewis, No. 0, drives past a McEachern defender in the 2026 state semifinal", "caption": "Semifinal, March 7, 2026: Lamarrion Lewis (0) against McEachern at Georgia State University. Photo: Cobb County School District."},
+      {"src": "/photos/semi-2026-landrew-drive.jpg", "w": 900, "h": 1125, "alt": "Colben Landrew, No. 3, dribbles up the floor against McEachern in the 2026 state semifinal", "caption": "Semifinal: Colben Landrew (3) on the move. Wheeler won 56-52. Photo: Cobb County School District."},
+      {"src": "/photos/semi-2026-landrew-guard.jpg", "w": 840, "h": 800, "alt": "Colben Landrew, No. 3, dribbles at the top of the key against McEachern", "caption": "Semifinal: Landrew sets up the offense. Photo: Cobb County School District."},
+      {"src": "/photos/semi-2026-ball.jpg", "w": 1400, "h": 787, "alt": "A Wheeler guard protects the ball from a McEachern defender in the 2026 state semifinal", "caption": "Semifinal: Wheeler in navy against McEachern. Photo: Cobb County School District."},
+      {"src": "/photos/semi-2026-wide.jpg", "w": 1400, "h": 787, "alt": "Wheeler attacks the basket against McEachern in front of a full stand in the 2026 state semifinal", "caption": "Semifinal: a full house at Georgia State. Photo: Cobb County School District."},
     ] },
 ];
 
@@ -46,7 +70,7 @@ export const roads = {
 };
 
 // The retired number banners on the gym wall, shown with the notes below.
-export const wallPhoto = { src: "/photos/retired-banners.jpg", w: 1400, h: 786, alt: "Two navy and gold banners on the gym wall: Wheeler 0, Jaylen Brown, 2011-2015 and Wheeler 4, Isaiah Collier, 2019-2023", caption: "The retired numbers of Jaylen Brown and Isaiah Collier on the gym wall, February 2026. Photo: Cobb County School District." };
+export const wallPhoto = {"src": "/photos/retired-banners-three.jpg", "w": 1400, "h": 786, "alt": "Three navy and gold banners on the gym wall: Wheeler 33, Shareef Abdur-Rahim, 1991-1995; Wheeler 0, Jaylen Brown, 2011-2015; Wheeler 4, Isaiah Collier, 2019-2023", "caption": "The three retired numbers on the gym wall, across the court from the 11 championship banners, November 2026. Photo: Cobb County School District."};
 
 // Other counts a source gives, shown under the banner wall.
 export const titleNotes = [

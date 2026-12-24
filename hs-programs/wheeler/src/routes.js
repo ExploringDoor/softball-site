@@ -3,6 +3,7 @@
 import { site } from "./data/site";
 import { headCoach } from "./data/coaches";
 import { fill } from "./lib/derive";
+import { players } from "./data/players";
 
 export const routes = {
   home: { title: site.siteName },
@@ -47,6 +48,7 @@ export const idFromPath = (pathname) => {
 };
 export const titleFor = (id) => {
   if (/^season-/.test(id)) return `The ${id.slice(7)} Season | ${site.siteName}`;
+  if (/^player\//.test(id)) { const p = players.find((x) => `player/${x.slug}` === id); return p ? `${p.name}, No. ${p.num} | ${site.siteName}` : site.siteName; }
   if (!isRoute(id) || id === "home") return site.siteName;
   return `${routes[id].title} | ${site.siteName}`;
 };

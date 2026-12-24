@@ -2,8 +2,8 @@
 // The viewer never crops: a tall photo is fitted to the screen height.
 import { useEffect, useState } from "react";
 import { site } from "../data/site";
-import { gallery, photoCredit } from "../data/photos";
-import { photoCredits } from "../data/alumni";
+import { gallery, photoCredit, titlePhotos } from "../data/photos";
+import { photoCredits, collegeCredits } from "../data/alumni";
 import { PageHead, Section, Empty } from "../shared/ui";
 import { plural, pageOn } from "../lib/derive";
 
@@ -14,8 +14,9 @@ export default function PhotosPage() {
   const seasons = [...new Set(all.map((p) => p.season || ""))].sort((a, b) => (a && b ? b.localeCompare(a) : a ? -1 : 1));
   const [more, setMore] = useState({});
   const [open, setOpen] = useState(-1);
-  const groups = seasons.map((se) => {
-    const list = all.filter((p) => (p.season || "") === se);
+  // "Title nights" comes first: every championship photo in one set, newest title first.
+  const titleSet = [...titlePhotos].sort((a, b) => b.year - a.year).map((p) => ({ ...p, caption: `${p.year}: ${p.caption}` }));
+  const groups = [...(titleSet.length ? [["Title nights", titleSet]] : []), ...seasons.map((se) => [se, all.filter((p) => (p.season || "") === se)])].map(([se, list]) => {
     const full = more[se] || list.length <= FIRST + 2;
     return { se, list, visible: full ? list : list.slice(0, FIRST), full };
   });
@@ -40,7 +41,7 @@ export default function PhotosPage() {
               {g.visible.map((p) => (
                 <button type="button" key={shown.indexOf(p)} className={p.whole ? "whole" : ""} onClick={() => setOpen(shown.indexOf(p))} aria-label={`Open photo: ${p.alt}`}>
                   <img src={p.src} alt={p.alt} loading="lazy" decoding="async" width={p.w || undefined} height={p.h || undefined} style={{ objectPosition: p.pos || "50% 20%" }} />
-                  {p.caption && <span>{p.caption}</span>}
+                  {(p.caption || p.credit) && <span>{p.caption}{p.credit ? `${p.caption ? ". " : ""}Photo: ${p.credit}` : ""}</span>}
                 </button>
               ))}
             </div>
@@ -60,6 +61,20 @@ export default function PhotosPage() {
                 </a>
               ))}
             </div>
+            {collegeCredits.length > 0 && (
+              <>
+                <p className="small muted" style={{ maxWidth: 760, marginTop: 18 }}>Headshots of players in college now come from each college's official roster page, or from the team's own posts.</p>
+                <div className="rows" style={{ marginTop: 10 }}>
+                  {collegeCredits.map((c) => (
+                    <a className="row" key={c.who} href={c.page} target="_blank" rel="noopener noreferrer">
+                      <div className="row-main"><div className="row-title">{c.who}</div><div className="row-meta">{c.from}. Cropped.</div></div>
+                      <div className="row-end small-end">Source</div>
+                    </a>
+                  ))}
+                </div>
+              </>
+            )}
+            <p className="small muted" style={{ maxWidth: 760, marginTop: 18 }}>Coach Rice's portrait is from his Nike Basketball Camp bio. Current player headshots are cut from the team's own summer roster graphic, where each face is printed with the player's name.</p>
           </div>
         )}
         <div className="btn-row">{pageOn("follow") && <a className="btn btn-line" href="/follow">Follow the {site.mascot}</a>}</div>

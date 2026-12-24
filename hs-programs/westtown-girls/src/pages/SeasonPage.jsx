@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { site } from "../data/site";
 import { lastSeason } from "../data/lastSeason";
-import { PageHead, Section, Stats, Empty, Filter, TeamMark, PageFigure } from "../shared/ui";
+import { PageHead, Section, Stats, Empty, Filter, TeamMark, PageFigure, Gallery } from "../shared/ui";
+import { sets, setCredit } from "../data/albums";
 import { detailFor, seasonRow, recordOf, seasonsWithGames, fmtDay, pageOn } from "../lib/derive";
 
 const POST = /playoff|district|state|region|section|final|tournament|round|championship/i;
@@ -45,6 +46,13 @@ function SeasonView({ season, recap }) {
         {(d.summary || []).length > 0 && <div className="prose" style={{ marginTop: 22, maxWidth: 760 }}>{d.summary.map((p) => <p key={p}>{p}</p>)}</div>}
         <div style={{ marginTop: 26 }}><PageFigure id={recap ? "lastseason" : `season-${season}`} /></div>
       </Section>
+      {sets.filter((x) => x.season === season).map((x) => (
+        <Section key={x.id} title={x.title} kicker="From the school's albums">
+          <p className="small muted" style={{ marginTop: -4, marginBottom: 16 }}>{x.sub}</p>
+          <Gallery items={x.photos} limit={8} credit={setCredit + "."} />
+          {pageOn("photos") && x.photos.length > 8 && <div className="btn-row"><a className="btn btn-line" href="/photos">All {x.photos.length} photos</a></div>}
+        </Section>
+      ))}
       {((d.honors || []).length > 0 || (d.leaders || []).length > 0) && (
         <Section>
           <div className="cols-even">

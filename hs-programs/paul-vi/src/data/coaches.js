@@ -6,8 +6,9 @@ export const headCoach = {
   name: "Glenn Farello",
   title: "Head Coach",
   since: "2007-08",
-  photo: "",
-  photoPos: "50% 15%",
+  photo: "/photos/coach-farello.jpg",          // from the program's own Naismith post of Mar. 17, 2026, which names him
+  photoPos: "50% 12%",
+  photoNote: "Picture from the program's Naismith Coach of the Year post, March 2026 (team's Instagram, @pvihoops).",
   bio: [
     "Glenn Farello is in his 20th year as head coach at St. Paul VI and his 29th as a head coach. His Paul VI teams have won nine VISAA Division I state championships, six WCAC tournament titles and nine WCAC regular season titles, and the 2024 and 2026 teams finished No. 1 in the final MaxPreps Top 25.",
     "In 2026 he was named the Jersey Mike's Naismith Boys High School Coach of the Year and the MaxPreps National Coach of the Year. He and Jordan Smith Jr. were the seventh coach and player from the same team to win both Naismith trophies in one year, and the first from a Catholic high school.",
@@ -36,7 +37,7 @@ export const headCoach = {
 
 // The school has posted one assistant for 2026-27 (MaxPreps staff page).
 export const staff = [
-  { name: "Tracy Williams", role: "Assistant Coach", note: "" },
+  { name: "Tracy Williams", role: "Assistant Coach", note: "On the staff since at least 2023-24, per the school's media guides.", photo: "" },
 ];
 
 // Head coaches before 2007-08 are not named by any source we could open.

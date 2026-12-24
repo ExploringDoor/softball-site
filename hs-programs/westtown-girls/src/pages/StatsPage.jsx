@@ -398,6 +398,14 @@ export default function StatsPage() {
         <p className="sample-line"><Sample /> The team, the game and the season on this page are made up. No {site.schoolShort} player is shown.</p>
       </PageHead>
 
+      <section className="section built-by">
+        <div className="wrap narrow">
+          <h2 className="h2">Built by a coach who uses it</h2>
+          <p>I'm Adam Miller. I'm an assistant coach at Lower Merion High School and I built and run aceshoops.com, the Lower Merion Aces basketball site. Our managers keep these stats at every game, and they have become one of the most valuable things our staff has. Before games we use them to get ready. During games the numbers are on our phones at halftime. After games the box score is in our inbox before the bus leaves, and it all adds up over the season. Everything on this page is what we use.</p>
+          <p className="built-link">See it on a real program site: <a href="https://www.aceshoops.com" target="_blank" rel="noopener noreferrer">aceshoops.com</a></p>
+        </div>
+      </section>
+
       <section className="section">
         <div className="wrap st-split">
           <div>

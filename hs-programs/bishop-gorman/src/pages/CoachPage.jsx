@@ -54,6 +54,7 @@ export default function CoachPage() {
             <div className="prose">
               <h2 className="h2" style={{ marginBottom: 14 }}>About Coach {last}</h2>
               {(c.bio || []).map((p) => <p key={p}>{p}</p>)}
+              {c.photo && c.photoNote && <p className="small muted">{c.photoNote}</p>}
             </div>
           </div>
         </Section>

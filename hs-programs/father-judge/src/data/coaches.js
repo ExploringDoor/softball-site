@@ -35,8 +35,15 @@ export const staff = [
   { name: "Bill Koch", role: "Assistant Coach", note: "Father Judge class of 1967. On the basketball staff since 1979. Coached the JV for 30 seasons and won 606 games. School Hall of Fame, 2015." },
   { name: "Jim Reeves", role: "Assistant Coach", note: "First team All-City in 1998. 21 points and 10 rebounds in the 1998 Catholic League final." },
   { name: "Brian Bond", role: "Assistant Coach", note: "Member of the 1998 Catholic League champions." },
+  { name: "Marc Rodriguez", role: "Strength and Conditioning", note: "Class of 2017. The first 1,000 point scorer in school history, with 1,260." },
 ];
-export const staffNote = "Staff as named by the Inquirer in February 2026.";
+export const staffNote = "Staff as named by the Inquirer and Northeast Times in February 2026. A coach gets his picture here when a photo with his name on it is on file; until then the tile shows his initials.";
+// Group pictures of the staff from the program's own posts. Neither post says who is who, so no names.
+export const staffPhotos = [
+  { src: "/photos/more/staff-iolani-2026.jpg", w: 1080, h: 808, alt: "Eight members of the Father Judge staff in matching team shirts under the 'Iolani Classic banner", caption: "The staff at the 'Iolani Classic in Honolulu, December 2026" },
+  { src: "/photos/more/2026-team-staff.jpg", w: 1080, h: 810, alt: "The 2025-26 team and coaches stand together at the banquet", caption: "Team and coaches at the banquet, May 26, 2026" },
+];
+export const staffPhotoNote = "Both pictures are from the program's own Instagram, @fjhoops. Neither post says who is who, so no names are put to faces here.";
 
 export const coachHistory = [
   { name: "Charles \"Buddy\" Donnelly", years: "1955-56 to 1961-62", w: 99, l: 54, note: "The first coach. 62-39 in the league, first place in the North four years running, league finals in 1958 and 1959. School Hall of Fame, 2008." },

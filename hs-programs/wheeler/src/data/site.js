@@ -89,7 +89,7 @@ export const flags = {
     onThisDate: true,
     alumni: true,
     press: true,
-    photoWall: false,       // three photos on file, all 640 pixels wide: they are on the Photos page instead
+    photoWall: true,       // four district photos, each 900 pixels wide or more
     teamRoom: true,
   },
   editNote: true,

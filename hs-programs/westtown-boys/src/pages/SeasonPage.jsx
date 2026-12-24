@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { site } from "../data/site";
 import { lastSeason } from "../data/lastSeason";
+import { seasonShots } from "../data/photos";
 import { PageHead, Section, Stats, Empty, Filter, TeamMark, PageFigure } from "../shared/ui";
 import { detailFor, seasonRow, recordOf, seasonsWithGames, fmtDay, pageOn } from "../lib/derive";
 
@@ -67,6 +68,13 @@ function SeasonView({ season, recap }) {
                 <div className="rows">{d.leaders.map((h) => <div className="row" key={h.label}><div className="row-main"><div className="row-title">{h.who}</div><div className="row-meta">{h.label}</div></div><div className="row-end">{h.value}</div></div>)}</div>
               </div>
             )}
+          </div>
+        </Section>
+      )}
+      {seasonShots[season] && seasonShots[season].length > 0 && (
+        <Section title="Photos from the season" kicker="Photo: Westtown School">
+          <div className="md-set">
+            {seasonShots[season].map((p) => <a href={pageOn("photos") ? "/photos" : "/"} key={p.src}><img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" /></a>)}
           </div>
         </Section>
       )}

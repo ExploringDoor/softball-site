@@ -32,24 +32,42 @@ export default function ChampionshipsPage() {
           ))}
           {(titlePhotos.length > 0 || bannerPhoto) && (
             <Section kicker="From the title nights" title="The championships in pictures">
-              <div className="title-photos">
-                {bannerPhoto && (
-                  <figure className="tp banner-shot">
-                    <img src={bannerPhoto.src} alt={bannerPhoto.alt} loading="lazy" width={bannerPhoto.w} height={bannerPhoto.h} />
-                    <figcaption><b>In the gym</b><span>{bannerPhoto.caption}</span></figcaption>
-                  </figure>
-                )}
-                {titlePhotos.map((p) => {
-                  const t = titles.find((x) => x.level === "state" && x.year === p.year);
-                  return (
-                    <figure className={`tp${p.whole ? " whole" : ""}`} key={p.src}>
-                      <img src={p.src} alt={p.alt} loading="lazy" width={p.w} height={p.h} style={p.whole ? undefined : { objectPosition: p.pos || "50% 20%" }} />
-                      <figcaption><b>{p.year} state champions</b><span>{p.caption}.{t && t.score ? ` ${t.score} over ${t.opponent}${t.site ? `, ${t.site}` : ""}.` : ""}</span></figcaption>
+              {[...new Set(titlePhotos.map((p) => p.year))].sort((a, b) => b - a).map((year) => {
+                const set = titlePhotos.filter((p) => p.year === year);
+                const t = titles.find((x) => x.level === "state" && x.year === year);
+                return (
+                  <div className="title-set" key={year}>
+                    <div className="sec-head">
+                      <div>
+                        <h3 className="h2">{year} state champions</h3>
+                        {t && t.score && <p className="muted" style={{ marginTop: 4 }}>{t.score} over {t.opponent}{t.site ? `, ${t.site}` : ""}.{t.record ? ` ${t.record}.` : ""}</p>}
+                      </div>
+                      <span className="label">{set.length} {set.length === 1 ? "photo" : "photos"}</span>
+                    </div>
+                    <div className="title-photos">
+                      {set.map((p) => (
+                        <figure className={`tp${p.whole ? " whole" : ""}`} key={p.src}>
+                          <img src={p.src} alt={p.alt} loading="lazy" width={p.w} height={p.h} style={p.whole ? undefined : { objectPosition: p.pos || "50% 20%" }} />
+                          <figcaption><span>{p.caption}</span></figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+              {bannerPhoto && (
+                <div className="title-set">
+                  <div className="sec-head"><div><h3 className="h2">In the gym</h3></div></div>
+                  <div className="title-photos">
+                    <figure className="tp banner-shot">
+                      <img src={bannerPhoto.src} alt={bannerPhoto.alt} loading="lazy" width={bannerPhoto.w} height={bannerPhoto.h} />
+                      <figcaption><span>{bannerPhoto.caption}</span></figcaption>
                     </figure>
-                  );
-                })}
-              </div>
-              <p className="small muted" style={{ marginTop: 12 }}>Photos from the program's Instagram, @gormanhoops. Each is matched to its title by the banner or the trophy plate in the picture.</p>
+                  </div>
+                </div>
+              )}
+              <p className="small muted" style={{ marginTop: 12 }}>Photos from the program's Instagram, @gormanhoops. Each is matched to its title by the banner, the trophy plate or the arena in the picture, or by the day the team posted it.</p>
+              {pageOn("photos") && <div className="btn-row"><a className="btn btn-line" href="/photos">All photos</a></div>}
             </Section>
           )}
           <Section title="Every title">

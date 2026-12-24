@@ -4,6 +4,7 @@ import { site } from "../data/site";
 import { headCoach } from "../data/coaches";
 import { seasons } from "../data/seasons";
 import { titles } from "../data/titles";
+import { coachPhotos } from "../data/photos";
 import { PageHead, Section, Stats, CountUp } from "../shared/ui";
 import { coachRecord, nextMilestone, seasonRecord, fmtDay, levelOf, plural, pageOn, hasGames, throughDate } from "../lib/derive";
 
@@ -77,6 +78,18 @@ export default function CoachPage() {
                 {won.length > 0 && <p className="note">{won.length} titles as head coach: {[...new Set(won.map((t) => t.level))].map((k) => { const n = won.filter((t) => t.level === k).length; const lv = levelOf(k); return `${n} ${n === 1 ? lv.one : lv.plural}`; }).join(", ")}.{pageOn("championships") && <> <a href="/championships">See every banner</a>.</>}</p>}
               </div>
             )}
+          </div>
+        </Section>
+      )}
+      {coachPhotos.length > 0 && (
+        <Section title="In pictures">
+          <div className="title-shots">
+            {coachPhotos.map((p) => (
+              <figure className="title-shot whole" key={p.src}>
+                <img src={p.src} alt={p.alt} loading="lazy" width={p.w} height={p.h} />
+                <figcaption><b>{p.caption}</b><span>{p.detail}</span><i>Photo: Team Instagram</i></figcaption>
+              </figure>
+            ))}
           </div>
         </Section>
       )}

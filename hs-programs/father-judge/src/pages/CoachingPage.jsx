@@ -1,8 +1,8 @@
 // Coaching staff: the head coach on top, assistants as rows, then every head
 // coach in program history.
 import { site } from "../data/site";
-import { headCoach, staff, staffNote, coachHistory } from "../data/coaches";
-import { PageHead, Section, Empty } from "../shared/ui";
+import { headCoach, staff, staffNote, coachHistory, staffPhotos, staffPhotoNote } from "../data/coaches";
+import { PageHead, Section, Empty, Face } from "../shared/ui";
 import { pageOn } from "../lib/derive";
 
 export default function CoachingPage() {
@@ -11,8 +11,8 @@ export default function CoachingPage() {
       <PageHead id="coaching" kicker={site.season} title="Coaching Staff" />
       <Section>
         {headCoach && headCoach.name ? (
-          <div className={`coach-top${headCoach.photo ? "" : " no-photo"}`}>
-            {headCoach.photo && <img src={headCoach.photo} alt={headCoach.name} style={{ objectPosition: headCoach.photoPos || "50% 15%" }} />}
+          <div className={`coach-top${headCoach.photo ? "" : " no-photo with-face"}`}>
+            {headCoach.photo ? <img src={headCoach.photo} alt={headCoach.name} style={{ objectPosition: headCoach.photoPos || "50% 15%" }} /> : <Face name={headCoach.name} size="lg" />}
             <div>
               <div className="kicker">{headCoach.title || "Head Coach"}</div>
               <h2 className="h2" style={{ margin: "8px 0 10px" }}>{headCoach.name}</h2>
@@ -25,9 +25,10 @@ export default function CoachingPage() {
       </Section>
       <Section title="Staff">
         {staff.length ? (
-          <div className="rows">
+          <div className="rows staff-rows">
             {staff.map((c) => (
               <div className="row" key={c.name}>
+                <Face name={c.name} photo={c.photo} />
                 <div className="row-main"><div className="row-title">{c.name}</div>{c.note && <div className="row-meta">{c.note}</div>}</div>
                 <div className="row-end small-end">{c.role}</div>
               </div>
@@ -36,6 +37,14 @@ export default function CoachingPage() {
         ) : <Empty>The assistant coaches for {site.season} will be listed here.</Empty>}
         {staff.length > 0 && staffNote && <p className="small muted" style={{ marginTop: 12 }}>{staffNote}</p>}
       </Section>
+      {staffPhotos && staffPhotos.length > 0 && (
+        <Section title="The staff together">
+          <div className="champ-shot-pics staff-pics">
+            {staffPhotos.map((p) => <figure key={p.src}><img src={p.src} alt={p.alt} loading="lazy" width={p.w} height={p.h} /><figcaption>{p.caption}</figcaption></figure>)}
+          </div>
+          <p className="small muted" style={{ marginTop: 12 }}>{staffPhotoNote}</p>
+        </Section>
+      )}
       {coachHistory.length > 0 && (
         <Section title="Every head coach">
           <div className="tbl-wrap">

@@ -37,9 +37,9 @@ export const site = {
     line2: "Glory",
     tags: ["24 Nevada State Championships", "2026 Tarkanian Classic Champions"],
     photoWide: "/photos/2025-state-champions-banner.jpg",
-    photoTall: "/photos/2024-gym-dunk-banners.jpg",
+    photoTall: "/photos/2026-27-team.jpg",   // phones: the school's official team photo, shown whole across the top
     posWide: "50% 34%",
-    posTall: "50% 30%",
+    posTall: "50% 0%",
     alt: "The Gaels and the Gorman cheer team with the 2025 Nevada state champions banner at Cox Pavilion",
   },
 

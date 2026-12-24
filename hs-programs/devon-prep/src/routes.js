@@ -47,6 +47,7 @@ export const idFromPath = (pathname) => {
 };
 export const titleFor = (id) => {
   if (/^season-/.test(id)) return `The ${id.slice(7)} Season | ${site.siteName}`;
+  if (/^player\//.test(id)) return `${id.slice(7).split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ")} | ${site.siteName}`;
   if (!isRoute(id) || id === "home") return site.siteName;
   return `${routes[id].title} | ${site.siteName}`;
 };

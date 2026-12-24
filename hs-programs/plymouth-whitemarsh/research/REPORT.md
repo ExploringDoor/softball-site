@@ -218,3 +218,18 @@ Checked Dec. 24, 2026: the only site the program owns, pwhoops.com, is a camp si
 | 2023 SOL Tournament title | partly | Colonial School District: team honored by the School Board, April 20, 2023, for the SOL and District 1 titles | The district's own tournament picture is a text graphic, not used |
 | 2010 state title | no | | Nothing on the school or district site; the team's Instagram has only a scrapbook collage of the 1997 team |
 | Gym West banner row | yes | pwhoops.com gym photo (500x400) | |
+
+## Second pass (Dec. 24, 2026, night)
+
+- Player pages: 13 of 13 roster players have a page at /player/first-last. 12 have real points by game (field goals, 3 pointers, free throws, points) for all 8 games, parsed from the box scores the league site prints in its wraps. Jameson Wagner is in no box score, so his page shows the team's results and one Sample panel with a made up name.
+- Coach photos: Jim Donofrio from the camp site's Coaches page (beside his name). Chuck Moore from the team's Instagram post that tags him with Mani Sajid. The other five assistants have no picture tied to a name anywhere allowed.
+- Alumni photos added: Michael Pereira (team Instagram graphic with his name and No. 10), Jaylen Bond (Temple 2015-16 roster headshot, served from images.sidearmdev.com, "Last School Plymouth-Whitemarsh"), Naheem McLeod (Syracuse 2024-25 roster headshot, same host, "Last School Plymouth Whitemarsh").
+- LEAD: CAPTURE BY HAND (headshot sits under /images/ on the college's own host, which its robots.txt disallows):
+  - Mani Sajid: https://towsontigers.com/sports/mens-basketball/roster/mani-sajid/24943
+  - Michael Pereira: https://pennathletics.com/sports/mens-basketball/roster/michael-pereira/26159
+  - Jaden Colzie: https://jeffersonrams.com/sports/mens-basketball/roster/2024-25 (No. 23, Plymouth Meeting, Plymouth Whitemarsh)
+  - Andre Mitchell: https://catholicathletics.com/sports/mens-basketball/roster/2018-19 (No. 4, Conshohocken, Plymouth-Whitemarsh)
+  - Xzavier Malone: https://gobroncs.com/sports/mens-basketball/roster/xzavier-malone/3765
+  - Zuri Jerman: https://esuwarriors.com/sports/mens-basketball/roster/2022-23 (No. 35, Blue Bell, Plymouth Whitemarsh; no headshot found in the page source)
+  - Jim Murray: https://www.moraviansports.com/sports/mbkb/2018-19/bios/murray_jimmy_z9fh (image behind a bot check)
+- The builder's note ("Built by a coach who uses it") is on the stats page only: src/pages/StatsPage.jsx.

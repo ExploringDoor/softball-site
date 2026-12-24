@@ -34,6 +34,23 @@ export const PageFigure = ({ id, wide }) => {
   );
 };
 
+// A bigger set of whole photos in columns. items: [{ src, w, h, caption }]
+export const Gallery = ({ items, credit, limit }) => (items && items.length ? (
+  <div>
+    <div className="gal">
+      {(limit ? items.slice(0, limit) : items).map((m) => <figure key={m.src}><img src={m.src} alt={m.alt || m.caption || ""} width={m.w} height={m.h} loading="lazy" decoding="async" />{m.caption && <figcaption>{m.caption}</figcaption>}</figure>)}
+    </div>
+    {credit && <p className="small muted" style={{ marginTop: 10 }}>{credit}</p>}
+  </div>
+) : null);
+
+// A set of photos, each shown whole. items: [{ src, w, h, alt, caption }]
+export const Album = ({ items }) => (items && items.length ? (
+  <div className="album">
+    {items.map((m) => <figure key={m.src} className={m.w > m.h * 2 ? "strip" : m.w > m.h * 1.2 ? "wide" : ""}><img src={m.src} alt={m.alt || m.caption || ""} width={m.w} height={m.h} loading="lazy" decoding="async" />{m.caption && <figcaption>{m.caption}</figcaption>}</figure>)}
+  </div>
+) : null);
+
 // A person's picture: the real photo when one is on file, her initials when not.
 // Never a stand in face. Portraits are 4 by 5 and keep the whole head.
 export const Face = ({ name, photo, size }) => photo

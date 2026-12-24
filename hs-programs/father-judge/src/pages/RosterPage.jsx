@@ -2,8 +2,9 @@
 import { useState } from "react";
 import { site } from "../data/site";
 import { roster, rosterSource } from "../data/roster";
+import { players, slugOf } from "../data/players";
 import { headCoach } from "../data/coaches";
-import { PageHead, Section, Empty, Filter } from "../shared/ui";
+import { PageHead, Section, Empty, Filter, Face } from "../shared/ui";
 import { pageOn } from "../lib/derive";
 
 const CLS = { "Sr.": 4, "Jr.": 3, "So.": 2, "Fr.": 1 };
@@ -34,7 +35,7 @@ export default function RosterPage() {
                   {list.map((p) => (
                     <tr key={p.num + p.name}>
                       {hasNum && <td className="num jersey">{p.num}</td>}
-                      <td className="strong name">{p.name}</td>
+                      <td className="strong name">{slugOf(p.name) ? <a className="roster-link" href={`/player/${slugOf(p.name)}`}><Face name={p.name} photo={(players.find((x) => x.name === p.name) || {}).photo} /><span>{p.name}<small>Stats and photos</small></span></a> : p.name}</td>
                       {has("pos") && <td>{p.pos}</td>}
                       {has("ht") && <td>{p.ht}</td>}
                       {has("cls") && <td>{p.cls}</td>}
@@ -45,6 +46,21 @@ export default function RosterPage() {
             </div>
             {rosterSource && <p className="small muted" style={{ marginTop: 12 }}>{rosterSource}</p>}
           </>
+        )}
+        {roster.length > 0 && (
+          <div style={{ marginTop: 34 }}>
+            <h2 className="h2" style={{ marginBottom: 6 }}>From the box scores</h2>
+            <p className="small muted" style={{ marginBottom: 14 }}>The best printed scoring line for each current Crusader who has one. Season stats have not been published, so these come from box scores in game stories.</p>
+            <div className="rows">
+              {players.filter((x) => x.log.length).map((x) => ({ x, g: x.log.reduce((a, b) => (b.pts > a.pts ? b : a)) })).sort((a, b) => b.g.pts - a.g.pts).map(({ x, g }) => (
+                <a className="row" key={x.slug} href={`/player/${x.slug}`}>
+                  <Face name={x.name} photo={x.photo} />
+                  <div className="row-main"><div className="row-title">{x.name}</div><div className="row-meta">vs {g.opp}, {new Date(g.date + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</div></div>
+                  <div className="row-end">{g.pts} pts</div>
+                </a>
+              ))}
+            </div>
+          </div>
         )}
         <div className="btn-row">
           {pageOn("coaching") && <a className="btn btn-line" href="/coaching">Coaching staff</a>}

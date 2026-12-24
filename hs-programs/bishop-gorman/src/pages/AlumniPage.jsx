@@ -39,7 +39,7 @@ export default function AlumniPage() {
           </div>
         </Section>
       )}
-      {photoCredits.length > 0 && <Section><p className="small muted">Portraits are freely licensed photos from Wikimedia Commons. {pageOn("photos") && <a href="/photos#credits">Photo credits</a>}</p></Section>}
+      {photoCredits.length > 0 && <Section><p className="small muted">Portraits are freely licensed photos from Wikimedia Commons, or the headshot from a player's official college roster page. {pageOn("photos") && <a href="/photos#credits">Photo credits</a>}</p></Section>}
       <Section><div className="btn-row" style={{ marginTop: 0 }}>{pageOn("nextlevel") && <a className="btn" href="/nextlevel">Next level</a>}{pageOn("records") && <a className="btn btn-line" href="/records">Record book</a>}{pageOn("jerseys") && <a className="btn btn-line" href="/jerseys">Who wore it</a>}</div></Section>
     </>
   );

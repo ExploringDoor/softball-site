@@ -1,13 +1,15 @@
-// 2026-27 SCHEDULE AND RESULTS. Results and WCAC dates: MaxPreps, read Dec. 24, 2026 (9-3, 1-1 WCAC).
+// 2026-27 SCHEDULE AND RESULTS. Results and WCAC dates: MaxPreps, read Dec. 24, 2026. MaxPreps prints 9-3 because it counts the Nov. 14 game against Iowa United.
+// The school paper (Dec. 7, 2026) calls that game a preseason win and had the Stags 3-1 after Puerto Rico, so the site shows it as preseason and counts 8-3.
 // Events and sites of the nonconference games: the program's own schedule graphic (Instagram, Nov. 28, 2026) and its Hoophall Puerto Rico graphic (Dec. 3, 2026).
-// MaxPreps does not name the Nov. 14 opponent or the second Hoophall opponent. A Nov. 21 row with no score and a second Bishop Ireton row with no time are left out.
+// The Nov. 14 opponent (Iowa United) and the second Hoophall opponent (Team Jump) are named by the school paper. A Nov. 21 row with no score and a second Bishop Ireton row with no time are left out.
 
 export const games = [
  {
   "iso": "2026-11-14T19:00:00-05:00",
-  "opp": "International opponent",
+  "opp": "Iowa United",
   "site": "H",
-  "type": "regular",
+  "type": "scrimmage",
+  "event": "Preseason",
   "result": {
    "us": 70,
    "them": 32
@@ -49,7 +51,7 @@ export const games = [
  },
  {
   "iso": "2026-12-05T21:00:00-05:00",
-  "opp": "Opponent not listed",
+  "opp": "Team Jump",
   "site": "N",
   "type": "tournament",
   "event": "Hoophall Puerto Rico",

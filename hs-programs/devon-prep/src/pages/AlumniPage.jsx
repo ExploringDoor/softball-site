@@ -1,6 +1,6 @@
 // All time greats, the pros and the hall of fame.
 import { site } from "../data/site";
-import { greats, pros, hall, hallName, hallNote, hallPhoto, greatsNote } from "../data/alumni";
+import { greats, pros, hall, hallName, hallNote, hallPhoto, hallExtra, greatsNote } from "../data/alumni";
 import { PageHead, Section, Empty, Pic } from "../shared/ui";
 import { pageOn } from "../lib/derive";
 
@@ -37,6 +37,12 @@ export default function AlumniPage() {
             <figure className="wide-photo">
               <img src={hallPhoto.src} alt={hallPhoto.alt} loading="lazy" width={hallPhoto.w} height={hallPhoto.h} />
               <figcaption>{hallPhoto.caption}</figcaption>
+            </figure>
+          )}
+          {hallExtra && (
+            <figure className="wide-photo">
+              <img src={hallExtra.src} alt={hallExtra.alt} loading="lazy" width={hallExtra.w} height={hallExtra.h} />
+              <figcaption>{hallExtra.caption}</figcaption>
             </figure>
           )}
           <div className="tbl-wrap">

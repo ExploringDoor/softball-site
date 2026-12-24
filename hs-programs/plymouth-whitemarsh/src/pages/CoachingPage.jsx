@@ -28,6 +28,7 @@ export default function CoachingPage() {
           <div className="rows">
             {staff.map((c) => (
               <div className="row" key={c.name}>
+                {c.photo ? <img className="face" src={c.photo} alt={c.name} loading="lazy" width="400" height="500" /> : <span className="face none" aria-hidden="true">{c.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}</span>}
                 <div className="row-main"><div className="row-title">{c.name}</div>{c.note && <div className="row-meta">{c.note}</div>}</div>
                 <div className="row-end small-end">{c.role}</div>
               </div>

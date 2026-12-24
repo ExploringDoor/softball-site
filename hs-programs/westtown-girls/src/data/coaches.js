@@ -4,8 +4,12 @@ export const headCoach = {
   name: "Fran Burbidge",
   title: "Head Coach",
   since: "2019",
+  // His portrait is on the school's staff directory, but the image host there
+  // forbids automated copying. Drop a captured file in public/photos/staff/ and
+  // name it here ("/photos/staff/fran-burbidge.jpg"). Until then: initials.
   photo: "",
   photoPos: "50% 15%",
+  homeLine: "Head coach since 2019. Six league titles and four state championships in seven seasons, and more than 40 years on the bench.",
   bio: [
     "Fran Burbidge took over the Westtown girls program in 2019. In his first season the Moose won the Friends Schools League for the first time in 23 years. They have won it every year a champion has been crowned since, and added four straight PAISAA state championships from 2022 to 2025.",
     "A 1971 graduate of Cardinal O'Hara High School, Burbidge has coached for more than 40 years. He was an assistant to Bobbi Morgan with the Cabrini women's team, then head coach at Ursuline Academy in Delaware, where he coached Elena Delle Donne. He coached Breanna Stewart in AAU with the Philadelphia Belles and worked with Blue Star Basketball and U.S. Junior Nationals.",
@@ -42,9 +46,10 @@ export const headCoach = {
 };
 
 // 2026-27 assistants as listed on the school's team page.
+// Titles as the school's staff directory prints them. Photos: same note as above.
 export const staff = [
-  { name: "Greg Alessandroni", role: "Assistant Coach", note: "" },
-  { name: "Vince Cattano", role: "Assistant Coach", note: "" },
+  { name: "Greg Alessandroni", role: "Assistant Coach", note: "Girls Varsity Basketball Assistant Coach, Westtown Athletics", photo: "" },
+  { name: "Vince Cattano", role: "Assistant Coach", note: "Girls Varsity Basketball Assistant Coach, Westtown Athletics. Also an assistant with the Philly Rise club program (Inquirer, June 2024)", photo: "" },
 ];
 
 // No source names a Westtown girls head coach before 2019-20, so there is no

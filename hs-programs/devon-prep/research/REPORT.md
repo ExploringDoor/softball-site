@@ -293,3 +293,45 @@ Championship photos:
 - All four trophies together: program Instagram, March 20, 2026.
 - Wall of Fame: the photo on the school's Wall of Fame page.
 Seen and left out: a 320 pixel selfie from the 2025 celebration (faces cut at the edges), a banquet photo of the 2024 banner with an unnamed speaker in front of it, a photo of six unnamed seniors in suits (April 2025), and every score card and game day graphic.
+
+## 20. Second pass addendum (Dec 24, 2026, night)
+
+Player stats (all CONFIRMED as MaxPreps data, read from the printable team stats view for each season; MaxPreps says the numbers were entered by the team):
+- 2026-27, last updated Dec 14, 2026 (through the Dec 12 game): 12 of the 14 roster players have a line. Tommy Dineen and Jackson Fisher have none.
+- 2025-26 (final): Dillon Johnson, Jaden Craft, Saeed Garrett, Cooper Fairlamb, Shawn Wheeler, Caleb Tesfaye, John Doogan, Luke Johnson, James Kaune, Cincere Mate.
+- 2024-25 and 2023-24 (totals only were read): Craft, Fairlamb, and Doogan for 2024-25.
+- One printed line does not add up (James Kaune 2025-26: the shooting columns give 59 points, the points column says 57). Shown as printed.
+- No game by game log is published anywhere. Single game lines on the player pages come from the school's recaps and from game stories already listed in this report.
+- Jaden Craft is on the "PIAA Hoopsfest All-Championships Team 2026" graphic the program posted on March 24, 2026 (`_work/ig2/002.jpg`).
+
+Coach photos:
+- Jason Fisher: school faculty directory portrait (devonprep.com/faculty), plus the game photo already used.
+- Greg Sauer: faculty directory portrait; his faculty page says he is "the head coach for the JV basketball team as well as a varsity assistant".
+- Bryheem Brooks: faculty directory portrait (listed under Fitness and Weight Training).
+- Erick Duncan and Reggie Craft: not in the faculty directory, no photo found.
+
+Current player photos, each tied to a name by the jersey number in the picture and the MaxPreps roster for that season, or by the school's caption:
+- John Doogan, No. 21 (2025-26 and 2026-27): two photos from the school's 2025-26 basketball gallery.
+- Dillon Johnson, No. 3: one photo from the same gallery (seen from behind, number in view).
+- Jaden Craft, No. 10: the school's Dec 11, 2026 recap photo. The number ends in 0; the only other number ending in 0 is No. 20, who is a different player in the huddle photo; the face matches the Hoopsfest tile that names him.
+- Cooper Fairlamb, No. 13: the school's Dec 8, 2026 recap photo. Its alt text on the school site is "Cooooooooooooop", the recap says he led the scoring, and the number in view ends in 3. This is the weakest of the four ties.
+
+Venue readings used in captions: the second round game photo shows "Cougars" warmups and a chair lettered "ALLEN" (Valley View at William Allen High School, March 10, 2026).
+
+College roster headshots: Montclair State, Catholic, Muhlenberg and Monmouth embed their headshots from their own /images/ path, which each robots.txt disallows. Not fetched. Listed for capture by hand.
+
+## 21. Third Instagram batch (`_work/ig3/`, 198 slides, read Dec 24, 2026)
+
+All from the program's own account, @devonprepbball, pulled by the lead. Dates are the post dates in `captions.json`.
+
+New facts taken from it (CONFIRMED, program's own posts):
+- "All Time Statistics" top ten lists, posted June 13, 2025 after the 2024-25 season (`034.jpg`, `035.jpg`): scoring, rebounding, assists, three point shots, steals, field goals made, free throw attempts, free throws made, and charges taken (Eamonn Walsh 110). The record book page now shows all of them. The top three of each matches the school's record book. Notes: the steals list prints Allen Cieslak 37 above IV Pettit 41 (kept in the posted order); "Kuane" and "Kaune", and three spellings of Alejnikov, appear on the sheets (site uses Kaune and Alejnikov, as the Wall of Fame does); IV Pettit's 1,437 carries an asterisk with no footnote.
+- This gives totals for all seven 1,000 point scorers: Pettit 1,437, Turner 1,293, Hughes 1,135, Joe Donahue 1,072, Conlon 1,066, Semerjian 1,049, Jordan 1,024.
+- 2025-26 varsity roster graphic (`017.jpg`, Nov 30, 2025) confirms the 2025-26 jersey numbers used to tie photos to names: 3 Dillon Johnson, 10 Jaden Craft, 11 Saeed Garrett, 13 Cooper Fairlamb, 15 Shawn Wheeler, 20 Caleb Tesfaye, 21 John Doogan, 23 Luke Johnson, 34 James Kaune, 41 Cincere Mate.
+- Nov 20, 2025 post names Mason Thear '25 with Reece Craft '25, and Ben Costello '24 with Tyler Scarpulla '23, after college games. Thear is the one in the Montclair State Basketball top.
+- April 8, 2024 post: Jim Calabrese, "DP basketball alum, hall of famer, player, coach and fan", opened the program banquet.
+- March 31, 2025 post thanks an outside photographer (@jt.highlights) for the ten pictures of the 2025 state final (`050` to `059`). Those ten are NOT used, and the one photo from that set that was on the site (title-2025-final.jpg) has been taken off.
+
+Not used from this batch: schedule, roster, game day, standings and bracket graphics; senior name graphics (all graduated); camp and youth team photos; phone clips too small to hold up; the 2025 final set by the outside photographer; one ring night photo that shows families' small children.
+
+Current player portraits added from the program's game day graphics in `_work/ig/` (the player's own picture cropped out of the graphic, number on the jersey matched to the roster above): Shawn Wheeler 15, Dillon Johnson 3, Saeed Garrett 11, Luke Johnson 23, James Kaune 34, Cincere Mate 41. Caleb Tesfaye (20) is cropped from the school gallery huddle photo.

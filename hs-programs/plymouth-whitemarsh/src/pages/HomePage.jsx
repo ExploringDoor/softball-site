@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { site, flags, homeFeature } from "../data/site";
 import { titles } from "../data/titles";
 import { college, alumniAsOf } from "../data/alumni";
+import { headCoach } from "../data/coaches";
 import { press } from "../data/press";
 import { news } from "../data/news";
 import { wall, titlePhotos } from "../data/photos";
@@ -256,6 +257,20 @@ export default function HomePage() {
               })}
             </div>
           </div>
+        </section>
+      )}
+
+      {headCoach && headCoach.name && pageOn("coach") && (
+        <section className="section">
+          <a className="wrap coach-strip" href="/coach">
+            {headCoach.photo && <img className="face lg" src={headCoach.photo} alt={headCoach.name} loading="lazy" width="217" height="271" />}
+            <div>
+              <div className="kicker">Head coach since {headCoach.since}</div>
+              <h2 className="h2" style={{ margin: "8px 0 8px" }}>{headCoach.name}</h2>
+              <p>{headCoach.honors[0]}. {headCoach.bio[0].split(". ")[0]}.</p>
+            </div>
+            <em>Coach page</em>
+          </a>
         </section>
       )}
 

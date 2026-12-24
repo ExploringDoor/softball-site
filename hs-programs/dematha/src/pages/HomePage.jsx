@@ -4,12 +4,13 @@ import { useEffect, useState } from "react";
 import { site, flags, homeFeature } from "../data/site";
 import { titles, titlePhotos } from "../data/titles";
 import { college, alumniAsOf } from "../data/alumni";
+import { headCoach } from "../data/coaches";
 import { press } from "../data/press";
 import { news } from "../data/news";
 import { wall } from "../data/photos";
 import { CountUp, TeamMark, Sample } from "../shared/ui";
 import {
-  fmt, fmtTime, fmtDay, gameTime, nextGame, upcomingGames, lastResult, seasonRecord, isWin, versus, where, placeOf, scoreText,
+  coachHere, fmt, fmtTime, fmtDay, gameTime, nextGame, upcomingGames, lastResult, seasonRecord, isWin, versus, where, placeOf, scoreText,
   tickerItems, countUpItems, chaseItems, nextMoment, levelOf, titleCounts, pageOn, MONTHS, plural,
 } from "../lib/derive";
 
@@ -227,6 +228,23 @@ export default function HomePage() {
                   <div className="row-main"><div className="label">Latest, {fmtDay(story.date, { month: "short", day: "numeric" })}</div><div className="row-title" style={{ marginTop: 4 }}>{story.title}</div><div className="row-meta">{story.body[0]}</div></div>
                 </a>
               )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {headCoach && headCoach.name && pageOn("coach") && (
+        <section className="section">
+          <div className="wrap">
+            <div className={`coach-top${headCoach.photo ? "" : " no-photo"}`}>
+              {headCoach.photo && <a href="/coach"><img src={headCoach.photo} alt={headCoach.name} loading="lazy" style={{ objectPosition: headCoach.photoPos || "50% 15%" }} /></a>}
+              <div>
+                <div className="kicker">Head coach</div>
+                <h2 className="h2" style={{ margin: "8px 0 10px" }}>{headCoach.name}</h2>
+                <div className="bignum" style={{ fontSize: "clamp(54px, 9vw, 96px)" }}>{coachHere().w}-{coachHere().l}</div>
+                <p className="lede" style={{ maxWidth: 560 }}>At {site.schoolShort} since {headCoach.since}. {headCoach.blurb || ""}</p>
+                <div className="btn-row"><a className="btn" href="/coach">Coach {headCoach.last || headCoach.name}</a>{pageOn("coaching") && <a className="btn btn-line" href="/coaching">The staff</a>}</div>
+              </div>
             </div>
           </div>
         </section>

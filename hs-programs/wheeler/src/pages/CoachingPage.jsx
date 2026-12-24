@@ -1,8 +1,8 @@
 // Coaching staff: the head coach on top, assistants as rows, then every head
 // coach in program history.
 import { site } from "../data/site";
-import { headCoach, staff, coachHistory } from "../data/coaches";
-import { PageHead, Section, Empty } from "../shared/ui";
+import { headCoach, staff, coachHistory, staffPhoto } from "../data/coaches";
+import { PageHead, Section, Empty, Face } from "../shared/ui";
 import { coachRecord, pageOn } from "../lib/derive";
 import { titles } from "../data/titles";
 
@@ -30,12 +30,19 @@ export default function CoachingPage() {
           <div className="rows">
             {staff.map((c) => (
               <div className="row" key={c.name}>
+                <Face src={c.photo} name={c.name} />
                 <div className="row-main"><div className="row-title">{c.name}</div>{c.note && <div className="row-meta">{c.note}</div>}</div>
                 <div className="row-end small-end">{c.role}</div>
               </div>
             ))}
           </div>
         ) : <Empty>The assistant coaches for {site.season} will be listed here.</Empty>}
+        {staffPhoto && staffPhoto.src && (
+          <figure className="road-photo" style={{ marginTop: 24, maxWidth: 760 }}>
+            <img src={staffPhoto.src} alt={staffPhoto.alt} loading="lazy" width={staffPhoto.w} height={staffPhoto.h} />
+            <figcaption>{staffPhoto.caption}</figcaption>
+          </figure>
+        )}
       </Section>
       {coachHistory.length > 0 && (
         <Section title="Every head coach">

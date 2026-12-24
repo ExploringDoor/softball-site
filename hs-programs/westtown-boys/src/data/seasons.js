@@ -29,7 +29,7 @@ export const seasons = [
   {"season": "2022-23", "w": 16, "l": 11, "coach": "Seth Berger", "league": "7-3", "finish": "", "postseason": "FSL semifinal. PAISAA first round"},
   {"season": "2023-24", "w": 15, "l": 8, "coach": "Seth Berger", "league": "6-2", "finish": "", "postseason": "FSL semifinal. PAISAA semifinal, lost in overtime"},
   {"season": "2024-25", "w": 15, "l": 10, "coach": "Seth Berger", "league": "", "finish": "", "postseason": "FSL semifinal. PAISAA first round"},
-  {"season": "2025-26", "w": 23, "l": 7, "coach": "Seth Berger", "league": "6-0", "finish": "FSL champions", "postseason": "PAISAA semifinal as the No. 1 seed"},
+  {"season": "2025-26", "w": 24, "l": 7, "coach": "Seth Berger", "league": "6-0", "finish": "FSL champions", "postseason": "PAISAA semifinal as the No. 1 seed"},
 ];
 
 // Shown under the Every Season table.
@@ -40,7 +40,7 @@ export const seasonsNote = "Season records were found from 2000-01 on, with 2003
 // from the row above and says how many games are listed.
 export const seasonDetail = {
   "2024-25": {
-    summary: ["Jayden Forsythe, Cam Wallace and Marshall Bailey each reached 1,000 career points during the season.", "Game results are from the school's own schedule page. Counted from the results on the school schedule. Three games on that schedule have no result posted."],
+    summary: ["Jayden Forsythe, Cam Wallace and Marshall Bailey each reached 1,000 career points during the season.", "Game results are from the school's own schedule page. Counted from the results on the school schedule. Three games on that schedule have no result posted, and the team's own posts count one more win, a Nov. 21 game the school lists as a scrimmage. Player of the game lines are from the team's Instagram posts."],
     honors: [],
     games: [
     {"date": "2024-11-09", "opp": "Phelps School", "site": "H", "us": 88, "them": 74},
@@ -52,12 +52,12 @@ export const seasonDetail = {
     {"date": "2024-12-10", "opp": "Abington Friends", "site": "A", "us": 73, "them": 43},
     {"date": "2024-12-13", "opp": "Friends' Central", "site": "A", "us": 55, "them": 62},
     {"date": "2024-12-14", "opp": "Mercersburg Academy", "site": "A", "us": 61, "them": 49},
-    {"date": "2024-12-19", "opp": "Peddie School", "site": "N", "us": 53, "them": 44, "tag": "Hill School Tournament", "place": "Hill School"},
-    {"date": "2024-12-20", "opp": "Western Reserve Academy", "site": "N", "us": 94, "them": 89, "tag": "Hill School Tournament", "place": "Hill School"},
+    {"date": "2024-12-19", "opp": "Peddie School", "site": "N", "us": 53, "them": 44, "tag": "Hill School Tournament", "place": "Hill School", "top": "Cam Wallace 16 points, 12 rebounds"},
+    {"date": "2024-12-20", "opp": "Western Reserve Academy", "site": "N", "us": 94, "them": 89, "tag": "Hill School Tournament", "place": "Hill School", "top": "Jayden Forsythe 30 points, six three pointers", "ot": 2},
     {"date": "2024-12-21", "opp": "Hill School", "site": "A", "us": 57, "them": 60, "tag": "Hill School Tournament"},
     {"date": "2024-12-28", "opp": "DeMatha", "site": "N", "us": 22, "them": 47, "tag": "Governor's Challenge", "place": "Wicomico Civic Center"},
     {"date": "2024-12-29", "opp": "AZ Compass Prep", "site": "N", "us": 59, "them": 73, "tag": "Governor's Challenge", "place": "Wicomico Civic Center"},
-    {"date": "2025-01-04", "opp": "Covenant College Prep", "site": "H", "us": 85, "them": 80},
+    {"date": "2025-01-04", "opp": "Covenant College Prep", "site": "H", "us": 85, "them": 80, "top": "Marshall Bailey 26 points, four three pointers"},
     {"date": "2025-01-10", "opp": "Shipley", "site": "A", "us": 59, "them": 35},
     {"date": "2025-01-14", "opp": "Germantown Friends", "site": "H", "us": 86, "them": 53},
     {"date": "2025-01-17", "opp": "Academy of the New Church", "site": "H", "us": 64, "them": 48},

@@ -15,7 +15,7 @@ export const series = [
   {"opp": "George School", "w": 20, "l": 5, "first": 2001},
   {"opp": "Phelps School", "w": 15, "l": 6, "first": 2002},
   {"opp": "Moorestown Friends", "w": 16, "l": 3, "first": 2001},
-  {"opp": "Friends Select", "w": 17, "l": 1, "first": 2001},
+  {"opp": "Friends Select", "w": 18, "l": 1, "first": 2001},
   {"opp": "St. Andrew's School", "w": 9, "l": 8, "first": 2001},
   {"opp": "Hill School", "w": 6, "l": 9, "first": 2002},
   {"opp": "Sanford School", "w": 5, "l": 8, "first": 2001},

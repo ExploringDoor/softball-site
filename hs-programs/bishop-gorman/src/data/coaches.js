@@ -8,8 +8,10 @@ export const headCoach = {
   name: "Grant Rice",
   title: "Head Coach",
   since: "2001",
-  photo: "",
+  // From his coach bio on the Nike Basketball Camp at Bishop Gorman page (ussportscamps.com/coaches/grant-rice).
+  photo: "/photos/staff/grant-rice.jpg",
   photoPos: "50% 15%",
+  photoNote: "Photo from Coach Rice's Nike Basketball Camp bio.",
   bio: [
     "Grant Rice has coached Bishop Gorman since 2001. He took the job at 26 after one season coaching the Gaels' junior varsity, went 28-6 and won the state championship in his first year, and has not slowed down since: 15 state titles and 620 wins through 2025-26, both Nevada records for a boys basketball coach.",
     "Nine of those titles came in a row, from 2012 to 2020, a state record that matched the national record. He has coached five McDonald's All Americans and four players who went on to the NBA.",

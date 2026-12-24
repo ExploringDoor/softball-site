@@ -2,7 +2,7 @@
 // coach in program history.
 import { site } from "../data/site";
 import { headCoach, staff, coachHistory } from "../data/coaches";
-import { PageHead, Section, Empty } from "../shared/ui";
+import { PageHead, Section, Empty, Pic } from "../shared/ui";
 import { coachRecord, pageOn } from "../lib/derive";
 
 export default function CoachingPage() {
@@ -29,7 +29,8 @@ export default function CoachingPage() {
         {staff.length ? (
           <div className="rows">
             {staff.map((c) => (
-              <div className="row" key={c.name}>
+              <div className="row staff-row" key={c.name}>
+                <Pic src={c.photo} name={c.name} />
                 <div className="row-main"><div className="row-title">{c.name}</div>{c.note && <div className="row-meta">{c.note}</div>}</div>
                 <div className="row-end small-end">{c.role}</div>
               </div>

@@ -29,7 +29,7 @@ export const titles = [
   {"year": 2020, "season": "2019-20", "level": "state", "coach": "Seth Berger", "record": "24-7", "opponent": "Malvern Prep", "score": "72-59", "site": "Montgomery County Community College"},
   {"year": 2022, "season": "2021-22", "level": "league", "coach": "Seth Berger", "record": "29-7", "opponent": "Academy of the New Church", "score": "60-52"},
   {"year": 2022, "season": "2021-22", "level": "state", "coach": "Seth Berger", "record": "29-7", "opponent": "Perkiomen School", "score": "46-41", "site": "La Salle"},
-  {"year": 2026, "season": "2025-26", "level": "league", "coach": "Seth Berger", "record": "23-7", "opponent": "Academy of the New Church", "score": "64-54", "site": "La Salle"},
+  {"year": 2026, "season": "2025-26", "level": "league", "coach": "Seth Berger", "record": "24-7", "opponent": "Academy of the New Church", "score": "64-54", "site": "La Salle"},
 ];
 
 // Finals and semifinals that did not end with a banner.

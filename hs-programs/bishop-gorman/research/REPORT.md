@@ -347,3 +347,43 @@ Every Commons photo is credited on the Photos page (person, author, license, lin
 ### Logo and colors (final)
 - `research/logo/bishop-gorman-wordmark-1568.png` (lead's hand capture of the school's header logo). Sampled with Pillow: royal blue 33,63,148 (#213F94), orange 242,106,35 (#F26A23), drop shadow gray about 176,176,178.
 - The BG monogram was cut from the left 412 pixels, the outside white and the letter counters made transparent with unmixed edges, and the white inside of the cross kept. Nothing was redrawn. Because the royal blue B does not read on a dark navy page, the logo is always shown on a white plate cut as a pointed banner.
+
+## 18. Second pass addendum (PASS2, Dec 24, 2026 night)
+
+### Player pages and stats
+- Every roster row links to `/player/first-last` (14 pages). Data: `src/data/players.js`.
+- Where real numbers exist:
+  - Ty Johnson: 18 points on 7 of 11, tournament MVP (Sun, Dec 22, 2026); 21 points and game MVP at Coronado (Sun, Jan 11, 2026); 8 points and 2 steals a game in 2024-25 (Sun, Nov 28, 2025); defensive player of the year (team graphic, Feb 24, 2025; Sun, Feb 22, 2025).
+  - Canon Mullen: 22 points, 6 rebounds, 8 of 9, six threes (Sun, Dec 22, 2026).
+  - Uzo Nwapa: three varsity seasons at The Meadows School from MaxPreps (2025-26: 28 games, 22.1 points, 5.4 rebounds, 618 points; 2024-25: 27 games, 17.4, 7.6, 471 points; 2023-24: 17 games, 5.4), last six games of 2025-26 with points, Class 2A player of the year and state title (Sun, Nov 27, 2026).
+- Nothing published for the other 11: MaxPreps shows "Player Stats Not Entered" for Bishop Gorman for 2026-27 and 2025-26, each athlete page was opened and has no lines, and the Review-Journal box score feed carries team scores only (player tables empty). Review-Journal game stories answer 403 and are not in the Internet Archive, so numbers seen only in search summaries (for example 22 for Johnson in the Dec 21 semifinal) were NOT used.
+- Those pages show the roster line, any sourced note, the team's results and one sample panel under a made up name from the stats demo.
+
+### Photo sources added in this pass
+| Who or what | Source | Proof |
+|---|---|---|
+| Grant Rice | His coach bio on the Nike Basketball Camp at Bishop Gorman page, ussportscamps.com/coaches/grant-rice (250 by 300, the only size served) | Photo sits in his own bio |
+| Ty Johnson, Braylon Williams, Elijah Booker, Penn Staker-Brooks, Canon Mullen (headshots) | Team Instagram roster graphic, June 2025 (`_work/ig/008.jpg`) | Each face is printed over the player's name; class and height match the roster |
+| Ty Johnson (two action photos) | Team Instagram, Feb 24 and Jan 23, 2025 | He wore No. 3 in 2024-25: team graphic "Tyler Johnson" No. 3 and Review-Journal captions |
+| Darrion Williams, Will McClendon | Texas Tech and Pepperdine roster pages, which embed headshots from images.sidearmdev.com (no robots.txt on that host) | File names carry the player's name, in his roster card |
+| Stephen Zimmerman | Commons, "20150329 MCDAAG closed practice Stephen Zimmerman (1).JPG", TonyTheTiger, CC BY-SA 4.0 | Single subject, named in title and description |
+| Jonathan Tavernari | Commons, "Jonathan Tavernari - Scafati Basket - 2013.JPG", Niccolò Caranti, CC BY-SA 3.0 | Named in title and description |
+| Rosco Allen | Commons, Sakuragijr, CC0 | Titled as a picture of Rosco Allen; cropped to the Kawasaki No. 25 |
+| 2024 title set (5 more), 2024-25 and 2025-26 gallery (13 more) | Team Instagram, first slides in `_work/ig` and `_work/ig2` | See `proof` in `src/data/photos.js` |
+
+### Not found
+- Assistants: no portrait on the school site (the administration page lists Mike Wright as a dean, text only), none named in the team's posts, none on Commons.
+- Matt Othick, Ben Carter, Noah Robotham, Jamal Bey, Marcus Lawrence, Kashif Watson, Mike Hastings: no Commons category or file.
+- Nick Jefferson, Ryan Abelman, Noah Taitz, Ryder Elisaldez, James Freeman: headshots exist only under `/images/` on each college's own host, which robots.txt disallows. Listed for the lead to capture.
+
+### Third Instagram pull (`_work/ig3/`, 176 slides, captions with dates)
+- Newest post is Nov 8, 2026 (the program's tribute to a longtime coach who died). Lead ruling: no memorials and no features on someone who has died, so that post, the March 2026 award item and its photo are all off the site. There is no post from December 2026, so the Tarkanian Classic title and this season's games still have no photo.
+- The full captions show which posts were reposts. Left out: reposts from photographers (@ca.photo.dad, @kadens.visuals, @tommyphotos__, @nikeelitehs), reposts from players' own accounts (@keepuptyty, @dino.rob_, @treyyor, @10knick, @kingstoncarmona), the "State Champs" post credited to @pt4kstudio, and any slide with the skull watermark. Nine photos already on the site turned out to be reposts and were removed (two of them from the first pass: the orange uniform shot at the rim and the two hand dunk).
+- Used: 38 slides from the team's own posts (Sept 2025 weight room set with a team photo; the Feb 2025 posts about individual players; Dec 2024; Oct 2024).
+- Names proven by caption handle plus a published jersey number: Nick Jefferson No. 10 ("2025 @10knick", newspaper captions print Jefferson (10)), Chris Baudreau No. 21 ("@chris.baudreau", newspaper captions print Baudreau (21)), Ty Johnson No. 3 in 2024-25 ("2027 @keepuptyty", team graphic and newspaper captions). Other players stay unnamed.
+- The Dec 15, 2024 dunk photo (`_work/ig/033.jpg`, post DDoDQjAxFnj) is a single photo post, not in this pull, caption unknown. Lead ruling: unproven, so it was removed everywhere (phone hero, photo wall, Photos heading, gallery). The phone hero is now the September 2025 team photo. The 2024 title month posts (`_work/ig2`) are not in this pull either.
+- No caption names an assistant coach.
+
+### School page photos captured by the lead (`_work/school/`)
+- Championships page slideshow (000 to 014) and Booster Club page (200 to 215): the same all sports slideshow. Boys basketball: two photos (003 and 004, repeated as 210 and 204), a dunk and a fast break in the home gym. Both used, credited "Photo: Bishop Gorman High School". No championship photo and no Grant Rice portrait among them.
+- Men's basketball team page (100 to 102): 102 is this season's team photo (jersey numbers match the 2026-27 roster) but it carries a photographer's mark in the corner ("© Keri 3-2-1"), so it was first left out. Lead ruling: it is the school's official team picture posted by the school, so it is used whole (mark left in place) on the home page, the roster page and Photos, credited "Photo: Bishop Gorman High School". Eight player headshots are cut from it by jersey number (3, 5, 10, 14, 20, 21, 23, 30). The standing player at the right end has his number hidden behind a teammate, so Uzo Nwapa (No. 2) is not matched and still shows initials.

@@ -327,3 +327,51 @@ College roster pages opened for headshots also confirm Westtown as the last scho
 | Head coach portrait | no | No single photo; he appears in the 2025 and 2022 state title team photos |
 
 Every kept image was opened at full size. Originals are in `_work/school-photos/`, `_work/college/` and `_work/ig/`; site copies are in `public/photos/`.
+
+## 19. Second pass additions (Dec. 24, 2026)
+
+### Player stats: what is published
+- MaxPreps team stats pages for 2023-24, 2024-25, 2025-26 and 2026-27 all read "Player Stats Not Entered" (https://www.maxpreps.com/pa/west-chester/westtown/basketball/girls/stats/ and the /23-24/ and /24-25/ versions, opened Dec. 24, 2026). No box scores with full lines were found in any game story.
+- Jordyn Palmer: season averages, career totals and 18 single game lines, all from sources already listed in sections 8 to 12 (Gatorade release March 13, 2026; Inquirer; City of Basketball Love; Philadelphia Sports Digest). Two lines added in this pass: 27 points on Feb. 6, 2024 against Shipley in the league semifinal, with Savannah Curry 22 and Atlee Vanesko 10 (https://www.philadelphiasportsdigest.com/news_article/show/1299562), and 16 points on Feb. 23, 2024 against Notre Dame in the PAISAA semifinal, with Vanesko 17 (https://inquirer.com/high-school-sports/perkiomen-school-phelps-westtown-friends-central-girks-boys-paisaa-final-20240224.html).
+- Ishana Sundararajan: 13 points with three 3 pointers on Jan. 29, 2026 at Friends' Central (Philadelphia Sports Digest, Feb. 2, 2026). The only published line for any other current player.
+- Every other current player: nothing published. Their pages show the bio, the team's results and the one labelled sample panel.
+
+### Coaches
+- Westtown faculty and staff directory (https://www.westtown.edu/about/faculty-staff-directory/, pages 1, 4 and 5) lists Fran Burbidge, "Girls Varsity Head Basketball Coach", and Greg Alessandroni and Vince Cattano, each "Girls Varsity Basketball Assistant Coach", department Athletics. Each has a portrait, but the pictures are served from bbk12e1-cdn.myschoolcdn.com, whose robots.txt disallows everything, so they were not copied.
+- The school's media library holds no picture captioned with a coach's name (searched Burbidge, Coach Fran, Alessandroni, Cattano). The title team photos show coaches but no caption says who is who, so no face is paired with a name.
+
+### Photos added in this pass
+| File | What it shows | Source | Proof of who it is |
+|---|---|---|---|
+| players/jordyn-palmer.jpg, players/ashley-kreiger.jpg, players/lara-csaplar-nagy.jpg | Signing day portraits, fall 2026 | https://www.westtown.edu/ecollections/ (Fall Season Highlights), files 2026-Fall-NLI-Signees-LA-006, -063-1, -065 | The school's caption under each picture names the player and college |
+| players/jordyn-palmer-2025.jpg, players/ishana-sundararajan.jpg | Game day portraits, Feb. 2025 | Team Instagram post DGoJSO7SxH5 (_work/ig/016.jpg) | Post tags the two players; jerseys 20 and 5 match the roster |
+| players/ishana-sundararajan-2026.jpg, players/maura-wiggers.jpg, players/lara-csaplar-nagy-2026.jpg | Game day portraits, Dec. 2026 | Team Instagram posts of Dec. 21, Dec. 18 and Dec. 6, 2026 (_work/ig/024, 026, 029) | Jerseys 5, 12 and 24 match the published 2026-27 roster |
+| team-2026-27.jpg and players/venessa-kostic.jpg, trinity-ingram.jpg, radhi-sundararajan.jpg | The 2026-27 team in uniform, and three small portraits cut from it | Team Instagram post of Dec. 23, 2026 (_work/ig/023.jpg), the photo inside the clinic flyer | Jersey numbers 1, 23 and 14 match the roster. Numbers in the photo, left to right: 4, 12, 2, 23, 5, 20, 3, 1, 24, 22, 11, 14, 13, 6, 25. The published roster gives no name for 4, 22, 11, 13, 6 or 25 |
+| team-2025-26.jpg | The 2025-26 team on Coach Downey Court | Team Instagram post DTQ1AfSlaup (_work/ig/007.jpg), the photo at the top of the flyer | Team's own post |
+| palmer-1000-points.jpg | Jordyn Palmer's 1,000 point night | https://www.westtown.edu/ecollections/1000-pointers/ (file DSC00688-1) | Signs in the photo read "1000 points #20 Jordyn Palmer" |
+| all-league-2024.jpg | Jordyn Palmer and Savannah Curry with 2024 All-League first team certificates | Westtown winter sports roundup, spring 2024 (file 2024/04/DSC4082.jpg) | Names are printed on the certificates. The same photo also shows Atlee Vanesko, Olivia Jones and Jessie Moses with first team certificates (not used) |
+| all-league-2026.jpg | Jordyn Palmer, Jada Lynch, Ashley Kreiger and Atlee Vanesko with league certificates | Westtown Winter Sports Roundup, April 2026 (file 25_26-Winter-SPorts-Award-Ceremony-40) | Names are printed on the certificates. The certificates read "Basketball Team"; the post does not say first team or honorable mention, so the site says "honored by the league" |
+| alumni/jones.jpg | Olivia Jones | Team Instagram post DGtEh9bRNrW, March 2025 (_work/ig/014.jpg) | Post tags her and she wears No. 11; two other team posts with her tag show the same No. 11 |
+| alumni/lasic.jpg | Helena Lasic | https://www.westtown.edu/ (signing photo 2023/05/1_IMG_9983.jpg) | School caption lists the seven signers left to right; she is fifth, in the Penn shirt |
+| fsl-2026-both-teams.jpg | Girls and boys teams with both league plaques, Feb. 13, 2026 | westtown.edu, file 2026/04/2026-2-13-Basketball-FSL-Finals-TV-111 | School post on the double title night |
+| paisaa-2022-celebration.jpg | Celebration on the floor at La Salle against Penn Charter | westtown.edu, file 2023/03/Basketball_girlsV.jpg | La Salle's arena sign and the opponent's jersey place it at the 2022 state final, the only Westtown game against Penn Charter at La Salle |
+| bench-2023.jpg | Three players on the bench | westtown.edu, file 2023/03/champions.jpg | No names used |
+
+### Not fetched (robots.txt)
+- westtown.canto.com and westtownschool.smugmug.com (the school's photo galleries): robots.txt disallows all automated access.
+- bbk12e1-cdn.myschoolcdn.com (staff portraits): disallows all.
+- Roster headshots on villanova.com, loyolagreyhounds.com, sienasaints.com, shipraiders.com, swarthmoreathletics.com and golancers.ca sit under /images/, which each host's robots.txt disallows; gocrimson.com serves a bot check.
+
+### School photo library, captured by the lead (added Dec. 24, 2026, evening)
+The lead captured 115 photos by hand from Westtown School's own photo library into `_work/school/`. 49 are on the site in `public/photos/school/`, every one credited "Photo: Westtown School".
+| Set | Files used | What it is | Result on the site |
+|---|---|---|---|
+| "FSL Basketball Championship" album | 002, 004 to 008, 012 to 017, 020, 022, 024, 035, 037, 038, 041, 042 (20) | League final night, Feb. 13, 2026, La Salle University | Westtown 53, Friends' Central 46 (section 5) |
+| "PAISAA Championship Game vs FCS" album | 102, 104, 109, 110, 112, 127, 130, 132, 136, 137 (10) | State final, Feb. 27, 2026, Hagan Arena | Friends' Central 62, Westtown 54. Shown as the final, never as a title. These ten were brightened; nothing else was changed |
+| "Girls Varsity Basketball vs GA" album | 200 to 203, 206, 207, 212, 214 to 220, 223 to 226, 228 (19) | Home game against Germantown Academy, Nov. 18, 2025 | Westtown 80, Germantown Academy 40 (2025-26 game log). File 216 is trimmed at the bottom to keep partial bystander heads out |
+
+Names in captions: only where the jersey number is readable in the picture. All three albums are from 2025-26. Numbers 5, 12, 14, 20 and 23 carry the same names on the MaxPreps 2025-26 roster (https://www.maxpreps.com/pa/west-chester/westtown/basketball/girls/25-26/roster/, opened Dec. 24, 2026) and on the 2026-27 roster; No. 4 was Atlee Vanesko in 2025-26. Numbers 3 (Ashley Kreiger) and 24 (Lara Csaplar-Nagy) are matched to the 2026-27 roster only, because the MaxPreps 2025-26 roster does not list either player; the coach should confirm they wore the same numbers last season. No. 1 in these photos is NOT Venessa Kostic (the 2025-26 roster gives No. 1 to another player), so no photo is filed under her. Numbers 2, 10, 11, 21, 22 and 31 are not named.
+
+Not used: photos with a head cut by the frame (001, 003, 040, 100, 101, 105 to 108, 209, 222), near duplicates, the dark run of an opponent's free throw (115 to 126) and crowd shots (111, 113, 114).
+
+Third Instagram batch (`_work/ig3/`, 19 slides): every slide comes from another account (a photographer, a tournament, a news outlet), so none is used.

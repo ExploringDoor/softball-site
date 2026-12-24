@@ -21,7 +21,8 @@ export default function NextLevelPage() {
               {sorted.map((p) => {
                 const Tag = p.url ? "a" : "div";
                 return (
-                  <Tag className="alum tall" key={p.name} {...(p.url ? { href: p.url, target: "_blank", rel: "noopener noreferrer" } : {})}>
+                  <Tag className="alum tall faced" key={p.name} {...(p.url ? { href: p.url, target: "_blank", rel: "noopener noreferrer" } : {})}>
+                    {p.photo ? <img className="face" src={p.photo} alt={p.name} loading="lazy" width="400" height="500" /> : <span className="face none" aria-hidden="true">{p.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}</span>}
                     <b>{p.name}<small>{[p.school, p.level].filter(Boolean).join(", ")}</small><small>{[p.pos, p.year, p.classOf ? `${site.schoolShort} class of ${p.classOf}` : ""].filter(Boolean).join(", ")}</small></b>
                     <span className="ln">{p.line || <span className="muted">No game line confirmed yet.</span>}{p.season && <small>{p.season}</small>}</span>
                     <span className="dt">{p.lineDate ? fmtDay(p.lineDate, { month: "short", day: "numeric" }) : ""}</span>
@@ -51,7 +52,7 @@ export default function NextLevelPage() {
           </div>
         </Section>
       )}
-      {photoCredits.length > 0 && <Section><p className="small muted">Portraits are freely licensed photos from Wikimedia Commons. {pageOn("photos") && <a href="/photos#credits">Photo credits</a>}</p></Section>}
+      {photoCredits.length > 0 && <Section><p className="small muted">Portraits of the pros are freely licensed photos from Wikimedia Commons. Headshots of players in college now come from each college's official roster page. {pageOn("photos") && <a href="/photos#credits">Photo credits</a>}</p></Section>}
       <Section><div className="btn-row" style={{ marginTop: 0 }}>{pageOn("alumni") && <a className="btn" href="/alumni">All time greats</a>}{pageOn("thousand") && <a className="btn btn-line" href="/thousand">1,000 point club</a>}</div></Section>
     </>
   );

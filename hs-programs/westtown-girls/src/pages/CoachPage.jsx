@@ -4,7 +4,7 @@ import { site } from "../data/site";
 import { headCoach } from "../data/coaches";
 import { seasons } from "../data/seasons";
 import { titles } from "../data/titles";
-import { PageHead, Section, Stats, CountUp } from "../shared/ui";
+import { PageHead, Section, Stats, CountUp, Face } from "../shared/ui";
 import { coachRecord, nextMilestone, seasonRecord, fmtDay, levelOf, plural, pageOn, hasGames } from "../lib/derive";
 
 export default function CoachPage() {
@@ -49,8 +49,8 @@ export default function CoachPage() {
       </Section>
       {((c.bio && c.bio.length > 0) || c.photo) && (
         <Section>
-          <div className={`coach-top${c.photo ? "" : " no-photo"}`}>
-            {c.photo && <img src={c.photo} alt={c.name} style={{ objectPosition: c.photoPos || "50% 15%" }} />}
+          <div className="pl-top">
+            <Face name={c.name} photo={c.photo} size="xl" />
             <div className="prose">
               <h2 className="h2" style={{ marginBottom: 14 }}>About Coach {last}</h2>
               {(c.bio || []).map((p) => <p key={p}>{p}</p>)}

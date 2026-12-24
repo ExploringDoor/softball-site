@@ -67,6 +67,7 @@ export default function ChampionshipsPage() {
                 )}
                 {(t.more || []).length > 0 && (
                   <div className="road-more">
+                    <h3 className="road-more-head">{t.year} title gallery <span>{t.more.length + (t.photo ? 1 : 0)} photos</span></h3>
                     {t.more.map((ph) => (
                       <figure key={ph.src}>
                         <img src={ph.src} alt={ph.alt} loading="lazy" width={ph.w} height={ph.h} />

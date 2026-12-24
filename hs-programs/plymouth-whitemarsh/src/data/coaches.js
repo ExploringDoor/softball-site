@@ -6,7 +6,7 @@ export const headCoach = {
   name: "Jim Donofrio",
   title: "Head Coach",
   since: "1998-99",
-  photo: "",
+  photo: "/photos/people/jim-donofrio.jpg",     // from the program's camp site Coaches page, beside his name
   photoPos: "50% 15%",
   bio: [
     "Jim Donofrio is a 1981 graduate of Plymouth Whitemarsh who played for Hank Stofko, went to Temple, and spent years in the business world before Al Angelos asked him back to coach the junior varsity in the early 1990s. He has said he knew on the first day that he was where he belonged.",
@@ -34,7 +34,7 @@ export const headCoach = {
 };
 
 export const staff = [
-  { name: "Chuck Moore", role: "Assistant Coach", note: "PW class of 1997, captain of the 1997 state champions, 1,532 career points. Played at Seton Hall and Vanderbilt." },
+  { name: "Chuck Moore", photo: "/photos/people/chuck-moore.jpg", role: "Assistant Coach", note: "PW class of 1997, captain of the 1997 state champions, 1,532 career points. Played at Seton Hall and Vanderbilt." },
   { name: "Marc Berman", role: "Assistant Coach", note: "" },
   { name: "DJ Holland", role: "Assistant Coach", note: "" },
   { name: "Alan Glover", role: "Assistant Coach", note: "" },

@@ -1,7 +1,7 @@
 // Next level: alumni playing in college, each with the latest box score line
 // and the date of that game, then the pros.
 import { site } from "../data/site";
-import { college, pros, alumniAsOf, collegeList, photoCredits } from "../data/alumni";
+import { college, pros, alumniAsOf, collegeList, photoCredits, alumniShots } from "../data/alumni";
 import { PageHead, Section, Stats, Empty, Pic } from "../shared/ui";
 import { fmtDay, pageOn } from "../lib/derive";
 
@@ -53,6 +53,15 @@ export default function NextLevelPage() {
         <Section title="The pros">
           <div className="rows">
             {pros.map((p) => <div className="row" key={p.name}><div className="row-main"><div className="row-title">{p.name}</div><div className="row-meta">Class of {p.classOf}. {p.detail}</div></div><div className="row-end small-end">{p.league}</div></div>)}
+          </div>
+        </Section>
+      )}
+      {alumniShots && alumniShots.length > 0 && (
+        <Section title="Alumni in pictures">
+          <div className="player-shots">
+            {alumniShots.map((ph) => (
+              <figure key={ph.src}><img src={ph.src} alt={ph.alt} loading="lazy" width={ph.w} height={ph.h} /><figcaption>{ph.caption}</figcaption></figure>
+            ))}
           </div>
         </Section>
       )}

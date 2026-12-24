@@ -6,8 +6,9 @@ export const headCoach = {
  "name": "Brad Wanamaker",
  "title": "Head Coach, Class of 2007",
  "since": "2025-26",
- "photo": "",
+ "photo": "/photos/people/brad-wanamaker.jpg",
  "photoPos": "50% 15%",
+ "photoCaption": "Brad Wanamaker in 2017, during his EuroLeague season with Fenerbahce. Photo by Sakhalinio, CC BY-SA 4.0, via Wikimedia Commons.",
  "bio": [
   "Brad Wanamaker is a Cahillite coaching Cahillites. The 2007 graduate scored 1,306 points at Roman and, as a senior, led the team to a 28-3 record and the Catholic League title. In that final at the Palestra, Roman trailed Neumann-Goretti by 10 with under six minutes left and won 59-56. Wanamaker finished with 17 points, six rebounds, seven assists and four steals, and was the Philadelphia Daily News Player of the Year.",
   "He scored 1,090 points in four seasons at Pittsburgh and was an Associated Press honorable mention All-American in 2011. Seven seasons in Europe followed, in Italy, France, Germany and Turkey: two German league championships with Brose Bamberg, the 2015 finals MVP award, the 2016 league MVP award and a place on the All-EuroLeague Second Team in 2017.",

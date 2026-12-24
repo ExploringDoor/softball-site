@@ -44,8 +44,8 @@ export const headCoach = {
 // 2026-27 staff as listed on the school's team page.
 export const staff = [
   { name: "Paul Manning", role: "Associate Head Coach", note: "" },
-  { name: "Tyler Martin", role: "Associate Head Coach", note: "" },
-  { name: "Rashan Bellinger", role: "Assistant Coach", note: "" },
+  { name: "Tyler Martin", role: "Associate Head Coach", note: "", photo: "/photos/coaches/tyler-martin.jpg" },
+  { name: "Rashan Bellinger", role: "Assistant Coach", note: "Welcomed to the staff in the team's own announcement.", photo: "/photos/coaches/rashan-bellinger.jpg" },
   { name: "Nan Yiljep", role: "Assistant Coach", note: "" },
 ];
 
@@ -53,5 +53,5 @@ export const staff = [
 // 2003-04 to 2006-07, so those years are not listed.
 export const coachHistory = [
   { name: "Joe Paris", years: "2000-01 to 2002-03 (the seasons found)", w: 24, l: 31, note: "League finalist in 2001. The 2001-02 and 2002-03 records are incomplete." },
-  { name: "Seth Berger", years: "2007-08 to today", w: 380, l: 148, note: "10 league titles and 4 state titles. Record counted from season records through 2025-26.", current: true },
+  { name: "Seth Berger", years: "2007-08 to today", w: 381, l: 148, note: "10 league titles and 4 state titles. Record counted from season records through 2025-26.", current: true },
 ];

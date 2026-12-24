@@ -6,7 +6,7 @@ export const news = [
   "title": "Four straight: Stags roll past Good Counsel, 83-52",
   "tag": "Recap",
   "body": [
-   "DeMatha beat Our Lady of Good Counsel 83-52 on Tuesday night for its fourth win in a row and its first WCAC win of the season. The Stags are 9-3 overall and 1-1 in the league.",
+   "DeMatha beat Our Lady of Good Counsel 83-52 on Tuesday night for its fourth win in a row and its first WCAC win of the season. The Stags are 8-3 overall and 1-1 in the league.",
    "Next up is the Jordan Brand Classic in New York on Dec. 27 against Forest Hills, then two games at the Governor’s Challenge on Dec. 29 and 30."
   ]
  },

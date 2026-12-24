@@ -31,6 +31,7 @@ export default function HistoryPage() {
                 <div className="era-years">{e.years}</div>
                 <div className="era-main">
                   <h3 className="h2">{e.title}</h3>
+                  {e.photo && <figure className="era-photo"><img src={e.photo.src} alt={e.photo.alt} loading="lazy" /><figcaption>{e.photo.caption}</figcaption></figure>}
                   <div className="prose" style={{ marginTop: 10 }}>{(e.text || []).map((t) => <p key={t}>{t}</p>)}</div>
                   {(e.points || []).length > 0 && (
                     <ul className="era-points">

@@ -55,7 +55,7 @@ export const college = [
   "lineDate": "2026-12-21",
   "season": "0.8 points, 0.7 rebounds, 0.1 assists a game",
   "url": "https://hokiesports.com/sports/mens-basketball/roster",
-  "photo": ""
+  "photo": "/people/solomon-davis.jpg"
  },
  {
   "name": "Kade Sebastian",
@@ -68,7 +68,7 @@ export const college = [
   "lineDate": "2026-12-22",
   "season": "4.6 points, 2.8 rebounds, 0.6 assists a game",
   "url": "https://aueagles.com/sports/mens-basketball/roster",
-  "photo": ""
+  "photo": "/people/kade-sebastian.jpg"
  },
  {
   "name": "Cole Bowser",
@@ -81,7 +81,7 @@ export const college = [
   "lineDate": "2026-12-22",
   "season": "6.0 points, 3.2 rebounds, 1.4 assists a game",
   "url": "https://furmanpaladins.com/sports/mens-basketball/roster",
-  "photo": ""
+  "photo": "/people/cole-bowser.jpg"
  },
  {
   "name": "Charles Thomas III",
@@ -94,7 +94,7 @@ export const college = [
   "lineDate": "2026-12-20",
   "season": "12.2 points, 5.5 rebounds a game",
   "url": "https://bsubulldogs.com/sports/mens-basketball/roster",
-  "photo": ""
+  "photo": "/people/charles-thomas-iii.jpg"
  },
  {
   "name": "Malcolm Thomas",
@@ -658,7 +658,7 @@ export const greats = [
    "Four year starter at Pittsburgh"
   ],
   "note": "One of the winningest players in program history. Now an assistant coach at Old Dominion.",
-  "photo": "",
+  "photo": "/people/james-robinson.jpg",
   "pos": ""
  },
  {
@@ -694,7 +694,7 @@ export const greats = [
    "123 wins as a player"
   ],
   "note": "First team All-Met twice, then Villanova.",
-  "photo": "",
+  "photo": "/people/justin-moore.jpg",
   "pos": ""
  },
  {
@@ -771,7 +771,7 @@ export const sideline = [
   "name": "Kenny Blakeney",
   "classOf": 1990,
   "job": "Howard University head coach",
-  "photo": ""
+  "photo": "/people/kenny-blakeney.jpg"
  },
  {
   "name": "Mike Jones",
@@ -789,7 +789,7 @@ export const sideline = [
   "name": "Rod Balanis",
   "classOf": 1988,
   "job": "Howard University assistant coach",
-  "photo": ""
+  "photo": "/people/rod-balanis.jpg"
  },
  {
   "name": "Austin Freeman",
@@ -801,7 +801,7 @@ export const sideline = [
   "name": "James Robinson",
   "classOf": 2012,
   "job": "Old Dominion assistant coach",
-  "photo": ""
+  "photo": "/people/james-robinson.jpg"
  }
 ];
 
@@ -974,5 +974,59 @@ export const photoCredits = [
   "by": "UMass Lowell official roster page",
   "license": "",
   "url": "https://goriverhawks.com/sports/mens-basketball/roster"
+ },
+ {
+  "who": "Rod Balanis",
+  "by": "DeMatha Basketball on Instagram, graphic posted March 16, 2026",
+  "license": "",
+  "url": "https://www.instagram.com/demathahoops_official/"
+ },
+ {
+  "who": "Kenny Blakeney",
+  "by": "DeMatha Basketball on Instagram, graphic posted March 16, 2026",
+  "license": "",
+  "url": "https://www.instagram.com/demathahoops_official/"
+ },
+ {
+  "who": "Justin Moore",
+  "by": "Steve Cheng, Bruin Report Online",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Justin_Moore_Villanova.jpg"
+ },
+ {
+  "who": "James Robinson",
+  "by": "Thomson20192",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:James_Robinson_(12574291675).jpg"
+ },
+ {
+  "who": "Pete Strickland",
+  "by": "Asowers10",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:PeteStrickland.jpg"
+ },
+ {
+  "who": "Solomon Davis",
+  "by": "Virginia Tech official roster page",
+  "license": "",
+  "url": "https://hokiesports.com/sports/mens-basketball/roster/player/solomon-davis"
+ },
+ {
+  "who": "Kade Sebastian",
+  "by": "DeMatha Basketball on Instagram, graphic posted Jan. 16, 2025",
+  "license": "",
+  "url": "https://www.instagram.com/demathahoops_official/"
+ },
+ {
+  "who": "Charles Thomas III",
+  "by": "DeMatha Basketball on Instagram, graphic posted Jan. 16, 2025",
+  "license": "",
+  "url": "https://www.instagram.com/demathahoops_official/"
+ },
+ {
+  "who": "Cole Bowser",
+  "by": "DeMatha Basketball on Instagram, graphic posted Jan. 16, 2025",
+  "license": "",
+  "url": "https://www.instagram.com/demathahoops_official/"
  }
 ];

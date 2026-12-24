@@ -8,11 +8,17 @@ export const alumniAsOf = "2026-12-24";
 // player to Father Judge and the image host allows the download (see research/REPORT.md, section 18).
 export const college = [
   { name: "Kevair Kennedy", photo: "/photos/alumni/kevair-kennedy.jpg", classOf: 2025, school: "Wake Forest", level: "NCAA Division I", pos: "G", year: "So.", line: "24 points, 6 rebounds, 3 assists vs Presbyterian", lineDate: "2026-12-22", season: "18.5 points, 4.8 rebounds, 4.9 assists a game in 14 games. 2026 MAAC Player of the Year and Rookie of the Year at Merrimack", url: "" },
-  { name: "Everett Barnes", classOf: 2025, school: "Loyola Maryland", level: "NCAA Division I", pos: "F", year: "So.", line: "5 points, 7 rebounds, 2 blocks at High Point", lineDate: "2026-12-22", season: "4.5 rebounds a game in 13 games", url: "" },
+  { name: "Everett Barnes", photo: "/photos/alumni/everett-barnes.jpg", classOf: 2025, school: "Loyola Maryland", level: "NCAA Division I", pos: "F", year: "So.", line: "5 points, 7 rebounds, 2 blocks at High Point", lineDate: "2026-12-22", season: "4.5 rebounds a game in 13 games", url: "" },
   { name: "Ernest Shelton", photo: "/photos/alumni/ernest-shelton.jpg", classOf: null, school: "Boston College", level: "NCAA Division I", pos: "G", year: "Sr.", line: "7.1 points a game in 14 games", lineDate: "2026-12-23", season: "Came to Boston College from Merrimack", url: "" },
   { name: "Derrick Morton-Rivera", photo: "/photos/alumni/derrick-morton-rivera.jpg", classOf: 2026, school: "Temple", level: "NCAA Division I", pos: "G", year: "Fr.", line: "11 points in 16 minutes vs Cheyney", lineDate: "2026-12-09", season: "Four games as a freshman", url: "" },
-  { name: "Rocco Westfield", classOf: 2026, school: "Merrimack", level: "NCAA Division I", pos: "G", year: "Fr.", line: "Nine games as a freshman", lineDate: "2026-12-21", season: "", url: "" },
-  { name: "Max Moshinski", classOf: 2026, school: "Iona", level: "NCAA Division I", pos: "", year: "Fr.", line: "Two games as a freshman", lineDate: "2026-11-08", season: "", url: "" },
+  { name: "Rocco Westfield", photo: "/photos/alumni/rocco-westfield.jpg", classOf: 2026, school: "Merrimack", level: "NCAA Division I", pos: "G", year: "Fr.", line: "Nine games as a freshman", lineDate: "2026-12-21", season: "", url: "" },
+  { name: "Max Moshinski", photo: "/photos/alumni/max-moshinski.jpg", classOf: 2026, school: "Iona", level: "NCAA Division I", pos: "", year: "Fr.", line: "Two games as a freshman", lineDate: "2026-11-08", season: "", url: "" },
+  // Named in the program's own post of Nov. 2, 2026, each with his college roster photo; the roster pages
+  // (Elizabethtown and Montclair State, read Dec. 24, 2026) list Father Judge as the high school.
+  { name: "Anthony Lilly", photo: "/photos/alumni/anthony-lilly.jpg", classOf: null, school: "Elizabethtown", level: "", pos: "F", year: "Jr.", line: "On the 2026-27 Elizabethtown roster", lineDate: "", season: "", url: "" },
+  { name: "Dylan Handley", photo: "/photos/alumni/dylan-handley.jpg", classOf: null, school: "Elizabethtown", level: "", pos: "G", year: "So.", line: "On the 2026-27 Elizabethtown roster", lineDate: "", season: "", url: "" },
+  { name: "Nick Lilly", photo: "/photos/alumni/nick-lilly.jpg", classOf: 2026, school: "Elizabethtown", level: "", pos: "G", year: "Fr.", line: "On the 2026-27 Elizabethtown roster", lineDate: "", season: "", url: "" },
+  { name: "Kevin Beck", photo: "/photos/alumni/kevin-beck.jpg", classOf: null, school: "Montclair State", level: "", pos: "F", year: "So.", line: "On the 2026-27 Montclair State roster", lineDate: "", season: "", url: "" },
 ];
 
 // Seniors on this season's team whose college choice has been reported by name.
@@ -20,6 +26,13 @@ export const committed = [
   { name: "Jeremiah Adedeji", school: "Saint Joseph's" },
   { name: "Nazir Tyler", school: "Holy Cross" },
   { name: "Jamal Hamidu", school: "Lafayette" },
+];
+
+// The three seniors at the signing table, from the program's own post of Nov. 14, 2026.
+export const signingPhotos = [
+  { src: "/photos/more/signing-nov-2026.jpg", w: 1080, h: 1000, alt: "Three seniors sit at the signing table in the Fox Gym under the Catholic League banners", caption: "Three seniors sign Division I letters" },
+  { src: "/photos/more/signing-nov-2026-coaches.jpg", w: 1080, h: 1150, alt: "The three seniors at the signing table with six coaches standing behind them", caption: "With the coaches" },
+  { src: "/photos/more/signing-nov-2026-team.jpg", w: 1080, h: 1060, alt: "The three seniors at the signing table with their teammates around them", caption: "With the team" },
 ];
 
 export const pros = [
@@ -64,4 +77,4 @@ export const hall = [
 ];
 
 // One line of credit under any list that shows the headshots.
-export const alumniPhotoCredit = "Headshots are the official 2026-27 roster photos from Wake Forest, Boston College and Temple athletics.";
+export const alumniPhotoCredit = "Kennedy, Shelton and Morton-Rivera: official 2026-27 roster photos from Wake Forest, Boston College and Temple athletics. Barnes, Beck, Handley and both Lillys: their college roster photos as the program posted them on Nov. 2, 2026, with each name in the caption. Moshinski and Westfield: the program's own signing day post, April 2026.";

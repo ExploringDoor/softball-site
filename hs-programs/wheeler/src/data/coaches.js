@@ -7,8 +7,16 @@ export const headCoach = {
   name: "Larry Thompson",
   title: "Head Coach",
   since: "2017-18",
-  photo: "",
+  // From the Wheeler Athletic Association boys basketball page, where it sits in the
+  // same block as "Head Coach Larry Thompson". 184 pixels wide, so it is shown small.
+  photo: "/photos/coach-larry-thompson.jpg",
   photoPos: "50% 15%",
+  photoCredit: "Photo: Wheeler Athletic Association.",
+  // Wide photos under the bio. Captions name nobody the source does not name.
+  photos: [
+    { src: "/photos/title-2026-celebration.jpg", w: 1260, h: 900, alt: "Wheeler players and a coach crowd around the state championship trophy, index fingers raised", caption: "The 2026 state champions with the trophy at the Macon Coliseum, March 14, 2026. Photo: Cobb County School District." },
+    { src: "/photos/sideline-huddle.jpg", w: 640, h: 405, alt: "A Wheeler coach talks with three players on the sideline during a game", caption: "On the sideline. Photo: Wheeler Athletic Association." },
+  ],
   bio: [
     "Larry Thompson was named Wheeler's head coach in July 2017, following Doug Lipscomb's 25 seasons. He came from Greenforest-McCalep Christian Academy in Decatur, where his teams won GHSA Class A private school state championships.",
     "At Wheeler he has won five GHSA state titles: 2020, 2021, 2023, 2025 and 2026. The 2021 and 2026 titles each completed a back to back pair, and the Wildcats have played in the state final in Macon five times in seven seasons. The 2026 semifinal win over McEachern was his seventh Final Four win with Wheeler.",
@@ -24,6 +32,7 @@ export const headCoach = {
   ],
   milestones: [],
   honors: [
+    "Georgia Basketball Coaches Association Class 6A Coach of the Year, 2026",
     "GHSA state champions at Wheeler: 2020 (Class 7A), 2021 (Class 6A), 2023 (Class 7A), 2025 (Class 6A), 2026 (Class 6A)",
     "Back to back state titles twice: 2020 and 2021, 2025 and 2026",
     "Seven Final Four wins with Wheeler through March 2026",
@@ -37,6 +46,10 @@ export const staff = [
   { name: "Frank Pinson", role: "Assistant Coach", note: "" },
   { name: "Joshua Astarita", role: "Assistant Coach", note: "" },
 ];
+
+// The one photo on file of the staff together. No source pairs a face with an assistant's
+// name, so the assistants keep their initials and this photo carries its own caption.
+export const staffPhoto = { src: "/photos/coaches-with-landrew.jpg", w: 1200, h: 674, alt: "Colben Landrew in a Huskies shirt stands with three Wheeler basketball coaches in front of a Wheeler Wildcats backdrop", caption: "Colben Landrew with his Wheeler basketball coaches on the day he picked UConn, October 15, 2025. Photo: Cobb County School District." };
 
 // Every head coach a source names, oldest first. The coaches from 1965 to 1991 are
 // known only from state tournament brackets, so their years are the seasons a

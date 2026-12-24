@@ -39,7 +39,7 @@ export const routes = {
   stats: { title: `${site.statsName}: How It Works` },
 };
 
-export const isRoute = (id) => typeof id === "string" && (Object.prototype.hasOwnProperty.call(routes, id) || /^season-\d{4}-\d{2}$/.test(id));
+export const isRoute = (id) => typeof id === "string" && (Object.prototype.hasOwnProperty.call(routes, id) || /^season-\d{4}-\d{2}$/.test(id) || /^player\/[a-z0-9-]+$/.test(id));
 export const pathFor = (id) => (id === "home" ? "/" : `/${id}`);
 // "/News/" becomes "news", "/" becomes "home". Unknown addresses come back as they
 // are so the app can show its "page not found" view.
@@ -49,6 +49,7 @@ export const idFromPath = (pathname) => {
 };
 export const titleFor = (id) => {
   if (/^season-/.test(id)) return `The ${id.slice(7)} Season | ${site.siteName}`;
+  if (/^player\//.test(id)) return `${id.slice(7).split("-").map((w) => (w === "iii" ? "III" : w.charAt(0).toUpperCase() + w.slice(1))).join(" ")} | ${site.siteName}`;
   if (!isRoute(id) || id === "home") return site.siteName;
   return `${routes[id].title} | ${site.siteName}`;
 };

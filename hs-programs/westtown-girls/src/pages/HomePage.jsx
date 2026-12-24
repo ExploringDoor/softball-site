@@ -4,12 +4,14 @@ import { useEffect, useState } from "react";
 import { site, flags, homeFeature } from "../data/site";
 import { titles } from "../data/titles";
 import { college, alumniAsOf } from "../data/alumni";
+import { headCoach } from "../data/coaches";
+import { setById, setCredit } from "../data/albums";
 import { press } from "../data/press";
 import { news } from "../data/news";
 import { wall, figures } from "../data/photos";
 
 const gymBanner = figures && figures.banners;
-import { CountUp, TeamMark, Sample, Face } from "../shared/ui";
+import { CountUp, TeamMark, Sample, Face, Gallery } from "../shared/ui";
 import {
   fmt, fmtTime, fmtDay, day, gameTime, allGames, unposted, nextGame, upcomingGames, lastResult, seasonRecord, isWin, versus, where, placeOf, scoreText,
   tickerItems, countUpItems, chaseItems, nextMoment, levelOf, titleCounts, pageOn, MONTHS, plural,
@@ -177,6 +179,40 @@ export default function HomePage() {
         </section>
       )}
 
+      {figures.roster && pageOn("roster") && (
+        <section className="section">
+          <div className="wrap">
+            <div className="sec-head">
+              <div>
+                <div className="kicker">This year's team</div>
+                <h2 className="h2" style={{ marginTop: 8 }}>The {site.season} {site.mascot}</h2>
+              </div>
+              <a className="btn btn-line btn-sm" href="/roster">Roster and player pages</a>
+            </div>
+            <a href="/roster" style={{ display: "block" }}>
+              <figure className="team-strip">
+                <img src={figures.roster.src} alt={figures.roster.alt} width={figures.roster.w} height={figures.roster.h} loading="lazy" decoding="async" />
+              </figure>
+            </a>
+          </div>
+        </section>
+      )}
+
+      {setById("fsl-2026") && pageOn("championships") && (
+        <section className="section">
+          <div className="wrap">
+            <div className="sec-head">
+              <div>
+                <div className="kicker">Eight league titles</div>
+                <h2 className="h2" style={{ marginTop: 8 }}>League title night, 2026</h2>
+              </div>
+              <a className="btn btn-line btn-sm" href="/championships">All {setById("fsl-2026").photos.length} photos</a>
+            </div>
+            <Gallery items={[1, 2, 6, 3].map((i) => setById("fsl-2026").photos[i])} credit={setCredit + "."} />
+          </div>
+        </section>
+      )}
+
       {H.feature && homeFeature && (
         <section className="section">
           <div className={`wrap feature${homeFeature.photo ? "" : " no-photo"}`}>
@@ -260,6 +296,22 @@ export default function HomePage() {
                 );
               })}
             </div>
+          </div>
+        </section>
+      )}
+
+      {headCoach && headCoach.name && pageOn("coach") && (
+        <section className="section">
+          <div className="wrap">
+            <a className="coach-row" href="/coach">
+              <Face name={headCoach.name} photo={headCoach.photo} size="lg" />
+              <div>
+                <div className="kicker">{headCoach.title || "Head coach"}</div>
+                <div className="coach-row-name">{headCoach.name}</div>
+                <p>{headCoach.homeLine || (headCoach.since ? `Leading the ${site.mascot} since ${headCoach.since}.` : "")}</p>
+              </div>
+              <em>Coach page</em>
+            </a>
           </div>
         </section>
       )}

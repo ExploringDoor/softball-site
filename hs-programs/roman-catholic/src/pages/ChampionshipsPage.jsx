@@ -4,7 +4,7 @@ import { site } from "../data/site";
 import { titles, levels, deepRuns } from "../data/titles";
 import { PageHead, Section, Stats, Empty, Filter, Banner } from "../shared/ui";
 import { titlesOf, titleCounts, levelOf, pageOn, hasGames } from "../lib/derive";
-import { champPhotos } from "../data/photos";
+import { champPhotos, titleSets } from "../data/photos";
 
 export default function ChampionshipsPage() {
   const counts = titleCounts();
@@ -31,6 +31,25 @@ export default function ChampionshipsPage() {
                   </figure>
                 ))}
               </div>
+            </Section>
+          )}
+          {titleSets && titleSets.length > 0 && (
+            <Section title="Title teams in pictures" kicker="From the program's own camera roll">
+              {titleSets.map((t) => (
+                <div className="title-set" key={t.title}>
+                  <h3 className="h2">{t.title}</h3>
+                  <p className="muted" style={{ margin: "6px 0 14px", maxWidth: 760 }}>{t.sub}</p>
+                  <div className={`title-photos n${Math.min(4, t.photos.length)}`}>
+                    {t.photos.map((p) => (
+                      <figure key={p.src}>
+                        <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" />
+                        <figcaption>{p.caption}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              {pageOn("photos") && <div className="btn-row"><a className="btn btn-line" href="/photos">All photos</a></div>}
             </Section>
           )}
           {counts.map((c) => (

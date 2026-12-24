@@ -2,7 +2,7 @@
 // The viewer never crops: a tall photo is fitted to the screen height.
 import { useEffect, useState } from "react";
 import { site } from "../data/site";
-import { gallery, photoCredit } from "../data/photos";
+import { gallery, photoCredit, setOrder } from "../data/photos";
 import { PageHead, Section, Empty } from "../shared/ui";
 import { plural, pageOn } from "../lib/derive";
 
@@ -10,7 +10,8 @@ const FIRST = 9;
 
 export default function PhotosPage() {
   const all = gallery.filter((p) => p && p.src);
-  const seasons = [...new Set(all.map((p) => p.season || ""))].sort((a, b) => (a && b ? b.localeCompare(a) : a ? -1 : 1));
+  const rank = (s) => { const i = (setOrder || []).indexOf(s); return i < 0 ? 99 : i; };
+  const seasons = [...new Set(all.map((p) => p.season || ""))].sort((a, b) => rank(a) - rank(b) || b.localeCompare(a));
   const [more, setMore] = useState({});
   const [open, setOpen] = useState(-1);
   const groups = seasons.map((se) => {
@@ -30,7 +31,7 @@ export default function PhotosPage() {
   const cur = open >= 0 ? shown[open] : null;
   return (
     <>
-      <PageHead id="photos" kicker="Media" title="Photos" sub={`${site.name} basketball, from the program's own camera roll.`} />
+      <PageHead id="photos" kicker="Media" title="Photos" sub={`${all.length} pictures of ${site.name} basketball: the title years, this season's team and the whole media day set.`} />
       <Section>
         {all.length === 0 ? <Empty title="Photos post here">Team photos will be added through the season.</Empty> : groups.map((g) => (
           <div key={g.se || "other"} className="month">

@@ -10,7 +10,7 @@ export const college = [
   { name: "Jordan Smith Jr.", classOf: 2026, school: "Arkansas", level: "NCAA Division I", pos: "", year: "Fr.", line: "21 points, 4 rebounds, 1 assist vs Arizona", lineDate: "2026-12-19", season: "", url: "https://www.espn.com/mens-college-basketball/player/gamelog/_/id/5142729/jordan-smith-jr", photo: "/photos/alumni/smith-jordan.jpg" },
   { name: "Lawrence \"Turk\" Brown III", classOf: 2026, school: "Florida Gulf Coast", level: "NCAA Division I", pos: "", year: "Fr.", line: "5 points, 3 rebounds, 4 assists vs Abilene Christian", lineDate: "2026-12-21", season: "", url: "https://www.espn.com/mens-college-basketball/player/gamelog/_/id/5458817/turk-brown-iii", photo: "/photos/alumni/brown-turk.jpg" },
   { name: "Adlan Elamin", classOf: 2025, school: "Cincinnati", level: "NCAA Division I", pos: "", year: "So.", line: "2 points, 1 rebound, 1 assist vs Marist", lineDate: "2026-12-22", season: "", url: "https://www.espn.com/mens-college-basketball/player/gamelog/_/id/5195079/adlan-elamin", photo: "/photos/alumni/elamin-adlan.jpg" },
-  { name: "Jaquan Womack", classOf: 2025, school: "Towson", level: "NCAA Division I", pos: "", year: "So.", line: "8 points, 4 rebounds, 1 assist at UCF", lineDate: "2026-12-22", season: "", url: "https://www.espn.com/mens-college-basketball/player/gamelog/_/id/5312322/jaquan-womack", photo: "" },
+  { name: "Jaquan Womack", classOf: 2025, school: "Towson", level: "NCAA Division I", pos: "", year: "So.", line: "8 points, 4 rebounds, 1 assist at UCF", lineDate: "2026-12-22", season: "", url: "https://www.espn.com/mens-college-basketball/player/gamelog/_/id/5312322/jaquan-womack", photo: "/photos/alumni/womack-jaquan.jpg" },
   { name: "Jacob Moore", classOf: 2025, school: "Merrimack", level: "NCAA Division I", pos: "", year: "R-Fr.", line: "2 points, 2 rebounds, 1 assist at Maine", lineDate: "2026-12-21", season: "", url: "https://www.espn.com/mens-college-basketball/player/gamelog/_/id/5314299/jacob-moore", photo: "" },
   { name: "Patrick Ngongba II", classOf: 2024, school: "Duke", level: "NCAA Division I", pos: "", year: "Jr.", line: "2 points, 3 rebounds, 1 assist vs Campbell", lineDate: "2026-12-15", season: "", url: "https://www.espn.com/mens-college-basketball/player/gamelog/_/id/4873209/patrick-ngongba-ii", photo: "/photos/alumni/ngongba-patrick.jpg" },
   { name: "Darren Harris", classOf: 2024, school: "Indiana", level: "NCAA Division I", pos: "", year: "Jr.", line: "39 points, 8 rebounds, 3 assists vs Fairleigh Dickinson", lineDate: "2026-12-22", season: "", url: "https://www.espn.com/mens-college-basketball/player/gamelog/_/id/4873107/darren-harris", photo: "/photos/alumni/harris-darren.jpg" },
@@ -33,19 +33,19 @@ export const pros = [
   { name: "Josh Reaves", classOf: null, league: "NBA", detail: "Played at Paul VI before finishing high school elsewhere. Penn State, then the Dallas Mavericks in 2019-20 and several G League seasons.", photo: "/photos/alumni/reaves-josh.jpg" },
   { name: "Erick Green", classOf: 2009, league: "NBA", detail: "Virginia Tech, where he led the nation in scoring and was ACC Player of the Year in 2012-13. The 46th pick of the 2013 NBA draft; played for the Denver Nuggets and Utah Jazz, then across Europe and Asia. With Cantu in Italy in 2026-27.", photo: "/photos/alumni/green-erick.jpg" },
   { name: "Jeremy Roach", classOf: 2020, league: "Overseas", detail: "Four seasons at Duke and one at Baylor. Turned professional in Poland in 2025; with Baskets Oldenburg in Germany in 2026-27.", photo: "/photos/alumni/roach-jeremy.jpg" },
-  { name: "Brandon Slater", classOf: 2018, league: "G League", detail: "Five seasons at Villanova, then the Maine Celtics and Greensboro Swarm of the G League and clubs in Greece and Australia. With Benfica in Portugal in 2026-27.", photo: "" },
+  { name: "Brandon Slater", classOf: 2018, league: "G League", detail: "Five seasons at Villanova, then the Maine Celtics and Greensboro Swarm of the G League and clubs in Greece and Australia. With Benfica in Portugal in 2026-27.", photo: "/photos/alumni/slater-brandon.jpg" },
   { name: "V.J. King", classOf: 2016, league: "G League", detail: "Three seasons at Louisville, three with the Westchester Knicks of the G League, then England, Germany, Italy and Turkey. With Maccabi Rishon LeZion in Israel in 2026-27.", photo: "/photos/alumni/king-vj.jpg" },
   { name: "Raven Barber", classOf: 2009, league: "Overseas", detail: "Mount St. Mary's, then more than a decade as a professional in Canada, Europe and South America.", photo: "" },
 ];
 
 // Earlier Division I players whose college careers are confirmed.
 export const collegePast = [
-  { name: "Anthony Harris", classOf: 2019, school: "North Carolina", years: "2019-20 to 2021-22" },
-  { name: "Miles Latimer", classOf: 2018, school: "Stony Brook and Bryant", years: "2018-19 to 2023-24" },
-  { name: "Aaron Thompson", classOf: null, school: "Butler", years: "2017-18 to 2021-22" },
-  { name: "Corey Manigault", classOf: 2016, school: "Pittsburgh and New Mexico", years: "2016-17 to 2019-20" },
-  { name: "Frank Howard", classOf: 2015, school: "Syracuse", years: "2015-16 to 2018-19" },
-  { name: "Coleman Johnson", classOf: 2012, school: "Fairfield", years: "from 2012-13" },
+  { name: "Anthony Harris", photo: "/photos/alumni/harris-anthony.jpg", classOf: 2019, school: "North Carolina", years: "2019-20 to 2021-22" },
+  { name: "Miles Latimer", photo: "/photos/alumni/latimer-miles.jpg", classOf: 2018, school: "Stony Brook and Bryant", years: "2018-19 to 2023-24" },
+  { name: "Aaron Thompson", photo: "/photos/alumni/thompson-aaron.jpg", classOf: null, school: "Butler", years: "2017-18 to 2021-22" },
+  { name: "Corey Manigault", photo: "/photos/alumni/manigault-corey.jpg", classOf: 2016, school: "Pittsburgh and New Mexico", years: "2016-17 to 2019-20" },
+  { name: "Frank Howard", photo: "/photos/alumni/howard-frank.jpg", classOf: 2015, school: "Syracuse", years: "2015-16 to 2018-19" },
+  { name: "Coleman Johnson", photo: "/photos/alumni/johnson-coleman.jpg", classOf: 2012, school: "Fairfield", years: "from 2012-13" },
 ];
 
 // The players a visitor expects to find, newest first. honors is a short list.
@@ -62,7 +62,7 @@ export const greats = [
   { name: "Jeremy Roach", classOf: 2020, pos: "Guard", photo: "/photos/alumni/roach-jeremy.jpg",
     honors: ["2020 McDonald's All American", "VISAA Division I Player of the Year, 2020", "Two USA Basketball gold medals", "1,000 point club"],
     note: "Averaged 19.1 points as a senior and led Paul VI to the 2020 state title in the last season in Fairfax. Four seasons at Duke." },
-  { name: "Brandon Slater", classOf: 2018, pos: "Forward", photo: "",
+  { name: "Brandon Slater", classOf: 2018, pos: "Forward", photo: "/photos/alumni/slater-brandon.jpg",
     honors: ["VISAA Division I Player of the Year, 2018", "State champion, 2018"],
     note: "The state player of the year on the 33-4 team that went 18-0 in the WCAC regular season and won the state title. Five seasons at Villanova." },
   { name: "V.J. King", classOf: 2016, pos: "Forward", photo: "/photos/alumni/king-vj.jpg",

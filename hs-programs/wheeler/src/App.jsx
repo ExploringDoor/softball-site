@@ -35,6 +35,8 @@ import TeamRoomPage from "./pages/TeamRoomPage";
 import PlaybookPage from "./pages/PlaybookPage";
 import AlertsPage from "./pages/AlertsPage";
 import StatsPage from "./pages/StatsPage";
+import PlayerPage from "./pages/PlayerPage";
+import { players } from "./data/players";
 
 const PAGES = {
   home: HomePage, schedule: SchedulePage, roster: RosterPage, coaching: CoachingPage, coach: CoachPage,
@@ -47,7 +49,8 @@ const PAGES = {
 };
 
 const isSeason = (id) => /^season-\d{4}-\d{2}$/.test(id);
-const isPage = (id) => (Object.prototype.hasOwnProperty.call(PAGES, id) || isSeason(id)) && pageOn(id);
+const isPlayer = (id) => /^player\/[a-z0-9-]+$/.test(id) && players.some((p) => `player/${p.slug}` === id);
+const isPage = (id) => isPlayer(id) ? pageOn("roster") : (Object.prototype.hasOwnProperty.call(PAGES, id) || isSeason(id)) && pageOn(id);
 const pageFromLocation = () => idFromPath(window.location.pathname);
 
 // The menu with switched off pages removed, and groups that end up empty dropped.
@@ -136,8 +139,8 @@ export default function App() {
   }, [drop]);
 
   const known = isPage(page);
-  const PageComponent = known ? (isSeason(page) ? SeasonPage : PAGES[page]) : null;
-  const groupOn = (item) => (item.id ? item.id === page : item.children.some((c) => c.id === page));
+  const PageComponent = known ? (isPlayer(page) ? PlayerPage : isSeason(page) ? SeasonPage : PAGES[page]) : null;
+  const groupOn = (item) => (item.id ? item.id === page || (item.id === "roster" && isPlayer(page)) : item.children.some((c) => c.id === page));
   const label = (id) => footLabel[id] || routes[id].title;
 
   return (

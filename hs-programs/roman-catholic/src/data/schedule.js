@@ -3,10 +3,12 @@
 // for three games taken from the team's own game day posts. MaxPreps lists the
 // Dec. 16 win over Cardinal O'Hara twice (also on Dec. 14); it is one game and
 // is entered once here. Only nine of the 13 league opponents had dates posted.
+// The Nov. 14 date at George School is entered as a scrimmage: the MaxPreps recap of
+// the Dec. 16 game gives the record after it as 2-3, which leaves that date out.
 //   iso, opp, site "H" / "A" / "N", place, conf, type, event, result, tbd
 
 export const games = [
-  { iso: "2026-11-14T13:00:00-05:00", opp: "George School", site: "A", place: "George School, Newtown", type: "regular", result: { us: 75, them: 45 } },
+  { iso: "2026-11-14T13:00:00-05:00", opp: "George School", site: "A", place: "George School, Newtown", type: "scrimmage", result: { us: 75, them: 45 } },
   { iso: "2026-12-05T13:45:00-05:00", opp: "Our Lady of Mount Carmel (MD)", site: "N", place: "Our Lady of Good Counsel HS, Maryland", type: "regular", tbd: true, result: { us: 43, them: 60 } },
   { iso: "2026-12-06T12:00:00-05:00", opp: "Bullis (MD)", site: "N", type: "regular", result: { us: 63, them: 76 } },
   { iso: "2026-12-08T19:00:00-05:00", opp: "Conwell-Egan", site: "A", place: "Conwell-Egan, Fairless Hills", conf: true, type: "regular", result: { us: 64, them: 56 } },

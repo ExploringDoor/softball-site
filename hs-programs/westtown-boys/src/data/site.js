@@ -161,7 +161,7 @@ export const homeFeature = {
   big: "3-0",
   title: "A sweep of the Westtown Invitational",
   text: "Garden State Academy, Rocktop Academy and Phelps Prep in three nights on Coach Downey Court, Nov. 12 to 14, 2026. The Moose host the event every November.",
-  photo: "/photos/media-day-2026-group.jpg",
+  photo: "/photos/media-day/md-01.jpg",
   pos: "50% 20%",
   alt: "Seven Westtown players in white home uniforms at media day, December 2026",
   caption: "Media day, December 2026",

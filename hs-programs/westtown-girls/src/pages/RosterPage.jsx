@@ -3,8 +3,10 @@ import { useState } from "react";
 import { site } from "../data/site";
 import { roster, rosterSource } from "../data/roster";
 import { headCoach } from "../data/coaches";
-import { PageHead, Section, Empty, Filter } from "../shared/ui";
-import { pageOn } from "../lib/derive";
+import { PageHead, Section, Empty, Filter, Face } from "../shared/ui";
+import { figures } from "../data/photos";
+import { players, leaders } from "../data/players";
+import { pageOn, playerSlug } from "../lib/derive";
 
 const CLS = { "Sr.": 5, "Jr.": 4, "So.": 3, "Fr.": 2, "8th": 1 };
 const no = (p) => (p.num === "" || p.num == null ? 999 : Number(p.num));
@@ -23,6 +25,12 @@ export default function RosterPage() {
     <>
       <PageHead id="roster" kicker={`${site.season} varsity`} title="Roster" sub={headCoach && headCoach.name ? `Head coach ${headCoach.name}.` : undefined} />
       <Section>
+        {figures.roster && roster.length > 0 && (
+          <figure className="team-strip" style={{ marginBottom: 26 }}>
+            <img src={figures.roster.src} alt={figures.roster.alt} width={figures.roster.w} height={figures.roster.h} decoding="async" />
+            <figcaption>{figures.roster.caption}</figcaption>
+          </figure>
+        )}
         {roster.length === 0 ? (
           <Empty title="Roster posts here">The {site.season} varsity roster will be listed after tryouts.</Empty>
         ) : (
@@ -35,7 +43,7 @@ export default function RosterPage() {
                   {list.map((p) => (
                     <tr key={p.num + p.name}>
                       <td className="num jersey">{p.num}</td>
-                      <td className="strong name">{p.name}</td>
+                      <td className="strong name"><a className="pl-link" href={`/player/${playerSlug(p.name)}`}><Face name={p.name} photo={(players[p.name] || {}).photo} size="sm" /><span>{p.name}</span></a></td>
                       {has("pos") && <td>{p.pos}</td>}
                       {has("ht") && <td>{p.ht}</td>}
                       {has("cls") && <td>{p.cls}</td>}
@@ -44,8 +52,23 @@ export default function RosterPage() {
                 </tbody>
               </table>
             </div>
-            {rosterSource && <p className="small muted" style={{ marginTop: 12 }}>{rosterSource}</p>}
+            <p className="small muted" style={{ marginTop: 12 }}>Tap a player for her page.</p>
+            {rosterSource && <p className="small muted" style={{ marginTop: 6 }}>{rosterSource}</p>}
           </>
+        )}
+        {leaders && leaders.rows.length > 0 && roster.length > 0 && (
+          <div className="month">
+            <div className="sec-head"><h2 className="h2">Team leaders, {leaders.season}</h2><span className="label">Published numbers only</span></div>
+            <div className="rows">
+              {leaders.rows.map((r) => (
+                <a className="row" key={r.label} href={`/player/${playerSlug(r.who)}`}>
+                  <div className="row-main"><div className="row-title">{r.who}</div><div className="row-meta">{r.label}</div></div>
+                  <div className="row-end">{r.value}</div>
+                </a>
+              ))}
+            </div>
+            <p className="small muted" style={{ marginTop: 10 }}>{leaders.source} {leaders.note}</p>
+          </div>
         )}
         <div className="btn-row">
           {pageOn("coaching") && <a className="btn btn-line" href="/coaching">Coaching staff</a>}

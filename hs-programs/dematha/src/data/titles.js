@@ -1020,6 +1020,15 @@ export const titlePhotos = [
   "caption": "The 2022-23 Stags, who beat Bishop McNamara 89-58 on March 11, 2023 for a fourth straight Alhambra title. Team picture from the program’s earlier website, January 2023."
  },
  {
+  "level": "alhambra",
+  "src": "/photos/senior-jerseys-2022.jpg",
+  "w": 1037,
+  "h": 418,
+  "alt": "Seniors in street clothes hold their framed DeMatha jerseys at a banquet",
+  "title": "2022: the seniors of title No. 26",
+  "caption": "Seniors from the 2021-22 team, which beat Paul VI 67-59 for the Alhambra title that March, with their framed jerseys. From the program’s earlier website, June 2022."
+ },
+ {
   "level": "city",
   "src": "/photos/two-coaches.jpg",
   "w": 674,

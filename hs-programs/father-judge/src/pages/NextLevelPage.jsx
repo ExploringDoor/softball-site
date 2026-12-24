@@ -1,7 +1,7 @@
 // Next level: alumni playing in college, each with the latest box score line
 // and the date of that game, then the pros.
 import { site } from "../data/site";
-import { college, pros, alumniAsOf, committed, alumniPhotoCredit } from "../data/alumni";
+import { college, pros, alumniAsOf, committed, alumniPhotoCredit, signingPhotos } from "../data/alumni";
 import { PageHead, Section, Stats, Empty, Face } from "../shared/ui";
 import { fmtDay, pageOn } from "../lib/derive";
 
@@ -12,7 +12,7 @@ export default function NextLevelPage() {
     <>
       <PageHead id="nextlevel" kicker="Alumni" title="Next Level" sub={`${site.mascot} playing in college and beyond.`} />
       {college.length + pros.length > 0 && <Section>
-        <Stats className="two" items={[{ n: String(college.length), label: "Playing in college" }, { n: String(pros.length), label: "Played for pay" }, ...(levels.length > 1 ? [{ n: String(college.filter((p) => /division i$|d1|division 1$/i.test(p.level)).length), label: "In Division I" }, { n: String(new Set(college.map((p) => p.school)).size), label: "Colleges" }] : [])]} />
+        <Stats className="two" items={[{ n: String(college.length), label: "Playing in college" }, { n: String(pros.length), label: "Played for pay" }, ...(levels.length > 0 ? [{ n: String(college.filter((p) => /division i$|d1|division 1$/i.test(p.level)).length), label: "In Division I" }, { n: String(new Set(college.map((p) => p.school)).size), label: "Colleges" }] : [])]} />
       </Section>}
       <Section title="In college this season">
         {college.length === 0 ? <Empty title="The tracker posts here">Alumni on college rosters are added as each one is confirmed.</Empty> : (
@@ -39,7 +39,10 @@ export default function NextLevelPage() {
           <div className="rows">
             {committed.map((p) => <div className="row" key={p.name}><div className="row-main"><div className="row-title">{p.name}</div><div className="row-meta">Senior on the {site.season} team</div></div><div className="row-end small-end">{p.school}</div></div>)}
           </div>
-          <p className="small muted" style={{ marginTop: 12 }}>College choices as reported by City of Basketball Love on Oct. 14, 2026.</p>
+          <div className="champ-shot-pics" style={{ marginTop: 18 }}>
+            {signingPhotos.map((p) => <figure key={p.src}><img src={p.src} alt={p.alt} loading="lazy" width={p.w} height={p.h} /><figcaption>{p.caption}</figcaption></figure>)}
+          </div>
+          <p className="small muted" style={{ marginTop: 12 }}>College choices as reported by City of Basketball Love on Oct. 14, 2026. Signing day pictures from the program's own post of Nov. 14, 2026.</p>
         </Section>
       )}
       {pros.length > 0 && (

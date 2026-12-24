@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { site } from "../data/site";
 import { roster, rosterSource } from "../data/roster";
+import { players } from "../data/players";
 import { headCoach } from "../data/coaches";
 import { PageHead, Section, Empty, Filter } from "../shared/ui";
 import { pageOn } from "../lib/derive";
@@ -12,6 +13,9 @@ const sorters = {
   name: (a, b) => a.name.split(" ").slice(-1)[0].localeCompare(b.name.split(" ").slice(-1)[0]),
   cls: (a, b) => (CLS[b.cls] || 0) - (CLS[a.cls] || 0) || Number(a.num) - Number(b.num),
 };
+
+const photoOf = (name) => { const hit = players.find((x) => x.name === name); return hit ? hit.photo : ""; };
+const slugOf = (name) => { const hit = players.find((x) => x.name === name); return hit ? hit.slug : ""; };
 
 export default function RosterPage() {
   const [sort, setSort] = useState("num");
@@ -33,7 +37,7 @@ export default function RosterPage() {
                   {list.map((p) => (
                     <tr key={p.num + p.name}>
                       <td className="num jersey">{p.num}</td>
-                      <td className="strong name">{p.name}</td>
+                      <td className="strong name">{slugOf(p.name) ? <a href={`/player/${slugOf(p.name)}`}>{photoOf(p.name) && <img className="roster-face" src={photoOf(p.name)} alt="" loading="lazy" />}{p.name}</a> : p.name}</td>
                       {has("pos") && <td>{p.pos}</td>}
                       {has("ht") && <td>{p.ht}</td>}
                       {has("cls") && <td>{p.cls}</td>}
@@ -42,7 +46,7 @@ export default function RosterPage() {
                 </tbody>
               </table>
             </div>
-            {rosterSource && <p className="small muted" style={{ marginTop: 12 }}>{rosterSource}</p>}
+            {rosterSource && <p className="small muted" style={{ marginTop: 12 }}>{rosterSource} Tap a name for that player's page.</p>}
           </>
         )}
         <div className="btn-row">

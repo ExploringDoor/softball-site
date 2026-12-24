@@ -16,7 +16,4 @@ export const news = [
     "Gorman opened in Southern California with an 81-62 win over Fairfax and a 65-61 loss to La Mirada, still the only loss on the schedule.",
     "League play starts January 8 at Mojave. The home league opener is January 12 against Desert Pines, and Coronado visits on January 29. Add the whole season to your phone from the Schedule page.",
   ]},
-  { date: "2026-03-11", title: "Coach Mike Carter honored for 30 years", tag: "Program", body: [
-    "The program gave Coach \"Big\" Mike Carter its Lifetime Achievement Award for 30 years of basketball service.",
-  ]},
 ];

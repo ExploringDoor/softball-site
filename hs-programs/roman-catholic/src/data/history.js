@@ -35,7 +35,7 @@ export const eras = [
       { year: 1951, text: "Bob Schafer, first team All-Catholic, averages 20.8." },
       { year: 1963, text: "Chuck Storm wins the Markward Award. An 11-4 league season." },
   ]},
-  { years: "1968 to 1981", title: "Speedy Morris", text: [
+  { years: "1968 to 1981", title: "Speedy Morris", photo: { src: "/photos/speedy-morris.jpg", alt: "Speedy Morris in a jacket and tie with his arms folded", caption: "Speedy Morris, class of 1960. Photo from the team's Instagram." }, text: [
       "Bill Morris, class of 1960 and known to everyone as Speedy, took over in 1968 and went 347-82 in 14 seasons, 171-39 in the league, with six league titles. His second team went 26-4 and won Roman's first championship in 26 years, 66-54 over North Catholic, with Mike Bantom, a future Olympian, grabbing 16 rebounds.",
       "The 1974 team went 31-3 and won both the league and the city, beating West Philadelphia 38-35 at the Palestra. From 1978 through 1980 Roman won three straight league titles and 94 games behind Reggie Jackson and then Lonnie McFarlan, who are still first and second on the school's scoring list. Morris's last team, in 1981, went 14-0 in the league regular season.",
     ], points: [

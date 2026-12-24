@@ -10,6 +10,7 @@ import { college, pros } from "../data/alumni";
 import { moments } from "../data/moments";
 import { series } from "../data/rivalry";
 import { jerseys } from "../data/jerseys";
+import { players } from "../data/players";
 
 // ─── Words ───────────────────────────────────────────────────
 // "{mascot}" style tokens in menu labels and headings.
@@ -169,6 +170,7 @@ const needs = {
 export const pageOn = (id) => {
   if (id === "home") return true;
   if (/^season-/.test(id)) return flags.pages.seasons !== false && hasGames(id.slice(7));
+  if (/^player\//.test(id)) return flags.pages.roster !== false && players.some((p) => p.slug === id.slice(7));
   if (!(id in flags.pages) || flags.pages[id] === false) return false;
   return needs[id] ? needs[id]() : true;
 };

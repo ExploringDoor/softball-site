@@ -3,7 +3,7 @@
 import { site } from "../data/site";
 import { headCoach, staff, coachHistory, coachHistoryNote } from "../data/coaches";
 import { PageHead, Section, Empty } from "../shared/ui";
-import { coachRecord, pageOn } from "../lib/derive";
+import { coachRecord, pageOn, initials } from "../lib/derive";
 
 export default function CoachingPage() {
   const rec = coachRecord();
@@ -20,6 +20,7 @@ export default function CoachingPage() {
               <p className="lede">{headCoach.since ? `Leading the ${site.mascot} since ${headCoach.since}.` : null}{rec ? ` ${rec.w.toLocaleString()} career wins.` : ""}</p>
               {headCoach.bio && headCoach.bio[0] && <p style={{ marginTop: 12, color: "var(--ink-soft)", maxWidth: 640 }}>{headCoach.bio[0]}</p>}
               {pageOn("coach") && <div className="btn-row"><a className="btn" href="/coach">Coach {headCoach.name.split(" ").slice(-1)[0]}'s page</a></div>}
+              {headCoach.photo && headCoach.photoNote && <p className="small muted" style={{ marginTop: 14 }}>{headCoach.photoNote}</p>}
             </div>
           </div>
         ) : <Empty title="Head coach posts here">The staff for {site.season} will be listed here.</Empty>}
@@ -28,7 +29,8 @@ export default function CoachingPage() {
         {staff.length ? (
           <div className="rows">
             {staff.map((c) => (
-              <div className="row" key={c.name}>
+              <div className="row prow" key={c.name}>
+                {c.photo ? <img className="staff-face" src={c.photo} alt={c.name} loading="lazy" width="56" height="70" /> : <span className="staff-face none" aria-hidden="true">{initials(c.name, 2)}</span>}
                 <div className="row-main"><div className="row-title">{c.name}</div>{c.note && <div className="row-meta">{c.note}</div>}</div>
                 <div className="row-end small-end">{c.role}</div>
               </div>

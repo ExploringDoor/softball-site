@@ -282,3 +282,25 @@ Found during the build:
 | Cam Wallace, Adam Walker, Jameel Brown | no | | Headshots were fetched from a CDN, but each college's own robots.txt disallows its image path, so they are left off |
 | Mayock, Rasul, Forsythe, Kelsey, Collier, Chiddick, Triplett, Memphis, Ehigie | no | | The college site's robots.txt disallows the image path |
 | Team's own Instagram (`_work/ig/`, `_work/ig2/`) | none used | | Every post is a game day graphic or flyer, or a photographer's picture shared to the feed. One April 2024 post is a family photo and was left alone |
+
+## 17. Second pass addendum (Dec 24, 2026, night)
+
+- **Published player stats.** Westtown and MaxPreps publish none ("Player Stats Not Entered" for 2026-27 and 2025-26). The only real numbers are points in City of Basketball Love game stories: Jan 6, 2026 vs Academy of the New Church (story 1352919), Jan 23, 2026 vs Friends Select (1354056), Feb 13, 2026 league final (1355606) and a Dec 5, 2026 roundup (1371299). Seven current players have at least one published scoring line: AJ Stewart (printed once as Ajani Stewart), Declan Ehigie, Wilson Udo, Peace Brand, Victor Lagerkvist, Chike Oli (printed as Chibuikem Oli) and Tucker Grace. Note: that site's robots.txt allows general readers but names AI crawlers as disallowed; four story pages and one game page were read for reference and only the box score numbers are used, each linked to its story.
+- **2025-26 record is now 24-7.** The Jan 23, 2026 game the school page left blank was a 63-39 win over Friends Select (City of Basketball Love). The league final story prints Westtown as 21-5 at that point; the school schedule plus this game gives 22-6.
+- **Rowan Phillips** is back at Archbishop Wood per a December 2026 City of Basketball Love headline (history only on the site either way).
+- **Coach photos.** The school's staff pages for all five coaches (westtown.edu/teacher/...) carry no photo, and the staff directory loads by search. Tyler Martin and Rashan Bellinger are cut from the staff's own clinic announcement, which names both.
+- **Roster headshots.** Temple, Purdue Fort Wayne and Delaware serve headshots from a separate image host with no robots.txt, so Wallace, Walker and Jameel Brown are now used. The other nine colleges embed the headshot from their own /images/ path (Villanova from a CDN) that robots.txt disallows.
+- **2022 state title celebration photo** (school site): PAISAA medals and the La Salle floor identify it as March 5, 2022.
+
+## 18. Third Instagram batch (`_work/ig3/`, Dec 24, 2026, late)
+
+- **Used:** the ten slide media day post on the Westtown Athletics account (Dec 17, 2026). Its 38 panels are each shown whole in `public/photos/media-day/`. The caption names nobody, so no photo is tied to a player's name.
+- **Not used:** 12 slides from a photographer's account, 9 from an outside studio and 12 from a second photographer (other accounts' pictures, some of the league final); one player's own commitment graphic; schedule graphics and open gym flyers.
+- **Summer 2025 roster graphic** (team's own post, June 17, 2025) prints numbers and names for 11 players. It is a summer camp roster and several numbers have since changed hands (No. 21 belonged to a 2026 graduate and is worn by someone else at media day), so it is not used to name anyone in the 2026 pictures.
+- **Player of the game lines** from the team's own posts, added to the 2024-25 season page: Cam Wallace 16 points and 12 rebounds vs Peddie (Dec 19, 2024), Jayden Forsythe 30 points and six three pointers in a 94-89 double overtime win over Western Reserve Academy (Dec 20, 2024), Marshall Bailey 26 points and four three pointers vs Covenant College Prep (Jan 4, 2025). Those captions give the record as 10-2 and 11-5, one win more than the school schedule count, because the team counts a Nov 21 game the school labels a scrimmage.
+
+## 19. School photo library batch (`_work/school/`, captured by the lead)
+
+- **Used 41 of 77:** 21 from the school album "FSL Championship" (Feb 13, 2026) and 20 from "Boys Varsity Basketball vs Compass" (Dec 13, 2025). Credited "Photo: Westtown School". Left out: any frame where a head is cut by the edge or by a blurred foreground figure, one frame of a girls player, one of an empty chair, and near duplicates.
+- **Named from jersey numbers (3):** AJ Stewart (No. 0), Declan Ehigie (No. 3) and Eb Ehigie (No. 21, now at Franklin & Marshall). Proof: the school's own game photo shows the number, and the team's own "Roster, Summer '25" post (June 17, 2025) prints that number beside the name. Used only for 2025-26 photos, the season that followed that roster. No. 1 is on that roster too (Adam Walker) but the player wearing it in these photos does not look like a 6-11 center, so nobody is named from No. 1. Numbers that are not on the roster post (4, 5, 15, 22, 24, 31, 33) stay unnamed.
+- **Still unnamed:** every 2026-27 media day picture. No 2026-27 roster with numbers is published and numbers have changed hands since.

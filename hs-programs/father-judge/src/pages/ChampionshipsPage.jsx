@@ -44,7 +44,7 @@ export default function ChampionshipsPage() {
                 })}
               </div>
               {rafterPhoto && <figure className="rafter-shot"><img src={rafterPhoto.src} alt={rafterPhoto.alt} loading="lazy" width={rafterPhoto.w} height={rafterPhoto.h} /><figcaption>{rafterPhoto.caption}</figcaption></figure>}
-              <p className="small muted" style={{ marginTop: 12 }}>Pictures from the program's Instagram, @fjhoops, and the school's athletics site. A picture is only placed beside a title when the score, plaque, banner or medal in it proves which one it is. No photographs of the 1975, 1977 or 1998 champions have been found that this site is allowed to use; their banners stand in until one is.</p>
+              <p className="small muted" style={{ marginTop: 12 }}>Pictures from the program's Instagram, @fjhoops, and the school's athletics site. A picture is only placed beside a title when the score, plaque, trophy, banner or medal in it, or the program's own caption, proves which one it is. No photographs of the 1975, 1977 or 1998 champions have been found that this site is allowed to use; their banners stand in until one is.</p>
             </Section>
           )}
           {counts.map((c) => (

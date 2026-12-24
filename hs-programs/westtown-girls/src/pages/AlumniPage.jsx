@@ -1,7 +1,7 @@
 // All time greats, the pros and the hall of fame.
 import { site } from "../data/site";
-import { greats, pros, hall } from "../data/alumni";
-import { PageHead, Section, Empty, Face } from "../shared/ui";
+import { greats, pros, hall, albums } from "../data/alumni";
+import { PageHead, Section, Empty, Face, Album } from "../shared/ui";
 import { pageOn } from "../lib/derive";
 
 export default function AlumniPage() {
@@ -25,6 +25,11 @@ export default function AlumniPage() {
           </div>
         )}
       </Section>
+      {albums.length > 0 && (
+        <Section title="From the school's albums">
+          <Album items={albums} />
+        </Section>
+      )}
       {pros.length > 0 && (
         <Section title="Played for pay">
           <div className="rows">{pros.map((p) => <div className="row" key={p.name}><div className="row-main"><div className="row-title">{p.name}</div><div className="row-meta">Class of {p.classOf}. {p.detail}</div></div><div className="row-end small-end">{p.league}</div></div>)}</div>

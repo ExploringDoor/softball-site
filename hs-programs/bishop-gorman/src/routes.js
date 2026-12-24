@@ -2,7 +2,8 @@
 // "home" lives at "/". Season pages live at /season-2025-26.
 import { site } from "./data/site";
 import { headCoach } from "./data/coaches";
-import { fill } from "./lib/derive";
+import { roster } from "./data/roster";
+import { fill, slug } from "./lib/derive";
 
 export const routes = {
   home: { title: site.siteName },
@@ -37,7 +38,11 @@ export const routes = {
   stats: { title: `${site.statsName}: How It Works` },
 };
 
-export const isRoute = (id) => typeof id === "string" && (Object.prototype.hasOwnProperty.call(routes, id) || /^season-\d{4}-\d{2}$/.test(id));
+// Player pages live at /player/first-last, one for every name on this season's roster.
+export const playerSlug = (name) => slug(name);
+export const playerPath = (name) => `/player/${slug(name)}`;
+export const playerFromId = (id) => (/^player\/[a-z0-9-]+$/.test(String(id)) ? roster.find((p) => slug(p.name) === String(id).slice(7)) || null : null);
+export const isRoute = (id) => typeof id === "string" && (Object.prototype.hasOwnProperty.call(routes, id) || /^season-\d{4}-\d{2}$/.test(id) || !!playerFromId(id));
 export const pathFor = (id) => (id === "home" ? "/" : `/${id}`);
 // "/News/" becomes "news", "/" becomes "home". Unknown addresses come back as they
 // are so the app can show its "page not found" view.
@@ -47,6 +52,7 @@ export const idFromPath = (pathname) => {
 };
 export const titleFor = (id) => {
   if (/^season-/.test(id)) return `The ${id.slice(7)} Season | ${site.siteName}`;
+  if (playerFromId(id)) return `${playerFromId(id).name}, No. ${playerFromId(id).num} | ${site.siteName}`;
   if (!isRoute(id) || id === "home") return site.siteName;
   return `${routes[id].title} | ${site.siteName}`;
 };

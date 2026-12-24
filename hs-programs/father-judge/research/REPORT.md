@@ -398,3 +398,102 @@ Second Instagram batch (`_work/ig2/`, 43 files) was looked at on contact sheets 
 Note for the lead on the three headshots that are used: all six colleges run the same roster platform and every one of their robots.txt files disallows `/images/` on the college's own host. Wake Forest, Boston College and Temple serve the roster headshots from a separate image host (images.sidearmdev.com), which has no robots.txt, so those three were allowed by the rule as written. If you would rather treat the colleges' own `/images/` rule as covering them too, delete the three files in `public/photos/alumni/` and the `photo:` fields in `src/data/alumni.js`; the initials tiles take over.
 
 Where the pictures are on the site: headshots on Next Level, All Time Greats (Kennedy, Morton-Rivera) and the home alumni strip; championship pictures on the Championships page beside each title, one on the home banner block, and in Photos. Photo credits are on the Photos page and at the foot of All Time Greats.
+
+---
+
+## 19. Second pass: player pages, more pictures, the builder note (Dec. 24, 2026, night)
+
+**Player stats, what is really published.** MaxPreps shows "Player Stats Not Entered" for 2026-27 and 2025-26. The league site (aopathletics.org) keeps its stat sheets under /documents/, which its robots.txt disallows. So the only real numbers are box scores printed in game stories:
+
+| Game | Lines for current players | Source |
+|---|---|---|
+| Jan. 22, 2024, W 76-62 Roman Catholic | Tyler 16 | City of Basketball Love box score |
+| Jan. 9, 2026, L 63-64 Bonner-Prendergast | Adedeji 22 (game high) | City of Basketball Love, Jan. 19, 2026 |
+| Jan. 16, 2026, W 69-68 Roman Catholic | Adedeji 16, Tyler 2, Copeland 2 | City of Basketball Love box score |
+| Jan. 19, 2026, W 71-36 Cardinal O'Hara | Tyler 16, Adedeji 6, Copeland 4, Mason 4, Harris 2 | City of Basketball Love box score |
+| Feb. 18, 2026, W 52-46 Archbishop Wood | Adedeji 7 pts 7 reb 3 blk; Tyler 3 pts 2 reb 2 blk; Copeland 5 pts 2 stl 1 reb | CatholicPhilly.com |
+| Feb. 22, 2026, W 55-52 Neumann-Goretti | Tyler 10 | League site and Northeast Times (settles conflict 10: the Inquirer's 12 is the outlier) |
+
+Five of the eleven players have at least one printed line; six have none. Nothing is published for 2026-27 yet. No averages or totals are shown because none exist.
+
+**Player photo proof.**
+
+| Player | Photo | Proof |
+|---|---|---|
+| Nazir Tyler | yes | The program's own graphic (@fjhoops, May 15, 2026) names him in the No. 3 uniform; No. 3 in the school's 2026-27 media day gallery |
+| Jamal Hamidu | yes | His commitment graphic names him and shows his face; same player is No. 10 in the gallery; No. 10 on the MaxPreps roster |
+| Jeremiah Adedeji | yes | A commitment graphic names him and shows his face; same player is No. 2 in the gallery; No. 2 on the MaxPreps roster |
+| Khory Copeland, Evan Pacetti, Rahkiy Mason, Uri Stanley | yes | Jersey number on the published MaxPreps roster (0, 1, 11, 13) matching the gallery. This is number only. Three other numbers on the same roster checked out against named pictures, but the lead may want to confirm these four |
+| Brian Koski, Rezon Harris Jr., Tyce Harbin, Dylan Meade | no | No published number or named picture. The gallery's unassigned numbers are 4, 12, 14, 15, 20, 22, 24 |
+
+**Alumni.** Max Moshinski and Rocco Westfield now use crops from the program's own signing day post (April 23, 2026): the Iona and Merrimack shirts at the table, and Moshinski's face matches his named senior banner. Everett Barnes and George Sutor still have none. Commons was searched again with a descriptive client name: "Sutor Kentucky Colonels basketball" returned 0 files; the exact phrase searches kept answering busy or 429.
+
+**Staff.** Marc Rodriguez '17 is the strength and conditioning coach (Northeast Times, Feb. 18, 2026, Internet Archive copy of 2026-04-14). No allowed page shows any coach with his name, so the head coach and all four staff rows show initials.
+
+**One thing the lead should know about a source.** cityofbasketballlove.com's robots.txt allows general readers but names AI agents as disallowed. I read that file only during this pass; its pages had already been fetched in phase 1 with a browser user agent. I have not fetched that site since. The site shows only facts, headlines and links from it, no text or photos.
+
+**New conflict.** The league site gives Father Judge's record as 14-10 after the 2026 semifinal and 15-10 after the final; the MaxPreps game list has 15-11 at that point (final 18-12, which City of Basketball Love also prints). Site keeps 18-12.
+
+## 20. Third Instagram batch: more pictures (Dec. 24, 2026, late)
+
+Source: `_work/ig3/`, 197 slides the lead pulled from Instagram, with `captions.json`. Captions in that file are cut off at about 250 characters, so anything named later in a caption was not readable. Every slide was looked at on the contact sheets and every kept picture again at full size.
+
+**Left out, and why.**
+
+| Slides | Post | Why |
+|---|---|---|
+| 011 to 022 | @zuc.arw, Dec. 15, 2026 | A photographer's own account; every frame carries his mark |
+| 029 to 032 | @nolanfilmzz, Nov. 12, 2026 | A photographer's own account |
+| 108 | @phillysportsdigest, Feb. 22, 2026 | A news outlet's post, photographer credited |
+| 132 to 143 | @phillyhoopgroup, June 22, 2025 | Another account |
+| 107 | @fjhoops, Mar. 19, 2026 (the team at the Palestra for the anthem) | The caption is cut off, so it cannot be seen whether a photographer is credited, and the game is not named. LEAD: worth a look at the full caption |
+| 043 to 078, 144 to 179 | Summer camp, 2025 and 2026 | Young campers, not the high school team |
+| 079, 080, 096 to 101, 121 to 131, 195, 196 | Schedule, roster and award graphics | Graphics, not photographs (080 and 096 to 101 were used as proof of names and numbers) |
+| 024 to 026, 103 to 106, 092, 192, 181, 194 | Signing day and banquet family pictures, dinners | Parents, brothers, sisters and a baby are in them |
+| 082, 083 | Graduation, June 2026 | Cigars in hand |
+| 094 | Derrick Morton-Rivera with his award poster | The top of his head is cut off by the frame |
+| 119, 120 | Hall of Honor day, Nov. 2, 2025 | Nobody in the pictures is named in the readable caption |
+| 000, 001, 008 to 010 | Hawaii | Only 480 pixels wide |
+
+**Kept (30 new files).** Site copies are in `public/photos/more/`, `public/photos/alumni/` and `public/photos/players/`; the script is `_work/tools/ig3_photos.py`.
+
+| Picture | Slide and post | Proof of what it is |
+|---|---|---|
+| 2025 titles: trophy table, jacket front and back, team at the banquet, six seniors with framed jerseys | 182, 184, 187, 188, 189; @fjhoops, May 29, 2025, https://www.instagram.com/fjhoops/p/DKPiz3GNrTR/ | Caption: the 2024-25 banquet. The PIAA trophy and the league plaque are on the table; the jacket is stitched "2025 PCL & State Champions" |
+| Seven seniors graduate | 180; June 5, 2025, https://www.instagram.com/fjhoops/p/DKf-JIPp921/ | Caption: "our 7 seniors who graduated today" |
+| 2026 title: plaque table, banquet room, team and coaches, team, eight seniors with framed jerseys | 084 to 088; May 27, 2026, https://www.instagram.com/fjhoops/p/DY2BzYBlX1o/ | Caption: the 2025-26 banquet "last night" (so May 26). The plaque reads Philadelphia Catholic League Championship, Boys Basketball 2025-26 |
+| 2025-26 team photos (blue and charcoal), six seniors, a group of four and a group of three | 110 to 113, 115; Nov. 27, 2025, https://www.instagram.com/fjhoops/p/DRkvzXDlcoV/ | The program's own media day post; it credits @jaydoefilms, and the site repeats that credit |
+| Max Moshinski and Rocco Westfield with their award posters | 093, 095 (same banquet post) | Each poster has his name printed on it |
+| Pearl Harbor, the staff under the tournament banner, two all tournament plaques | 002 to 004; Dec. 23, 2026, https://www.instagram.com/fjhoops/p/DhTrlA4lXXM/ | Caption: the Hawaii trip. The plaques read 'Iolani Classic All-Tournament Team. Neither player is named, so the site does not name them |
+| Signing day: three seniors, with the coaches, with the team | 023, 027, 028; Nov. 14, 2026, https://www.instagram.com/fjhoops/p/DfudVJCFYGn/ | Caption: three seniors signed Division I letters |
+| Everett Barnes, Anthony Lilly, Kevin Beck, Dylan Handley, Nick Lilly (college roster photos) | 035 to 038, 042; Nov. 2, 2026, https://www.instagram.com/fjhoops/p/DfQCmfAndl-/ | The caption names Kennedy, Shelton, Barnes, Anthony Lilly, Beck and Handley in slide order, and each jersey shows the college. Elizabethtown's 2026-27 roster (https://etownbluejays.com/sports/mens-basketball/roster) lists No. 21 Anthony Lilly, Jr., F; No. 10 Dylan Handley, So., G; No. 15 Nicholas Lilly, Fr., G, all from Father Judge, and the numbers match the pictures. Montclair State's (https://montclairathletics.com/sports/mens-basketball/roster) lists No. 35 Kevin Beck, So., F, Father Judge |
+
+The Barnes picture is Loyola's own roster headshot. Loyola's site forbids robots from its image folder, so I never downloaded it from there; this copy is the one the program posted and the lead pulled.
+
+**Alumni added.** Anthony Lilly, Dylan Handley, Nick Lilly (class of 2026, from the April 2026 signing post) and Kevin Beck are now on the Next Level page with their roster photos. Level is left blank because neither roster page states the division. No game lines were looked up for them.
+
+**Coaches.** No readable caption names a coach beside a face, so the head coach and the four staff rows still show initials. The Coaching Staff page now has two group pictures (the staff under the 'Iolani Classic banner; team and coaches at the 2026 banquet) with a line saying the posts do not say who is who.
+
+**Players: one correction and two new portraits. LEAD: please confirm.**
+
+Slide 080 is the program's own roster graphic for the Philly Live event, posted June 11, 2026 (https://www.instagram.com/fjhoops/p/DZdiot6lc0v/). It reads: 0 Khory Copeland, 1 Rezon Harris, 2 Jeremiah Adedeji, 3 Nazir Tyler, 4 Deuce Meade, 10 Jamal Hamidu, 11 Rahkiy Mason, 13 Uri Stanley, 15 Logan Corkery, 21 Brian Koski, 23 Tyce Harbin, 35 Evan Pacetti.
+
+- It agrees with MaxPreps on Copeland (0), Mason (11) and Stanley (13), so those three pairings now rest on the program's own roster as well.
+- It disagrees with MaxPreps on No. 1. MaxPreps has Pacetti at 1 and Harris at 5; the program has Harris at 1 and Pacetti at 35. The program's own roster is the better source (MaxPreps still lists graduates), and nobody wears 5 in the 2026-27 media day gallery. So the No. 1 pictures moved from Evan Pacetti to Rezon Harris Jr., and Pacetti is back on initials. This overrides the lead's ruling that the MaxPreps pairings were fine, for this one player only, because the new source contradicts it.
+- No. 4 in the gallery is now paired with Dylan Meade. The roster graphic calls him Deuce Meade (class of 2030, guard, 6-3); the season preview calls him Dylan Meade (freshman, guard, 6-3). I have taken those as one player.
+- Caution on both: this is a summer roster. Nos. 21, 23 and 35 are not in the fall media day gallery at all, so at least three players changed numbers after June. If Harris or Meade also changed, these two pairings are wrong. A game program or one look from the coach settles it.
+- Brian Koski, Tyce Harbin and Evan Pacetti have no picture: nothing published ties a 2026-27 number or a caption to them. The gallery numbers with no name are 12, 14, 15, 20, 22 and 24.
+- Logan Corkery (No. 15, class of 2027, guard, 6-0) is on the June roster but not in the season preview, so he is not on the site's roster. LEAD: check.
+
+**Conflict added.** No. 1 in 2026-27: Rezon Harris (program roster graphic, June 2026) against Evan Pacetti (MaxPreps). Site follows the program.
+
+**Photo counts, before and after this batch.**
+
+| | Before | After |
+|---|---|---|
+| Championship pictures on the Championships page | 6 | 18 |
+| Current players with a named portrait | 7 of 11 | 8 of 11 |
+| Alumni in college with a photo | 5 of 6 | 10 of 10 |
+| Coach and staff pictures | 0 | 2 group pictures, nobody named |
+| Photo files on the site (not counting the booster club logo) | 101 | 131 |
+| Entries on the Photos page | 87 | 111 |

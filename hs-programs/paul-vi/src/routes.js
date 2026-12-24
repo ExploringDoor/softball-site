@@ -3,6 +3,8 @@
 import { site } from "./data/site";
 import { headCoach } from "./data/coaches";
 import { fill } from "./lib/derive";
+import { roster } from "./data/roster";
+import { playerSlug } from "./data/players";
 
 export const routes = {
   home: { title: site.siteName },
@@ -46,6 +48,7 @@ export const idFromPath = (pathname) => {
   return s === "" ? "home" : s;
 };
 export const titleFor = (id) => {
+  if (/^player\//.test(id)) { const r = roster.find((p) => playerSlug(p.name) === id.slice(7)); return `${r ? r.name.replace(/ ".*?"/, "") : "Player"} | ${site.siteName}`; }
   if (/^season-/.test(id)) return `The ${id.slice(7)} Season | ${site.siteName}`;
   if (!isRoute(id) || id === "home") return site.siteName;
   return `${routes[id].title} | ${site.siteName}`;

@@ -43,7 +43,7 @@ function GameRow({ g }) {
           {placeOf(g)}{g.result && !g.tbd ? `, ${fmtTime(g.iso)}` : ""}
           {g.conf && <> <span className="tag">{site.leagueShort || "League"}</span></>}
           {g.event && <> <span className="tag hot">{g.event}</span></>}
-          {g.type === "scrimmage" && <> <span className="tag">Scrimmage</span></>}
+          {g.type === "scrimmage" && !g.event && <> <span className="tag">Preseason</span></>}
         </div>
       </div>
       <div className="row-end res">
