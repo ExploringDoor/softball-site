@@ -48,7 +48,7 @@ window.OC = {
       roster: ['Tomas B.', 'Otto C.', 'Liam F.', 'Camden G.', 'Sawyer G.', 'Dakota H.', 'Weston N.', 'Finley W.'] },
     { id: '9u', age: '9U', name: '9U Senko', coach: 'Matt Senko', status: 'Team complete', lineage: ['26 8U'], up: '8U',
       roster: ['Knox C.', 'Griffin C.', 'Marshall D.', 'Rocco G.', 'Beeler H.', 'Colton H.', 'Jonah K.', 'Greyson L.', 'Clyde S.', 'Thomas S.', 'Ellis T.'] },
-    { id: '10u-davies', age: '10U', name: '10U Davies', coach: 'Jeff Davies', status: 'Team complete', lineage: ['27 10U Davies', '26 9U Davies'], photo: 'champs/27-10u-davies-spooktober',
+    { id: '10u-davies', age: '10U', name: '10U Davies', coach: 'Jeff Davies', status: 'Team complete', lineage: ['27 10U Davies', '26 9U Davies'], photo: 'champs/27-10u-davies-spooktober', rec: 'The 2026 9U Davies team finished 35-12, from the club\'s Facebook page.',
       roster: ['Kaden A.', 'Lincoln B.', 'Cade C.', 'Maverick C.', 'Griffen D.', 'Sawyer D.', 'Christian (Ian) D.', 'Beau H.', 'John H.', 'Nash L.', 'Alexander (AJ) M.'] },
     { id: '10u-tomei', age: '10U', name: '10U Tomei', coach: 'Justin Tomei', status: 'Team complete', lineage: [],
       roster: ['Conor B.', 'Arrow B.', 'Landon B.', 'Ryker C.', 'Colton E.', 'Dominic M.', 'Easton M.', 'Jackson R.', 'Christian T.', 'Kellin T.', 'Cal T.'] },
@@ -60,7 +60,7 @@ window.OC = {
       roster: ['Jonathan B.', 'Zander G.', 'Breven G.', 'Max J.', 'Emmett L.', 'Wyatt L.', 'Brennan M.', 'Gavin M.', 'Alexander M.', 'Lucas M.', 'Dominic S.', 'Elliott S.'] },
     { id: '12u-carlson', age: '12U', name: '12U Carlson', coach: 'Matt Carlson', status: 'Team complete', lineage: ['26 11U Carlson', '25 10U Carlson'],
       roster: ['Ethan A.', 'Michael C.', 'Hudson D.', 'Bennett D.', 'Graham G.', 'Bobby H.', 'Brayden N.', 'Luke S.', 'Gavin W.', 'Landon W.', 'Rhys W.'] },
-    { id: '13u', age: '13U', name: '13U Cumberworth', coach: 'Jeff Cumberworth', status: 'Team complete', lineage: ['26 12U'], up: '12U',
+    { id: '13u', age: '13U', name: '13U Cumberworth', coach: 'Jeff Cumberworth', status: 'Team complete', lineage: ['26 12U'], up: '12U', rec: 'That team finished 22-13-2, from the club\'s Facebook page.',
       roster: ['William B.', 'Nolan C.', 'Billy C.', 'Cameron D.', 'Jackson F.', 'Richard H.', 'Blake H.', 'Max M.', 'Cole S.', 'Campbell W.', 'Grayson W.'] },
     { id: '14u', age: '14U', name: '14U Kluzak', coach: 'Jason Kluzak', status: 'Team complete', lineage: ['26 13U'], up: '13U',
       roster: ['Nolan A.', 'Evan B.', 'Austin B.', 'Austin F.', 'Jackson K.', 'Matthew N.', 'Benson P.', 'Dominic P.', 'Rocco R.', 'Emmett S.', 'Andrew S.', 'Timmy S.', 'Zachary Z.'] },
@@ -237,6 +237,8 @@ window.OC = {
 
   /* News written from facts on the club's own pages. No dates the club does not give. */
   news: [
+    { id: 'miracle', tag: 'Community', when: 'August 2026', title: 'Chargers players volunteer at the Miracle League', img: 'photos/miracle-league',
+      body: ['A group of older Chargers players volunteered at the Miracle League of North Oakland, an adaptive baseball field. From the club\'s Facebook page.'] },
     { id: 'spooktober', tag: 'Champions', when: 'Fall 2026', title: '10U Davies opens the 2027 season with a Spooktober title', img: 'champs/27-10u-davies-spooktober',
       body: ['The first banner of the 2027 season belongs to 10U Davies, champions of the Legacy Spooktober tournament.', 'It is the latest entry in the Champions Circle, which now lists 23 tournament and league titles and 16 runner-up finishes since the 2025 season.'] },
     { id: 'rosters', tag: 'Club', when: '2027 season', title: 'Fifteen teams set for 2027, with two spots still open', img: 'photos/banner-line',
@@ -274,7 +276,7 @@ window.OC = {
 
   photos: [
     ['photos/celebrate', 'Chargers celebrate'], ['photos/lineup-backs', 'Lined up along the baseline'], ['photos/banner-line', 'In front of the club banner'],
-    ['photos/dugout', 'Dugout crew'], ['photos/team-dusk', 'Team photo at dusk'], ['photos/older-team', 'Team photo'],
+    ['photos/miracle-league', 'Chargers players volunteering at the Miracle League field, August 2026'], ['photos/dugout', 'Dugout crew'], ['photos/team-dusk', 'Team photo at dusk'], ['photos/older-team', 'Team photo'],
     ['photos/mound', 'Meeting between innings'], ['photos/coach-talk', 'Talk at the dugout']
   ]
 };
