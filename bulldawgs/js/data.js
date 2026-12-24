@@ -9,6 +9,7 @@ window.BDC = {
     phone: '650-267-3678',
     email: 'alfonsojoo@yahoo.com',
     gear: 'https://shop.gearupwithus.com/bulldawgs-basketball-club',
+    facebook: 'https://www.facebook.com/profile.php?id=100062979741588',
     aauCode: 'UQQ5GQGVU',
     aauFee: 24,
     home: { name: 'City College of San Francisco, Wellness Center', addr: '50 Frida Way, San Francisco, CA', note: 'Across from Lick-Wilmerding High School on Ocean Avenue' }

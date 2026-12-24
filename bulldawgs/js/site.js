@@ -88,7 +88,7 @@
   function footer() {
     return '<footer class="ft"><div class="wrap"><div class="ft__row">' +
       '<a class="ft__logo" href="index.html" aria-label="Home">' + mark('ft__mark') + '</a>' +
-      '<div class="ft__links">' + NAV.concat(MORE).map(function (n) { return '<a href="' + n[0] + '">' + n[1] + '</a>'; }).join('') + '<a href="' + C.gear + '" target="_blank" rel="noopener">Dawgs Gear</a></div>' +
+      '<div class="ft__links">' + NAV.concat(MORE).map(function (n) { return '<a href="' + n[0] + '">' + n[1] + '</a>'; }).join('') + '<a href="' + C.gear + '" target="_blank" rel="noopener">Dawgs Gear</a><a href="' + C.facebook + '" target="_blank" rel="noopener">Facebook</a></div>' +
       '<p class="ft__reach">' + esc(C.contact) + '<br><a href="' + tel(C.phone) + '">' + C.phone + '</a><br><a href="mailto:' + C.email + '">' + C.email + '</a></p>' +
       '</div><p class="ft__note">Sample site built for BullDawgs Basketball Club by Main Line Web Design. Not the club\'s official site.</p></div></footer>';
   }
@@ -128,13 +128,13 @@
   var P = {};
 
   P.home = function () {
-    var art = M.hero ? '<div class="hero__pic">' + pic(M.hero, '4/3').replace('loading="lazy"', 'fetchpriority="high"') + '<p class="hero__cap">Sample photo. Your game photos go here.</p></div>' :
+    var art = M.hero ? '<div class="hero__pic">' + pic(M.hero).replace('loading="lazy"', 'fetchpriority="high"') + '<p class="hero__cap">With the hardware. An older photo from the club\'s Facebook page.</p></div>' :
       '<div class="hero__art"><div class="crest' + (M.logo ? ' crest--logo' : '') + '"><div class="crest__d"></div>' +
       (M.logo ? '<img class="crest__logo" src="' + M.logo + '" alt="BullDawgs Basketball Club logo" width="' + M.logoW + '" height="' + M.logoH + '" fetchpriority="high">' : '<div class="crest__t"><i>Dawgs Club</i><b>30</b><span>1996 to 2026</span></div>') +
       '</div></div>';
     var recent = D.alumni.filter(function (a) { return a.y === 2026; });
     return '<section class="hero' + (M.hero ? ' hero--photo' : '') + '"><div class="wrap hero__in">' + art +
-      '<div class="hero__txt">' + eyebrow('San Francisco &middot; Pacific AAU club since 1996', 'eyebrow--sky') +
+      '<div class="hero__txt">' + (M.hero && M.logo ? '<img class="hero__logo" src="' + M.logo + '" alt="BullDawgs logo" width="' + M.logoW + '" height="' + M.logoH + '">' : '') + eyebrow('San Francisco &middot; Pacific AAU club since 1996', 'eyebrow--sky') +
       '<h1>BullDawgs <span>Basketball Club</span></h1>' +
       '<p class="hero__p">AAU club basketball for boys and girls, kindergarten through high school. Home floor: City College of San Francisco. Thirty years in, the goal has not changed: skilled, confident players who are ready for varsity and beyond.</p>' +
       '<div class="btns"><a class="btn btn--sky" href="tryouts.html">Winter tryouts</a><a class="btn btn--line" href="tournaments.html">Tournament Series</a></div>' +
@@ -366,9 +366,9 @@
 
   P.photos = function () {
     var g = (M.gallery || []);
-    return ph('Photos', g.length ? 'Sample photos showing how the wall looks. The club\'s own pictures replace these. Tap to open.' : 'The photo wall.') +
+    return ph('Photos', g.length ? 'Older photos from the club\'s Facebook page. Tap to open.' : 'The photo wall.') +
       sec('', g.length ? '<div class="gal">' + g.map(function (x) { return '<figure>' + pic(x, null, '', true) + (x.cap ? '<figcaption>' + esc(x.cap) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div>' :
-        '<div class="empty"><div class="crest crest--sm" aria-hidden="true"><div class="crest__d"></div><div class="crest__t"><i>Dawgs Club</i><b>30</b><span>1996 to 2026</span></div></div><h2>Game photos go here</h2><p>Team pictures, tournament weekends and thirty years of Dawgs. This sample was built without the club\'s photo library, so the wall is waiting for the real thing.</p></div>') +
+        '<div class="empty"><h2>Photos are on the way</h2></div>') +
       cta('Got a great shot?', 'Parents and coaches can send photos to the club.', ['contact.html', 'Contact'], null);
   };
 
@@ -382,7 +382,7 @@
       sec('', '<div class="two"><div><div class="reach"><p class="ccard__r">Club and tournament contact</p><h2>' + C.contact + '</h2>' +
         '<a class="reach__a" href="' + tel(C.phone) + '">' + ICON.phone + '<span>' + C.phone + '</span></a><a class="reach__a" href="mailto:' + C.email + '">' + ICON.mail + '<span>' + C.email + '</span></a>' +
         '<a class="reach__a" href="' + map(C.home.addr) + '" target="_blank" rel="noopener">' + ICON.pin + '<span>' + C.home.name + '<br>' + C.home.addr + '</span></a></div>' +
-        '<ul class="tags tags--lg" style="margin-top:22px"><li><a href="tryouts.html#signup">Tryout sign up</a></li><li><a href="tournaments.html#enter">Enter a team</a></li><li><a href="' + C.gear + '" target="_blank" rel="noopener">Dawgs Gear</a></li></ul></div>' +
+        '<ul class="tags tags--lg" style="margin-top:22px"><li><a href="tryouts.html#signup">Tryout sign up</a></li><li><a href="tournaments.html#enter">Enter a team</a></li><li><a href="' + C.gear + '" target="_blank" rel="noopener">Dawgs Gear</a></li><li><a href="' + C.facebook + '" target="_blank" rel="noopener">Facebook</a></li></ul></div>' +
         '<form class="form form--light form--card" id="conForm" novalidate><h3 class="h-sm" style="margin-top:0">Send a note</h3>' + field('cn', 'Your name', 'text', 'autocomplete="name" required') + field('ce', 'Email', 'email', 'autocomplete="email" required') + select('ct', 'About', ['Tryouts and evaluations', 'Tournament Series', 'High School Girls', 'Something else']) +
         '<div class="fld"><label for="cm">Message</label><textarea id="cm" rows="4" required></textarea></div><p class="err" id="conErr" hidden></p><button class="btn btn--ink btn--full" type="submit">Send</button>' + formNote().replace('form__note', 'form__note form__note--light') + '</form></div>');
   };
