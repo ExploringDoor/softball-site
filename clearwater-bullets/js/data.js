@@ -140,7 +140,7 @@ window.CB = {
       body: ['Clearwater Bullets Erbrick won the USSSA CF Party in Kissimmee on November 14 and 15, finishing the weekend 6-2.', 'USSSA lists five Bullets wins on Sunday, November 15, including a 5-3 win over Tampa Mustangs Ohana 14U. The team is 14-4 this fall, registered in 14 & Under A.'] },
     { id: 'southern-star', date: 'September 27, 2026', title: 'Klinefelter 18U sweeps the Southern Star Showcase at home', team: 'klinefelter-18u',
       body: ['Clearwater Bullets Klinefelter went 6-0 to win the 7-Inning Southern Star Showcase in Clearwater, September 25 to 27.', 'The weekend included a 10-9 win over Impact Gollin 16U and a 4-0 shutout of Batbusters Roberts 18U on the final day.'] },
-    { id: 'commits', date: 'Fall 2026', title: 'Three Bullets seniors are committed', team: 'klinefelter-18u', link: ['commits.html', 'See the commits'],
+    { id: 'commits', date: 'Fall 2026', title: 'Bullets seniors are committed', team: 'klinefelter-18u', link: ['commits.html', 'See the commits'],
       body: ['The Klinefelter 18U roster flyer lists members of the class of 2027 as committed, including Madyson Whitaker (West Alabama) and Alexis Rosado (State College of Florida).'] }
   ]
 };
