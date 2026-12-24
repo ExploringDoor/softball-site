@@ -10,9 +10,14 @@ window.WA = (function () {
     officialSite: 'https://www.washingtonangelsfastpitch.com',
     recruits: 'https://sportsrecruits.com/organization/washingtonangels',
     commitsUrl: 'https://sportsrecruits.com/committed/washingtonangels',
-    // Photo slots. Leave empty until real club photos are added. Each: { src, alt, pos }
-    heroPhoto: null,
-    photos: []
+    facebook: 'https://www.facebook.com/WashingtonAngelsGold',
+    // REAL club photos, from the club's Facebook page. Each: { src, alt, cap, w, h } (w and h are the file's pixels, so nothing is cropped)
+    heroPhoto: { src: 'img/fb/team-red.webp', alt: 'Nine Washington Angels players in red jerseys lined up in an indoor cage', cap: 'At the TNJ Arizona Fall Invitational', w: 1180, h: 764 },
+    schedulePhoto: { src: 'img/fb/helmets-wide.webp', alt: 'Angels helmets and gloves lined up in front of players warming up', cap: 'Helmets and gloves lined up during warmups', w: 1000, h: 505 },
+    photos: [
+      { src: 'img/fb/team-red.webp', alt: 'Nine Washington Angels players in red jerseys lined up in an indoor cage', cap: 'At the TNJ Arizona Fall Invitational', w: 1180, h: 764 },
+      { src: 'img/fb/helmets.webp', alt: 'Angels helmets and gloves lined up in front of players warming up', cap: 'Helmets and gloves lined up during warmups', w: 1158, h: 808 }
+    ]
   };
 
   /* ---------- Staff (REAL: SportsRecruits organization page, Staff section) ---------- */

@@ -30,7 +30,7 @@
   function footer() {
     return '<footer class="foot"><div class="wrap"><div class="fl">' +
       NAV.map(function (n) { return '<a href="' + n[0] + '">' + n[1] + '</a>'; }).join('') + '</div>' +
-      '<div class="fl"><a href="' + D.club.officialSite + '" rel="noopener">Official club site</a><a href="' + D.club.recruits + '" rel="noopener">SportsRecruits</a></div>' +
+      '<div class="fl"><a href="' + D.club.officialSite + '" rel="noopener">Official club site</a><a href="' + D.club.recruits + '" rel="noopener">SportsRecruits</a><a href="' + D.club.facebook + '" rel="noopener">Facebook</a></div>' +
       '<p>Sample site built for Washington Angels Fastpitch by Main Line Web Design. Not the club\'s official site.</p></div></footer>';
   }
   function ptitle(h, p, crumb) {
@@ -74,9 +74,9 @@
     var c27 = D.commits.filter(function (c) { return c.year === 2027; });
     var d1 = D.commits.filter(function (c) { return c.div === 'NCAA DI'; });
     var hp = D.club.heroPhoto;
-    return '<section class="hero">' +
-      (hp ? '<div class="hero-photo"><img src="' + hp.src + '" alt="' + esc(hp.alt) + '" style="object-position:' + (hp.pos || '50% 30%') + '"></div>'
-        : '<div class="hero-logo"><img src="img/logo-white.png" alt="Washington Angels Fastpitch logo" width="716" height="704"></div>') +
+    return '<section class="hero' + (hp ? ' has-photo' : '') + '">' +
+      (hp ? '<figure class="hero-photo"><img src="' + hp.src + '" alt="' + esc(hp.alt) + '" width="' + hp.w + '" height="' + hp.h + '"><figcaption>' + esc(hp.cap) + '</figcaption></figure>' : '') +
+      ('<div class="hero-logo"><img src="img/logo-white.png" alt="Washington Angels Fastpitch logo" width="716" height="704"></div>') +
       '<div class="hero-band"><div class="wrap"><p class="kicker">West Richland, Washington</p>' +
       '<h1><em>Angels</em><span>Fastpitch</span></h1>' +
       '<p class="lead">Girls travel softball from the Tri-Cities. Six teams from 14U to 18U, and ' + D.commits.length + ' college commitments on the board since 2014.</p>' +
@@ -207,11 +207,13 @@
   };
 
   P.schedule = function () {
+    var sp = D.club.schedulePhoto;
     return ptitle('Schedule', 'Where the Angels play. Summer 2027 is on the calendar, and the full 2026 season is below.') +
       '<section class="sec dark"><div class="wrap">' + halo() + '<h2>Summer <i>2027</i></h2><div class="ev">' + D.upcoming.map(evRow).join('') + '</div>' +
       '<p class="src">More 2027 dates get added as the club posts them.</p></div></section>' +
-      '<section class="sec"><div class="wrap">' + halo() + '<h2>2026 <i>season</i></h2><p class="sub">' + D.season2026.length + ' events from June through November. Pick a team to see its weekends.</p>' +
-      '<div class="chips" id="st"><button class="chip on" data-t="">All teams</button>' + D.teams.map(function (t) { return '<button class="chip" data-t="' + t.key + '">' + esc(t.name) + '</button>'; }).join('') + '</div>' +
+      '<section class="sec"><div class="wrap"><div class="two"><div>' + halo() + '<h2>2026 <i>season</i></h2><p class="sub">' + D.season2026.length + ' events from June through November. Pick a team to see its weekends.</p>' +
+      '<div class="chips" id="st"><button class="chip on" data-t="">All teams</button>' + D.teams.map(function (t) { return '<button class="chip" data-t="' + t.key + '">' + esc(t.name) + '</button>'; }).join('') + '</div></div>' +
+      (sp ? '<figure class="mood"><img src="' + sp.src + '" alt="' + esc(sp.alt) + '" width="' + sp.w + '" height="' + sp.h + '" loading="lazy"><figcaption>' + esc(sp.cap) + '</figcaption></figure>' : '') + '</div>' +
       '<div class="ev" id="slist">' + D.season2026.map(evRow).join('') + '</div>' +
       '<p class="src">Events as listed on the six team pages on SportsRecruits. Results shown on this site are highlights: titles and top finishes get posted here after each weekend. The club has not published 2026 scores on the pages this sample was built from.</p></div></section>' +
       '<section class="sec mist"><div class="wrap two"><div>' + halo() + '<h2>National <i>stage</i></h2><p class="sub">Championship and showcase events on the club\'s calendar, year by year.</p>' +
@@ -272,7 +274,7 @@
     var st = D.staff.filter(function (s) { return s.img; });
     var ph = D.club.photos || [];
     return ptitle('Photos', 'Game days, team pictures and the people in the dugout.') +
-      (ph.length ? '<section class="sec"><div class="wrap">' + halo() + '<h2>Game <i>days</i></h2><div class="pgrid" style="margin-top:16px">' + ph.map(function (p) { return '<button class="wide" data-src="' + p.src + '" data-cap="' + esc(p.alt) + '"><img src="' + p.src + '" alt="' + esc(p.alt) + '" loading="lazy" style="object-position:' + (p.pos || '50% 30%') + '"></button>'; }).join('') + '</div></div></section>' : '') +
+      (ph.length ? '<section class="sec"><div class="wrap">' + halo() + '<h2>The <i>Angels</i></h2><p class="sub">Tap a picture to open it.</p><div class="tphotos pgal">' + ph.map(function (p) { return '<button style="--r:' + (p.w / p.h).toFixed(3) + '" data-src="' + p.src + '" data-cap="' + esc(p.cap) + '"><img src="' + p.src + '" alt="' + esc(p.alt) + '" width="' + p.w + '" height="' + p.h + '"><span>' + esc(p.cap) + '</span></button>'; }).join('') + '</div><p class="src">From the <a href="' + D.club.facebook + '" rel="noopener">club\'s Facebook page</a>.</p></div></section>' : '') +
       '<section class="sec mist"><div class="wrap">' + halo() + '<h2>The <i>staff</i></h2><p class="sub">Tap a picture to open it.</p><div class="pgrid">' +
       st.map(function (s) { return '<button data-src="' + s.img + '" data-cap="' + esc(s.name + ', ' + s.role) + '"><img src="' + s.img + '" alt="' + esc(s.name) + '" loading="lazy" style="object-position:' + (s.pos || '50% 20%') + '"><span>' + esc(s.name) + '</span></button>'; }).join('') +
       '<button data-src="img/logo-white.png" data-cap="Washington Angels Fastpitch logo" style="background:#fff;border:1px solid var(--line)"><img src="img/logo-white.png" alt="Washington Angels logo" style="object-fit:contain;padding:14px"></button>' +
@@ -305,7 +307,7 @@
       '<div><label for="cw">I am a</label><select id="cw"><option>Parent or player</option><option>College coach</option><option>Tournament director</option><option>Sponsor</option></select></div>' +
       '<div><label for="cm">Message</label><textarea id="cm" required></textarea></div><p class="err" id="conErr" hidden></p><div><button class="btn" type="submit">Send message</button></div></form><div id="conDone"></div></div>' +
       '<div><div class="card"><h3>The club</h3><ul class="list"><li><b>Home</b>West Richland, Washington</li><li><b>Plays in</b>Pasco, Richland and Kennewick</li><li><b>Ages</b>14U, 16U and 18U</li><li><b>Directors</b>Robert Benson and Dan Barcomb</li></ul></div>' +
-      '<div class="card" style="margin-top:14px"><h3>Elsewhere</h3><p><a class="more" href="' + D.club.officialSite + '" rel="noopener">Official club site</a></p><p style="margin:0"><a class="more" href="' + D.club.recruits + '" rel="noopener">Club page on SportsRecruits</a></p></div></div></div></section>';
+      '<div class="card" style="margin-top:14px"><h3>Elsewhere</h3><p><a class="more" href="' + D.club.officialSite + '" rel="noopener">Official club site</a></p><p><a class="more" href="' + D.club.recruits + '" rel="noopener">Club page on SportsRecruits</a></p><p style="margin:0"><a class="more" href="' + D.club.facebook + '" rel="noopener">Facebook</a></p></div></div></div></section>';
   };
 
   /* ---------------- render ---------------- */
@@ -353,7 +355,7 @@
   }
   if (page === 'photos') {
     var lb = document.getElementById('lb');
-    document.querySelectorAll('.pgrid button').forEach(function (b) {
+    document.querySelectorAll('.pgrid button, .pgal button').forEach(function (b) {
       b.addEventListener('click', function () { document.getElementById('lbi').src = b.getAttribute('data-src'); document.getElementById('lbi').alt = b.getAttribute('data-cap'); document.getElementById('lbc').textContent = b.getAttribute('data-cap'); lb.classList.add('open'); });
     });
     var close = function () { lb.classList.remove('open'); };
