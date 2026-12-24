@@ -32,6 +32,14 @@ export const jerseys = {
   "55": [{"name": "Max Harris", "years": "2019 to 2021"}],
 };
 
+// Photos shown when one of these numbers is picked. All from Cobb County School District stories.
+export const jerseyPhotos = [
+  { nums: ["0", "4"], src: "/photos/retired-banners.jpg", w: 1400, h: 786, alt: "The retired number banners of Jaylen Brown (0) and Isaiah Collier (4) on the gym wall", caption: "Numbers 0 and 4 on the gym wall. Photo: Cobb County School District." },
+  { nums: ["0"], src: "/photos/brown-jersey-night.jpg", w: 512, h: 900, alt: "Jaylen Brown looks down at his framed white Wheeler No. 0 jersey", caption: "Jaylen Brown with his framed No. 0, January 16, 2026. Photo: Cobb County School District." },
+  { nums: ["0"], src: "/photos/jaylen-brown-wheeler.jpg", w: 886, h: 498, alt: "Jaylen Brown in a white Wildcats No. 0 uniform during a high school game", caption: "Jaylen Brown as a Wildcat. Photo provided by the Wheeler Hall of Fame." },
+  { nums: ["4"], src: "/photos/collier-jersey-night.jpg", w: 890, h: 709, alt: "Isaiah Collier holds his framed gold Wheeler No. 4 jersey with Utah Jazz teammates behind him", caption: "Isaiah Collier with his framed No. 4 and his Utah Jazz teammates, February 2026. Photo: Cobb County School District." },
+];
+
 export const retired = [
   { num: "0", name: "Jaylen Brown", year: 2026 },
   { num: "4", name: "Isaiah Collier", year: 2026 },

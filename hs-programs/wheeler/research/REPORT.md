@@ -268,3 +268,53 @@ Corrections to Phase 1:
 
 - **Class and region, re-opened today.** The March 2026 title was Class 6A: the GHSA champions table (https://www.ghsa.net/node/166) lists Wheeler in the 6A column for 2026 (6A is the top column that year), and Cobb Schools calls it the "GHSA 6A state championship". For 2026-27 Wheeler is in Region 5-AAAAAAA (Class 7A, 8 teams: Cherokee, Etowah, Marietta, North Cobb, North Paulding, Paulding County, Walton, Wheeler) on the GHSA's own page https://www.ghsa.net/2026-2027-region-alignments ; the GHSA results page and MaxPreps agree. Both statements on the site are true. The history page and the standings page now say so in a sentence.
 - **Dates worked out from Instagram post order are gone from the site.** No. 33's retirement and the 1,000 point milestone now read "2026-27 season" (or no date) everywhere: record book, all time greats, who wore it, history, news.
+
+## 19. Photo pass (Dec 24, 2026): alumni and championship pictures
+
+Originals are in `_work/alumni_src/` and `_work/champ_src/`; site copies in `public/photos/` and `public/photos/alumni/` (portraits 400x500). robots.txt read for every host before downloading.
+
+| Person or title | Photo | Source |
+|---|---|---|
+| Colben Landrew | yes | UConn roster page https://uconnhuskies.com/sports/mens-basketball/roster (lists Wheeler (Ga.)) |
+| Tylis Jordan | yes | Georgia Tech bio page https://ramblinwreck.com/sports/m-baskbl/roster/player/tylis-jordan (names Wheeler) |
+| Arrinten Page | yes | Providence roster page https://friars.com/sports/mens-basketball/roster (Wheeler High School '23) |
+| Jelani Hamilton | yes | Florida Atlantic roster page https://fausports.com/sports/mens-basketball/roster (last school Wheeler) |
+| Jacob Taylor | yes | Charleston Southern roster page https://csusports.com/sports/mens-basketball/roster (Wheeler HS) |
+| Jaron Saulsberry | yes | Ole Miss roster page https://olemisssports.com/sports/mens-basketball/roster (Wheeler) |
+| Amare James | yes | Clemson bio page https://clemsontigers.com/sports/mens-basketball/roster/player/amare-james (High School Wheeler) |
+| Josh Hill | no | Oakland's headshot sits under /images/ on goldengrizzlies.com, which its robots.txt disallows |
+| Jaylen Brown | yes | Commons, Hameltion, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Celtics_at_Wizards_2024-12-015_(cropped)_(cropped).jpg |
+| JJ Hickson | yes | Commons, Keith Allison, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:JJHickson.jpg |
+| DeQuan Jones | yes | Commons, Mike (Flickr), CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:DeQuan_Jones,_Washington_at_Orlando_033.jpg |
+| Charles Mitchell | yes | Commons, SneakinDeacon, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Charles_Mitchell_Maryland.jpg (small and a little soft) |
+| E.J. Montgomery | yes | Commons, Thomas Savoja, CC BY 2.0, https://commons.wikimedia.org/wiki/File:E.J._Montgomery.jpg |
+| Jordan Usher | yes | Commons, Zafer, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Jordan_Usher_8_Esenler_Erokspor_(basketball)_20261003_(2)_(cropped).JPG |
+| Jermareo Davidson | yes | Cobb Schools, 2024 hall of fame story https://www.cobbk12.org/_ci/p/94271 (name tag reads Jermareo Davidson; no watermark) |
+| Sharaud Curry | yes | Cobb Schools, 2026 hall of fame story https://www.cobbk12.org/sports/wheeler-hof-class-of-2026-spans-decades.125951 (poster reads Sharaud Curry; no watermark) |
+| Shareef Abdur-Rahim | no | Commons lead photo is a still from a YouTube video (not allowed); the two free photos of him are 185 and 130 pixels wide with the face too small. The Cobb Sports jersey retirement picture is a graphic |
+| Isaiah Collier | no | Nothing on Commons (the Commons category by that name is a jazz musician). Cobb Schools photos of his jersey night all carry the district watermark |
+| Richard Howell | no | Commons photo (CC BY-SA 2.0) shows him from behind on a layup, no face |
+| Romello White | no | Commons photo shows his back only |
+| Darius Perry | no | A CC BY-SA 2.0 Commons photo exists (SneakinDeacon) but Wikimedia refused the download three times (rate limit) |
+| Jelan Kendrick, Jordan Tucker, D.A. Layne | no | No Commons photo, no school photo found |
+| 2026 title | yes | Wheeler Athletic Association boys basketball page (team with trophy and GHSA Champions sign; same uniforms and people as the Cobb Schools 2026 title photos) |
+| 2025 title | yes | Cobb Schools, cover photo of https://www.cobbk12.org/_ci/p/110338 (no watermark) |
+| 2023 title | yes | Cobb Schools, photo in https://www.cobbk12.org/_ci/p/81285 (no watermark; team photo only) |
+| 2021, 2020, 2015 and earlier titles | no | No Cobb Schools or school page story with a photo found for those titles; nothing on Commons |
+| Banners in the gym, retired number banners | no | The only photos (Cobb Schools, Feb 2026) carry the district watermark |
+
+Decisions for the lead:
+- **Cobb Schools watermark.** Ten 2026 title photos, the Jaylen Brown and Isaiah Collier jersey nights, the retired number banners (0 and 4 on the gym wall) and Colben Landrew's commitment are all on cobbk12.org at 1600px, but each has a small "Cobb County School District" mark in the corner. PHOTOS.md says no watermark, so none is used. They are saved in `_work/champ_src/` if the lead rules the district's own mark is acceptable.
+- **A Jaylen Brown high school photo** (No. 0 in a Wheeler uniform, no watermark) is on the Cobb Schools 2026 hall of fame story with the line "photos provided by Wheeler High School Athletics Hall of Fame". Not used because the original photographer is unknown; saved as `_work/champ_src/hof26_brown1.jpg`.
+- **Sidearm roster sites** (UConn, Providence, FAU, Charleston Southern, Ole Miss): each college's own robots.txt disallows /images/ on its own host, but the headshots on the roster pages are served from images.sidearmdev.com, which has no robots.txt. I downloaded from that host. Georgia Tech and Clemson allow everything.
+- **Second Instagram batch (`_work/ig2/`)**: 11 files, all graphics (store flyer, Atlanta Tipoff Club cards, 6A All State cards). None usable as a photo.
+
+## 20. Photo pass, round two (lead's ruling: Cobb County School District photos are allowed with the district mark)
+
+Added from `_work/champ_src/`, each captioned "Photo: Cobb County School District":
+- 2026 title: Amare James (11) with the state trophy (`t26_5709`) and Colben Landrew's dunk in the final (`t26_5182`), beside the 2026 title on Championships and in Photos. The team photo beside the title stays the Wheeler Athletic Association one (the whole team). Left out: `t26_5643`, `t26_5692` and `t26_5635` (the photographer's framing cuts heads at the edges) and the action frames centred on the opponent.
+- Retired number banners 0 and 4 on the gym wall (`collier_07683`): Championships ("Also on the wall"), Who Wore It (numbers 0 and 4) and Photos.
+- Jaylen Brown's jersey night: Brown with his framed No. 0 (`brown_06535`, the black side bars cropped off) on Who Wore It and Photos; Brown speaking to the school (`brown_06527`) in Photos.
+- Isaiah Collier's jersey night (`collier_07694`, cropped to the group): Who Wore It (number 4) and Photos. His portrait is a crop of the same photo, 154x192 pixels, so it is small but clean. `collier_07668` is not used (a young child is in the frame).
+- Jaylen Brown in his Wheeler No. 0 uniform (`hof26_brown1`): Who Wore It (number 0) and Photos, captioned "Photo provided by the Wheeler Hall of Fame".
+- Darius Perry: retried once more, Wikimedia answered 429 again. Still no photo.

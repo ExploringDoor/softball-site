@@ -1,7 +1,7 @@
 // Who wore it: pick a number, see everyone who wore it.
 import { useState } from "react";
 import { site } from "../data/site";
-import { jerseys, retired, jerseysNote } from "../data/jerseys";
+import { jerseys, retired, jerseysNote, jerseyPhotos } from "../data/jerseys";
 import { PageHead, Section } from "../shared/ui";
 import { pageOn, plural } from "../lib/derive";
 
@@ -27,6 +27,16 @@ export default function JerseysPage() {
             </div>
           </div>
         </div>
+        {(jerseyPhotos || []).filter((ph) => ph.nums.includes(num)).length > 0 && (
+          <div className="road-more jersey-photos">
+            {jerseyPhotos.filter((ph) => ph.nums.includes(num)).map((ph) => (
+              <figure key={ph.src}>
+                <img src={ph.src} alt={ph.alt} loading="lazy" width={ph.w} height={ph.h} />
+                <figcaption>{ph.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
         {retired.length > 0 && <p className="note">Retired numbers: {retired.map((r) => `${r.num} (${r.name}, ${r.year})`).join(", ")}.</p>}
         {jerseysNote && <p className="small muted" style={{ marginTop: 10 }}>{jerseysNote}</p>}
         <div className="btn-row">{pageOn("roster") && <a className="btn btn-line" href="/roster">This season's roster</a>}{pageOn("alumni") && <a className="btn btn-line" href="/alumni">All time greats</a>}</div>

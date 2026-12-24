@@ -1,7 +1,7 @@
 // Championships: the banner wall, then every title in a table.
 import { useState } from "react";
 import { site } from "../data/site";
-import { titles, levels, deepRuns, roads, titleNotes } from "../data/titles";
+import { titles, levels, deepRuns, roads, titleNotes, wallPhoto } from "../data/titles";
 import { PageHead, Section, Stats, Empty, Filter, Banner } from "../shared/ui";
 import { titlesOf, titleCounts, levelOf, pageOn, hasGames } from "../lib/derive";
 
@@ -65,6 +65,16 @@ export default function ChampionshipsPage() {
                     <figcaption>{t.photo.caption}</figcaption>
                   </figure>
                 )}
+                {(t.more || []).length > 0 && (
+                  <div className="road-more">
+                    {t.more.map((ph) => (
+                      <figure key={ph.src}>
+                        <img src={ph.src} alt={ph.alt} loading="lazy" width={ph.w} height={ph.h} />
+                        <figcaption>{ph.caption}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -72,6 +82,12 @@ export default function ChampionshipsPage() {
       )}
       {titleNotes && titleNotes.length > 0 && (
         <Section title="Also on the wall" narrow>
+          {wallPhoto && wallPhoto.src && (
+            <figure className="road-photo" style={{ marginBottom: 18 }}>
+              <img src={wallPhoto.src} alt={wallPhoto.alt} loading="lazy" width={wallPhoto.w} height={wallPhoto.h} />
+              <figcaption>{wallPhoto.caption}</figcaption>
+            </figure>
+          )}
           <ul className="plain">{titleNotes.map((n) => <li key={n}>{n}</li>)}</ul>
         </Section>
       )}

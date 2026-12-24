@@ -18,11 +18,15 @@ export const titles = [
   { year: 2020, season: "2019-20", level: "state", cls: "Class 7A", coach: "Larry Thompson", record: "24-7", opponent: "Grayson", score: "60-59", site: "Macon Coliseum", date: "March 7, 2020" },
   { year: 2021, season: "2020-21", level: "state", cls: "Class 6A", coach: "Larry Thompson", record: "27-5", opponent: "Kell", score: "71-61", site: "Macon Coliseum", date: "March 12, 2021" },
   { year: 2023, season: "2022-23", level: "state", cls: "Class 7A", coach: "Larry Thompson", record: "27-7", opponent: "Cherokee", score: "78-58", site: "Macon Coliseum", date: "March 11, 2023",
-    photo: { src: "/photos/title-2023-macon.jpg", w: 1066, h: 798, alt: "The 2023 Wheeler team, coaches and staff with the trophy and the GHSA Champions sign on the Macon Coliseum floor", caption: "2023 state champions, Macon Coliseum. Photo: Cobb Schools." } },
+    photo: { src: "/photos/title-2023-macon.jpg", w: 1066, h: 798, alt: "The 2023 Wheeler team, coaches and staff with the trophy and the GHSA Champions sign on the Macon Coliseum floor", caption: "2023 state champions, Macon Coliseum. Photo: Cobb County School District." } },
   { year: 2025, season: "2024-25", level: "state", cls: "Class 6A", coach: "Larry Thompson", record: "29-3", opponent: "Newton", score: "61-56", site: "Macon Coliseum", date: "March 8, 2025",
-    photo: { src: "/photos/title-2025-macon.jpg", w: 986, h: 555, alt: "The 2025 Wheeler team in white uniforms with the trophy under the GHSA Champions sign at the Macon Coliseum", caption: "2025 state champions, Macon Coliseum. Photo: Cobb Schools." } },
+    photo: { src: "/photos/title-2025-macon.jpg", w: 986, h: 555, alt: "The 2025 Wheeler team in white uniforms with the trophy under the GHSA Champions sign at the Macon Coliseum", caption: "2025 state champions, Macon Coliseum. Photo: Cobb County School District." } },
   { year: 2026, season: "2025-26", level: "state", cls: "Class 6A", coach: "Larry Thompson", record: "27-6", opponent: "Pebblebrook", score: "62-52", site: "Macon Coliseum", date: "March 14, 2026",
-    photo: { src: "/photos/state-champions-macon.jpg", w: 640, h: 402, alt: "The 2026 Wheeler team, coaches and staff with the trophy and the GHSA Champions sign on the Macon Coliseum floor", caption: "2026 state champions, Macon Coliseum. Photo: Wheeler Athletic Association." } },
+    photo: { src: "/photos/state-champions-macon.jpg", w: 640, h: 402, alt: "The 2026 Wheeler team, coaches and staff with the trophy and the GHSA Champions sign on the Macon Coliseum floor", caption: "2026 state champions, Macon Coliseum. Photo: Wheeler Athletic Association." },
+    more: [
+      { src: "/photos/title-2026-trophy.jpg", w: 1400, h: 787, alt: "Amare James, No. 11, holds the state championship trophy between two members of the Wheeler staff", caption: "Amare James (11) with the state championship trophy, March 14, 2026. Photo: Cobb County School District." },
+      { src: "/photos/title-2026-landrew-dunk.jpg", w: 900, h: 1599, alt: "Colben Landrew, No. 3, rises for a dunk in the 2026 state final", caption: "Colben Landrew (3) in the 2026 final: 29 points, 12 rebounds. Photo: Cobb County School District." },
+    ] },
 ];
 
 // The road to each title: every state tournament game, from the GHSBP brackets
@@ -40,6 +44,9 @@ export const roads = {
   2025: [["First round", "Colquitt County", "90-38"], ["Second round", "Chapel Hill", "76-56"], ["Quarterfinal", "Norcross", "80-50"], ["Semifinal", "Grayson", "68-53"], ["Final", "Newton", "61-56"]],
   2026: [["First round", "Osborne", "90-58"], ["Second round", "South Forsyth", "98-45"], ["Quarterfinal", "North Gwinnett", "70-48"], ["Semifinal", "McEachern", "56-52"], ["Final", "Pebblebrook", "62-52"]],
 };
+
+// The retired number banners on the gym wall, shown with the notes below.
+export const wallPhoto = { src: "/photos/retired-banners.jpg", w: 1400, h: 786, alt: "Two navy and gold banners on the gym wall: Wheeler 0, Jaylen Brown, 2011-2015 and Wheeler 4, Isaiah Collier, 2019-2023", caption: "The retired numbers of Jaylen Brown and Isaiah Collier on the gym wall, February 2026. Photo: Cobb County School District." };
 
 // Other counts a source gives, shown under the banner wall.
 export const titleNotes = [
