@@ -1,0 +1,35 @@
+// Who wore it: pick a number, see everyone who wore it.
+import { useState } from "react";
+import { site } from "../data/site";
+import { jerseys, retired } from "../data/jerseys";
+import { PageHead, Section } from "../shared/ui";
+import { pageOn, plural } from "../lib/derive";
+
+export default function JerseysPage() {
+  const nums = Object.keys(jerseys).sort((a, b) => Number(a) - Number(b));
+  const [num, setNum] = useState(nums[0]);
+  const list = jerseys[num] || [];
+  const isRetired = retired.find((r) => r.num === num);
+  return (
+    <>
+      <PageHead id="jerseys" kicker="History" title="Who Wore It" sub={`Every number in ${site.schoolShort} basketball and the players who wore it.`} />
+      <Section>
+        <div className="jersey-pick" role="group" aria-label="Pick a number">
+          {nums.map((n) => <button type="button" key={n} className={n === num ? "on" : ""} aria-pressed={n === num} onClick={() => setNum(n)}>{n}</button>)}
+        </div>
+        <div className="jersey-show">
+          <div className="jersey-big" aria-hidden="true">{num}</div>
+          <div style={{ minWidth: 0 }}>
+            <div className="kicker">{isRetired ? `Retired in ${isRetired.year}` : plural(list.length, "player")}</div>
+            <h2 className="h2" style={{ margin: "8px 0 14px" }}>Number {num}</h2>
+            <div className="rows">
+              {list.map((p) => <div className="row" key={p.name + p.years}><div className="row-main"><div className="row-title">{p.name}</div>{p.note && <div className="row-meta">{p.note}</div>}</div><div className="row-end small-end">{p.years}</div></div>)}
+            </div>
+          </div>
+        </div>
+        {retired.length > 0 && <p className="note">Retired numbers: {retired.map((r) => `${r.num} (${r.name}, ${r.year})`).join(", ")}.</p>}
+        <div className="btn-row">{pageOn("roster") && <a className="btn btn-line" href="/roster">This season's roster</a>}{pageOn("alumni") && <a className="btn btn-line" href="/alumni">All time greats</a>}</div>
+      </Section>
+    </>
+  );
+}

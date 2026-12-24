@@ -1,0 +1,270 @@
+# Wheeler High School boys basketball (Marietta, GA): research report
+
+Researched Dec 24, 2026. Status marks: CONFIRMED = seen on a page opened today. CONFIRMED (WF) = the host blocks direct fetches (ajc.com, eastcobbnews.com), so the page was read through the WebFetch reader, not raw HTML. DERIVED = worked out from confirmed numbers, method stated. UNVERIFIED = search snippet or lead note only, stays off the site. No Internet Archive copies were needed, so nothing is marked ARCHIVE.
+
+Structured copy of everything below: `research/data.json` (built by `_work/bin/build_data.py` from the saved pages in `_work/pages/`).
+
+## 0. Sensitive, and things the lead must decide (read first)
+
+1. **Death in the head coach's family.** Coach Larry Thompson's son, Khalil Hardison, drowned in August 2022; the 2023 title season was dedicated to him and Isaiah Collier (Thompson's nephew) spoke about it after the final. Source: Cobb Schools, "Wildcats Win Another Title, This Time for Khalil", https://www.cobbk12.org/_ci/p/81285 CONFIRMED. I kept this OFF the site data (no moment, no press link, no mention). Lead decides whether the 2023 banner copy should stay plain ("State champions, 78-58 over Cherokee").
+2. **Forfeit in the 2025-26 record.** The 27-6 record includes a forfeit loss to Marietta on Feb 10, 2026. AJC: Wheeler won that game on the court but forfeited "as a penalty for playing too many games" (more than the 25 regular season games the GHSA allows). MaxPreps lists it "L 1-0 (FF)". Sources: https://www.ajc.com/sports/2026/03/uconn-signee-wills-wheeler-to-11th-state-championship/ and https://www.ajc.com/sports/2026/02/wheeler-boys-basketball-team-to-play-in-high-profile-post-season-tournament CONFIRMED (WF); https://www.maxpreps.com/ga/marietta/wheeler-wildcats/basketball/25-26/schedule/ CONFIRMED. It is a scheduling penalty, not a conduct matter. Suggest: show 27-6 (the school's own number) and list the game plainly as "Forfeit" in the results table, no hero use.
+3. **Amir Abdur-Rahim (class of 2000) died Oct 24, 2024** (Wikipedia). He is in the alumni list as a history row only: no photo, no feature.
+4. **Doug Lipscomb left after 2016-17. No cloud found.** Every source says he "stepped away" (NHSCA Hall of Fame, East Cobb News, AJC 2020). Two searches for investigation, suspension, sanctions, lawsuit or arrest tied to the program returned nothing beyond the forfeit above. The home gym is named for him, so he is safe to feature as history. He is NOT in the Wheeler Athletic Hall of Fame lists on the association site (not a problem, just do not claim it).
+5. **A mascot to keep out of visible text.** Grayson and Newton (both recent state tournament opponents) share a nickname that is on the banned word list (the male sheep). Never print an opponent mascot for them. data.json has been checked: zero hits for the banned words.
+6. **Kota Suttle Jr.** was on Wheeler rosters 2021-22 to 2024-25 but UNLV lists his last school as Southern California Academy. He is left out of the alumni list.
+7. **Name of the school.** Wikipedia records a 2020 to 2021 push to rename the school because of its namesake. Not basketball; keep the site on "Wheeler" and "Wildcats" and do not write out the namesake.
+8. **Coach's Greenforest title count is disputed** (see conflicts). Do not print a career title total or a Greenforest count. Five titles at Wheeler is solid.
+9. **Coach email**: the school prints Larry.Thompson@cobbk12.org on the Cobb athletic directory. Site rule says contact route is a sample form, so it is not in data.json.
+
+## 1. Identity
+
+| Fact | Value | Source | Status |
+|---|---|---|---|
+| School name | Wheeler High School (formal: Joseph Wheeler High School) | https://en.wikipedia.org/wiki/Wheeler_High_School_(Georgia) ; https://www.cobbk12.org/wheeler | CONFIRMED |
+| Mascot | Wildcats | same | CONFIRMED |
+| Colors | Navy, Gold and White | Wikipedia infobox | CONFIRMED |
+| Hex | Navy #0A1F3F, Gold #F3C414, White (also #EFBF03 gold and #001A41 navy in the association header mark) | sampled with Pillow from the logo files in `research/logo/` | DERIVED |
+| Address | 375 Holt Rd NE, Marietta, GA 30068 | MaxPreps, association site footer | CONFIRMED |
+| District | Cobb County School District | Wikipedia, cobbk12.org | CONFIRMED |
+| Opened | 1965 | Wikipedia; Cobb Schools HOF story ("since 1965") https://www.cobbk12.org/_ci/p/94271 | CONFIRMED |
+| Association, class | GHSA, Class 7A (AAAAAAA) in 2026-27, Region 5 | https://www.ghsa.net/schedule-ranking-view/boys-basketball/rankings/77 ("Wheeler AAAAAAA") ; MaxPreps ("AAAAAAA Region 5") | CONFIRMED |
+| Region opponents 2026-27 | North Paulding, Walton, Paulding County, North Cobb, Cherokee, Etowah, Marietta | MaxPreps schedule (games marked region) | CONFIRMED |
+| Gym | Douglas L. Lipscomb Gymnasium, "home of the Wheeler Wildcats basketball program". Cobb Schools also wrote "Wheeler Arena" in 2023 | https://www.cobbk12.org/_ci/p/120232 ; https://www.cobbk12.org/_ci/p/81285 | CONFIRMED |
+| Gym capacity, year opened | not found. Jaylen Brown (class of 2015) spoke of "the old gym with no AC"; the new school building opened Aug 2013 (Patch) | https://www.cobbk12.org/sports/wheeler-honors-nba-champ-jaylen-brown.123942 | GAP |
+| Program start | first state tournament team on record 1967 (GHSBP). First season not found | http://www.ghsbp.com/state/teams/wheeler.html | GAP |
+| Nike Elite | "Nike Elite HS" badge image sits on the association's boys basketball page; Thompson: "we are a Nike Elite team" | https://www.wheelerhighsports.org/Default.aspx?tabid=1931437 ; https://itgnext.com/?p=49441 | CONFIRMED |
+
+## 2. Seasons (40 rows in data.json, 34 with a record)
+
+Where each run came from:
+- **2005-06 to 2026-27 (22 seasons): MaxPreps season pages**, one page per season, every game with date, opponent, score and site (676 games saved in `gameLogs`, plus last season and this season). https://www.maxpreps.com/ga/marietta/wheeler-wildcats/basketball/25-26/schedule/ (swap the season). CONFIRMED. Region records come from the same headers.
+- **1967 to 2024 state tournament years: Georgia High School Basketball Project (GHSBP)** team page plus 35 bracket pages (every Wheeler state tournament game with date, site, score, and often the record entering the game). http://www.ghsbp.com/state/teams/wheeler.html and http://www.ghsbp.com/state/brackets/1994aaaab.html (pattern year + class + b). CONFIRMED. GHSBP is an independent newspaper research site, not the GHSA.
+- **Records before 2005-06 are DERIVED** from the bracket pages (record entering the last state game, plus that game) except 1994 (19-11), 2002 (27-3) and 2003 (30-2), which GHSBP prints as the champion's final record, and 1991-92 (4-20) and 1992-93 (15-12), which come from Lipscomb's NHSCA Hall of Fame bio https://nhscahof.com/?p=964.
+- **No record found** for 1966-67, 1971-72, 1973-74, 1976-77, 1997-98, 1999-00 (state tournament result only). **No data at all** for 1965-66, 1967-71, 1972-73, 1974-76, 1977-90, 1996-97 (did not reach the state tournament; no source lists them).
+
+| Season | Record | Region | Coach | Postseason |
+|---|---|---|---|---|
+| 1966-67 | n/a | | n/a | State opening round (lost to Druid Hills 58-50) |
+| 1971-72 | n/a | | Ken Brewer | State round of 16 |
+| 1973-74 | n/a | | Ken Brewer | State round of 16 |
+| 1976-77 | n/a | | Ken Brewer | State round of 16 |
+| 1990-91 | 24-5 (derived) | | Matt Miller | State quarterfinals (beat Brookwood 73-68, first state tournament win on record) |
+| 1991-92 | 4-20 | | n/a | none |
+| 1992-93 | 15-12 | | Doug Lipscomb (first season) | none |
+| 1993-94 | 19-11 | | Lipscomb | STATE CHAMPION (AAAA) |
+| 1994-95 | 26-8 (derived) | | Lipscomb | State runner-up |
+| 1995-96 | 30-1 (derived) | | Lipscomb | State semifinals; 30-0 entering |
+| 1997-98 | n/a | | Lipscomb | State round of 16 |
+| 1998-99 | 22-7 (derived) | | Lipscomb | State quarterfinals |
+| 1999-00 | n/a | | Lipscomb | State round of 16 |
+| 2000-01 | 26-5 (derived) | | Lipscomb | State quarterfinals |
+| 2001-02 | 27-3 | | Lipscomb | STATE CHAMPION (AAAAA) |
+| 2002-03 | 30-2 | | Lipscomb | STATE CHAMPION (AAAAA) |
+| 2003-04 | 23-5 (derived) | | Lipscomb | State first round |
+| 2004-05 | 31-1 (derived) | | Lipscomb | STATE CHAMPION (AAAAA) |
+| 2005-06 | 29-2 | 20-0 | Lipscomb | State semifinals |
+| 2006-07 | 22-7 | 10-0 | Lipscomb | State first round |
+| 2007-08 | 30-3 | 10-0 | Lipscomb | State runner-up |
+| 2008-09 | 25-7 MaxPreps / 26-7 GHSBP | 10-1 | Lipscomb | STATE CHAMPION (AAAAA) |
+| 2009-10 | 24-6 MaxPreps / 23-6 GHSBP | 10-2 | Lipscomb | State round of 16 |
+| 2010-11 | 23-7 MaxPreps / 22-6 GHSBP | 12-1 | Lipscomb | State quarterfinals |
+| 2011-12 | 17-11 | 11-1 | Lipscomb | State round of 16 |
+| 2012-13 | 19-9 MaxPreps / 21-9 GHSBP | 9-4 | Lipscomb | State semifinals |
+| 2013-14 | 28-6 | 13-1 | Lipscomb | State runner-up |
+| 2014-15 | 30-3 | 16-0 | Lipscomb | STATE CHAMPION (AAAAAA) |
+| 2015-16 | 23-6 MaxPreps / 22-6 GHSBP | 16-0 | Lipscomb | State first round |
+| 2016-17 | 21-9 | 7-3 | Lipscomb (last season) | State quarterfinals |
+| 2017-18 | 18-11 | 8-2 | Larry Thompson | State quarterfinals |
+| 2018-19 | 17-12 | 6-6 | Thompson | State round of 16 |
+| 2019-20 | 24-7 | 8-2 | Thompson | STATE CHAMPION (AAAAAAA) |
+| 2020-21 | 27-5 | 15-1 | Thompson | STATE CHAMPION (AAAAAA) |
+| 2021-22 | 25-6 | 16-0 | Thompson | State quarterfinals |
+| 2022-23 | 27-7 (26-6 at the title) | 10-0 | Thompson | STATE CHAMPION (AAAAAAA) |
+| 2023-24 | 25-6 | 9-1 | Thompson | State semifinals |
+| 2024-25 | 29-3 | 12-0 | Thompson | STATE CHAMPION (AAAAAA) |
+| 2025-26 | 27-6 | 11-1 | Thompson | STATE CHAMPION (AAAAAA) |
+| 2026-27 | 7-2 (Dec 24) | 3-0 | Thompson | in progress |
+
+Every state tournament game for each of those years (round, date, site, opponent, score) is in `seasons[].playoffGames`.
+
+Final state rankings seen on GHSBP (partial lists): No. 1 AAAA 1994 (Atlanta Tipoff Club), No. 5 AAAA 1997, No. 1 AAAAA 2002 (AJC), No. 3 AAAAA 2006 and No. 2 AAAAA 2008 (GaSports.com coaches poll). http://www.ghsbp.com/state/rankings/1994final.html etc. CONFIRMED, but boys/girls columns should be rechecked before any of these is printed; they are not in data.json.
+National: finished No. 11 in 2025-26 (Cobb Schools, poll not named); No. 13 MaxPreps at the time of the final (AJC); 2007-08 team No. 18 in USA Today (Wikipedia, DeQuan Jones). Lipscomb's teams were "nationally ranked by USA Today six times" (NHSCA).
+
+## 3. Championships
+
+**11 GHSA state titles, counted on the GHSA champions table** https://www.ghsa.net/node/166 CONFIRMED: 1994 (AAAA), 2002, 2003, 2005, 2009 (AAAAA), 2015 (AAAAAA), 2020 (7A), 2021 (6A), 2023 (7A), 2025 (6A), 2026 (6A). Cobb Schools says the same ("For the eleventh time in school history", "fifth GHSA title in seven years") https://www.cobbk12.org/sports/wheeler-wildcats-win-11th-state-title.127025 CONFIRMED.
+
+| Year | Final | Date, site | Coach | Record | Source |
+|---|---|---|---|---|---|
+| 1994 | Wheeler 62, Valdosta 57 | Mar 12, 1994, Alexander Memorial Coliseum (Georgia Tech) | Lipscomb | 19-11 | http://www.ghsbp.com/state/brackets/1994aaaab.html |
+| 2002 | Wheeler 69, Lakeside (Atlanta) 55 | Mar 9, 2002, Macon Coliseum | Lipscomb | 27-3 | .../2002aaaaab.html |
+| 2003 | Wheeler 63, Jonesboro 56 | Georgia Tech. GHSBP prints "March 9" (a Sunday): use year only | Lipscomb | 30-2 | .../2003aaaaab.html |
+| 2005 | Wheeler 63, Norcross 47 (Norcross was 31-0) | Mar 4, 2005, Gwinnett Arena, Duluth | Lipscomb | 31-1 derived | .../2005aaaaab.html |
+| 2009 | Wheeler 73, Milton 53 | Mar 13, 2009, Gwinnett Arena | Lipscomb | 26-7 GHSBP | .../2009aaaaab.html |
+| 2015 | Wheeler 59, Pebblebrook 58 (Jaylen Brown, two free throws with 0.6 left) | Mar 7, 2015, Macon Coliseum | Lipscomb | 30-3 | .../2015aaaaaab.html ; Cobb preview story ; Wikipedia (Brown) |
+| 2020 | Wheeler 60, Grayson 59 | Mar 7, 2020, Macon Coliseum | Thompson | 24-7 | .../2020aaaaaaab.html ; FOX 5 ; ITG Next |
+| 2021 | Wheeler 71, Kell 61 | Mar 12, 2021, Macon Coliseum | Thompson | 27-5 | .../2021aaaaaab.html |
+| 2023 | Wheeler 78, Cherokee 58 | Mar 11, 2023, Macon Coliseum | Thompson | 26-6 at the title | .../2023aaaaaaab.html ; GPB |
+| 2025 | Wheeler 61, Newton 56 (Kevin Savage 19) | Mar 8, 2025, Macon Coliseum | Thompson | 29-3 | Cobb Schools ; MaxPreps story |
+| 2026 | Wheeler 62, Pebblebrook 52 (Landrew 29 and 12, MVP) | Mar 14, 2026, Macon Coliseum | Thompson | 27-6 | Cobb Schools ; AJC |
+
+Runner-up: 1995 (Dunwoody 67-65), 2008 (Norcross 57-54), 2014 (Tift County 63-49). Final Fours: 18 (1994, 95, 96, 2002, 03, 05, 06, 08, 09, 13, 14, 15, 20, 21, 23, 24, 25, 26). State tournament teams: 37. All CONFIRMED from GHSBP brackets plus MaxPreps for 2025 and 2026.
+
+Region titles: **24** per the AJC list of Feb 23, 2026 ("Region 5: Wheeler - 24 (2025)", number of titles and the most recent before 2026) https://www.ajc.com/sports/2026/02/droughts-broken-to-dynasties-cool-facts-about-the-112-basketball-region-champs CONFIRMED (WF). Whether 24 includes 2026 is not spelled out; print "24 region titles" with the AJC named, or leave the count off. 2026 region final: Wheeler 85, Cherokee 62, Feb 19, 2026 (MaxPreps). Year by year region list: GAP. Lipscomb had 12 region titles through 2012 (Patch, NHSCA).
+
+National events (not titles): April 2015 game vs Huntington Prep WV (L 73-70) and April 2023 games vs Roselle Catholic NJ (W 78-68) and Sidwell Friends DC (L 57-53) are on MaxPreps; event names UNVERIFIED. Invited to The Throne (Mar 19 to 21, 2026, East Rutherford NJ) per AJC; results not found.
+
+## 4. Coaches
+
+| Coach | Years | Record | Notes | Source | Status |
+|---|---|---|---|---|---|
+| Ken Brewer | coach of the 1972, 1974, 1977 state tournament teams | n/a | full tenure not found | GHSBP team page | CONFIRMED (partial) |
+| Matt Miller | coach of the 1991 quarterfinal team | n/a | full tenure not found | GHSBP | CONFIRMED (partial) |
+| Doug Lipscomb | 1992-93 to 2016-17 (25 seasons) | "more than 600" wins; 493-111 at the time of the NHSCA bio | 6 state titles (1994, 2002, 2003, 2005, 2009, 2015), 12 region titles through 2012, 500th Wheeler win Dec 11, 2012 vs Etowah (81-67). 2005 National Boys Coach of the Year (StudentSports.com), coached the East in the 2005 McDonald's game, Atlanta Tipoff Club coach of the year 1995 and 2003, Georgia Sports Writers 5A coach of the year 2003, 2005, 2009, NHSCA coach of the year 2012. Gainesville HS and Middle Tennessee State (1984) graduate; seven seasons as a Gainesville assistant. Coached Maynard Jackson in 2018-19 (AJC) | https://nhscahof.com/?p=964 ; https://patch.com/georgia/eastcobb/wheeler-coach-reaches-milestone ; https://eastcobbnews.com/wheeler-hires-new-boys-basketball-coach-to-succeed-doug-lipscomb/ (WF) ; AJC Jan 29, 2020 (WF) | CONFIRMED |
+| Larry Thompson | 2017-18 to now | 226-65 at Wheeler through Dec 24, 2026 (DERIVED: MaxPreps season headers added up; label "per MaxPreps") | 5 state titles (2020, 2021, 2023, 2025, 2026) | see below | CONFIRMED |
+
+**Head coach 2026-27: Larry Thompson. CONFIRMED by three 2026 pages**: the association boys basketball page ("Wheeler Boys Basketball 2026-2027 Head Coach Larry Thompson") https://www.wheelerhighsports.org/Default.aspx?tabid=1931437 ; the Cobb athletic directory https://www.cobbk12.org/wheeler/athletic-directory ; MaxPreps staff page.
+Bio facts: hired July 2017 (East Cobb News, July 21, 2017; principal announced it "Thursday evening", so July 20). Came from Greenforest-McCalep Christian Academy, Decatur. Played at South Alabama; mother coached high school girls basketball and softball (ITG Next, Mar 23, 2021, https://itgnext.com/?p=25981). "Thompson's fourth since coming to the school in 2017" (Cobb, 2025); "his fifth title with Wheeler and second back-to-back", "seventh Final Four win with Wheeler", uncle of Isaiah Collier (Cobb, March 2026). Schedules a national trip most years; "we are a Nike Elite team" (ITG Next, Apr 1, 2025). No career record, age, or awards found: GAP.
+
+Staff 2026-27: assistants Richarde McCray, Frank Pinson, Joshua Astarita ("Coach A"). Athletic director Barry Bowdre. https://www.wheelerhighsports.org/Default.aspx?tabid=1841266 and MaxPreps staff page. CONFIRMED.
+
+## 5. Record book (thin: the school publishes none)
+
+No school record book, 1,000 point list or all time roster is online. What is confirmed:
+- Sharaud Curry (2005): "third all-time scorer with over 1,800 points in three seasons", 530 assists, two state titles, 2005 Class 5A Player of the Year (AJC, MDJ, Georgia Sports Writers). https://www.cobbk12.org/sports/wheeler-hof-class-of-2026-spans-decades.125951 CONFIRMED. The two players ahead of him are not named.
+- Jermareo Davidson broke the single season blocks and rebounds records in 2002-03 (totals not given). Cobb HOF story. CONFIRMED.
+- Season lines: Shareef Abdur-Rahim 31 ppg, 12.4 rpg, 4 bpg (1994-95); Jaylen Brown 28 and 12 (2014-15), 24.1 ppg (2013-14); JJ Hickson 25.9 ppg, 13.8 rpg (2006-07); Colben Landrew 24.9 ppg, 6.8 rpg, 3.2 apg (2025-26, MaxPreps); Isaiah Collier 19.6 ppg, 6.8 apg, 5.5 rpg (2022-23, Cobb Schools); Darius Perry 20.2 ppg (2016-17); DeQuan Jones 15.2 ppg, 4.0 bpg (2007-08); Richard Howell 16.5 ppg (2008-09). Wikipedia player pages except where noted. CONFIRMED (Wikipedia level).
+- Team marks (DERIVED from the game data): best record 31-1 (2004-05); 30-0 start in 1995-96; five 30 win seasons; 118 points vs Meadowcreek (Feb 19, 2005); 103-30 at North Cobb (Dec 6, 2024), the largest margin since 2005-06; ten 100 point games since 2005-06; 21 game win streak in 2024-25 (Cobb Schools); 510-139 from 2005-06 through 2025-26 per MaxPreps.
+- Mr. Georgia Basketball: Shareef Abdur-Rahim 1994 and 1995, Jaylen Brown 2015, Isaiah Collier 2023, Colben Landrew 2026. https://en.wikipedia.org/wiki/Mr._Georgia_Basketball CONFIRMED.
+- McDonald's All Americans with a source: JJ Hickson 2007, Jelan Kendrick 2010, Jaylen Brown 2015, Isaiah Collier 2023. (Abdur-Rahim 1995, E.J. Montgomery 2018 and Landrew 2026: not seen on an opened page, UNVERIFIED.)
+- Collier 2023: Naismith High School Player of the Year, Gatorade Georgia POY, MaxPreps Georgia POY, consensus No. 1 recruit (Cobb Schools). Brown 2015: Parade All American, Gatorade Georgia POY.
+- **Retired numbers (only two): No. 0 Jaylen Brown (Jan 16, 2026) and No. 4 Isaiah Collier (story dated Feb 11, 2026).** Cobb Schools. CONFIRMED.
+- Wheeler Athletic Hall of Fame, basketball: Shareef Abdur-Rahim (2008-09 class), D.A. Layne (2010-11), 1994 AAAA state team (2018-19), Jermareo Davidson (2023-24), Jaylen Brown and Sharaud Curry (2026). Association class pages and Cobb Schools. CONFIRMED.
+
+## 6. Alumni (25 in data.json)
+
+NBA (6): Shareef Abdur-Rahim '95, Jermareo Davidson '03, JJ Hickson '07, DeQuan Jones '08, Jaylen Brown '15, Isaiah Collier '23. Lipscomb bio: "Over 30 of Lipscomb's players have earned Division 1 scholarships".
+Pro overseas or G League: Richard Howell '09, Sharaud Curry '05, Jelan Kendrick '10, Charles Mitchell '12, Romello White '16, Darius Perry '17, Jordan Usher '17, Jordan Tucker '17, E.J. Montgomery '18.
+Division I (history): D.A. Layne '98 (Georgia), Amir Abdur-Rahim '00 (Southeastern Louisiana; deceased).
+Sources: each player's Wikipedia page (opened through the API; each says he attended Wheeler), the school Wikipedia page, Cobb Schools, Patch.
+
+**Playing right now (2026-27), each confirmed on the college's own roster page as a Wheeler product; stat line is the most recent game in ESPN's game log as of Dec 24, 2026 (dates in US Eastern time):**
+
+| Player | Class of | Team, year | Latest game |
+|---|---|---|---|
+| Jaylen Brown | 2015 | Philadelphia 76ers (traded from Boston, July 2026) | Dec 23 vs Houston (L 124-97): 20 pts, 5 reb, 6 ast |
+| Isaiah Collier | 2023 | Utah Jazz, third season | Dec 18 at Boston (L 144-129): 8 pts, 2 reb, 1 ast |
+| Colben Landrew | 2026 | UConn, Fr. | Dec 23 vs Georgetown (W 87-63): 13 pts, 9 reb, 3 ast |
+| Tylis Jordan | 2025 | Georgia Tech, So. (was at Ole Miss) | Dec 22 vs Longwood (W 84-74): 16 pts, 3 reb, 1 ast |
+| Arrinten Page | 2023 | Providence, Sr. (prev. Northwestern; began at USC) | Dec 22 at Villanova (L 73-64): 18 pts, 6 reb, 3 ast |
+| Jelani Hamilton | 2023 | Florida Atlantic, Sr. (prev. Iowa State, Georgia State) | Dec 20 vs Colorado State (L 96-74): 32 pts, 4 reb |
+| Jacob Taylor | 2025 | Charleston Southern, So. | Dec 22 at IU Indianapolis (L 98-78): 2 pts, 4 reb, 1 ast |
+| Jaron Saulsberry | 2026 | Ole Miss, Fr. | Dec 22 vs Southern Miss (W 85-56): 2 pts in 2 min |
+| Amare James | 2026 | Clemson, Fr. | Dec 6 vs Le Moyne (W 64-40): 1 reb in 1 min (2 games played) |
+| Josh Hill | 2024 | Oakland, Jr. (prev. Robert Morris) | on the roster, no 2026-27 game logged |
+
+Roster pages: uconnhuskies.com, ramblinwreck.com (Jordan bio), friars.com, fausports.com, csusports.com, olemisssports.com, clemsontigers.com, goldengrizzlies.com (all /sports/mens-basketball/roster). Game logs: ESPN athlete API, ids in data.json. CONFIRMED.
+Not placed: LaMarrion Lewis, LJ Montoban, Ashanti Walker (2026), Mansur McClain, Dorian Starks (2025), Ricky McKenzie (Marist 2025-26, not on the 2026-27 roster), Julian Ormond, David Clark (2024), Damion Mitchell (2023). GAP.
+
+## 7. This season and last season
+
+2026-27: 7-2, 3-0 region, MaxPreps national rank 29 and Georgia rank 5 as of Dec 24, 2026. Home 3-0, away 2-0, neutral 2-2. Full 25 game schedule with dates and times in data.json (MaxPreps, "last updated Dec 21, 2026"; home, away and neutral checked against the GHSA results page). Results so far: Cedar Grove W 86-51, Eagle's Landing W 80-42, McEachern L 67-69 (neutral), Cross Creek W 69-58 (neutral), Bishop O'Connell VA W 50-46 (neutral, tournament), Sierra Canyon CA L 58-69 (neutral), at North Paulding W 74-57, Walton W 49-36, at Paulding County W 86-50. Next: Les Schwab Invitational, Portland, Oregon, Dec 26 (Parkrose, 4:30pm as listed) to Dec 30, then region play Jan 5 to Feb 9. Event names and venues for the four neutral games are not published by MaxPreps or GHSA: GAP (the lead record says "at Sierra Canyon in Chatsworth"; GHSA marks it neutral, so no venue is printed).
+Roster (13): number, name, class, position, height from MaxPreps (updated Nov 18, 2026). Weights are published there and left out on purpose.
+2025-26: all 33 games with dates, sites and scores in `lastSeason.games`; record 27-6, region 11-1, region champion, state champion. Leaders: only Landrew's season line is published (MaxPreps POY story); MaxPreps team stats say "Player Stats Not Entered". State final scorers and quarter scores from the AJC are in data.json.
+
+## 8. Moments (26 dated, in data.json)
+
+Covers 1967 to March 2026: first state tournament team (1967), first state tournament win (Feb 27, 1991), the 11 title games (10 with exact dates; 2003 has no confirmed date and is left out), the 30-0 start (Mar 2, 1996), 118 points (Feb 19, 2005), Lipscomb's 500th (Dec 11, 2012), Thompson's hiring (July 20, 2017), Collier drafted (June 26, 2024), 103-30 (Dec 6, 2024), Landrew to UConn (Oct 15, 2025), No. 0 retired (Jan 16, 2026), 101-36 (Feb 4, 2026), region title (Feb 19, 2026), all Cobb Final Four (Mar 7, 2026), title No. 11 (Mar 14, 2026), Landrew POY (Mar 18, 2026). Two dates are DERIVED from wording: July 20, 2017 ("Thursday evening" before a July 21 story) and Jan 16, 2026 ("the Friday before Martin Luther King Jr. Day").
+
+## 9. Rivalries
+
+No source gives an all time series record. Since 2005-06 (added up from MaxPreps logs): Walton 33-4, McEachern 7-7, Norcross 5-3, Kell 16-2, Marietta 10-3 (one of the three is the forfeit), Grayson 4-4, Pebblebrook 6-9. Suggested feature: Pebblebrook (state finals 2015 and 2026, "Pebblebrook versus Wheeler goes back a long way") and McEachern (2023 quarterfinal, 2024 and 2026 semifinals). Patch (2012) names Walton and Lassiter as Wheeler's "biggest East Cobb rivals". Norcross: six state tournament meetings 2003 to 2011 including two finals.
+
+## 10. Program business
+
+- Booster: Wheeler Athletic Association, Inc (all sports). Sponsorship levels and prices printed on its Donate page (Wildcat $10,000, Gold $5,000, Navy $2,500, White $1,000). Boys basketball page has a team donate QR code. Registration listings: Varsity $0.00, JV and 9th Grade $350.00. CONFIRMED.
+- Tickets: GoFan https://gofan.co/app/school/GA5387 . Team store: "Wildcat Threads" on BSN Sideline. Livestream: NFHS Network link on MaxPreps. CONFIRMED.
+- Camps and clinics: none found. GAP (any camp page on the site must be labelled Sample).
+- Sponsors: the association home page shows six sponsor logo images with no names in the HTML; none are basketball specific. Left empty.
+- Social: only the association accounts are linked from school pages (instagram.com/wheelerathleticassociation, x.com/WheelerAthAssn). Program handles @wheelerhoopsga and @WheelerHoops come from the lead record: UNVERIFIED by me (not fetched, per the rules).
+
+## 11. Press (27 items, headline and link only, in data.json)
+
+Cobb Schools (10), AJC (3), MaxPreps (4), East Cobb News (2), ITG Next (2), GPB (2), FOX 5 Atlanta, High School On SI, Forsyth County News, 92.9 The Game, Patch. Each page was opened and the headline read from it. Dates: the Forsyth County News story has no date in its HTML (it covers the Feb 28, 2026 game); the Cobb "2024-25 Basketball Recap" shows no date (listed as 2025); the MaxPreps Grayson 2020 story is listed as March 2020.
+
+## 12. Conflicts
+
+| Item | Source A | Source B | What data.json does |
+|---|---|---|---|
+| 2008-09 record | MaxPreps 25-7 | GHSBP 26-7 (printed as champion's final record) | both stored, `conflict: true`; keep off headline numbers |
+| 2009-10 record | MaxPreps 24-6 | GHSBP bracket 23-6 | same |
+| 2010-11 record | MaxPreps 23-7 | GHSBP bracket 22-6 | same |
+| 2012-13 record | MaxPreps 19-9 (one game without a result) | GHSBP 21-9 | same |
+| 2015-16 record | MaxPreps 23-6 | GHSBP 22-6 | same |
+| 2013-14 record | MaxPreps and GHSBP 28-6 | Wikipedia (Jaylen Brown) 29-5 | 28-6 used, note kept |
+| 2022-23 record | MaxPreps 27-7 (with two April national games) | East Cobb News 26-6 at the state title | both explained in the note |
+| Thompson's Greenforest titles | East Cobb News 2017: 2013, 2016, 2017 (three) | ITG Next 2021: two. Cobb 2023 called the 2023 title his fifth overall (fits two) | no count printed |
+| Thompson's first Wheeler title timing | ITG Next 2021 says the 2020 title came "in his second season" and calls him a "sixth-year head coach" | hired July 2017, so 2019-20 was his third Wheeler season | use the hiring date and the season list |
+| Titles in recent years | Cobb Schools: fifth in seven years | GPB: "six of the last eight" | GHSA table shows five (2020, 21, 23, 25, 26); five used |
+| 2025-26 final national rank | Cobb Schools: No. 11 | AJC: No. 13 MaxPreps at the final; MaxPreps header: 10; AJC Feb 28: No. 15 | print one with its source or none |
+| 2025 semifinal score vs Grayson | MaxPreps headline 66-53 | MaxPreps schedule and Cobb Schools 68-53 | 68-53 used |
+| Site of the 2026 semifinal | MaxPreps: at McEachern | Cobb Schools: at Georgia State University | GSU used |
+| Lipscomb Final Fours | NHSCA bio: eight | GHSBP shows nine through 2009 | GHSBP list used, no "eight" printed |
+| Pebblebrook 2025-26 record | AJC 24-9 | East Cobb News 23-9 | not used |
+| Region titles | AJC: 24 | Patch/NHSCA: 12 under Lipscomb through 2012 (no full list anywhere) | 24 stored with the AJC named |
+| MaxPreps auto text for Nov 21 and Nov 28, 2026 | calls Wheeler (then Cross Creek) the host | GHSA results page marks both neutral | neutral used |
+
+## 13. Logo files and colors
+
+`research/logo/`:
+- `wheeler-basketball-roundel-320.png`: the program's own "WHEELER BASKETBALL" roundel, transparent PNG, 320x320, from the association boys basketball page (dt5602vnjxv0c.cloudfront.net/portals/82814/images/boys%20basketball/basketball.png). Best program mark, but small.
+- `cobb-district-wheeler-logo.png`: wildcat head, transparent PNG, 157x140, from the Cobb district school page.
+- `waa-site-logo.png`: "WHEELER HALL OF FAME" roundel with the wildcat head, 140x140, the association site header.
+- `wheeler-hs-seal.jpg`: school seal, 151x150, district page.
+- `nike-elite-hs-badge-from-program-page.jpg`: the Nike Elite HS badge the program shows on its page (Nike's mark, reference only, do not use as art).
+robots.txt checked: wheelerhighsports.org allows all; cloudfront and the district blob host serve the files publicly. No SVG and nothing above 320px exists on the school's own pages. The MaxPreps mascot file is only 200px.
+Colors: navy #0A1F3F, gold #F3C414, white.
+
+## 14. IMAGE GAPS
+
+- No large logo (largest is 320px). A hero sized mark needs the roundel redrawn or a file from the coach.
+- Photos on the association boys basketball page are the school's own but only 640px wide. Saved for review in `_work/photos/whs/` (not for use until the lead looks): `img_0121.jpeg.jpeg` whole team with the GHSA Champions sign at Macon (best one); `img_4292.jpg` bench celebrating in the home gym; `img_4561.jpg` team send off in the school lobby (young children in frame); `img_3732.jpg` Coach Thompson with players (looks like a press photographer's frame, credit unknown: skip); `img_5908.jpg` has an "UP TEN MEDIA" watermark (skip); `img_3730/3731/3733.png` are photo collages (skip).
+- Nothing yet in `_work/ig/`.
+- No photo of the gym, the banner wall, the two retired number banners, a coach portrait, or any alumni.
+
+## 15. Could not get
+
+Seasons before 1990-91 other than four state tournament years; any record for 1996-97, 1997-98, 1999-00; head coaches from 1965 to 1991 beyond two names; Lipscomb's exact final record; Thompson's career record and awards; a school record book, 1,000 point club and all time scoring list; all state teams by year; the year by year region titles; gym capacity and the year the current gym opened; camps; basketball specific sponsors; event names for this season's neutral games; Wheeler's results at The Throne (March 2026); college homes for several 2024 to 2026 graduates.
+
+## 16. Weak spot in their current web presence (verified today)
+
+The 11 time state champions' only web page is a single tab on the athletic association's registration portal: it shows "STATE CHAMPIONS 2026", the coach's name, a few 640 pixel photos, a donate QR code and two sign up listings, with no schedule, roster, results, banners, record book or alumni, and MaxPreps shows "Player Stats Not Entered" for the defending champs.
+
+## 17. Phase 2 addendum (Dec 24, 2026): facts added while building
+
+Sources looked at during the build, beyond Phase 1:
+
+| Fact on the site | Source | Status |
+|---|---|---|
+| Shareef Abdur-Rahim's No. 33 was retired (third retired number, after 0 and 4) | Cobb Schools sports Instagram graphic "Wheeler Basketball Jersey Retirement, Shareef Abdur-Rahim" with the framed No. 33 jersey: `_work/ig/014.jpg`, post /cobb_sports/p/Df5S8-Glw3n/ | CONFIRMED (image the lead pulled). "November 2026" is DERIVED from its place between the Nov 17 and Nov 21, 2026 posts. No story found on cobbk12.org yet |
+| Kevin Savage III passed 1,000 career points | Program Instagram graphic "1000 career points, Kevin Savage III": `_work/ig/003.jpg`, post /wheelerhoopsga/p/Dg1dsuHsuhZ/ | CONFIRMED (image). "December 2026" is DERIVED from its place between the Dec 11 and Dec 15 game posts |
+| Nov 21 vs McEachern was at Holy Innocents' Episcopal School, 8:20 PM, a tipoff classic | Program graphic `_work/ig/013.jpg` and its caption ("in Holy Innocents' Episcopal School") | CONFIRMED. The event's full name is partly hidden in the graphic, so the site says only "Tipoff Classic" |
+| Nov 28 vs Cross Creek was at Meadowcreek High School, 8:30 PM, Holiday Hoopsgiving | Program graphic `_work/ig/012.jpg` | CONFIRMED |
+| Dec 4 (Bishop O'Connell) and Dec 5 (Sierra Canyon, 5:15 PM) were at Hoophall Puerto Rico in San Juan | Program graphics `_work/ig/009.jpg`, `007.jpg`, `010.jpg` ("Hoophall Puerto Rico, San Juan, PR, Dec. 2 to 6") | CONFIRMED. This replaces the Phase 1 gap on neutral sites |
+| Region 5 standings (8 teams) as of Dec 23, 2026 | https://www.maxpreps.com/ga/basketball/26-27/region/aaaaaaa-region-5/?leagueid=dfa72f78-41b6-4f79-bbc5-e113c46fd1c7 | CONFIRMED |
+| Jersey numbers by player, 2006-07 to 2026-27 | MaxPreps roster pages for each season (`/basketball/YY-YY/roster/`); 2005-06 has no roster | CONFIRMED |
+| Dec 26 tip time is 4:30 PM Eastern | MaxPreps game page start time 2026-12-26T21:30Z | CONFIRMED |
+| Cross Creek is the defending Class 3A champion | GHSA champions table, 2026 row | CONFIRMED |
+
+Corrections to Phase 1:
+- 2013-14: MaxPreps lists the Feb 25, 2014 Shiloh playoff game twice, so its 28-6 header is one win high against its own list (27-6). GHSBP also prints 28-6. The site shows 28-6 "per MaxPreps and GHSBP" with a note, and the game list shows the game once. This also makes the "510-139 since 2005-06" figure in section 5 one win high; that figure is not used on the site.
+- 2012-13: the MaxPreps list is complete (the "TBA" row is a stray entry), so all five disputed seasons are shown with the record the MaxPreps game list adds up to, and the GHSBP figure in a note.
+- "Only two retired numbers" (Cobb Schools, Feb 2026) is now three.
+- 2005-06 to 2008-09: MaxPreps kept no home or neutral sites, so those season pages mark road games only.
+- Instagram photos: all 30 files in `_work/ig/` are game day graphics, score cards, or photos credited to another account (Ellie Warren, Cobb Sports). None is used as a photo.
+- One real player on the 2014-15 roster is named Khalil Hawkins: the template placeholder grep for "hawk" hits his name in `src/data/jerseys.js`. It is a real name, not a leftover.
+
+## 18. Lead's review follow up (Dec 24, 2026)
+
+- **Class and region, re-opened today.** The March 2026 title was Class 6A: the GHSA champions table (https://www.ghsa.net/node/166) lists Wheeler in the 6A column for 2026 (6A is the top column that year), and Cobb Schools calls it the "GHSA 6A state championship". For 2026-27 Wheeler is in Region 5-AAAAAAA (Class 7A, 8 teams: Cherokee, Etowah, Marietta, North Cobb, North Paulding, Paulding County, Walton, Wheeler) on the GHSA's own page https://www.ghsa.net/2026-2027-region-alignments ; the GHSA results page and MaxPreps agree. Both statements on the site are true. The history page and the standings page now say so in a sentence.
+- **Dates worked out from Instagram post order are gone from the site.** No. 33's retirement and the 1,000 point milestone now read "2026-27 season" (or no date) everywhere: record book, all time greats, who wore it, history, news.

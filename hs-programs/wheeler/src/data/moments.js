@@ -1,0 +1,30 @@
+// ON THIS DATE (generated from research/data.json, moments list)
+// Every date is from a source in research/REPORT.md.
+
+export const moments = [
+  {"month": 2, "day": 27, "year": 1991, "text": "First state tournament win on record. Wheeler beat Brookwood 73-68 in the Class 4A opening round at Alexander Memorial Coliseum.", "href": "/history"},
+  {"month": 3, "day": 12, "year": 1994, "text": "State title No. 1. Wheeler 62, Valdosta 57 at Georgia Tech. Doug Lipscomb's second team, led by junior Shareef Abdur-Rahim, finished 19-11 and won it all.", "href": "/championships"},
+  {"month": 3, "day": 11, "year": 1994, "text": "Knocking off 31-1 Beach. Wheeler beat Beach of Savannah 67-59 in the state semifinals, one day before the final.", "href": "/history"},
+  {"month": 3, "day": 2, "year": 1996, "text": "30 and 0. A 76-62 quarterfinal win over Redan made Wheeler 30-0, the best start in program history.", "href": "/records"},
+  {"month": 3, "day": 9, "year": 2002, "text": "State title No. 2. Wheeler 69, Lakeside 55 at Macon Coliseum to finish 27-3.", "href": "/championships"},
+  {"month": 2, "day": 19, "year": 2005, "text": "118 points in a playoff game. Wheeler opened the state tournament with a 118-80 win over Meadowcreek.", "href": "/records"},
+  {"month": 3, "day": 4, "year": 2005, "text": "State title No. 4, over 31-0 Norcross. Wheeler 63, Norcross 47 at Gwinnett Arena. Three titles in four years, the first Georgia school in 54 years to do it.", "href": "/championships"},
+  {"month": 3, "day": 13, "year": 2009, "text": "State title No. 5. Wheeler 73, Milton 53 at Gwinnett Arena.", "href": "/championships"},
+  {"month": 12, "day": 11, "year": 2012, "text": "Win No. 500 for Doug Lipscomb. An 81-67 win over Etowah was Lipscomb's 500th at Wheeler.", "href": "/coaching"},
+  {"month": 3, "day": 7, "year": 2015, "text": "State title No. 6: two free throws with 0.6 left. Jaylen Brown made both to beat Pebblebrook 59-58 at Macon Coliseum.", "href": "/championships"},
+  {"month": 7, "day": 20, "year": 2017, "text": "Larry Thompson named head coach. Wheeler's principal announced Thompson as the coach to follow Doug Lipscomb's 25 seasons.", "href": "/coaching"},
+  {"month": 3, "day": 7, "year": 2020, "text": "State title No. 7. Wheeler 60, Grayson 59 at Macon Coliseum. First title since 2015 and the first for Larry Thompson.", "href": "/championships"},
+  {"month": 3, "day": 12, "year": 2021, "text": "State title No. 8, back to back. Wheeler 71, Kell 61 at Macon Coliseum.", "href": "/championships"},
+  {"month": 3, "day": 11, "year": 2023, "text": "State title No. 9. Wheeler 78, Cherokee 58 at Macon Coliseum. Third title in four years.", "href": "/championships"},
+  {"month": 6, "day": 26, "year": 2024, "text": "Isaiah Collier drafted. The Utah Jazz took Collier with the 29th pick of the NBA draft.", "href": "/nextlevel"},
+  {"month": 12, "day": 6, "year": 2024, "text": "103 to 30. Wheeler won 103-30 at North Cobb, a 73 point margin.", "href": "/records"},
+  {"month": 3, "day": 1, "year": 2025, "text": "Final Four payback. Wheeler beat Grayson 68-53 in the state semifinals after a home loss to Grayson in December.", "href": "/lastseason"},
+  {"month": 3, "day": 8, "year": 2025, "text": "State title No. 10. Wheeler 61, Newton 56 at Macon Coliseum. Wheeler became the sixth Georgia school with ten titles.", "href": "/championships"},
+  {"month": 10, "day": 15, "year": 2025, "text": "Colben Landrew picks UConn. Landrew announced live on the CBS Sports college basketball channel from the Douglas L. Lipscomb Gymnasium.", "href": "/nextlevel"},
+  {"month": 1, "day": 16, "year": 2026, "text": "No. 0 retired. Wheeler retired Jaylen Brown's number in front of a school assembly.", "href": "/jerseys"},
+  {"month": 2, "day": 4, "year": 2026, "text": "101 to 36. Wheeler beat North Paulding 101-36.", "href": "/records"},
+  {"month": 2, "day": 19, "year": 2026, "text": "Region champions again. Wheeler 85, Cherokee 62 in the Region 5-6A championship game.", "href": "/lastseason"},
+  {"month": 3, "day": 7, "year": 2026, "text": "All Cobb Final Four. Wheeler beat McEachern 56-52 at Georgia State for Larry Thompson's seventh Final Four win.", "href": "/lastseason"},
+  {"month": 3, "day": 14, "year": 2026, "text": "State title No. 11. Wheeler 62, Pebblebrook 52 at Macon Coliseum. Colben Landrew: 29 points, 12 rebounds, game MVP.", "href": "/championships"},
+  {"month": 3, "day": 18, "year": 2026, "text": "Landrew named MaxPreps Georgia Player of the Year. 24.9 points, 6.8 rebounds and 3.2 assists a game for the 27-6 state champions.", "href": "/nextlevel"},
+];

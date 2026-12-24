@@ -1,0 +1,47 @@
+// THE SEASON THAT JUST ENDED, game by game (generated from research/data.json).
+// Games from the MaxPreps 2025-26 schedule. Summary from Cobb Schools, the AJC and
+// East Cobb News. Leaders: only the line MaxPreps published for its player of the year.
+// forfeit: true shows the game as "Forfeit" and keeps it out of the scoring averages.
+
+export const lastSeason = {
+  season: "2025-26",
+  summary: ["Wheeler won its 11th GHSA state championship and second in a row, beating Pebblebrook 62-52 in the Class 6A final at the Macon Coliseum on March 14, 2026. It was the fifth title in seven years.", "The Wildcats finished 27-6 and did not lose on the court to a Georgia team. They were ranked No. 1 in the state for most of the season, won Region 5 with an 85-62 win over Cherokee, and outscored their first three state tournament opponents 258-151 before beating McEachern 56-52 in an all Cobb County Final Four at Georgia State.", "Five of the six losses came against out of state teams on a national schedule that ran through Tennessee, Florida, Arizona and Missouri."],
+  honors: [{"who": "Colben Landrew", "what": "Mr. Georgia Basketball, MaxPreps Georgia Player of the Year, state final MVP"}, {"who": "The team", "what": "GHSA Class 6A state champions and Region 5 champions"}, {"who": "Jaylen Brown and Isaiah Collier", "what": "Numbers 0 and 4 retired during the season"}],
+  leaders: [{"label": "Points per game", "who": "Colben Landrew", "value": "24.9"}, {"label": "Rebounds per game", "who": "Colben Landrew", "value": "6.8"}, {"label": "Assists per game", "who": "Colben Landrew", "value": "3.2"}],
+  leadersNote: "Season averages published by MaxPreps for its Georgia Player of the Year. No other season stats were published.",
+  games: [
+    {"date": "2025-11-15", "opp": "Tri-Cities", "site": "N", "us": 77, "them": 65, "tag": "Tournament"},
+    {"date": "2025-11-25", "opp": "Webb", "site": "N", "us": 57, "them": 52, "from": "Tennessee"},
+    {"date": "2025-11-29", "opp": "McEachern", "site": "N", "us": 68, "them": 59},
+    {"date": "2025-12-02", "opp": "Marietta", "site": "A", "us": 73, "them": 53, "tag": "Region"},
+    {"date": "2025-12-05", "opp": "North Cobb", "site": "H", "us": 70, "them": 37, "tag": "Region"},
+    {"date": "2025-12-06", "opp": "Coronado", "site": "H", "us": 73, "them": 59, "from": "Nevada"},
+    {"date": "2025-12-12", "opp": "Walton", "site": "A", "us": 83, "them": 49, "tag": "Region"},
+    {"date": "2025-12-19", "opp": "Bishop McNamara", "site": "N", "us": 78, "them": 74, "from": "Maryland", "tag": "Tournament"},
+    {"date": "2025-12-20", "opp": "Principia", "site": "N", "us": 63, "them": 69, "from": "Missouri", "tag": "Tournament"},
+    {"date": "2025-12-22", "opp": "The Villages Charter", "site": "N", "us": 57, "them": 52, "from": "Florida", "tag": "Tournament"},
+    {"date": "2025-12-23", "opp": "Calvary Christian Academy", "site": "N", "us": 60, "them": 69, "from": "Florida", "tag": "Tournament"},
+    {"date": "2026-01-01", "opp": "Salesian College Prep", "site": "N", "us": 60, "them": 53, "from": "California", "tag": "Tournament"},
+    {"date": "2026-01-02", "opp": "Millennium", "site": "N", "us": 56, "them": 51, "from": "Arizona", "tag": "Tournament"},
+    {"date": "2026-01-03", "opp": "Sunnyslope", "site": "N", "us": 59, "them": 61, "from": "Arizona", "tag": "Tournament"},
+    {"date": "2026-01-06", "opp": "Cherokee", "site": "A", "us": 78, "them": 64, "tag": "Region"},
+    {"date": "2026-01-09", "opp": "North Paulding", "site": "A", "us": 93, "them": 61, "tag": "Region"},
+    {"date": "2026-01-13", "opp": "Etowah", "site": "A", "us": 89, "them": 46, "tag": "Region"},
+    {"date": "2026-01-15", "opp": "Bartlett", "site": "N", "us": 50, "them": 58, "from": "Tennessee", "tag": "Tournament"},
+    {"date": "2026-01-16", "opp": "Logan-Rogersville", "site": "N", "us": 64, "them": 66, "from": "Missouri", "tag": "Tournament"},
+    {"date": "2026-01-17", "opp": "Kickapoo", "site": "N", "us": 71, "them": 55, "from": "Missouri", "tag": "Tournament"},
+    {"date": "2026-01-20", "opp": "North Cobb", "site": "A", "us": 77, "them": 68, "tag": "Region"},
+    {"date": "2026-01-28", "opp": "Walton", "site": "H", "us": 66, "them": 52, "tag": "Region"},
+    {"date": "2026-01-30", "opp": "Cherokee", "site": "H", "us": 96, "them": 65, "tag": "Region"},
+    {"date": "2026-02-04", "opp": "North Paulding", "site": "H", "us": 101, "them": 36, "tag": "Region"},
+    {"date": "2026-02-06", "opp": "Etowah", "site": "H", "us": 86, "them": 61, "tag": "Region"},
+    {"date": "2026-02-10", "opp": "Marietta", "site": "H", "us": 0, "them": 1, "forfeit": true, "tag": "Region"},
+    {"date": "2026-02-17", "opp": "Walton", "site": "N", "us": 76, "them": 53, "tag": "Region tournament"},
+    {"date": "2026-02-19", "opp": "Cherokee", "site": "N", "us": 85, "them": 62, "tag": "Region tournament"},
+    {"date": "2026-02-25", "opp": "Osborne", "site": "H", "us": 90, "them": 58, "tag": "State first round"},
+    {"date": "2026-02-28", "opp": "South Forsyth", "site": "H", "us": 98, "them": 45, "tag": "State second round"},
+    {"date": "2026-03-04", "opp": "North Gwinnett", "site": "H", "us": 70, "them": 48, "tag": "State quarterfinal"},
+    {"date": "2026-03-07", "opp": "McEachern", "site": "N", "us": 56, "them": 52, "tag": "State semifinal"},
+    {"date": "2026-03-14", "opp": "Pebblebrook", "site": "N", "us": 62, "them": 52, "tag": "State final", "top": "Colben Landrew 29 points, 12 rebounds"},
+  ],
+};

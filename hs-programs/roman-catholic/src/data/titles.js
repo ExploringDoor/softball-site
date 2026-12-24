@@ -1,0 +1,131 @@
+// CHAMPIONSHIPS: Roman Catholic. Counts match the school's own lists: 34 Catholic
+// League, 4 PIAA, 10 District 12, 2 city, 8 CIL, 6 NCIT. The 34 league years are
+// the ones confirmed by Ted Silary's champions list and game stories.
+
+export const levels = [
+ {
+  "key": "state",
+  "label": "PIAA State Champions",
+  "short": "PIAA",
+  "plural": "PIAA state championships",
+  "one": "PIAA state championship",
+  "chase": true
+ },
+ {
+  "key": "league",
+  "label": "Catholic League Champions",
+  "short": "PCL",
+  "plural": "Catholic League titles",
+  "one": "Catholic League title",
+  "chase": true
+ },
+ {
+  "key": "district",
+  "label": "District 12 Champions",
+  "short": "Dist. 12",
+  "plural": "District 12 titles",
+  "one": "District 12 title",
+  "chase": true
+ },
+ {
+  "key": "city",
+  "label": "City Champions",
+  "short": "City",
+  "plural": "city titles",
+  "one": "city title"
+ },
+ {
+  "key": "ncit",
+  "label": "NCIT Champions",
+  "short": "NCIT",
+  "plural": "NCIT titles",
+  "one": "NCIT title"
+ },
+ {
+  "key": "cil",
+  "label": "CIL Champions",
+  "short": "CIL",
+  "plural": "CIL titles",
+  "one": "CIL title"
+ }
+];
+
+export const titles = [
+  {"year": 1904, "season": "1903-04", "level": "cil", "coach": "Billy Markward", "record": "", "note": "Before the Catholic League. As listed by the school and on the gym banner"},
+  {"year": 1905, "season": "1904-05", "level": "cil", "coach": "Billy Markward", "record": "", "note": "Before the Catholic League. As listed by the school and on the gym banner"},
+  {"year": 1906, "season": "1905-06", "level": "cil", "coach": "Billy Markward", "record": "", "note": "Before the Catholic League. As listed by the school and on the gym banner"},
+  {"year": 1907, "season": "1906-07", "level": "cil", "coach": "Billy Markward", "record": "", "note": "Before the Catholic League. As listed by the school and on the gym banner"},
+  {"year": 1910, "season": "1909-10", "level": "cil", "coach": "Billy Markward", "record": "", "note": "Before the Catholic League. As listed by the school and on the gym banner"},
+  {"year": 1914, "season": "1913-14", "level": "cil", "coach": "Billy Markward", "record": "", "note": "Before the Catholic League. As listed by the school and on the gym banner"},
+  {"year": 1915, "season": "1914-15", "level": "cil", "coach": "Billy Markward", "record": "", "note": "Before the Catholic League. As listed by the school and on the gym banner"},
+  {"year": 1916, "season": "1915-16", "level": "cil", "coach": "Billy Markward", "record": "", "note": "Before the Catholic League. As listed by the school and on the gym banner"},
+  {"year": 1922, "season": "1921-22", "level": "city", "coach": "Billy Markward", "record": "", "note": "As listed by the school"},
+  {"year": 1922, "season": "1921-22", "level": "league", "coach": "Billy Markward", "record": "", "note": "Won on regular season record, 8-0 in the league"},
+  {"year": 1924, "season": "1923-24", "level": "league", "coach": "Billy Markward", "record": "", "note": "Won on regular season record, 9-1 in the league"},
+  {"year": 1925, "season": "1924-25", "level": "league", "coach": "Billy Markward", "record": "", "opponent": "St. Joseph's Prep", "score": "23-18", "site": "Adelphia Ring", "note": "8-2 in the league"},
+  {"year": 1926, "season": "1925-26", "level": "league", "coach": "Billy Markward", "record": "", "note": "Won on regular season record, 9-3 in the league"},
+  {"year": 1927, "season": "1926-27", "level": "league", "coach": "Billy Markward", "record": "", "note": "Won on regular season record, 11-1 in the league"},
+  {"year": 1928, "season": "1927-28", "level": "league", "coach": "Billy Markward", "record": "", "note": "Won on regular season record, 13-1 in the league"},
+  {"year": 1930, "season": "1929-30", "level": "league", "coach": "Billy Markward", "record": "", "note": "Won on regular season record, 8-0 in the league"},
+  {"year": 1933, "season": "1932-33", "level": "league", "coach": "Billy Markward", "record": "", "note": "Won on regular season record, 8-0 in the league"},
+  {"year": 1934, "season": "1933-34", "level": "league", "coach": "Billy Markward", "record": "", "note": "Won on regular season record, 8-0 in the league"},
+  {"year": 1943, "season": "1942-43", "level": "league", "coach": "Jordan Olivar", "record": "", "opponent": "West Catholic", "score": "31-24", "site": "The Palestra", "note": "9-7 in the league"},
+  {"year": 1969, "season": "1968-69", "level": "league", "coach": "Speedy Morris", "record": "26-4", "opponent": "North Catholic", "score": "66-54", "site": "The Palestra", "note": "14-2 in the league"},
+  {"year": 1973, "season": "1972-73", "level": "league", "coach": "Speedy Morris", "record": "24-6", "opponent": "Father Judge", "score": "40-30", "site": "The Palestra", "note": "13-3 in the league"},
+  {"year": 1974, "season": "1973-74", "level": "city", "coach": "Speedy Morris", "record": "31-3", "opponent": "West Philadelphia", "score": "38-35", "site": "The Palestra"},
+  {"year": 1974, "season": "1973-74", "level": "league", "coach": "Speedy Morris", "record": "31-3", "opponent": "La Salle College HS", "score": "50-42", "site": "The Palestra", "note": "15-1 in the league"},
+  {"year": 1975, "season": "1974-75", "level": "ncit", "coach": "Speedy Morris", "record": "", "note": "As listed by the school"},
+  {"year": 1976, "season": "1975-76", "level": "ncit", "coach": "Speedy Morris", "record": "", "note": "As listed by the school"},
+  {"year": 1978, "season": "1977-78", "level": "league", "coach": "Speedy Morris", "record": "32-4", "opponent": "Father Judge", "score": "61-49", "site": "The Palestra", "note": "13-1 in the league"},
+  {"year": 1979, "season": "1978-79", "level": "league", "coach": "Speedy Morris", "record": "31-5", "opponent": "Archbishop Ryan", "score": "61-47", "site": "The Palestra", "note": "13-1 in the league"},
+  {"year": 1980, "season": "1979-80", "level": "league", "coach": "Speedy Morris", "record": "31-3", "opponent": "Bishop Kenrick", "score": "49-41", "site": "The Palestra", "note": "13-1 in the league"},
+  {"year": 1982, "season": "1981-82", "level": "league", "coach": "Barry Brodzinski", "record": "18-10", "opponent": "Father Judge", "score": "47-41 (OT)", "site": "The Palestra", "note": "8-6 in the league"},
+  {"year": 1986, "season": "1985-86", "level": "league", "coach": "Barry Brodzinski", "record": "29-4", "opponent": "Cardinal Dougherty", "score": "84-57", "site": "Villanova Pavilion", "note": "13-1 in the league"},
+  {"year": 1989, "season": "1988-89", "level": "league", "coach": "Dennis Seddon", "record": "25-3", "opponent": "La Salle College HS", "score": "66-56", "site": "The Palestra", "note": "13-1 in the league"},
+  {"year": 1990, "season": "1989-90", "level": "league", "coach": "Dennis Seddon", "record": "27-3", "opponent": "La Salle College HS", "score": "64-62 (OT)", "site": "The Palestra", "note": "14-0 in the league"},
+  {"year": 1990, "season": "1989-90", "level": "ncit", "coach": "Dennis Seddon", "record": "27-3", "note": "As listed by the school"},
+  {"year": 1991, "season": "1990-91", "level": "league", "coach": "Dennis Seddon", "record": "28-3", "opponent": "La Salle College HS", "score": "70-36", "site": "The Palestra", "note": "14-0 in the league"},
+  {"year": 1992, "season": "1991-92", "level": "league", "coach": "Dennis Seddon", "record": "25-5", "opponent": "Cardinal Dougherty", "score": "77-68", "site": "The Palestra", "note": "12-2 in the league"},
+  {"year": 1993, "season": "1992-93", "level": "league", "coach": "Dennis Seddon", "record": "27-4", "opponent": "North Catholic", "score": "62-55 (OT)", "site": "The Palestra", "note": "13-1 in the league"},
+  {"year": 1993, "season": "1992-93", "level": "ncit", "coach": "Dennis Seddon", "record": "27-4", "note": "As listed by the school"},
+  {"year": 1994, "season": "1993-94", "level": "league", "coach": "Dennis Seddon", "record": "24-7", "opponent": "North Catholic", "score": "60-53", "site": "The Palestra", "note": "12-2 in the league"},
+  {"year": 1995, "season": "1994-95", "level": "ncit", "coach": "Dennis Seddon", "record": "27-4", "note": "As listed by the school"},
+  {"year": 1996, "season": "1995-96", "level": "league", "coach": "Dennis Seddon", "record": "27-3", "opponent": "Archbishop Carroll", "score": "57-47", "site": "The Palestra", "note": "14-0 in the league"},
+  {"year": 1999, "season": "1998-99", "level": "league", "coach": "Dennis Seddon", "record": "27-5", "opponent": "West Catholic", "score": "68-45", "site": "Temple's Apollo", "note": "12-2 in the league"},
+  {"year": 2000, "season": "1999-00", "level": "league", "coach": "Dennis Seddon", "record": "25-7", "opponent": "St. John Neumann", "score": "58-55", "site": "Temple's Apollo", "note": "13-1 in the league"},
+  {"year": 2007, "season": "2006-07", "level": "league", "coach": "Dennis Seddon", "record": "28-3", "opponent": "Neumann-Goretti", "score": "59-56", "site": "The Palestra", "note": "12-2 in the league"},
+  {"year": 2007, "season": "2006-07", "level": "ncit", "coach": "Dennis Seddon", "record": "28-3", "note": "As listed by the school"},
+  {"year": 2009, "season": "2008-09", "level": "district", "coach": "Chris McNesby", "record": "18-9", "opponent": "South Philadelphia", "score": "60-48"},
+  {"year": 2013, "season": "2012-13", "level": "district", "coach": "Chris McNesby", "record": "19-7", "opponent": "Martin Luther King", "score": "69-53"},
+  {"year": 2014, "season": "2013-14", "level": "district", "coach": "Chris McNesby", "record": "23-5", "opponent": "Martin Luther King", "score": "58-55"},
+  {"year": 2015, "season": "2014-15", "level": "district", "coach": "Chris McNesby", "record": "29-2", "opponent": "Martin Luther King", "score": "58-57"},
+  {"year": 2015, "season": "2014-15", "level": "league", "coach": "Chris McNesby", "record": "29-2", "opponent": "Neumann-Goretti", "score": "64-59", "site": "The Palestra", "note": "11-2 in the league"},
+  {"year": 2015, "season": "2014-15", "level": "state", "coach": "Chris McNesby", "record": "29-2", "opponent": "Martin Luther King", "score": "62-45", "site": "Giant Center, Hershey"},
+  {"year": 2016, "season": "2015-16", "level": "district", "coach": "Chris McNesby", "record": "27-4", "opponent": "Martin Luther King", "score": "64-53"},
+  {"year": 2016, "season": "2015-16", "level": "league", "coach": "Chris McNesby", "record": "27-4", "opponent": "Neumann-Goretti", "score": "72-65", "site": "The Palestra", "note": "11-2 in the league"},
+  {"year": 2016, "season": "2015-16", "level": "state", "coach": "Chris McNesby", "record": "27-4", "opponent": "Allderdice", "score": "73-62", "site": "Giant Center, Hershey"},
+  {"year": 2017, "season": "2016-17", "level": "district", "coach": "Matt Griffin", "record": "20-6", "opponent": "Lincoln", "score": "68-59"},
+  {"year": 2018, "season": "2017-18", "level": "league", "coach": "Matt Griffin", "record": "24-6", "opponent": "Bonner-Prendergast", "score": "51-49", "site": "The Palestra", "note": "11-2 in the league"},
+  {"year": 2018, "season": "2017-18", "level": "state", "coach": "Matt Griffin", "record": "24-6", "opponent": "Lincoln", "score": "92-80", "site": "Giant Center, Hershey"},
+  {"year": 2019, "season": "2018-19", "level": "district", "coach": "Matt Griffin", "record": "24-5", "opponent": "Boys' Latin", "score": "94-72"},
+  {"year": 2019, "season": "2018-19", "level": "league", "coach": "Matt Griffin", "record": "24-5", "opponent": "La Salle College HS", "score": "64-50", "site": "The Palestra", "note": "13-1 in the league"},
+  {"year": 2022, "season": "2021-22", "level": "district", "coach": "Chris McNesby", "record": "24-4", "opponent": "Lincoln", "score": "78-47"},
+  {"year": 2022, "season": "2021-22", "level": "state", "coach": "Chris McNesby", "record": "24-4", "opponent": "Archbishop Wood", "score": "77-65", "site": "Giant Center, Hershey"},
+  {"year": 2023, "season": "2022-23", "level": "district", "coach": "Chris McNesby", "record": "27-4", "opponent": "Central", "score": "67-40"},
+  {"year": 2023, "season": "2022-23", "level": "league", "coach": "Chris McNesby", "record": "27-4", "opponent": "Neumann-Goretti", "score": "57-52 (OT)", "site": "The Palestra", "note": "11-2 in the league"},
+  {"year": 2024, "season": "2023-24", "level": "district", "coach": "Chris McNesby", "record": "25-3", "opponent": "Lincoln", "score": "63-29"},
+  {"year": 2024, "season": "2023-24", "level": "league", "coach": "Chris McNesby", "record": "25-3", "opponent": "Archbishop Ryan", "score": "46-45 (OT)", "site": "The Palestra", "note": "11-2 in the league"},
+];
+
+export const deepRuns = [
+  {"year": 2025, "what": "PIAA Class 6A final and Catholic League final", "note": "Reached both finals and finished 25-6."},
+  {"year": 2023, "what": "PIAA Class 6A final", "note": "League and District 12 champions; lost the state final to Reading in overtime, 63-56."},
+  {"year": 2021, "what": "Catholic League final", "note": "A 10-2 season shortened by the pandemic."},
+  {"year": 2020, "what": "Catholic League final", "note": "Won two PIAA games before the state tournament was canceled."},
+  {"year": 2014, "what": "Catholic League final", "note": "Unbeaten in the league regular season at 13-0; District 12 champions."},
+  {"year": 2009, "what": "Catholic League final", "note": "District 12 champions in the league's first year in the PIAA."},
+  {"year": 2001, "what": "Catholic League final", "note": "Lost by a point, 60-59."},
+  {"year": 1995, "what": "Catholic League final", "note": "A 27-4 season and the end of a run of 20 straight playoff wins."},
+  {"year": 1987, "what": "Catholic League final", "note": "Dennis Seddon's first season, 24-7."},
+  {"year": 1975, "what": "Catholic League final", "note": "A 15-1 league season; lost the final by two."},
+];
