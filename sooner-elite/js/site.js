@@ -59,7 +59,7 @@
   }
   function footer() {
     return '<footer class="ft"><div class="wrap"><div class="ft__r"><img src="img/logo-sm.webp" width="320" height="249" alt="Sooner Elite" loading="lazy"><div class="ft__l">' + links(NAV.concat(MORE)) + '</div>' +
-      '<p><a href="mailto:' + C.email + '">' + C.email + '</a><br>' + C.city + '</p></div><p class="ft__n">Sample site built for Sooner Elite Basketball Club by Main Line Web Design. Not the club\'s official site.</p></div></footer>';
+      '<p><a href="mailto:' + C.email + '">' + C.email + '</a><br>' + fb('Facebook') + '<br>' + C.city + '</p></div><p class="ft__n">Sample site built for Sooner Elite Basketball Club by Main Line Web Design. Not the club\'s official site.</p></div></footer>';
   }
   function mast(h, p, extra) { return '<section class="mast">' + court() + '<div class="wrap"><h1>' + h + '</h1>' + (p ? '<p>' + p + '</p>' : '') + (extra || '') + '</div></section>' + edge('#0a0a0c'); }
   function cta() {
@@ -115,13 +115,16 @@
   }
   function skills() { return '<ul class="skl">' + D.skills.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul>'; }
 
+  function photo(p, lazy) { return p ? '<figure class="ph"><img src="' + p.src + '" alt="' + esc(p.alt) + '" width="' + p.w + '" height="' + p.h + '"' + (lazy ? ' loading="lazy"' : '') + '><figcaption>' + p.cap + '</figcaption></figure>' : ''; }
+  function fb(t) { return '<a href="' + C.facebook + '" target="_blank" rel="noopener">' + t + '</a>'; }
+  function looking() { return '<div><h2>Now looking for</h2><ul class="look">' + D.lookingFor.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul><p>Call Bryan Howard at <a href="' + tel(D.coaches[0].phone) + '">' + D.coaches[0].phone + '</a>.</p></div>'; }
+
   /* ---------- pages ---------- */
   var P = {}, after = {};
 
   P.index = function () {
     var n = openTry[0], h = D.photos.hero;
-    return '<section class="hero">' + court() + '<div class="wrap hero__in"><div class="hero__logo">' + logo() + '</div><div class="hero__t"><h1>Boys and girls basketball in Yukon, Oklahoma</h1><p>Teams from 11U to 17U, open skills nights every Tuesday, and high school teams on the Prep Hoops Circuit.</p><div class="btns">' + btn('tryouts.html#signup', 'Sign up for tryouts') + btn('teams.html', 'See the teams', 'btn--o') + '</div></div></div></section>' + edge('#0a0a0c') +
-      (h ? '<div class="wrap"><img class="heroimg" src="' + h.src + '" alt="' + esc(h.alt) + '" width="' + h.w + '" height="' + h.h + '"></div>' : '') +
+    return '<section class="hero">' + court() + '<div class="wrap hero__in"><div class="hero__logo' + (h ? ' has-ph' : '') + '">' + logo() + photo(h) + '</div><div class="hero__t"><h1>Boys and girls basketball in Yukon, Oklahoma</h1><p>Teams from 11U to 17U, open skills nights every Tuesday, and high school teams on the Prep Hoops Circuit.</p><div class="btns">' + btn('tryouts.html#signup', 'Sign up for tryouts') + btn('teams.html', 'See the teams', 'btn--o') + '</div></div></div></section>' + edge('#0a0a0c') +
       '<div class="wrap"><div class="nxt">' + (n ? '<a href="tryouts.html">' + tile(n) + '<span><b>Next tryout</b>2 to 6 PM, ' + C.gym + '</span></a>' : '') + '<a href="training.html">' + tile(tues[0]) + '<span><b>Skills training</b>' + D.training.time + ', $5</span></a></div></div>' +
       sec('', hd('Find your team', 'Tap a team for its page.') + ladder()) +
       '<section class="five"><div class="wrap"><p class="five__p" aria-hidden="true">$5</p><div><h2>Tuesday night skills training</h2><p>An hour in the gym for boys and girls, 3rd to 12th grade. ' + D.training.time + ' at ' + C.gym + ' in Yukon. Five dollars a player.</p>' + btn('training.html', 'Pick your Tuesdays', 'btn--w') + '</div></div></section>' +
@@ -134,6 +137,7 @@
 
   P.teams = function () {
     return mast('Teams', 'Boys and girls, 11U to 17U.') + sec('', ladder()) +
+      sec('sec--k', '<div class="split">' + photo(D.photos.teams, 1) + looking() + '</div>') +
       sec('sec--b', hd('What every player works on', 'We coach the individual skills and the team game together, so players know how what they do best helps the group win.') + skills());
   };
 
@@ -217,6 +221,7 @@
   P.training = function () {
     return mast('Tuesday night skills training', D.training.who + '. $5 a player.') +
       sec('', '<div class="fact"><div><b>' + D.training.time + '</b><span>Every Tuesday</span></div><div><b>$5</b><span>Per person, per night</span></div><div><b>3rd to 12th</b><span>Grade, boys and girls</span></div><div><b>' + C.gym + '</b><span><a href="' + gmap() + '" target="_blank" rel="noopener">' + C.addr + '</a></span></div></div>') +
+      sec('sec--b', '<div class="split split--t"><div><h2>Small group training</h2><dl class="dl"><div><dt>When</dt><dd>' + D.smallGroup.day + '</dd></div><div><dt>Time</dt><dd>' + D.smallGroup.time + '</dd></div><div><dt>Where</dt><dd>' + D.smallGroup.where + '</dd></div></dl></div>' + looking() + '</div>') +
       sec('sec--r', '<div class="narrow narrow--w">' + hd('Save a spot', 'Tap the Tuesdays you want.') + form('cform', '<div class="pks">' + tues.map(function (x) { return pick('checkbox', 'night', x, tile(x), 'pk--d'); }).join('') + '</div><div class="qty"><span>Players</span><div><button type="button" data-q="-1" aria-label="One less player">&minus;</button><output id="q">1</output><button type="button" data-q="1" aria-label="One more player">+</button></div></div><div class="tot"><span id="tl">Pick a Tuesday</span><b id="tt">$0</b></div>' + player() + sel('grade', 'Grade', GR) + parent(), 'Save my spot') + '</div>') +
       sec('', hd('What we work on') + skills());
   };
@@ -282,9 +287,10 @@
   };
 
   P.photos = function () {
+    function pics(game) { return D.gallery.map(function (g, i) { return !g.game === !game ? '<button type="button" data-i="' + i + '"><img src="' + g.src + '" alt="' + g.cap + '" width="' + (g.w || 1050) + '" height="' + (g.h || 1400) + '"><span>' + g.cap + '</span></button>' : ''; }).join(''); }
     return mast('Photos', 'Tap a picture to see all of it.') +
-      sec('', hd('Gear') + '<div class="gal">' + D.gallery.map(function (g, i) { return '<button type="button" data-i="' + i + '"><img src="' + g.src + '" alt="' + g.cap + '" width="1050" height="1400"><span>' + g.cap + '</span></button>'; }).join('') + '</div>') +
-      sec('sec--b', hd('Team albums ' + smp('Sample layout'), 'One album per team. Game and team photos go in here as the season is played.') + '<div class="albs">' + D.teams.map(function (t) { return '<a href="team.html?id=' + tid(t) + '"><img src="img/logo-sm.webp" width="320" height="249" alt="" loading="lazy"><b>' + tn(t) + '</b></a>'; }).join('') + '</div>');
+      sec('', hd('Games') + '<div class="gal gal--g">' + pics(1) + '</div>') + sec('sec--b', hd('Gear') + '<div class="gal">' + pics(0) + '</div>') +
+      sec('', hd('Team albums ' + smp('Sample layout'), 'One album per team. Game and team photos go in here as the season is played.') + '<div class="albs">' + D.teams.map(function (t) { return '<a href="team.html?id=' + tid(t) + '"><img src="img/logo-sm.webp" width="320" height="249" alt="" loading="lazy"><b>' + tn(t) + '</b></a>'; }).join('') + '</div>');
   };
   after.photos = function () {
     var lb = document.createElement('div'), cur = 0, last; lb.className = 'lb'; lb.hidden = true; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Photo viewer');
@@ -306,7 +312,7 @@
 
   P.contact = function () {
     return mast('Contact', C.city) +
-      sec('', '<div class="split split--t"><div>' + coachCards().replace('coach"', 'coach coach--1"') + '<div class="aside aside--p"><h3>Email</h3><p><a href="mailto:' + C.email + '">' + C.email + '</a></p><h3>Tryouts and training</h3><p>' + C.gym + '<br>' + C.addr + '<br><a href="' + gmap() + '" target="_blank" rel="noopener">Get directions</a></p></div></div><div><h2>Send a message</h2>' + form('kform', fld('parent', 'Parent name', 'text', 1, 'name') + '<div class="two">' + fld('email', 'Email', 'email', 1, 'email') + fld('phone', 'Phone', 'tel', 1, 'tel') + '</div>' + fld('pl', 'Player name') + '<div class="two">' + sel('grade', 'Player grade', GR) + sel('side', 'Boys or girls', ['Boys', 'Girls']) + '</div>' + area('msg', 'Anything else?'), 'Send message') + '</div></div>');
+      sec('', '<div class="split split--t"><div>' + coachCards().replace('coach"', 'coach coach--1"') + '<div class="aside aside--p"><h3>Email</h3><p><a href="mailto:' + C.email + '">' + C.email + '</a></p><h3>Facebook</h3><p>' + fb('Sooner Elite on Facebook') + '</p><h3>Tryouts and training</h3><p>' + C.gym + '<br>' + C.addr + '<br><a href="' + gmap() + '" target="_blank" rel="noopener">Get directions</a></p></div></div><div><h2>Send a message</h2>' + form('kform', fld('parent', 'Parent name', 'text', 1, 'name') + '<div class="two">' + fld('email', 'Email', 'email', 1, 'email') + fld('phone', 'Phone', 'tel', 1, 'tel') + '</div>' + fld('pl', 'Player name') + '<div class="two">' + sel('grade', 'Player grade', GR) + sel('side', 'Boys or girls', ['Boys', 'Girls']) + '</div>' + area('msg', 'Anything else?'), 'Send message') + '</div></div>');
   };
   after.contact = function () { wire('kform', function (f) { return ['Thanks, ' + v(f, 'parent'), ['Player: ' + v(f, 'pl') + ', ' + v(f, 'grade') + ' grade', 'A coach would reply to ' + v(f, 'email')]]; }); };
 
