@@ -82,7 +82,7 @@ export default function HomePage() {
   const banners = titles.filter((t) => MAJOR.includes(t.level)).sort((a, b) => a.year - b.year || MAJOR.indexOf(a.level) - MAJOR.indexOf(b.level));
   const counts = titleCounts();
   const rank = site.ranking && site.ranking.rank ? site.ranking : null;
-  const titlePhoto = (champPhotos || [])[0];
+  const titlePhoto = (champPhotos || []).find((p) => p.src !== homeFeature?.photo); // never the same picture twice in a row
   const inCollege = college.filter((p) => p.line).sort((a, b) => parseInt(b.line, 10) - parseInt(a.line, 10) || String(b.lineDate).localeCompare(String(a.lineDate))).slice(0, 5);
   const stories = press.slice(0, 3);
   const story = news[0];
@@ -185,7 +185,7 @@ export default function HomePage() {
         <section className="section">
           <div className={`wrap feature${homeFeature.photo ? "" : " no-photo"}`}>
             {homeFeature.photo && (
-              <figure className="frame">
+              <figure className={`frame${homeFeature.whole ? " whole" : ""}`}>
                 <img src={homeFeature.photo} alt={homeFeature.alt || ""} loading="lazy" style={{ objectPosition: homeFeature.pos || "50% 20%" }} />
                 {homeFeature.caption && <figcaption>{homeFeature.caption}</figcaption>}
               </figure>

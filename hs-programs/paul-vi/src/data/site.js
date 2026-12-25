@@ -171,9 +171,10 @@ export const homeFeature = {
   big: "33-3",
   title: "No. 1 at the finish, twice in three years",
   text: "The 2025-26 Panthers finished No. 1 in the final MaxPreps Top 25, won a third straight WCAC title in double overtime, took the VISAA Division I championship and won the City of Palms Classic. Jordan Smith Jr. and Glenn Farello swept the Naismith player and coach awards. The 2023-24 team finished No. 1 too.",
-  photo: "",
-  pos: "50% 20%",
-  alt: "",
-  caption: "",
+  photo: "/photos/titles/2026-state-champions-team.jpg",
+  whole: true,                              // a whole team photo: shown at its own shape, never cropped
+  pos: "50% 30%",
+  alt: "The 2025-26 Panthers with the VISAA Division I championship trophy",
+  caption: "State champions, Feb. 28, 2026. Photo: St. Paul VI Catholic High School",
   buttons: [{ label: "The 2025-26 season", href: "/lastseason" }, { label: "Championships", href: "/championships" }],
 };
