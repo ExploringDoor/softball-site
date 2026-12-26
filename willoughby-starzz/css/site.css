@@ -1,0 +1,240 @@
+/* Willoughby Starzz. Everything is made of the shirt: navy cloth, red ground, white and red ink, a sewn white label. */
+/* Staatliches draws 1 exactly like I (11u read as IIU). This is one proper 1, same height, same stem. Made by _work/tools/one.py */
+@font-face{font-family:'Starzz One';src:url(data:font/woff2;base64,d09GMgABAAAAAAE4AAoAAAAAAoAAAADwAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANAogPgE2AiQDCAsGAAQgBWkHJhviAQAuizeGkdlWKa7ihLHgm/oyNkWPAsfz0DF8/+5WfbYKqtABNuFogNJaYe28TDaT/cdN+VlSPosMULqCRE/2K578h8atIbeCSdbJcYsg4Cj3CPMIM0/gFnGLchvz6RGEaNWOPqpZDgMaSUBnLQ4c1P+D2PgCeEUXVHQ06JoVNE1w8A8HLAAKaAiGMApogAyNjQ7c5DF3in+0AxCE2/n4VkOvvtYHuL+JWMdLCVUBYZZV2dZteREAQMk2mdUFxZCAAgCA5lRAjCKgGDKqShsR3UwdxaTNW7VESmr/o4ZQV7MRiXOLyczwzG7BCS8rBwAA) format('woff2');unicode-range:U+31}
+:root{
+  --navy:#012c54;      /* their navy, from the logo file: the cloth */
+  --navy-lo:#00213f;   /* cloth in shade, inside of the shirt */
+  --navy-hi:#0a3661;   /* cloth in light: ribbing, a fold */
+  --navy-mid:#04315c;  /* the sleeves */
+  --stitch:#3d6489;    /* thread */
+  --red:#e21836;       /* their red, from the logo file: ground, buttons */
+  --red-ink:#f2334d;   /* the same red printed on navy, for type 22px and up only */
+  --white:#fff;
+  --head:'Starzz One','Staatliches',Impact,sans-serif;
+  --text:'Cabin','Trebuchet MS',sans-serif;
+  --pad:16px;
+  --row:45px;--gap:2px; /* one stop, and the air under it (site.js sets the air so the hem never slices a line) */
+  --u:min(100vw / 375, 2.05px);   /* one unit of the shirt drawing. 375 units = phone width */
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{overflow-x:clip}body{margin:0;background:var(--red);color:var(--white);font:500 17px/1.45 var(--text);overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+img,svg{display:block}img{max-width:100%;height:auto}
+a{color:inherit}
+button,select{font:inherit;color:inherit}
+button,.pile a,.line,.step,.ink,.pass,.run a,.corners a{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+a[href^="mailto:"],a[href^="tel:"]{display:inline-block;line-height:24px;padding:10px 0} /* 44px for a thumb */
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:focus-visible{outline:3px solid var(--white);outline-offset:2px}
+
+/* the two red corners beside the collar */
+.corners{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between}
+.corners a,.corners button{font:400 20px/1 var(--head);letter-spacing:.02em;color:#fff;background:none;border:0;text-decoration:none;padding:8px 12px 16px;min-height:44px;cursor:pointer}
+
+/* back in reach when the thumb scrolls up */
+.corners.held{position:fixed;z-index:15;background:var(--navy);border-bottom:3px solid var(--red);padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);animation:held .16s ease-out}
+header.corners.held a,header.corners.held button{color:#fff;font-size:22px;padding:13px 14px 9px}
+@keyframes held{from{transform:translateY(-100%)}}
+@media (prefers-reduced-motion:reduce){.corners.held{animation:none}}
+
+/* menu: the care label, on a flat piece of navy cloth that covers the page and takes every tap beside it */
+.care-bg{position:fixed;z-index:19;inset:0;background:var(--navy);touch-action:none}
+.care{position:fixed;z-index:20;top:0;right:0;width:min(300px,86vw);height:100vh;height:100dvh;overflow:auto;overscroll-behavior:contain;background:#fff;color:var(--navy);padding:14px 20px 12px;border-left:3px solid var(--navy)}
+.care .logo{width:132px}
+.care-x{position:absolute;top:0;right:0;font:400 21px/1 var(--head);background:none;border:0;padding:12px 16px;min-height:44px;cursor:pointer}
+.care ul{margin:6px 0 9px}
+.care li a{display:block;font:400 25px/43px var(--head);height:44px;text-decoration:none;border-bottom:1px dashed #9db1c4}
+.care li a:hover{color:var(--red)}
+.care .call{font-size:15px;line-height:24px}.care .call a{margin-left:6px;font-weight:700}.care :focus-visible{outline-color:var(--red)}
+
+/* the shirt */
+.shirt{position:relative;overflow-x:clip}
+.side{position:relative;transform-origin:50% 0}
+.yoke{position:absolute;top:0;left:50%;width:calc(760*var(--u));height:calc(300*var(--u));margin-left:calc(-380*var(--u))}
+.side::before{content:'';position:absolute;top:calc(299*var(--u));bottom:0;left:50%;width:calc(424*var(--u));margin-left:calc(-212*var(--u));background:var(--navy)}
+.cl{fill:var(--navy)}.cl-hi{fill:var(--navy-mid)}.cl-lo{fill:var(--navy-lo)}.in{fill:var(--navy-lo)}
+.seam{fill:none;stroke:var(--navy-lo);stroke-width:1.6}
+.st{fill:none;stroke:var(--stitch);stroke-width:.8;stroke-dasharray:3 1.6}
+.rib{fill:var(--navy-hi)}.ribs{fill:none;stroke:var(--navy-lo);stroke-width:1}
+.on{position:relative;width:min(100%,calc(390*var(--u)));margin:0 auto;padding:calc(52*var(--u)) var(--pad) 26px}
+.neck{font:600 15px/18px var(--text);text-align:center}
+.slim .cl-hi{fill:var(--navy-hi)}@media (min-width:900px){.slim{display:none}}@media (max-width:899px){.wide{display:none}}
+.shirt h1{margin:7px 0 0}
+.shirt .logo{width:min(318px,86vw);height:auto;margin:0 auto}
+.yr{display:flex;align-items:baseline;justify-content:space-between;margin:18px 0 6px;font:400 33px/1 var(--head)}
+.yr b{font-weight:400;color:var(--red-ink)}
+.yr small{font:600 15px/1 var(--text)}
+.lists>div+div{margin-top:26px}
+
+.stop+.stop{margin-top:var(--gap)}
+.line{display:flex;align-items:stretch;width:calc(100% + var(--pad));margin-right:calc(-1*var(--pad));height:var(--row);padding:0;background:none;border:0;text-align:left;color:#fff;cursor:pointer}
+.m,.big{font:400 25px/25px var(--head);letter-spacing:.01em}
+.m{flex:0 0 42px;color:var(--red-ink);padding-top:2px}
+.words{flex:1;min-width:0;padding-top:2px}
+.big,.small{display:flex;justify-content:space-between;white-space:nowrap}
+.small{font:500 14px/17px var(--text)}
+.team{font-weight:700}
+/* the end of the line: a picture from that day, or a block of lighter cloth with one word on it. Red ink along the bottom of both. */
+.end{flex:0 0 66px;margin-left:9px;position:relative;background:var(--navy-hi);display:flex;align-items:center;justify-content:center;height:calc(var(--row) + var(--gap));border:solid var(--red);border-width:0 0 3px 3px}
+.stop:first-child .end{box-shadow:0 -3px 0 var(--red)}
+.end img{width:63px;height:100%;object-fit:cover}
+.tagword{font:400 19px/18px var(--head);letter-spacing:.02em;text-align:center;padding-bottom:2px}
+[aria-expanded=true] .end{background:var(--red)}[aria-expanded=true] .end>*{visibility:hidden}
+[aria-expanded=true] .end::after{content:'';position:absolute;inset:0;width:16px;height:11px;margin:auto;background:#fff;clip-path:polygon(50% 0,100% 100%,0 100%)}
+[aria-expanded=true] .big{color:var(--red-ink)}
+@media (hover:hover){.line:hover .big{color:var(--red-ink)}}
+@media (max-width:370px){.end{flex-basis:58px}.end img{width:55px}.end{margin-left:7px}.m{flex-basis:39px}.m,.big{font-size:24px}}
+@media (max-width:380px){.yr{font-size:30px}}
+
+.yr span,.yr small{white-space:nowrap}
+.more{display:inline-block;font-weight:700;font-size:17px;padding:12px 0;text-underline-offset:4px;text-decoration-thickness:2px}
+
+/* the print: a red squeegee pulls the photo across the cloth and leaves its last line of ink along the bottom */
+.print{padding:0 0 18px}
+.print p,.front p{font:400 24px/26px var(--head);letter-spacing:.01em;padding-top:12px;text-wrap:pretty}
+.print .plainly{font:500 18px/26px var(--text);letter-spacing:0}
+.screen{position:relative;overflow:hidden;padding-bottom:6px;margin:0 calc(-1*var(--pad))}
+.screen img{width:100%}
+.screen i{position:absolute;inset:0;border-bottom:6px solid var(--red)}
+.wait img,.wait i{visibility:hidden}
+.go img{animation:pull .6s cubic-bezier(.35,.05,.3,1)}
+.go i{animation:bar .6s cubic-bezier(.35,.05,.3,1)}
+@keyframes pull{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes bar{from{transform:translateY(-100%);border-bottom-width:18px}80%{border-bottom-width:18px}to{transform:none;border-bottom-width:6px}}
+
+/* ink: buttons are solid blocks of red print */
+.ink{display:inline-block;background:var(--red);color:#fff;font:400 24px/1 var(--head);letter-spacing:.02em;text-decoration:none;padding:12px 16px 10px;border:0;cursor:pointer}
+.print .ink{margin-top:12px}
+.ink:active{background:#fff;color:var(--navy)}
+
+/* the hem stays at the bottom of the screen until the shirt ends */
+.hem{position:sticky;z-index:3;bottom:0;width:min(100%,calc(424*var(--u)));margin:0 auto;background:var(--navy);display:flex;align-items:center;gap:14px;padding:14px var(--pad) calc(10px + env(safe-area-inset-bottom))}
+.hem::before{content:'';position:absolute;left:0;right:0;top:0;height:6px;border:dashed var(--stitch);border-width:1px 0}
+.hem .ink{flex:1;text-align:center;font-size:27px;padding:12px 10px 9px}
+.turn{flex:0 0 112px;align-self:stretch;background:none;color:#fff;border:2px dashed #9fb9d1;padding:3px 0 0;font:400 20px/19px var(--head);letter-spacing:.02em;cursor:pointer}
+.turn:active{background:#fff;color:var(--navy)}
+
+.out{transform:scaleX(0);transition:transform .13s ease-in}
+.come{animation:come .2s ease-out}
+@keyframes come{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.go img,.go i,.come{animation:none}.out{transition:none}}
+.front{min-height:calc(100svh - 71px)}
+.front .on{padding-top:calc(108*var(--u))}
+.front .screen{margin-top:14px}
+
+/* rainbow */
+.rainbow{padding-top:26px}
+.rainbow img{width:100%}
+.cap{font-size:15px;line-height:20px;font-weight:600;padding:8px var(--pad) 0}
+.say{padding:14px var(--pad) 34px}
+.say h2{font:400 37px/.98 var(--head)}
+.say p{margin-top:12px;font-size:18px}
+
+/* winter training: the long sleeve lies across a red page */
+.cold{padding:32px 0 34px;overflow:clip}
+.cold h2,.cold-in{padding:0 var(--pad)}.cold h2,.host h2,.kept h2,.last h2,.series h2{font:400 44px/.98 var(--head);text-wrap:balance}
+.arm{margin:20px 0 18px}.arm svg{width:100%;height:auto;overflow:visible}
+.arm text{font:400 21px/1 var(--head);fill:#fff}.arm .mo{fill:var(--red-ink)}
+.cold-in p{font-size:18px}.cold-in .ink{margin-top:14px}
+.inv{background:#fff;color:var(--red)}.inv:active{background:var(--navy);color:#fff}
+
+/* find her team: the white side */
+.find{background:#fff;color:var(--navy);padding:34px var(--pad) 36px}
+.find h2{font:400 46px/1 var(--head)}
+.born{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:20px;font-weight:600;margin-top:10px}.born>span{flex:0 0 100%}.born label{flex:3}.born label+label{flex:2.6}.born select{width:100%}
+.born select{appearance:none;-webkit-appearance:none;border:0;border-bottom:3px solid var(--red);border-radius:0;font:400 27px/1 var(--head);height:46px;padding:0 20px 0 2px;color:var(--navy);cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='11'%3E%3Cpath d='M0 0H16L8 11Z' fill='%23e21836'/%3E%3C/svg%3E") no-repeat right 2px center}
+.find :focus-visible{outline-color:var(--red)}
+.tag{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-top:22px;background:var(--navy);color:#fff;padding:18px 16px}
+.sz{background:#fff;color:var(--navy);min-width:116px;text-align:center;padding:14px 10px 8px}
+.sz small{display:block;font:600 14px/1 var(--text)}.sz b{font:400 60px/1 var(--head);white-space:nowrap}.sz b.wide{font-size:36px;line-height:60px}
+.who{font-size:16px;line-height:22px;min-width:0;overflow-wrap:anywhere}.mgr{margin-top:8px}.mgr strong{font-size:18px}.mgr b{font:400 22px/22px var(--head);display:block}
+.run{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr) 1.3fr;gap:8px;font:400 22px/1 var(--head);border-top:2px dashed var(--stitch);padding-top:14px}
+.run a{background:var(--navy-hi);text-decoration:none;text-align:center;white-space:nowrap;padding:13px 0 9px;min-height:44px}.run .hit{background:var(--red)}
+.go-on{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}.go-on:empty{display:none}.sees{display:flex;gap:0 20px}.go-on .see{font-weight:700;padding:11px 0;text-underline-offset:4px;white-space:nowrap}
+
+/* World Series pool play: the photo keeps a strip of cloth beside it, with the date printed up the side */
+.series{padding:34px 0 38px;background:var(--navy);display:flex;flex-direction:column-reverse;gap:18px}
+.series figure{margin:0 0 0;display:grid;grid-template-columns:44px 1fr}.series img{grid-column:2;width:100%;border-bottom:6px solid var(--red)}
+.series figcaption{grid-column:1;grid-row:1;writing-mode:vertical-rl;transform:rotate(180deg);font:400 23px/44px var(--head);letter-spacing:.02em;text-align:left;white-space:nowrap}
+.series>div{padding:0 var(--pad)}.series p{margin:10px 0 4px;font-size:18px}.series a,.host .more{display:inline-block;font-weight:700;padding:10px 0;text-underline-offset:4px;text-decoration-thickness:2px}
+
+/* the two tournaments: six days in June, as big as they go */
+.host{background:#fff;color:var(--navy);padding:34px var(--pad) 38px}
+.host ul{margin:22px 0 12px}.host li a{display:block;text-decoration:none}.host li+li{margin-top:18px}
+.host .days{display:flex;justify-content:space-between;font:400 min(31.5vw,140px)/.8 var(--head);letter-spacing:-.02em;padding-top:.05em}.host .days i{font-style:normal}
+.host li+li .days{color:var(--red)}.host .nm{display:block;font:400 28px/30px var(--head);padding-top:4px}
+.host p{font-size:18px}.host .ink{margin-top:14px}
+
+/* Starzz for Life: three passes on their lanyards */
+.kept{padding:0 0 38px;overflow:clip}.kept>div:last-child{padding:24px var(--pad) 0}.kept p{font-size:18px;margin:10px 0 14px}
+.trio{display:flex;justify-content:center;gap:8px}.trio .pass{font-size:min(calc((100vw - 32px)/45),10px);flex:none;text-decoration:none}.trio .pass:nth-child(2) .strap{height:9.6em}
+.pass{display:block;width:15em;text-align:center;color:var(--navy)}
+.strap{display:block;width:8em;height:7.6em;margin:0 auto -1.1em;background:var(--navy);clip-path:polygon(0 0,16% 0,50% 84%,84% 0,100% 0,59% 100%,41% 100%)}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;background:#fff;width:15em;height:20.5em;padding:2.9em .8em 0}
+.card .logo{width:9.6em;height:auto}
+.hole{position:absolute;top:.75em;left:50%;width:3.6em;height:.9em;margin-left:-1.8em;background:var(--navy);border-radius:.45em}
+.sfl{display:block;align-self:stretch;margin:1em -.485em 0;background:var(--navy);color:#fff;font:400 1.65em/1 var(--head);padding:.36em 0 .22em}
+.name{display:flex;flex-direction:column;justify-content:center;flex:1;font:400 1em/1 var(--head)}
+.name>span{font-size:3.5em;line-height:.92}.name .sur.long{font-size:2.95em}
+.out-yr{display:block;font:400 2.5em/1 var(--head);color:var(--red);padding-bottom:.26em}
+
+/* the ask */
+.last{background:var(--navy)}.last img{width:100%;border-bottom:6px solid var(--red)}
+.last>div{padding:24px var(--pad) 40px}.last p{margin-top:10px;font-size:18px}.last .two{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;margin-top:16px}.tel{font:400 30px/1 var(--head);padding:12px 0 8px}
+
+.backers{background:var(--navy);margin-bottom:23px;padding:0 var(--pad) 30px;position:relative} /* the print at the bottom of the shirt, then the hem */
+.backers::after{content:'';position:absolute;left:0;right:0;bottom:9px;height:6px;border:dashed var(--stitch);border-width:1px 0}
+.backers a{display:block;text-align:center;text-decoration:none;border-top:2px dashed var(--stitch);padding:22px 0 12px}
+.backers span{display:block;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding-bottom:8px}
+.backers b{display:block;font:400 min(25px,6.6vw)/34px var(--head);letter-spacing:.01em}.backers b:nth-of-type(2){color:var(--red-ink)}
+.foot{position:relative;margin-top:-1px;box-shadow:0 2px 0 var(--navy);background:var(--navy);padding:22px var(--pad) 20px;font-size:15px}
+.foot .logo{width:150px;margin-bottom:6px}.foot .reach{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center;max-width:360px}.foot .fb{line-height:24px;padding:10px 0}
+.foot .fine{font-size:13px;margin-top:8px;opacity:.85}
+
+@media (min-width:600px) and (max-width:899px){
+  .home-list,.shirt:not(.in) .on{width:592px}
+  .screen{margin:0}
+}
+@media (min-width:900px){
+  :root{--pad:36px;--row:50px;--gap:4px}
+  .corners a,.corners button{font-size:27px;padding:22px 34px}
+  .on{padding-top:calc(53*var(--u))}
+  .neck{font-size:17px;line-height:21px}
+  .shirt h1{margin-top:14px}
+  .shirt .logo{width:560px}
+  .lists{display:grid;grid-template-columns:minmax(0,382fr) minmax(0,352fr);gap:0 24px;margin-top:10px}
+  .lists>div+div{margin-top:0}
+  .on{width:calc(424*var(--u));padding-inline:55px}
+  .m,.big{font-size:26px;line-height:27px}.m{flex-basis:44px}.line{width:100%;margin-right:0}.small{font-size:15px;line-height:18px}
+  .screen{margin:0}.slot .print{padding:20px 0 14px}
+  .end{border-right-width:3px;flex-basis:69px}
+  .yr{font-size:35px}.yr small{font-size:16px}
+  .hem .ink{flex:0 0 330px}.hem .turn{flex-basis:150px}
+  .hem{justify-content:space-between;padding-inline:55px}
+  .front .on{padding-top:calc(97*var(--u))}
+  .front .chest .logo{width:380px}
+  .front .screen{margin:18px auto 0;width:690px}
+  .front .screen img{aspect-ratio:2.2;object-fit:cover;object-position:50% 94%}
+  .front p{text-align:center;padding-top:7px}
+  .cap{padding-inline:max(36px,calc(50vw - 554px))}
+  .say{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;max-width:1180px;margin:0 auto;padding-block:40px 60px;align-items:start}
+  .say h2{font-size:58px}.say p{margin:6px 0 0;font-size:20px}
+  .cold{display:grid;grid-template-columns:1.15fr 1fr;column-gap:56px;padding:56px max(36px,calc(50vw - 554px)) 60px;align-items:end}.cold h2,.cold-in{padding:0}
+  .arm{grid-column:1/-1;grid-row:2;margin:34px 0 0;height:240px}.arm svg{width:min(100%,1120px);margin-left:-44px}.cold-in{grid-column:2;grid-row:1}.cold h2,.host h2,.kept h2,.last h2,.series h2{font-size:64px}.cold-in p,.host p,.kept p,.last p,.series p{font-size:20px}
+  .find{display:grid;grid-template-columns:1fr 1.15fr;grid-template-rows:auto 1fr;column-gap:60px;padding:64px max(36px,calc(50vw - 554px))}
+  .find h2{font-size:76px}.find .born{grid-column:1;align-content:start}.tag{grid-column:2;grid-row:1/3;margin:0;padding:26px 26px 22px;gap:20px 26px;min-height:330px;align-content:center}.sz{min-width:170px;padding-block:22px 12px}.sz b{font-size:92px}.sz b.wide{font-size:54px;line-height:92px}.who{font-size:18px;line-height:25px}.run{font-size:25px}
+  .series{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center;padding:0 max(36px,calc(50vw - 554px)) 0 0}.series figure{grid-template-columns:1fr 60px}.series img{grid-column:1}.series figcaption{grid-column:2;transform:none;font-size:30px;line-height:60px;padding-top:22px}.series>div{padding:0}
+  .host{display:grid;grid-template-columns:1fr 1.25fr;gap:0 64px;padding:64px max(36px,calc(50vw - 554px))}.host h2{grid-column:1;grid-row:1}.host ul{grid-column:2;grid-row:1/4;margin:0}.host .days{font-size:206px}.host .nm{font-size:36px;line-height:40px;padding-top:8px}.host li+li{margin-top:34px}.host p{grid-column:1;margin-top:16px}.host .ink{grid-column:1;justify-self:start;align-self:start}.host{grid-template-rows:auto auto 1fr}
+  .kept{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center;padding:0 max(36px,calc(50vw - 554px)) 56px}.kept>div:last-child{padding:40px 0 0}.trio{gap:14px;justify-content:flex-start}.trio .pass{font-size:13.2px}
+  .last{display:grid;grid-template-columns:1.5fr 1fr}.last img{height:100%;aspect-ratio:auto;max-height:640px}.last>div{align-self:center;padding:40px 48px}
+  .backers{padding:0 max(36px,calc(50vw - 554px)) 44px;margin-bottom:26px}.backers::after{bottom:14px}.backers a{padding:26px 0 20px}.backers b{display:inline-block;font-size:32px;line-height:42px;padding:0 20px;white-space:nowrap}
+  .foot{display:flex;gap:40px;align-items:center;padding-inline:max(36px,calc(50vw - 554px))}.foot .logo{margin:0}.foot .fine{margin:0 0 0 auto;max-width:280px}
+}
+@media (hover:hover){.run a:hover{background:var(--red)}.backers a:hover b{color:var(--red-ink)}}
+@media (min-width:900px) and (max-width:1179px){.backers b{font-size:25px;padding:0 12px}}
+/* a phone on its side: a smaller shirt, and the hem scrolls away with it, so the stops and the trophy case picker are there at once */
+@media (max-height:449px) and (max-width:1000px){.hem{position:relative}.shirt .logo{width:210px}}
+@media (max-height:449px) and (max-width:899px){:root{--u:1.4px}.slim{display:none}.wide{display:inline}.shirt:not(.in) .on{width:calc(390*var(--u))}.shirt h1{margin-top:4px}.yr{margin-top:8px}}
