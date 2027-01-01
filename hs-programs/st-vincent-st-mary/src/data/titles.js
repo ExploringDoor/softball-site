@@ -1,0 +1,93 @@
+// CHAMPIONSHIPS. Written by _work/convert.py from research/data.json.
+// 1 national, 11 state, 18 regional and 32 district titles, as the school lists them and the OHSAA
+// records them. The OHSAA counts ten state titles for St. Vincent-St. Mary and lists 1929 under St. Mary.
+// A record is left out where two sources print two records for that season (see seasons.js).
+
+export const levels = [
+  { key: "national", label: "National Champions", short: "National", plural: "national championships", one: "national championship" },
+  { key: "state", label: "State Champions", short: "State", plural: "state championships", one: "state championship" },
+  { key: "regional", label: "Regional Champions", short: "Regional", plural: "regional titles", one: "regional title" },
+  { key: "district", label: "District Champions", short: "District", plural: "district titles", one: "district title" },
+];
+
+export const titles = [
+  {"year": 1929, "season": "1928-29", "level": "state", "coach": "Leo Engler", "opponent": "Bluffton", "score": "28-26"},
+  {"year": 1976, "season": "1975-76", "level": "district"},
+  {"year": 1979, "season": "1978-79", "level": "district"},
+  {"year": 1982, "season": "1981-82", "level": "district"},
+  {"year": 1983, "season": "1982-83", "level": "regional", "coach": "Joe Suboticki"},
+  {"year": 1983, "season": "1982-83", "level": "district", "coach": "Joe Suboticki"},
+  {"year": 1984, "season": "1983-84", "level": "state", "coach": "Joe Suboticki", "record": "23-4", "opponent": "Wheelersburg", "score": "75-71"},
+  {"year": 1984, "season": "1983-84", "level": "regional", "coach": "Joe Suboticki", "record": "23-4"},
+  {"year": 1984, "season": "1983-84", "level": "district", "coach": "Joe Suboticki", "record": "23-4"},
+  {"year": 1987, "season": "1986-87", "level": "regional", "coach": "Joe Suboticki"},
+  {"year": 1987, "season": "1986-87", "level": "district", "coach": "Joe Suboticki"},
+  {"year": 1990, "season": "1989-90", "level": "district"},
+  {"year": 1991, "season": "1990-91", "level": "district"},
+  {"year": 1992, "season": "1991-92", "level": "district"},
+  {"year": 1998, "season": "1997-98", "level": "district"},
+  {"year": 1999, "season": "1998-99", "level": "district", "coach": "Keith Dambrot"},
+  {"year": 2000, "season": "1999-00", "level": "state", "coach": "Keith Dambrot", "record": "27-0", "opponent": "Greeneview", "score": "73-55", "date": "2000-03-25"},
+  {"year": 2000, "season": "1999-00", "level": "regional", "coach": "Keith Dambrot", "record": "27-0", "opponent": "Villa Angela-St. Joseph", "score": "58-51"},
+  {"year": 2000, "season": "1999-00", "level": "district", "coach": "Keith Dambrot", "record": "27-0"},
+  {"year": 2001, "season": "2000-01", "level": "state", "coach": "Keith Dambrot", "record": "26-1", "opponent": "Miami East", "score": "63-53", "date": "2001-03-24", "site": "Value City Arena, Columbus"},
+  {"year": 2001, "season": "2000-01", "level": "regional", "coach": "Keith Dambrot", "record": "26-1", "opponent": "Villa Angela-St. Joseph", "score": "71-52", "date": "2001-03-17"},
+  {"year": 2001, "season": "2000-01", "level": "district", "coach": "Keith Dambrot", "record": "26-1", "opponent": "New Middletown Springfield", "score": "63-36", "date": "2001-03-09"},
+  {"year": 2002, "season": "2001-02", "level": "regional", "coach": "Dru Joyce", "record": "23-4", "opponent": "Ottawa-Glandorf", "score": "77-58", "site": "University of Toledo", "date": "2002-03-16"},
+  {"year": 2002, "season": "2001-02", "level": "district", "coach": "Dru Joyce", "record": "23-4", "opponent": "Central-Hower (Akron)", "score": "66-61", "site": "University of Akron", "date": "2002-03-09"},
+  {"year": 2003, "season": "2002-03", "level": "national", "coach": "Dru Joyce", "record": "25-1", "note": "No. 1 in the final USA Today national ranking"},
+  {"year": 2003, "season": "2002-03", "level": "state", "coach": "Dru Joyce", "record": "25-1", "opponent": "Archbishop Alter", "score": "40-36", "date": "2003-03-22", "site": "Value City Arena, Columbus"},
+  {"year": 2003, "season": "2002-03", "level": "regional", "coach": "Dru Joyce", "record": "25-1", "opponent": "Ottawa-Glandorf", "score": "69-59", "site": "University of Toledo", "date": "2003-03-15"},
+  {"year": 2003, "season": "2002-03", "level": "district", "coach": "Dru Joyce", "record": "25-1", "opponent": "Central-Hower (Akron)", "score": "83-56", "site": "Canton Fieldhouse", "date": "2003-03-08"},
+  {"year": 2004, "season": "2003-04", "level": "district", "coach": "Dru Joyce", "record": "20-5", "opponent": "Buchtel", "score": "67-56", "site": "Barberton High School", "date": "2004-03-13"},
+  {"year": 2005, "season": "2004-05", "level": "district", "coach": "Dru Joyce", "record": "18-7", "opponent": "Buchtel", "score": "69-60", "site": "Barberton High School", "date": "2005-03-05"},
+  {"year": 2006, "season": "2005-06", "level": "regional", "coach": "Dru Joyce", "opponent": "Willard", "score": "65-63", "date": "2006-03-18"},
+  {"year": 2006, "season": "2005-06", "level": "district", "coach": "Dru Joyce", "opponent": "Buchtel", "score": "66-45", "date": "2006-03-11"},
+  {"year": 2009, "season": "2008-09", "level": "state", "coach": "Dru Joyce", "record": "23-4", "opponent": "Thurgood Marshall (Dayton)", "score": "59-53", "date": "2009-03-28"},
+  {"year": 2009, "season": "2008-09", "level": "regional", "coach": "Dru Joyce", "record": "23-4", "opponent": "University School", "score": "64-54", "date": "2009-03-21"},
+  {"year": 2009, "season": "2008-09", "level": "district", "coach": "Dru Joyce", "record": "23-4", "opponent": "Marlington", "score": "59-43", "date": "2009-03-14"},
+  {"year": 2010, "season": "2009-10", "level": "district", "coach": "Dru Joyce", "record": "17-8", "opponent": "Buchtel", "score": "68-59", "date": "2010-03-13"},
+  {"year": 2011, "season": "2010-11", "level": "state", "coach": "Dru Joyce", "record": "19-9", "opponent": "Thurgood Marshall (Dayton)", "score": "57-46", "date": "2011-03-26"},
+  {"year": 2011, "season": "2010-11", "level": "regional", "coach": "Dru Joyce", "record": "19-9", "opponent": "John Hay", "score": "59-53", "date": "2011-03-19"},
+  {"year": 2011, "season": "2010-11", "level": "district", "coach": "Dru Joyce", "record": "19-9", "opponent": "Archbishop Hoban", "score": "66-57", "date": "2011-03-12"},
+  {"year": 2012, "season": "2011-12", "level": "district", "coach": "Dru Joyce", "record": "14-10", "opponent": "Alliance", "score": "67-52", "date": "2012-03-10"},
+  {"year": 2013, "season": "2012-13", "level": "regional", "coach": "Dru Joyce", "record": "20-10", "opponent": "Warrensville Heights", "score": "57-48", "date": "2013-03-16"},
+  {"year": 2013, "season": "2012-13", "level": "district", "coach": "Dru Joyce", "record": "20-10", "opponent": "Alliance", "score": "73-56", "date": "2013-03-09"},
+  {"year": 2014, "season": "2013-14", "level": "regional", "coach": "Dru Joyce", "record": "19-10", "opponent": "Poland Seminary", "score": "54-42", "date": "2014-03-15"},
+  {"year": 2014, "season": "2013-14", "level": "district", "coach": "Dru Joyce", "record": "19-10", "opponent": "Alliance", "score": "60-51", "date": "2014-03-08"},
+  {"year": 2015, "season": "2014-15", "level": "district", "coach": "Dru Joyce", "opponent": "Buchtel", "score": "72-51", "date": "2015-03-14"},
+  {"year": 2016, "season": "2015-16", "level": "regional", "coach": "Dru Joyce", "record": "26-4", "opponent": "Benedictine (Cleveland)", "score": "53-40", "date": "2016-03-12"},
+  {"year": 2016, "season": "2015-16", "level": "district", "coach": "Dru Joyce", "record": "26-4", "opponent": "Coventry (Akron)", "score": "85-52", "site": "Canton Fieldhouse", "date": "2016-03-05"},
+  {"year": 2017, "season": "2016-17", "level": "state", "coach": "Dru Joyce", "opponent": "Wauseon", "score": "45-30", "date": "2017-03-25"},
+  {"year": 2017, "season": "2016-17", "level": "regional", "coach": "Dru Joyce", "opponent": "Cleveland Central Catholic", "score": "72-48", "date": "2017-03-18"},
+  {"year": 2017, "season": "2016-17", "level": "district", "coach": "Dru Joyce", "opponent": "Kenmore (Akron)", "score": "63-42", "site": "Canton Fieldhouse", "date": "2017-03-11"},
+  {"year": 2018, "season": "2017-18", "level": "state", "coach": "Dru Joyce", "opponent": "Trotwood-Madison", "score": "60-51", "date": "2018-03-24"},
+  {"year": 2018, "season": "2017-18", "level": "regional", "coach": "Dru Joyce", "opponent": "Villa Angela-St. Joseph", "score": "84-69", "date": "2018-03-17"},
+  {"year": 2018, "season": "2017-18", "level": "district", "coach": "Dru Joyce", "opponent": "Buchtel", "score": "67-38", "date": "2018-03-10"},
+  {"year": 2019, "season": "2018-19", "level": "regional", "coach": "Dru Joyce", "record": "24-4", "opponent": "Lima Senior", "score": "79-63", "site": "University of Akron", "date": "2019-03-16"},
+  {"year": 2019, "season": "2018-19", "level": "district", "coach": "Dru Joyce", "record": "24-4", "note": "Beat Copley in the final on March 9, the eleventh straight district title"},
+  {"year": 2020, "season": "2019-20", "level": "district", "coach": "Dru Joyce", "record": "21-4", "opponent": "Revere (Richfield)", "score": "69-57", "date": "2020-03-07"},
+  {"year": 2021, "season": "2020-21", "level": "state", "coach": "Dru Joyce", "record": "25-2", "opponent": "St. Francis DeSales (Columbus)", "score": "72-50", "date": "2021-03-21"},
+  {"year": 2021, "season": "2020-21", "level": "regional", "coach": "Dru Joyce", "record": "25-2", "opponent": "Gilmour Academy", "score": "67-40", "date": "2021-03-13"},
+  {"year": 2021, "season": "2020-21", "level": "district", "coach": "Dru Joyce", "record": "25-2", "opponent": "Woodridge (Peninsula)", "score": "89-43", "date": "2021-03-06"},
+  {"year": 2022, "season": "2021-22", "level": "state", "coach": "Dru Joyce", "record": "23-4", "opponent": "Gilmour Academy", "score": "63-35", "date": "2022-03-20", "site": "UD Arena, Dayton"},
+  {"year": 2022, "season": "2021-22", "level": "regional", "coach": "Dru Joyce", "record": "23-4", "opponent": "Louisville", "score": "61-21", "date": "2022-03-12"},
+  {"year": 2022, "season": "2021-22", "level": "district", "coach": "Dru Joyce", "record": "23-4", "opponent": "Buckeye (Medina)", "score": "93-53", "date": "2022-03-05"},
+];
+
+// Shown under the state banners on the Championships page. The same note is under them on the home page.
+export const stateNote = "The Ohio High School Athletic Association counts 10 of the 11 for St. Vincent-St. Mary, the most of any Ohio boys program, and lists the 1929 title under St. Mary High School, one of the two schools that merged in 1972.";
+
+// State tournament trips that ended one or two games short.
+export const deepRuns = [
+  {"year": 1938, "what": "State tournament, Class A", "note": "St. Vincent High School"},
+  {"year": 1949, "what": "State semifinal, Class A", "note": "Lost 65-51 to Toledo Central"},
+  {"year": 1983, "what": "State semifinal, Class AA", "note": "Lost 65-58 to Bexley"},
+  {"year": 1987, "what": "State semifinal, Class AA", "note": "Lost 77-75 to Dayton Jefferson"},
+  {"year": 2002, "what": "State final, Division II", "note": "Lost 71-63 to Roger Bacon"},
+  {"year": 2006, "what": "State semifinal, Division II", "note": "Lost 74-48 to Dayton Dunbar"},
+  {"year": 2013, "what": "State final, Division II", "note": "Lost 55-52 to Bishop Watterson"},
+  {"year": 2014, "what": "State semifinal, Division II", "note": "Lost 56-51 to Bishop Watterson"},
+  {"year": 2016, "what": "State final, Division II", "note": "Lost 76-72 to John Glenn"},
+  {"year": 2019, "what": "State final, Division I", "note": "Lost 52-44 to Archbishop Moeller"},
+];

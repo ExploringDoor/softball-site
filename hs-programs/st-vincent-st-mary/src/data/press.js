@@ -1,0 +1,26 @@
+// IN THE PRESS: headlines and links only. Written by _work/convert.py from research/data.json.
+
+export const press = [
+  {"date": "2026-12-22", "outlet": "MaxPreps", "title": "Win over IMG Academy Lifts St. Vincent-St. Mary Past .500", "url": "https://www.maxpreps.com/news/9xISJJtnb0qjsLk6886g2Q/basketball-recap-win-over-img-academy-lifts-st-vincent-st-mary-past-500.htm"},
+  {"date": "2026-12-22", "outlet": "MaxPreps", "title": "Basketball Recap: IMG Academy falls to St. Vincent-St. Mary", "url": "https://www.maxpreps.com/news/s0X89uJpoUSpqcVMf9zxeg/basketball-recap-img-academy-falls-to-st-vincent-st-mary.htm"},
+  {"date": "2026-12-14", "outlet": "STVM Athletics", "title": "Athletics Weekly Roundup 12/14", "url": "https://www.stvmathletics.com/athletics-weekly-roundup/"},
+  {"date": "2026-12-07", "outlet": "STVM Athletics", "title": "Athletics Weekly Roundup 12/7", "url": "https://www.stvmathletics.com/athletics-weekly-roundup-12-7/"},
+  {"date": "2026-03-28", "outlet": "Sports Illustrated", "title": "Star-studded 2025-26 boys basketball All-Ohio teams revealed", "url": "https://www.si.com/high-school/ohio/star-studded-2025-26-boys-basketball-all-ohio-teams-revealed-01kmsaavjrh7"},
+  {"date": "2026-03-26", "outlet": "STVM Athletics", "title": "Two Boys and Two Girls Basketball Players Earn All-Ohio Honors", "url": "https://www.stvmathletics.com/two-boys-and-two-girls-basketball-players-earn-all-ohio-honors/"},
+  {"date": "2026-03-09", "outlet": "STVM Athletics", "title": "Boys Basketball Falls to CVCA in District Final", "url": "https://www.stvmathletics.com/boys-basketball-falls-to-cvca-in-district-final/"},
+  {"date": "2026-03-04", "outlet": "STVM Athletics", "title": "Boys Basketball Advances to District Final", "url": "https://www.stvmathletics.com/boys-basketball-advances-to-district-final/"},
+  {"date": "2026-03-04", "outlet": "STVM Athletics", "title": "Coach Dru Joyce Reaches 500 Career Wins", "url": "https://www.stvmathletics.com/coach-dru-joyce-reaches-500-career-wins/"},
+  {"date": "2026-03-02", "outlet": "STVM Athletics", "title": "Boys Basketball Defeats Wooster, Advances to District Semifinal", "url": "https://www.stvmathletics.com/boys-basketball-defeats-wooster-advances-to-district-semifinal/"},
+  {"date": "2026-02-09", "outlet": "STVM Athletics", "title": "Boys Basketball Survives Late Rally to Defeat Walsh Jesuit", "url": "https://www.stvmathletics.com/boys-basketball-survives-late-rally-to-defeat-walsh-jesuit/"},
+  {"date": "2026-01-26", "outlet": "STVM Athletics", "title": "Fighting Irish Boys Basketball Earns Win Over Archbishop Hoban", "url": "https://www.stvmathletics.com/fighting-irish-boys-basketball-earns-win-over-archbishop-hoban/"},
+  {"date": "2026-01-26", "outlet": "STVM Athletics", "title": "Senior DeCarlo Prince Passes the 1,000 Career Point Mark", "url": "https://www.stvmathletics.com/senior-decarlo-prince-passes-the-1000-career-point-mark/"},
+  {"date": "2026-01-20", "outlet": "STVM Athletics", "title": "Irish Boys Basketball Defeats Moeller on the Road", "url": "https://www.stvmathletics.com/irish-boys-basketball-defeats-moeller-on-the-road/"},
+  {"date": "2026-01-14", "outlet": "Cuyahoga Valley Christian Academy", "title": "Boys Basketball Falls in Battle With STVM", "url": "https://athletics.cvcaroyals.org/news/2026/1/14/boys-basketball-falls-in-battle-with-stvm.aspx"},
+  {"date": "2025-12-16", "outlet": "STVM Athletics", "title": "Boys Basketball Holds Off Garfield Heights in Chosen 1's Invitational", "url": "https://www.stvmathletics.com/boys-basketball-holds-off-garfield-heights-in-chosen-1s-invitational/"},
+  {"date": "2023-12-19", "outlet": "Sports Illustrated", "title": "Keith Dambrot, Dru Joyce III return to St. Vincent-St. Mary to coach Duquesne and reminisce about the past", "url": "https://www.si.com/high-school/ohio/2023/12/19/keith-dambrot-dru-joyce-iii-return-to-st-vincent-st-mary-to-coach-duquesne-and-reminisce-about-the-past"},
+  {"date": "2023-03-15", "outlet": "Akron Beacon Journal via Yahoo Sports", "title": "LeBron James era at STVM ended 20 years ago", "url": "https://sports.yahoo.com/lebron-james-era-stvm-ended-162657695.html"},
+  {"date": "2022-07-25", "outlet": "Sports Illustrated", "title": "St. Vincent-St. Mary honors Dru Joyce the basketball coach and the man", "url": "https://www.si.com/high-school/ohio/2022/07/25/st-vincent-st-mary-honors-dru-joyce-the-basketball-coach-and-the-man"},
+  {"date": "2022-03-20", "outlet": "Akron Beacon Journal via Yahoo Sports", "title": "STVM tops Gilmour Academy to win Division II boys basketball state championship", "url": "https://sports.yahoo.com/stvm-tops-gilmour-academy-win-193721836.html"},
+  {"date": "2022-03-17", "outlet": "Spectrum News 1", "title": "OHSAA boys basketball Divisions III and II preview", "url": "https://spectrumnews1.com/oh/cincinnati/news/2022/03/17/http---www-spectrumlocalnews-com-news-2022-03-17-ohsaa-boys-basketball-divisions-three-two-preview"},
+  {"date": "2022-02-22", "outlet": "Sports Illustrated", "title": "Playing without its two stars, St. Vincent-St. Mary warms up for the playoffs against national power Oak Hill Academy", "url": "https://www.si.com/high-school/news/2022/02/22/playing-without-its-two-stars-st-vincent-st-mary-warms-up-for-the-playoffs-against-national-power-oak-hill-academy"},
+];
