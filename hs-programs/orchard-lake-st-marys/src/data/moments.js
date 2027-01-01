@@ -1,0 +1,21 @@
+// ON THIS DATE: dated moments, each from a source in research/data.json (moments). Written by _work/convert3.py.
+export const moments = [
+  {"month": 2, "day": 27, "year": 1973, "text": "Dombrowski Fieldhouse, the gift of Robert K. Dombrowski (Prep '51), is formally dedicated. The Eaglets leave the Old Gym, built for military cadets in the 1880s.", "href": "/history"},
+  {"month": 9, "day": 21, "year": 1996, "text": "On Homecoming the Old Gym is named for Rev. John J. Rakoczy, Prep '44, athlete and coach.", "href": "/history"},
+  {"month": 3, "day": 23, "year": 2000, "text": "Class B semifinal: St. Mary's 66, Niles 47. Jermaine Gonzales scores 22 and Maurice Searight adds 16 points and 11 rebounds in front of 11,299.", "href": "/season-1999-00"},
+  {"month": 3, "day": 25, "year": 2000, "text": "Class B champions: St. Mary's 62, Flint Beecher 59. Maurice Searight makes 12 of 15 shots for 25 points, and the team's 28th win ties the state record for wins in a season.", "href": "/championships"},
+  {"month": 3, "day": 24, "year": 2006, "text": "A point from the Class A final: Okemos beats St. Mary's 57-56 in the semifinal.", "href": "/playoffs"},
+  {"month": 3, "day": 3, "year": 2007, "text": "Operation Friendship goes to overtime: the Catholic League champions beat Public School League champion Detroit Redford 81-79.", "href": "/records"},
+  {"month": 2, "day": 29, "year": 2020, "text": "Catholic League champions: 61-54 over U-D Jesuit in the tournament final. The Eaglets had lost once all season.", "href": "/season-2019-20"},
+  {"month": 3, "day": 21, "year": 2023, "text": "A 55-44 quarterfinal win over Warren De La Salle sends a team that would finish 16-11 to the semifinals, the program's first since 2006.", "href": "/season-2022-23"},
+  {"month": 12, "day": 18, "year": 2023, "text": "The only loss of the season: U-D Jesuit wins 60-55. St. Mary's does not lose again, 24 straight.", "href": "/season-2023-24"},
+  {"month": 2, "day": 17, "year": 2024, "text": "A third win of the season over Brother Rice, 58-55, for the Catholic League title.", "href": "/season-2023-24"},
+  {"month": 2, "day": 24, "year": 2024, "text": "Operation Friendship, league champion against league champion: St. Mary's 73, Detroit Cass Tech 41.", "href": "/season-2023-24"},
+  {"month": 3, "day": 15, "year": 2024, "text": "Division 1 semifinal: St. Mary's 82, Ann Arbor Huron 42. Nine threes, six of them by Daniel Smythe, and 20 points, 11 rebounds and 6 assists from Trey McKenney.", "href": "/season-2023-24"},
+  {"month": 3, "day": 16, "year": 2024, "text": "Division 1 champions: St. Mary's 63, North Farmington 52. Trey McKenney scores 32 with 10 rebounds and goes 14 for 14 at the line. The fifth state title, and the first in the largest class.", "href": "/championships"},
+  {"month": 12, "day": 28, "year": 2024, "text": "Trey McKenney passes Kalin Lucas's 1,688 points to become the school's career scoring leader in a 67-52 win over Toledo Whitmer.", "href": "/records"},
+  {"month": 2, "day": 14, "year": 2025, "text": "One point over U-D Jesuit, 58-57, for another Catholic League title, six days after Trey McKenney returned to the lineup.", "href": "/season-2024-25"},
+  {"month": 3, "day": 14, "year": 2025, "text": "The title defense ends in the Division 1 semifinal: East Lansing 51, St. Mary's 44. The Eaglets had scored the game's first 10 points.", "href": "/season-2024-25"},
+  {"month": 12, "day": 4, "year": 2026, "text": "Elijah Hines scores 34 without leaving the floor and Cruz Kinaia makes all five of his threes in a 71-65 win at Redford Thurston on opening night.", "href": "/player/elijah-hines"},
+  {"month": 12, "day": 22, "year": 2026, "text": "Ranked No. 12 in Michigan by the State Champs network, St. Mary's scores 44 points in the paint and holds off Warren De La Salle 64-59.", "href": "/schedule"},
+];

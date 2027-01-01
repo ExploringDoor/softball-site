@@ -115,7 +115,9 @@ export function logOf(p) {
     highs: cols.map((c) => {
       const has = rows.filter((g) => known(g[c.key]));
       const best = has.reduce((a, g) => (a && a[c.key] >= g[c.key] ? a : g), null);
-      return has.length > 3 && best[c.key] > 2 ? { ...c, value: best[c.key], game: best } : null;
+      // Points in double figures always count: a printed 24 must not be missing beside 9 rebounds.
+      const enough = has.length > 3 && best[c.key] > 2, big = c.key === "pts" && best && best.pts > 9 && rows.length > 1;
+      return enough || big ? { ...c, value: best[c.key], game: best } : null;
     }).filter(Boolean),
     // Nothing but zeros (one scoreless game): no log is shown at all.
     blank: rows.every((g) => cols.every((c) => !g[c.key])),

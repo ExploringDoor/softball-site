@@ -83,7 +83,7 @@ function GameLog({ p }) {
       <div className={highs.length ? "log-cols" : undefined}>
         {highs.length > 0 && (
           <div>
-            <h2 className="h2 list-head">{!one ? "Best games" : one === site.season ? "Season highs" : `${one} highs`}</h2>
+            <h2 className="h2 list-head">{missing ? "Highest in print" : !one ? "Best games" : one === site.season ? "Season highs" : `${one} highs`}</h2>
             <Stats className="compact pairs" items={highs.map((h) => ({ n: h.value, label: `${h.label}, ${versus(h.game)} ${h.game.opp}` }))} />
             <Source>Worked out from the {lines} games on this page.</Source>
           </div>

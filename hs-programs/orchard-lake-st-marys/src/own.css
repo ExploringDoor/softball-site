@@ -1,0 +1,70 @@
+/* THIS PROGRAM'S OWN TOUCHES
+   Loaded last, so anything here wins. This is where the site gets its own hand:
+   a banner shape, a uniform trim, a different page heading, a different table.
+   Read colors from the theme names (var(--accent), var(--team) ...). No hex colors here.
+
+   Hooks that are safe to restyle:
+     .page-head, .page-head::before, .page-head::after    inner page headings, the motif, the watermark
+     .player-head, .number-tile                           top of a player page, the tile without a photo
+     .band::before                                        the motif on bands
+     .banner, .banner-in                                  championship banners: the edge and the fill
+     .banner.k1, .banner.k2, .banner.k3                   the biggest kind of title, the next, the rest
+     .kicker::before                                      the small mark in front of labels
+     .marquee, .date-cal                                  the title ticker, the calendar leaf
+     .mast, .foot, .foot::before                          top bar, footer, the big faint word in it
+     .face, .gallery figure                               faces, photos
+   A face is never drawn wider than its file: the kit caps it at the file's real width. Resize one
+   with its own size, never with width:   .coach-block .face { --face: 200px; }
+   The kit ships with nothing below this line. */
+
+/* ── Five state championships (src/home/Signature.jsx): a ledger, one line per title ── */
+.five-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: var(--rule-weight) solid var(--heading); }
+.five-list li { display: grid; align-content: start; gap: 3px; min-width: 0; padding: 18px 16px 20px 0; border-bottom: 1px solid var(--rule); }
+.five-list li + li { padding-left: 16px; border-left: 1px solid var(--rule); }
+.five-year { font-family: var(--font-display); font-weight: var(--display-weight); font-size: calc(clamp(52px, 6.4vw, 84px) * var(--display-scale)); line-height: .9; color: var(--heading); font-variant-numeric: tabular-nums; }
+.five-year a { color: inherit; text-decoration: none; }
+.five-class { margin-top: 6px; font-family: var(--font-label); font-weight: 700; font-size: 17px; letter-spacing: var(--label-tracking); text-transform: var(--label-case); color: var(--accent); }
+.five-game { font-size: 17px; line-height: 1.3; color: var(--heading); }
+.five-coach { font-size: 14.5px; line-height: 1.35; color: var(--muted); }
+.five-more { margin-top: 18px; max-width: 70ch; font-size: 17px; line-height: 1.5; }
+.five .btn-row { margin-top: 20px; }
+@media (max-width: 860px) {
+  .five-list { grid-template-columns: minmax(0, 1fr); }
+  .five-list li, .five-list li + li { grid-template-columns: 112px minmax(0, 1fr); gap: 0 14px; padding: 12px 0; border-left: 0; }
+  .five-year { grid-row: span 3; align-self: center; font-size: calc(54px * var(--display-scale)); }
+  .five-class { margin-top: 0; font-size: 15px; }
+  .five-game { font-size: 16.5px; }
+}
+
+/* ── Points, game by game (src/home/ScoringBoard.jsx) ── */
+.tbl.points { width: 100%; border-collapse: collapse; }
+.tbl.points th.num { padding: 8px 6px; text-align: right; line-height: 1.15; }
+.tbl.points th.num span, .tbl.points th.num i { display: block; font-style: normal; }
+.tbl.points th.num i { font-size: 13px; }
+.tbl.points td { padding: 10px 6px; }
+.tbl.points td.num { font-family: var(--font-display); font-weight: 700; font-size: 21px; line-height: 1.2; color: var(--heading); }
+.tbl.points td.num .none { font-family: var(--font-body); font-weight: 400; }
+.tbl.points .short { display: none; }
+.tbl.points td.strong a { text-decoration: none; }
+@media (max-width: 620px) {
+  .tbl.points .full { display: none; } .tbl.points .short { display: inline; }
+  .tbl.points th, .tbl.points td, .tbl.points th.num { padding-left: 3px; padding-right: 3px; }
+  .tbl.points th.num { font-size: 12.5px; letter-spacing: 0; }
+  .tbl.points td { font-size: 15px; } .tbl.points td.num { font-size: 18px; }
+}
+
+/* ── State final box scores (src/home/FinalBoxes.jsx) ── */
+.final-box + .final-box { margin-top: 44px; }
+.final-box > .row-meta { margin: 4px 0 14px; }
+.final-box .tbl { width: 100%; border-collapse: collapse; }
+.final-box .tbl-wrap + .tbl-wrap { margin-top: 18px; }
+.tbl.quarters { max-width: 520px; }
+.tbl.boxscore td, .tbl.boxscore th, .tbl.quarters td, .tbl.quarters th { padding: 9px 8px; }
+.tbl.boxscore td.pts { font-weight: 700; color: var(--heading); }
+@media (max-width: 620px) {
+  .tbl.boxscore .wide { display: none; }
+  .tbl.boxscore td, .tbl.boxscore th { padding: 8px 3px; font-size: 14px; }
+  .tbl.boxscore td.num { white-space: nowrap; }
+  .tbl.boxscore th { font-size: 12.5px; letter-spacing: 0; }
+  .tbl.boxscore td.strong { padding-left: 2px; line-height: 1.25; }
+}

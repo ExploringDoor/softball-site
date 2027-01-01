@@ -1,0 +1,27 @@
+// IN THE PRESS: headlines and links only, newest first. Written by _work/convert3.py from research/data.json (press).
+// Rows without a date were seen as a headline and a link in search results.
+export const press = [
+  {"date": "2026-12-29", "outlet": "St. Mary's Athletics", "title": "St. Mary's Varsity Boys Basketball Rolls Past Plymouth, 55-23, Behind Hines' 21 Points", "url": "https://www.olsmsports.com/Article/177464"},
+  {"date": "2026-12-29", "outlet": "St. Mary's Athletics", "title": "Eaglets Varsity Boys Basketball Fall to River Rouge, 61-50, in Roundball Classic", "url": "https://www.olsmsports.com/Article/177375"},
+  {"date": "2026-12-25", "outlet": "St. Mary's Athletics", "title": "No. 12 St. Mary's Earns 64-59 Victory Over De La Salle", "url": "https://www.olsmsports.com/Article/177251"},
+  {"date": "2026-12-24", "outlet": "St. Mary's Athletics", "title": "OLSM Varsity Boys Basketball Defeats Pontiac 70-56 in the D Zone Showcase", "url": "https://www.olsmsports.com/Article/177235"},
+  {"date": "2026-12-24", "outlet": "St. Mary's Athletics", "title": "Eaglets Varsity Boys Basketball Falls in Overtime to Toledo Central Catholic 80-76", "url": "https://www.olsmsports.com/Article/177234"},
+  {"date": "2026-12-11", "outlet": "St. Mary's Athletics", "title": "Eaglets Deliver Balanced Offensive Performance Against South Lake Winning 76-62", "url": "https://www.olsmsports.com/Article/173581"},
+  {"date": "2026-12-07", "outlet": "St. Mary's Athletics", "title": "Hines Scores 34, Kinaia Perfect From Beyond the Arc as St. Mary's Defeats Thurston", "url": "https://www.olsmsports.com/Article/172216"},
+  {"date": "2026-11-09", "outlet": "St. Mary's Athletics", "title": "Boys Basketball Tryouts: Dates, Times, Requirements", "url": "https://www.olsmsports.com/Article/166990"},
+  {"date": "2026-10-25", "outlet": "St. Mary's Athletics", "title": "Nine Eaglets Named Among the CHSL's 100 Greatest Male Athletes", "url": "https://www.olsmsports.com/Article/165161"},
+  {"date": "2025-03-14", "outlet": "MHSAA", "title": "East Lansing Downs Reigning Champ to Earn Chance at 1st Title Since 1958", "url": "https://www.mhsaa.com/sports/boys-basketball/stories/east-lansing-downs-reigning-champ-earn-chance-1st-title-1958"},
+  {"date": "2025-02-27", "outlet": "MHSAA", "title": "Missing McKenney Provides St. Mary's Another Opportunity to Grow", "url": "https://www.mhsaa.com/sports/boys-basketball/stories/missing-mckenney-provides-st-marys-another-opportunity-grow"},
+  {"date": "2024-03-16", "outlet": "MHSAA", "title": "McKenney Grows Legend in Leading St. Mary's to 1st Title since 2000", "url": "https://www.mhsaa.com/sports/boys-basketball/stories/mckenney-grows-legend-leading-st-marys-1st-title-2000"},
+  {"date": "2024-03-15", "outlet": "MHSAA", "title": "St. Mary's Sharp in Breslin Return, Rides Strong Shooting to Semifinals Win", "url": "https://www.mhsaa.com/sports/boys-basketball/stories/st-marys-sharp-breslin-return-rides-strong-shooting-semifinals-win"},
+  {"date": "2024-03", "outlet": "MLive", "title": "Meet MLive's 2024 boys basketball Metro Detroit Dream Team", "url": "https://www.mlive.com/highschoolsports/2024/03/meet-mlives-2024-boys-basketball-metro-detroit-dream-team.html", "season": "2023-24"},
+  {"date": "2023-03-24", "outlet": "MHSAA", "title": "Muskegon Pairs Fast Start with Stellar D to Advance to Championship Day", "url": "https://www.mhsaa.com/sports/boys-basketball/stories/muskegon-pairs-fast-start-stellar-d-advance-championship-day"},
+  {"date": "2020-12", "outlet": "MLive", "title": "3 Metro Detroit area coaches earn MHSCA Coach of the Year honors", "url": "https://www.mlive.com/highschoolsports/2020/12/3-metro-detroit-area-coaches-earn-mhsca-coach-of-the-year-honors.html", "season": "2020-21"},
+  {"date": "2018-03-09", "outlet": "MHSAA", "title": "Hoops History Filled with District Stunners", "url": "https://www.mhsaa.com/sports/boys-basketball/stories/hoops-history-filled-district-stunners", "season": "2017-18"},
+  {"date": "2015-09-14", "outlet": "The Detroit News", "title": "St. Mary's names Todd Covert new boys basketball coach", "url": "https://eu.detroitnews.com/story/sports/high-school/2015/09/14/st-marys-names-todd-covert-new-basketball-coach/72267624", "season": "2015-16"},
+  {"date": "2015-08-19", "outlet": "MHSAA", "title": "'Coaching Bug' Still Drives St Mary's Porritt", "url": "https://www.mhsaa.com/sports/football/stories/coaching-bug-still-drives-st-marys-porritt", "season": "2014-15"},
+  {"date": "", "outlet": "Detroit Catholic", "title": "St. Mary's prevails with a thrilling 58-57 win in CHSL hoops final", "url": "https://detroitcatholic.com/news/st-marys-prevails-with-a-thrilling-58-57-win-in-chsl-hoops-final", "season": "2024-25"},
+  {"date": "", "outlet": "Detroit Catholic", "title": "Orchard Lake St. Mary's boys pushed to limit, but win state basketball title", "url": "https://detroitcatholic.com/news/orchard-lake-st-marys-boys-pushed-to-limit-but-win-state-basketball-title", "season": "2023-24"},
+  {"date": "", "outlet": "Detroit Catholic", "title": "St. Mary's and Gabriel Richard win CHSL boys basketball championships", "url": "https://www.detroitcatholic.com/news/st-marys-and-gabriel-richard-win-chsl-boys-basketball-championships"},
+  {"date": "", "outlet": "Detroit Catholic", "title": "Orchard Lake St. Mary's stopped from defending basketball state championship", "url": "https://www.detroitcatholic.com/news/orchard-lake-st-marys-stopped-from-defending-basketball-state-championship", "season": "2024-25"},
+];
