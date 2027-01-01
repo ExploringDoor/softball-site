@@ -1,0 +1,45 @@
+/* THIS PROGRAM'S OWN TOUCHES
+   Loaded last, so anything here wins. This is where the site gets its own hand:
+   a banner shape, a uniform trim, a different page heading, a different table.
+   Read colors from the theme names (var(--accent), var(--team) ...). No hex colors here.
+
+   Hooks that are safe to restyle:
+     .page-head, .page-head::before, .page-head::after    inner page headings, the motif, the watermark
+     .player-head, .number-tile                           top of a player page, the tile without a photo
+     .band::before                                        the motif on bands
+     .banner, .banner-in                                  championship banners: the edge and the fill
+     .banner.k1, .banner.k2, .banner.k3                   the biggest kind of title, the next, the rest
+     .kicker::before                                      the small mark in front of labels
+     .marquee, .date-cal                                  the title ticker, the calendar leaf
+     .mast, .foot, .foot::before                          top bar, footer, the big faint word in it
+     .face, .gallery figure                               faces, photos
+   A face is never drawn wider than its file: the kit caps it at the file's real width. Resize one
+   with its own size, never with width:   .coach-block .face { --face: 200px; }
+   The kit ships with nothing below this line. */
+
+/* ── The climb (home/Signature.jsx): three steps, each one higher than the last ── */
+.climb-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px 44px; align-items: start; }
+.climb-in .lede { max-width: 62ch; }
+.climb-steps { list-style: none; margin: 22px 0 18px; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.climb-step { width: calc(76% + var(--k) * 12%); padding: 14px 16px 15px; background: var(--team); color: var(--on-team); border-left: 5px solid var(--spark); }
+.climb-step .h3 { color: var(--on-team); }
+.climb-step ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 7px; }
+.climb-step li { display: flex; align-items: baseline; gap: 10px; }
+.climb-step li b { flex: none; font-family: var(--font-display); font-weight: var(--display-weight); font-size: 30px; line-height: 1; }
+.climb-step li span { font-size: 14.5px; line-height: 1.35; }
+@media (min-width: 900px) {
+  .climb-in.has-photo { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; }
+  .climb-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 0 8px; }
+  .climb-step { width: auto; min-height: calc(138px + var(--k) * 40px); border-left: 0; border-top: 5px solid var(--spark); }
+  .climb-step li { display: block; }
+  .climb-step li span { display: block; margin-top: 2px; }
+}
+
+/* ── Five state titles: one row of five on a desktop, nobody left over on a second row ── */
+@media (min-width: 900px) {
+  .banners.large { --per: 5; --gap: 14px; }
+  .banners.large b { font-size: calc(clamp(52px, 7vw, 92px) * var(--display-scale)); }
+}
+
+/* The crest file is 320px wide, so the faint one behind a page heading is never drawn wider. */
+.page-head::after { width: 320px; height: 320px; }

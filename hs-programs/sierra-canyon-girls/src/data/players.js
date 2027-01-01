@@ -1,0 +1,107 @@
+// PLAYER PAGES. Written by _work/convert2.py. MaxPreps has no statistics entered for 2026-27, so the only published
+// numbers are single game point totals from newspapers. No season line is shown for anybody.
+export const players = [
+  {
+    name: "Hamiley Arenas",
+    photo: "",
+    notes: [],
+    seasons: [],
+    log: [
+      { date: "2026-12-30", opp: "Tualatin (Oregon)", site: "N", res: "L 51-59", pts: 13, src: "Hillsboro News-Times" },
+      { date: "2026-12-29", opp: "Camas (Washington)", site: "N", res: "W 74-33", pts: 22, src: "The Columbian" },
+      { date: "2026-12-11", opp: "'Iolani", site: "A", res: "W 50-40", pts: 12, src: "Honolulu Star-Advertiser" },
+      { date: "2026-12-05", opp: "Windward", site: "N", res: "L 66-83", pts: 14, src: "Cal-Hi Sports" },
+    ],
+    logTitle: "From box scores and game stories",
+    source: "Single game point totals, each from the outlet named beside it. MaxPreps has no player statistics entered for 2026-27, so there are no season averages.",
+    through: "2026-12-30",
+  },
+  {
+    name: "Cherri Hatter",
+    photo: "",
+    notes: ["All 18 of her points against Tualatin on Dec. 30 came in the second half, per the Hillsboro News-Times."],
+    seasons: [],
+    log: [
+      { date: "2026-12-30", opp: "Tualatin (Oregon)", site: "N", res: "L 51-59", pts: 18, src: "Hillsboro News-Times" },
+      { date: "2026-12-29", opp: "Camas (Washington)", site: "N", res: "W 74-33", pts: 19, src: "The Columbian" },
+      { date: "2026-12-05", opp: "Windward", site: "N", res: "L 66-83", pts: 16, src: "Cal-Hi Sports" },
+      { date: "2026-02-28", opp: "Ontario Christian", site: "N", res: "W 69-62", note: "CIF-SS Open Division final", pts: 6, src: "High School on SI" },
+    ],
+    logTitle: "From box scores and game stories",
+    source: "Single game point totals, each from the outlet named beside it. MaxPreps has no player statistics entered for 2026-27, so there are no season averages.",
+    through: "2026-12-30",
+  },
+  {
+    name: "Rosie Oladokun",
+    photo: "/photos/players/rosie-oladokun.jpg",
+    notes: [],
+    seasons: [],
+    log: [
+      { date: "2026-12-29", opp: "Camas (Washington)", site: "N", res: "W 74-33", pts: 8, src: "The Columbian" },
+      { date: "2026-12-05", opp: "Windward", site: "N", res: "L 66-83", pts: 19, src: "Cal-Hi Sports" },
+    ],
+    logTitle: "From box scores and game stories",
+    source: "Single game point totals, each from the outlet named beside it. MaxPreps has no player statistics entered for 2026-27, so there are no season averages.",
+    through: "2026-12-30",
+    photoNote: "From the 2026-27 team photo on the school's page.",
+  },
+  {
+    name: "Cali Suzuki",
+    photo: "/photos/players/cali-suzuki.jpg",
+    notes: [],
+    seasons: [],
+    log: [
+      { date: "2026-12-29", opp: "Camas (Washington)", site: "N", res: "W 74-33", pts: 8, src: "The Columbian" },
+    ],
+    logTitle: "From box scores and game stories",
+    source: "Single game point totals, each from the outlet named beside it. MaxPreps has no player statistics entered for 2026-27, so there are no season averages.",
+    through: "2026-12-30",
+    photoNote: "From the 2026-27 team photo on the school's page.",
+  },
+  {
+    name: "Aaliyah Mack",
+    photo: "",
+    notes: [],
+    seasons: [],
+    log: [
+      { date: "2026-12-29", opp: "Camas (Washington)", site: "N", res: "W 74-33", pts: 6, src: "The Columbian" },
+    ],
+    logTitle: "From box scores and game stories",
+    source: "Single game point totals, each from the outlet named beside it. MaxPreps has no player statistics entered for 2026-27, so there are no season averages.",
+    through: "2026-12-30",
+  },
+  {
+    name: "Jordyn Malek",
+    photo: "/photos/players/jordyn-malek.jpg",
+    notes: [],
+    seasons: [],
+    log: [
+      { date: "2026-12-29", opp: "Camas (Washington)", site: "N", res: "W 74-33", pts: 2, src: "The Columbian" },
+      { date: "2026-02-28", opp: "Ontario Christian", site: "N", res: "W 69-62", note: "CIF-SS Open Division final", pts: 6, src: "High School on SI" },
+    ],
+    logTitle: "From box scores and game stories",
+    source: "Single game point totals, each from the outlet named beside it. MaxPreps has no player statistics entered for 2026-27, so there are no season averages.",
+    through: "2026-12-30",
+    photoNote: "From the 2026-27 team photo on the school's page.",
+  },
+  {
+    name: "Sienna Robinson",
+    photo: "/photos/players/sienna-robinson.jpg",
+    photoNote: "From the 2026-27 team photo on the school's page.",
+  },
+  {
+    name: "Marley Rambert",
+    photo: "/photos/players/marley-rambert.jpg",
+    photoNote: "From the 2026-27 team photo on the school's page.",
+  },
+  {
+    name: "Rayah Hawthorne",
+    photo: "/photos/players/rayah-hawthorne.jpg",
+    photoNote: "From the 2026-27 team photo on the school's page.",
+  },
+  {
+    name: "Chaz Hatter",
+    photo: "/photos/players/chaz-hatter.jpg",
+    photoNote: "From the 2025-26 team photo on the school's site.",
+  },
+];
