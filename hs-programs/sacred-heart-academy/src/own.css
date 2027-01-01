@@ -1,0 +1,104 @@
+/* THIS PROGRAM'S OWN TOUCHES
+   Loaded last, so anything here wins. This is where the site gets its own hand:
+   a banner shape, a uniform trim, a different page heading, a different table.
+   Read colors from the theme names (var(--accent), var(--team) ...). No hex colors here.
+
+   Hooks that are safe to restyle:
+     .page-head, .page-head::before, .page-head::after    inner page headings, the motif, the watermark
+     .player-head, .number-tile                           top of a player page, the tile without a photo
+     .band::before                                        the motif on bands
+     .banner, .banner-in                                  championship banners: the edge and the fill
+     .banner.k1, .banner.k2, .banner.k3                   the biggest kind of title, the next, the rest
+     .kicker::before                                      the small mark in front of labels
+     .marquee, .date-cal                                  the title ticker, the calendar leaf
+     .mast, .foot, .foot::before                          top bar, footer, the big faint word in it
+     .face, .gallery figure                               faces, photos
+   A face is never drawn wider than its file: the kit caps it at the file's real width. Resize one
+   with its own size, never with width:   .coach-block .face { --face: 200px; }
+   The kit ships with nothing below this line. */
+
+/* ── Sacred Heart ── navy fields, the school red as rules and edges, flat banners like the gym wall.
+   No logo file may be used, so nothing stands where a logo would: the school's wordmark is in the
+   light top bar and the name is set in type everywhere else. */
+
+/* Top bar: the wordmark at a size where its small file is sharp, then the team in type. */
+.mast { border-bottom: var(--mast-rule) solid var(--red); }
+.brand .wordmark { width: 128px; height: 44px; max-width: none; }
+.brand > div { padding-left: 12px; border-left: 1px solid var(--rule); }
+.brand span { margin-top: 0; font-size: 13.5px; color: var(--heading); }
+@media (max-width: 420px) { .brand .wordmark { width: 116px; height: 40px; } .brand > div { padding-left: 9px; } .brand span { font-size: 12px; max-width: 86px; } }
+@media (max-width: 359px) { .brand > div { display: none; } }
+
+/* Footer: the name in type where a logo would sit. */
+.foot { border-top-color: var(--red); }
+.foot-name { font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case); font-size: calc(30px * var(--display-scale)); line-height: .95; color: var(--heading); }
+.foot-name span { display: block; font-size: .62em; color: var(--accent); }
+.foot-id { align-items: flex-start; flex-direction: column; gap: 8px; }
+@media (max-width: 860px) { .foot-id { flex-direction: row; align-items: center; gap: 16px; } }
+
+/* Inner page headings: the navy field with a red rule under it. */
+.page-head { border-bottom: 6px solid var(--red); }
+
+/* Our own tile in a game row: the navy, like an opponent's tile but in the school color. */
+.mono.ours { background: var(--team); color: var(--on-team); }
+
+/* Banners: flat, navy, a red edge on the state titles. */
+/* Nine state banners: five and four on a desktop, three rows of three on a phone. */
+.banners.large { --per: 5; }
+.banners.large b { font-size: calc(clamp(56px, 6.4vw, 92px) * var(--display-scale)); }
+@media (max-width: 700px) {
+  .banners.large { --per: 3; --gap: 8px; }
+  .banners.large .banner-in { padding: 12px 2px 24px; }
+  .banners.large b { font-size: calc(min(42px, 10.4vw) * var(--display-scale)); }
+  .banners.large :is(small, i) { font-size: 11.5px; letter-spacing: .3px; }
+}
+
+/* The head coach section on the home page, and its pieces on the coach page. */
+.cs { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+.cs > figure { margin: 0; }
+.cs-words .lede { margin-top: 12px; }
+.cs-total { margin-top: 20px; padding-top: 16px; border-top: var(--rule-weight) solid var(--accent); }
+.cs-total .big { font-size: calc(clamp(56px, 8vw, 92px) * var(--display-scale)); line-height: .9; color: var(--heading); }
+.cs-total .label { margin-top: 8px; color: var(--ink); }
+.cs-total .src { margin-top: 4px; }
+.cs-since { margin: 16px 0 18px; font-size: 16.5px; line-height: 1.55; color: var(--ink); max-width: 62ch; }
+.cs-rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; margin-top: 30px; border-top: 1px solid var(--rule); }
+.cs-rows > div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.cs-rows b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: calc(34px * var(--display-scale)); line-height: 1; color: var(--accent); }
+.cs-rows span { font-size: 15px; line-height: 1.4; }
+.coach-story > .wrap > .src { margin-top: 16px; font-size: 15px; color: var(--ink); max-width: 90ch; }
+.coach-quote { margin-top: 20px; padding-left: 14px; border-left: 4px solid var(--red); font-size: 18px; line-height: 1.45; color: var(--heading); max-width: 60ch; }
+.coach-quote span { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
+/* No photo of the coach: the words on the left, the printed total and the sentence that adds to it on
+   the right, so the section fills its width. */
+.cs.no-photo { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 901px) {
+  .cs.no-photo .cs-words { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; align-items: start; }
+  .cs.no-photo .cs-words > * { grid-column: 1; }
+  .cs.no-photo .cs-words > .cs-total { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+  .cs.no-photo .cs-words > .cs-since { grid-column: 2; grid-row: 4; margin-bottom: 0; }
+  .cs.no-photo .cs-words > .btn-row { grid-row: 4; align-self: start; margin-top: 16px; }
+}
+@media (max-width: 900px) {
+  .cs { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .cs-rows { grid-template-columns: minmax(0, 1fr); margin-top: 22px; }
+}
+
+/* Box scores: the full line on a desktop, the short one on a phone. */
+.tbl.kbox td small { display: block; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+.tbl.kbox .kbox-total td { border-top: 2px solid var(--heading); }
+@media (max-width: 700px) { .tbl.kbox .wide-only { display: none; } }
+.tbl.kbox td.num { white-space: nowrap; }
+@media (max-width: 700px) { .tbl.kbox th, .tbl.kbox td { padding-left: 5px; padding-right: 5px; } }
+
+/* Season numbers beside the coming games: three across, so a wide label ("Overall", "Away and neutral") has room. */
+@media (min-width: 761px) { .pair .stats { --across: 3; } }
+
+/* Every Season on a phone: the league column is the District 27 record. */
+@media (max-width: 640px) { .tbl.seasons .league:not(:empty)::before { content: "District 27: "; } }
+
+/* 1,000 point club: a total two sources print differently stands as a small line, not a big number. */
+.club-as { max-width: 92px; text-align: right; line-height: 1.25; color: var(--muted); }
+
+/* On the navy the state banners are red, so their edge is white. */
+.field .banner.k1 { padding: 0 2px 2px; background: var(--field-heading); }

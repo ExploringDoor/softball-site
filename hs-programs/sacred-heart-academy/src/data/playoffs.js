@@ -1,0 +1,62 @@
+// EVERY POSTSEASON GAME ON RECORD. Written by _work/tools/gen.py from research/data.json.
+// Sweet 16 (the KHSAA state tournament): every game Sacred Heart has played in it, 1976 to 2025, from
+// the KHSAA record book (as of March 1, 2023) and the official box scores of 2020 to 2025.
+// 7th Region: the finals a page gives a score for (2014, 2017, 2020 to 2026) and the 2026 quarterfinal
+// and semifinal from the SI bracket. District tournament games and earlier region games are not listed.
+export const postseason = [
+  {"year": 1976, "season": "1975-76", "comp": "Sweet 16", "round": "First round", "opp": "Trimble County", "us": 52, "them": 51, "place": "EKU Alumni Coliseum, Richmond"},
+  {"year": 1976, "season": "1975-76", "comp": "Sweet 16", "round": "Quarterfinal", "opp": "West Hardin", "us": 65, "them": 46, "place": "EKU Alumni Coliseum, Richmond"},
+  {"year": 1976, "season": "1975-76", "comp": "Sweet 16", "round": "Semifinal", "opp": "Russell", "us": 72, "them": 64, "place": "EKU Alumni Coliseum, Richmond"},
+  {"year": 1976, "season": "1975-76", "comp": "Sweet 16", "round": "Final", "opp": "Butler", "us": 68, "them": 55, "final": true, "place": "EKU Alumni Coliseum, Richmond"},
+  {"year": 1995, "season": "1994-95", "comp": "Sweet 16", "round": "First round", "opp": "Holy Cross (Louisville)", "us": 45, "them": 57},
+  {"year": 2002, "season": "2001-02", "comp": "Sweet 16", "round": "First round", "opp": "Woodford County", "us": 75, "them": 47, "place": "WKU Diddle Arena, Bowling Green"},
+  {"year": 2002, "season": "2001-02", "comp": "Sweet 16", "round": "Quarterfinal", "opp": "Harrison County", "us": 50, "them": 47, "place": "WKU Diddle Arena, Bowling Green"},
+  {"year": 2002, "season": "2001-02", "comp": "Sweet 16", "round": "Semifinal", "opp": "Muhlenberg North", "us": 65, "them": 54, "ot": 2, "place": "WKU Diddle Arena, Bowling Green"},
+  {"year": 2002, "season": "2001-02", "comp": "Sweet 16", "round": "Final", "opp": "Jackson County", "us": 57, "them": 46, "final": true, "place": "WKU Diddle Arena, Bowling Green"},
+  {"year": 2003, "season": "2002-03", "comp": "Sweet 16", "round": "First round", "opp": "Newport Central Catholic", "us": 60, "them": 44, "place": "WKU Diddle Arena, Bowling Green"},
+  {"year": 2003, "season": "2002-03", "comp": "Sweet 16", "round": "Quarterfinal", "opp": "Washington County", "us": 55, "them": 24, "place": "WKU Diddle Arena, Bowling Green"},
+  {"year": 2003, "season": "2002-03", "comp": "Sweet 16", "round": "Semifinal", "opp": "Christian County", "us": 75, "them": 61, "place": "WKU Diddle Arena, Bowling Green"},
+  {"year": 2003, "season": "2002-03", "comp": "Sweet 16", "round": "Final", "opp": "Lexington Catholic", "us": 42, "them": 40, "final": true, "place": "WKU Diddle Arena, Bowling Green"},
+  {"year": 2004, "season": "2003-04", "comp": "Sweet 16", "round": "First round", "opp": "Marshall County", "us": 60, "them": 25, "place": "WKU Diddle Arena, Bowling Green"},
+  {"year": 2004, "season": "2003-04", "comp": "Sweet 16", "round": "Quarterfinal", "opp": "Barren County", "us": 86, "them": 38, "place": "WKU Diddle Arena, Bowling Green"},
+  {"year": 2004, "season": "2003-04", "comp": "Sweet 16", "round": "Semifinal", "opp": "Christian County", "us": 66, "them": 58, "place": "WKU Diddle Arena, Bowling Green"},
+  {"year": 2004, "season": "2003-04", "comp": "Sweet 16", "round": "Final", "opp": "Lexington Catholic", "us": 43, "them": 34, "final": true, "place": "WKU Diddle Arena, Bowling Green"},
+  {"year": 2014, "season": "2013-14", "comp": "7th Region", "round": "Final", "final": true, "opp": "Ballard", "us": 46, "them": 39, "date": "2014-03-08"},
+  {"year": 2014, "season": "2013-14", "comp": "Sweet 16", "round": "First round", "opp": "Elizabethtown", "us": 61, "them": 76, "date": "2014-03-13"},
+  {"year": 2017, "season": "2016-17", "comp": "7th Region", "round": "Final", "final": true, "opp": "DuPont Manual", "us": 59, "them": 52, "date": "2017-03-04"},
+  {"year": 2017, "season": "2016-17", "comp": "Sweet 16", "round": "First round", "opp": "Butler", "us": 36, "them": 50, "date": "2017-03-08"},
+  {"year": 2020, "season": "2019-20", "comp": "7th Region", "round": "Final", "final": true, "opp": "Christian Academy of Louisville", "us": 60, "them": 35, "date": "2020-03-07"},
+  {"year": 2020, "season": "2019-20", "comp": "Sweet 16", "round": "First round", "opp": "South Laurel", "us": 57, "them": 58, "place": "Rupp Arena, Lexington", "date": "2020-03-12"},
+  {"year": 2021, "season": "2020-21", "comp": "7th Region", "round": "Final", "final": true, "opp": "Central", "us": 54, "them": 51, "date": "2021-03-28"},
+  {"year": 2021, "season": "2020-21", "comp": "Sweet 16", "round": "First round", "opp": "Knott County Central", "us": 64, "them": 32, "place": "Rupp Arena, Lexington", "date": "2021-04-07"},
+  {"year": 2021, "season": "2020-21", "comp": "Sweet 16", "round": "Quarterfinal", "opp": "Bowling Green", "us": 66, "them": 54, "place": "Rupp Arena, Lexington", "date": "2021-04-09"},
+  {"year": 2021, "season": "2020-21", "comp": "Sweet 16", "round": "Semifinal", "opp": "Anderson County", "us": 63, "them": 53, "place": "Rupp Arena, Lexington", "date": "2021-04-10"},
+  {"year": 2021, "season": "2020-21", "comp": "Sweet 16", "round": "Final", "opp": "Marshall County", "us": 49, "them": 47, "place": "Rupp Arena, Lexington", "date": "2021-04-10", "final": true},
+  {"year": 2022, "season": "2021-22", "comp": "7th Region", "round": "Final", "final": true, "opp": "DuPont Manual", "us": 64, "them": 56, "date": "2022-03-05"},
+  {"year": 2022, "season": "2021-22", "comp": "Sweet 16", "round": "First round", "opp": "Anderson County", "us": 48, "them": 38, "place": "Rupp Arena, Lexington", "date": "2022-03-10"},
+  {"year": 2022, "season": "2021-22", "comp": "Sweet 16", "round": "Quarterfinal", "opp": "George Rogers Clark", "us": 59, "them": 40, "place": "Rupp Arena, Lexington", "date": "2022-03-11"},
+  {"year": 2022, "season": "2021-22", "comp": "Sweet 16", "round": "Semifinal", "opp": "Cooper", "us": 50, "them": 29, "place": "Rupp Arena, Lexington", "date": "2022-03-12"},
+  {"year": 2022, "season": "2021-22", "comp": "Sweet 16", "round": "Final", "opp": "Bullitt East", "us": 64, "them": 46, "place": "Rupp Arena, Lexington", "date": "2022-03-12", "final": true},
+  {"year": 2023, "season": "2022-23", "comp": "7th Region", "round": "Final", "final": true, "opp": "Central", "us": 85, "them": 58, "date": "2023-03-04"},
+  {"year": 2023, "season": "2022-23", "comp": "Sweet 16", "round": "First round", "opp": "Lawrence County", "us": 70, "them": 33, "place": "Rupp Arena, Lexington", "date": "2023-03-08"},
+  {"year": 2023, "season": "2022-23", "comp": "Sweet 16", "round": "Quarterfinal", "opp": "Owensboro Catholic", "us": 67, "them": 45, "place": "Rupp Arena, Lexington", "date": "2023-03-10"},
+  {"year": 2023, "season": "2022-23", "comp": "Sweet 16", "round": "Semifinal", "opp": "George Rogers Clark", "us": 57, "them": 53, "place": "Rupp Arena, Lexington", "date": "2023-03-11"},
+  {"year": 2023, "season": "2022-23", "comp": "Sweet 16", "round": "Final", "opp": "McCracken County", "us": 68, "them": 53, "place": "Rupp Arena, Lexington", "date": "2023-03-11", "final": true},
+  {"year": 2024, "season": "2023-24", "comp": "7th Region", "round": "Final", "final": true, "opp": "DuPont Manual", "us": 78, "them": 50, "date": "2024-03-09", "place": "Valley High School"},
+  {"year": 2024, "season": "2023-24", "comp": "Sweet 16", "round": "First round", "opp": "George Rogers Clark", "us": 57, "them": 46, "place": "Rupp Arena, Lexington", "date": "2024-03-14"},
+  {"year": 2024, "season": "2023-24", "comp": "Sweet 16", "round": "Quarterfinal", "opp": "Bethlehem", "us": 71, "them": 47, "place": "Rupp Arena, Lexington", "date": "2024-03-15"},
+  {"year": 2024, "season": "2023-24", "comp": "Sweet 16", "round": "Semifinal", "opp": "Cooper", "us": 58, "them": 50, "place": "Rupp Arena, Lexington", "date": "2024-03-16"},
+  {"year": 2024, "season": "2023-24", "comp": "Sweet 16", "round": "Final", "opp": "McCracken County", "us": 60, "them": 49, "place": "Rupp Arena, Lexington", "date": "2024-03-16", "final": true},
+  {"year": 2025, "season": "2024-25", "comp": "7th Region", "round": "Final", "final": true, "opp": "DuPont Manual", "us": 77, "them": 61, "date": "2025-03-08"},
+  {"year": 2025, "season": "2024-25", "comp": "Sweet 16", "round": "First round", "opp": "Johnson Central", "us": 71, "them": 25, "place": "Rupp Arena, Lexington", "date": "2025-03-13"},
+  {"year": 2025, "season": "2024-25", "comp": "Sweet 16", "round": "Quarterfinal", "opp": "Cooper", "us": 78, "them": 61, "place": "Rupp Arena, Lexington", "date": "2025-03-14"},
+  {"year": 2025, "season": "2024-25", "comp": "Sweet 16", "round": "Semifinal", "opp": "Danville Christian", "us": 60, "them": 44, "place": "Rupp Arena, Lexington", "date": "2025-03-15"},
+  {"year": 2025, "season": "2024-25", "comp": "Sweet 16", "round": "Final", "opp": "George Rogers Clark", "us": 65, "them": 60, "place": "Rupp Arena, Lexington", "date": "2025-03-15", "final": true},
+  {"year": 2026, "season": "2025-26", "comp": "7th Region", "round": "Quarterfinal", "opp": "Central", "us": 80, "them": 55, "date": "2026-03-02"},
+  {"year": 2026, "season": "2025-26", "comp": "7th Region", "round": "Semifinal", "opp": "Ballard", "us": 59, "them": 39, "date": "2026-03-05"},
+  {"year": 2026, "season": "2025-26", "comp": "7th Region", "round": "Final", "opp": "Assumption", "us": 51, "them": 69, "date": "2026-03-07", "final": true},
+];
+
+export const postseasonTotals = [];
+
+export const postseasonNote = "Sweet 16 games from the KHSAA record book and the official box scores. 7th Region finals from MaxPreps, the school and the Courier Journal. The KHSAA record book of March 1, 2023 credits Sacred Heart with 24 Sweet 16 wins, third on its list. District tournament games and region games before the final are not listed, except for 2026";

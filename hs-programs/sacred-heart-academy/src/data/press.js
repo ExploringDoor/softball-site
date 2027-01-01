@@ -1,0 +1,27 @@
+// IN THE PRESS: headlines and links only, newest first. Written by _work/tools/gen.py.
+// Courier Journal stories are linked by their Yahoo Sports copies, with the date Yahoo shows in Eastern time.
+// Every link was opened on January 1, 2027. Two WDRB links (March 2025, April 2021) now lead to the
+// station's front page, so they are off the list.
+export const press = [
+  {"date": "2026-01-05", "outlet": "Sports Illustrated High School", "title": "How Cooper Finally Flipped the Script in its Girls Basketball Rivalry with Sacred Heart", "url": "https://www.si.com/high-school/kentucky/how-cooper-finally-flipped-the-script-in-its-girls-basketball-rivalry-with-sacred-heart-01ke5xkf0gbz", "inside": true},
+  {"date": "2026-01-03", "outlet": "Northern Kentucky Tribune", "title": "Late scoring run carries Cooper girls to 65-62 win over five-time defending state champion Sacred Heart", "url": "https://nkytribune.com/2026/01/late-scoring-run-carries-cooper-girls-to-65-62-win-over-five-time-defending-state-champion-sacred-heart/", "inside": true},
+  {"date": "2025-11-20", "outlet": "Towne Post (St. Matthews)", "title": "Sacred Heart's Donna Moir Leads With Grace, Grit & Unmatched Legacy", "url": "https://townepost.com/kentucky/st-matthews/steady-heartbeat/"},
+  {"date": "2025-10-20", "outlet": "Towne Post (St. Matthews)", "title": "Middletown Native Josie Gilvin Joins UK Women's Basketball Roster", "url": "https://townepost.com/kentucky/st-matthews/wildcat-dream/"},
+  {"date": "2025-03", "outlet": "On3 / KSR", "title": "Sacred Heart's record-breaking dynasty lives on following 65-60 win over GRC in KHSAA Girls' Sweet 16 State Championship", "url": "https://www.on3.com/teams/kentucky-wildcats/news/sacred-hearts-dynasty-lives-following-win-over-grc-state-championship", "inside": true},
+  {"date": "2025-03-21", "outlet": "MaxPreps", "title": "ZaKiyah Johnson named 2024-25 Kentucky MaxPreps High School Girls Basketball Player of the Year", "url": "https://www.maxpreps.com/news/Z10GEJktQE-RufYi3XRSLA/zakiyah-johnson-named-2024-25-kentucky-maxpreps-high-school-girls-basketball-player-of-the-year.htm"},
+  {"date": "2025-03-17", "outlet": "Sacred Heart Academy", "title": "Sacred Heart Basketball Wins 5th Consecutive KHSAA State Championship", "url": "https://sha.shslou.org/apps/news/article/2047136"},
+  {"date": "2025-03-17", "outlet": "Sacred Heart Academy", "title": "ZaKiyah Johnson Named 2025 Kentucky Miss Basketball", "url": "https://sha.shslou.org/apps/news/article/2047159"},
+  {"date": "2025-01-28", "outlet": "Sacred Heart Academy", "title": "ZaKiyah Johnson named to the 2025 McDonald's All-American Team", "url": "https://sha.shslou.org/apps/news/article/2024092"},
+  {"date": "2024-03-16", "outlet": "Courier Journal (on Yahoo Sports)", "title": "Sacred Heart basketball makes Kentucky history: Valkyries complete KHSAA Sweet 16 4-peat", "url": "https://sports.yahoo.com/sacred-heart-basketball-makes-kentucky-010716973.html"},
+  {"date": "2024-03-17", "outlet": "Sacred Heart Academy", "title": "Sacred Heart Valkyries Win Historic Four-Peat Basketball Championship", "url": "https://sha.shslou.org/apps/news/article/1899944"},
+  {"date": "2024-03-11", "outlet": "Sacred Heart Academy", "title": "Sacred Heart Academy Basketball Coach Donna Bender Moir '79 Celebrates 800th Win", "url": "https://sha.shslou.org/apps/news/article/1897418"},
+  {"date": "2024-03-09", "outlet": "Courier Journal (on Yahoo Sports)", "title": "Donna Moir gets win No. 800 as Sacred Heart basketball wins 5th straight 7th Region title", "url": "https://sports.yahoo.com/donna-moir-gets-win-no-000643969.html"},
+  {"date": "2024-02-09", "outlet": "Courier Journal (on Yahoo Sports)", "title": "Sacred Heart basketball keeps Kentucky streak alive, bounces GRC in heavyweight battle", "url": "https://sports.yahoo.com/sacred-heart-basketball-keeps-kentucky-003135537.html"},
+  {"date": "2023-03-12", "outlet": "Courier Journal (on Yahoo Sports)", "title": "Three-peat complete: Sacred Heart Academy rolls to another KHSAA Sweet 16 championship", "url": "https://sports.yahoo.com/three-peat-complete-sacred-heart-033425734.html", "inside": true},
+  {"date": "2023-03-12", "outlet": "Sacred Heart Academy", "title": "Sacred Heart Three-peat: 2023 KHSAA Basketball State Champions", "url": "https://sha.shslou.org/apps/news/article/1737801"},
+  {"date": "2023-01-29", "outlet": "Courier Journal (on Yahoo Sports)", "title": "No. 1 Sacred Heart overpowers No. 2 Manual to win girls Louisville Invitational Tournament", "url": "https://sports.yahoo.com/no-1-sacred-heart-overpowers-042229488.html"},
+  {"date": "2022-04-21", "outlet": "Sacred Heart Academy", "title": "Basketball Coach Donna Moir Named Kentucky Girls Basketball Coach of the Year", "url": "https://sha.shslou.org/apps/news/article/1602026"},
+  {"date": "2022-03-14", "outlet": "Sacred Heart Academy", "title": "SHA Wins Basketball State Championship, Sets Record for Most Wins in KY History (6)", "url": "https://sha.shslou.org/apps/news/article/1585156"},
+  {"date": "2021-01-26", "outlet": "Sacred Heart Academy", "title": "Coach Moir Named National Basketball Coach of the Year", "url": "https://sha.shslou.org/apps/news/article/1373904"},
+  {"date": "2018-02-26", "outlet": "KHSAA (Mike Fields)", "title": "Bunny Daugherty, Donna Moir & the spirit of Sacred Heart", "url": "https://khsaa.org/bunny-daugherty-donna-moir-the-spirit-of-sacred-heart/"},
+];
