@@ -1,0 +1,21 @@
+// IN THE PRESS: links to published stories, newest first. Written by _work/convert2.py from research/data.json.
+// Headlines and links only. Three stories whose date was not visible are filed by season.
+export const press = [
+  {"date": "2026-04-16", "outlet": "Notre Dame High School alumni news", "title": "Green Knights Athletics: A Season of Milestones", "url": "https://www.notredamehs.com/alumni/alumni-news/green-knights-athletics-a-season-of-milestones"},
+  {"date": "2026-03-14", "outlet": "High School On SI", "title": "Arkansas-Bound Toure Leads Notre Dame-West Haven Past East Catholic In CIAC DI Quarterfinals", "url": "https://www.si.com/high-school/connecticut/arkansas-bound-toure-leads-notre-dame-west-haven-past-east-catholic-in-ciac-di-quarterfinals-01kkmyp4mg2y"},
+  {"date": "2026-03-05", "outlet": "High School On SI", "title": "Top 10 Connecticut High School Boys Basketball State Rankings (March 5, 2026)", "url": "https://www.si.com/high-school/connecticut/top-10-connecticut-high-school-boys-basketball-state-rankings-march-5-2026-01kjz8sfcnxz"},
+  {"date": "2026-03-04", "outlet": "Patch (West Haven)", "title": "Notre Dame-West Haven Rolls To 5th Straight SCC Boys Basketball Title: PHOTOS", "url": "https://new.patch.com/connecticut/westhaven/notre-dame-west-haven-rolls-5th-straight-scc-boys-basketball-title-photos"},
+  {"date": "2026-03-02", "outlet": "Southern Connecticut Conference", "title": "Notre Dame Captures 2026 SCC Boys Basketball Title, presented by Vertical Hoops", "url": "https://southernconnecticutconference.org/?p=7370"},
+  {"date": "2026-02-12", "outlet": "WTNH", "title": "High school boys basketball: Notre Dame-West Haven beats crosstown rival West Haven, 72-57", "url": "https://www.wtnh.com/sports/local-sports/high-school-boys-basketball-notre-dame-west-haven-beats-crosstown-rival-west-haven-72-57/"},
+  {"date": "2025-10-13", "outlet": "Notre Dame High School alumni news", "title": "Abdou Toure: Arkansas Bound!", "url": "https://www.notredamehs.com/alumni/alumni-news/abdou-toure-arkansas-bound"},
+  {"date": "2025-04-09", "outlet": "Notre Dame High School alumni news", "title": "Winter, 2025: A Season To Remember", "url": "https://www.notredamehs.com/alumni/alumni-news/winter-2025-a-season-to-remember"},
+  {"date": "2025-03-15", "outlet": "Patch (West Haven)", "title": "Notre Dame-West Haven Cruises To Second State Title", "url": "https://patch.com/connecticut/westhaven/notre-dame-west-haven-cruises-second-state-title"},
+  {"date": "2025-01-10", "outlet": "Dave's Joint", "title": "Notre Dame-West Haven Makes Their Presence Felt Throughout The CIAC", "url": "https://davesjoint.net/2025/01/10/notre-dame-west-haven-makes-their-presence-felt-throughout-the-ciac"},
+  {"date": "2024-03-17", "outlet": "Patch (West Haven)", "title": "History Made As Notre Dame-West Haven Boys Win First Hoops Title", "url": "https://patch.com/connecticut/westhaven/history-made-notre-dame-west-haven-boys-win-first-hoops-title"},
+  {"date": "2024-02-28", "outlet": "Southern Connecticut Conference", "title": "Notre Dame Captures Third Straight SCC Boys Basketball Championship", "url": "https://southernconnecticutconference.org/?p=5508"},
+  {"date": "2021-02-10", "outlet": "New England Recruiting Report", "title": "BeSeen Profile: Notre Dame West Haven", "url": "https://newenglandrecruitingreport.com/in-the-news/beseen-notre-dame-west-haven"},
+  {"date": "2018-05-30", "outlet": "West Haven Voice", "title": "Shea takes over Knights' helm", "url": "https://westhavenvoice.com/shea-takes-over-knights-helm/"},
+  {"outlet": "The Day (New London)", "title": "Shooting struggles doom Saints in Division I final", "url": "https://www.theday.com/?p=471384", "season": "2024-25"},
+  {"outlet": "New England Recruiting Report", "title": "Krygier Stays in Connecticut", "url": "https://newenglandrecruitingreport.com/in-the-news/krygier-stays-in-connecticut", "season": "2025-26"},
+  {"outlet": "Arkansas On SI", "title": "Abdou Toure could give Arkansas another offensive weapon during SEC play", "url": "https://www.si.com/college/arkansas/men-s-basketball/abdou-toure-could-give-arkansas-another-offensive-weapon-during-sec-play", "season": "2026-27"},
+];

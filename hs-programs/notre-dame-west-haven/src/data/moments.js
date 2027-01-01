@@ -1,0 +1,21 @@
+// ON THIS DATE. Written by _work/convert2.py from the dated moments in research/data.json.
+export const moments = [
+  {"month": 2, "day": 14, "year": 2024, "text": "Sophomore Abdou Toure scores 49 on senior night against Wilbur Cross, a 76-65 win.", "href": "/records"},
+  {"month": 2, "day": 26, "year": 2025, "text": "A 62-44 win over Hillhouse at a sold-out M&T Bank Arena for a fourth straight SCC title.", "href": "/championships"},
+  {"month": 2, "day": 28, "year": 2024, "text": "Notre Dame 61, Hillhouse 47 before 2,116 at Quinnipiac for a third straight SCC title. Toure scores 21.", "href": "/championships"},
+  {"month": 3, "day": 1, "year": 2017, "text": "After a perfect 20-0 regular season and the program's first No. 1 state ranking, Notre Dame meets Hillhouse before a sellout at Quinnipiac in the SCC final and loses 70-62.", "href": "/playoffs"},
+  {"month": 3, "day": 2, "year": 2022, "text": "Notre Dame beats Fairfield Prep 53-45 for its first SCC boys basketball championship.", "href": "/championships"},
+  {"month": 3, "day": 2, "year": 2026, "text": "Notre Dame 73, Fairfield Prep 51 before a sellout of 3,214 at M&T Bank Arena. Toure scores 28 and is Most Outstanding Player for the third straight year.", "href": "/season-2025-26"},
+  {"month": 3, "day": 4, "year": 2020, "text": "Top-seeded Notre Dame loses the SCC final to Wilbur Cross, 49-48.", "href": "/playoffs"},
+  {"month": 3, "day": 13, "year": 2024, "text": "A 73-71 double-overtime win over Notre Dame-Fairfield at the University of Hartford sends the Green Knights to the final.", "href": "/playoffs"},
+  {"month": 3, "day": 15, "year": 2025, "text": "Notre Dame 68, St. Bernard 55 for a second straight Division I title. Toure: 27 points and 20 rebounds.", "href": "/season-2024-25"},
+  {"month": 3, "day": 17, "year": 2024, "text": "Notre Dame 52, St. Bernard 46 at Mohegan Sun Arena. The first boys basketball state championship in school history, in its fifth final, to finish 28-0.", "href": "/season-2023-24"},
+  {"month": 3, "day": 20, "year": 2022, "text": "The Division I state final at Mohegan Sun Arena goes to East Catholic by a point.", "href": "/playoffs"},
+  {"month": 4, "day": 13, "year": 2017, "text": "Tremont Waters plays in the Jordan Brand Classic in Brooklyn, the first SCC player chosen for the game.", "href": "/alumni"},
+  {"month": 7, "day": 1, "year": 2018, "text": "Jason Shea becomes Notre Dame's athletic director while staying on as head coach.", "href": "/coach"},
+  {"month": 9, "day": 26, "year": 2024, "text": "The 1960 state finalists and Keith Bullock, class of 1989, are inducted into the Notre Dame Athletic Hall of Fame.", "href": "/alumni"},
+  {"month": 10, "day": 3, "year": 2025, "text": "In the Notre Dame gym, Abdou Toure announces he will play at Arkansas.", "href": "/nextlevel"},
+  {"month": 10, "day": 8, "year": 2026, "text": "Greg Mangano '08, Yale's career leader in blocks and a ten-year pro, is inducted into the Notre Dame Athletic Hall of Fame.", "href": "/alumni"},
+  {"month": 12, "day": 23, "year": 2025, "text": "Notre Dame beats West Haven 77-42 at Mohegan Sun Arena.", "href": "/season-2025-26"},
+  {"month": 12, "day": 30, "year": 2024, "text": "Abdou Toure scores his 1,000th point as a junior.", "href": "/records"},
+];

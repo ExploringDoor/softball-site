@@ -1,0 +1,53 @@
+/* THIS PROGRAM'S OWN TOUCHES
+   Loaded last, so anything here wins. This is where the site gets its own hand:
+   a banner shape, a uniform trim, a different page heading, a different table.
+   Read colors from the theme names (var(--accent), var(--team) ...). No hex colors here.
+
+   Hooks that are safe to restyle:
+     .page-head, .page-head::before, .page-head::after    inner page headings, the motif, the watermark
+     .player-head, .number-tile                           top of a player page, the tile without a photo
+     .band::before                                        the motif on bands
+     .banner, .banner-in                                  championship banners: the edge and the fill
+     .banner.k1, .banner.k2, .banner.k3                   the biggest kind of title, the next, the rest
+     .kicker::before                                      the small mark in front of labels
+     .marquee, .date-cal                                  the title ticker, the calendar leaf
+     .mast, .foot, .foot::before                          top bar, footer, the big faint word in it
+     .face, .gallery figure                               faces, photos
+   A face is never drawn wider than its file: the kit caps it at the file's real width. Resize one
+   with its own size, never with width:   .coach-block .face { --face: 200px; }
+   The kit ships with nothing below this line. */
+
+/* ── Notre Dame-West Haven ─────────────────────────────────── */
+/* The state finals section on the home page: a ruled list beside one whole picture. */
+.finals-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 44px; align-items: start; }
+.finals-in .lede { max-width: 34em; }
+.finals-list { margin: 20px 0 0; padding: 0; list-style: none; border-top: var(--rule-weight) solid var(--accent); }
+.finals-list li { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; align-items: baseline; gap: 2px 14px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.finals-list b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: calc(32px * var(--display-scale)); line-height: 1; color: var(--muted); font-variant-numeric: tabular-nums; }
+.finals-list .won b { color: var(--accent); }
+.finals-game { font-size: 16.5px; line-height: 1.35; color: var(--heading); }
+.finals-list .won .finals-game { font-weight: 700; }
+.finals-game small { display: block; margin-top: 2px; font-weight: 400; font-size: 14px; color: var(--muted); }
+.finals-end { font-family: var(--font-label); font-weight: 700; font-size: 13px; letter-spacing: var(--label-tracking); text-transform: var(--label-case); color: var(--muted); white-space: nowrap; }
+.finals-list .won .finals-end { color: var(--accent); }
+.finals-in figure { margin: 0; }
+@media (max-width: 900px) {
+  .finals-in { grid-template-columns: minmax(0, 1fr); }
+  .finals-list li { grid-template-columns: 62px minmax(0, 1fr); }
+  .finals-end { grid-column: 2; }
+}
+/* The top bar stands on paper: the knight and shield in full color, a little larger. */
+.mast { --logo-h: 70px; }
+/* A long event name under a score wraps inside its own column and leaves the opponent's name its room. */
+.row > .row-end { max-width: 46%; }
+.row > .row-end > small { white-space: normal; overflow-wrap: break-word; }
+/* Season links in the two column lists: a full size target. */
+.row-title a { margin: -14px 0; padding: 14px 0; }
+/* A coach's name stays on one line in the season tables. */
+@media (min-width: 641px) { .tbl.seasons .coach { white-space: nowrap; } }
+/* On a phone the season rows name the column: here it is the division record. */
+@media (max-width: 640px) { .tbl.seasons .league:not(:empty)::before { content: "Division "; } }
+/* Six numbers beside the upcoming games: three across on a desktop too, so every label has room in this wide face. */
+@media (min-width: 761px) { .pair .stats { --across: 3; } }
+/* Sample scorer screen on a phone: "Deflection" is one word as wide as its button in this face. */
+@media (max-width: 480px) { .sc .sc-taps button, .sc-taps button { font-size: 12.5px; letter-spacing: 0; padding-left: 2px; padding-right: 2px; } }
