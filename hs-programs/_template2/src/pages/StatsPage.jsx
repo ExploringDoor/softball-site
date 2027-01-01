@@ -452,7 +452,7 @@ export default function StatsPage() {
             <p className="lede">By the time the team reaches the locker room the first half is already added up. No clipboard, no math.</p>
             <ul className="plain" style={{ marginTop: 16 }}>
               <li>Shooting, rebounds and turnovers for both teams.</li>
-              <li>Who is bringing energy. Attitude points add up the hustle plays: rebounds, deflections, steals, blocks, charges, floor burns and backtaps. Divided by minutes they show who goes hardest while he is on the floor.</li>
+              <li>Who is bringing energy. Attitude points add up the hustle plays: rebounds, deflections, steals, blocks, charges, floor burns and backtaps. Divided by minutes they show who goes hardest while on the floor.</li>
               <li>Who has two fouls, and who played without charting a thing.</li>
               <li>The five that is winning its minutes, on the phone or as big cards on a TV.</li>
             </ul>

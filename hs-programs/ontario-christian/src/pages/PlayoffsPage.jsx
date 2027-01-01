@@ -18,7 +18,9 @@ const seasonOf = (g) => g.season || String(g.year);
 const roundOf = (g) => `${g.comp} ${String(g.round || "").replace(/\b(?:(?:First|Second|Third|Fourth|Opening) (?=Round\b))?(?:Finals?|Semi-?finals?|Quarter-?finals?|Round)\b/gi, (w) => w.toLowerCase())}`.trim();
 // How a season's playoffs went: the titles it won, else where it ended.
 const ended = (rows) => {
-  const won = [...new Set(rows.filter((g) => g.final && outcome(g) === "W").map((g) => g.comp))];
+  // A final with a name of its own ("South final", "Sectional final") is named: winning it is not winning
+  // the whole tournament. A plain "Final" stands for its whole competition.
+  const won = [...new Set(rows.filter((g) => g.final && outcome(g) === "W").map((g) => (/^finals?$/i.test(String(g.round || "").trim()) ? g.comp : String(g.round).replace(/\bfinal\b/i, "final"))))];
   return won.length ? `Won: ${won.join(", ")}` : `Last game: ${roundOf(rows[0])}`;
 };
 const FIRST = 15; // seasons shown before the button
