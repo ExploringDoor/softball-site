@@ -1329,3 +1329,7 @@ Changes made by hand in `src/` after the build. `_work/convert2.py` does not kno
 - **Moments.** The February 21, 2026 moment about one former player alone was taken out of `moments.js` (item 1 of the sensitive list: history, no feature). The game and the score stay on the season and game pages and in the record book.
 - **Roster strip** on a desktop: two rows of five (`src/own.css`).
 - Checked on Wikipedia the same day: Gatorade California Player of the Year 2025 and 2026, Naismith first team 2025 and 2026, gold at the 2026 FIBA U18 AmeriCup, MaxPreps National Player of the Year 2026. The same article says Kaleena Smith committed to USC on December 30, 2026. Not on the site: no named outlet was opened for it.
+
+
+## Lead's note, January 1, 2027: where the 2026-27 player numbers rest
+The builder read them from MaxPreps' print page (`/print/team_stats.aspx`), which MaxPreps' robots file closes to automated readers. They were checked again the same day on pages the file allows: the team stats page (`/basketball/girls/stats/`, updated December 31, 2026) for every leader and total it prints, the player pages of Phillips, Hychko and Cox, and the player stats page of Lopez, for games played and the per game numbers those pages print. All matched. Do not open `/print/` again.
