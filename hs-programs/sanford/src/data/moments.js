@@ -1,0 +1,25 @@
+// ON THIS DATE. Written by _work/convert.py: every moment in the research with a full date, plus dated marks
+// from the record book. Only full dates fit here: the rest are on the History page.
+export const moments = [
+  { month: 2, day: 18, year: 2010, text: "Stephen Poarch tips in the last second winner, 51-49 over Polytech, and Sanford stays unbeaten.", href: "/season-2009-10" },
+  { month: 3, day: 13, year: 2010, text: "Sanford 55, Dover 45. Trevor Cooney has 17 points and 7 rebounds. Final record 23-1.", href: "/season-2009-10" },
+  { month: 12, day: 30, year: 2010, text: "Short handed on the road, Sanford beats nationally known Chester (PA) 62-57. Assistant coach Matt Wilson calls it one of the best games of his career.", href: "/season-2010-11" },
+  { month: 3, day: 12, year: 2011, text: "Down 58-57, Cooney draws two defenders and finds Deon Jones for a three as time runs out. Sanford 60, Red Lion Christian 58. Sixth title, the most in state history.", href: "/season-2010-11" },
+  { month: 3, day: 10, year: 2012, text: "Sanford 58, Newark 50. Senior Khallid Hart scores 19 and is tournament MVP.", href: "/season-2011-12" },
+  { month: 12, day: 29, year: 2012, text: "Sanford wins the Elmira Holiday Inn Classic, beating teams from Washington DC, Ohio and Pennsylvania in three days. Todd Hughes is MVP.", href: "/season-2012-13" },
+  { month: 2, day: 8, year: 2014, text: "Todd Hughes is honored for 1,000 points at home against Cape Henlopen.", href: "/thousand" },
+  { month: 3, day: 12, year: 2016, text: "Sanford 39, St. Georges Tech 32, a defensive final to finish 21-2.", href: "/season-2015-16" },
+  { month: 9, day: 24, year: 2016, text: "The school names the floor for its coach at Homecoming and starts an endowed fund in his name.", href: "/coaching" },
+  { month: 3, day: 3, year: 2017, text: "Sanford outlasts St. Elizabeth 73-64 in two overtimes for Waterman's 500th win.", href: "/season-2016-17" },
+  { month: 3, day: 9, year: 2019, text: "Dover came in unbeaten. Jyare Davis scores the go ahead basket with 29.9 seconds left, Hassan Perkins gets a steal and Corey Perkins lays it in. 48-45.", href: "/season-2018-19" },
+  { month: 3, day: 13, year: 2021, text: "Sanford 51, Smyrna 45. Smyrna came in unbeaten. Nnanna Njoku is state Player of the Year.", href: "/season-2020-21" },
+  { month: 3, day: 9, year: 2025, text: "The No. 6 seed beats the No. 1 seed and defending champion. Sanford 37, Dover 34. Khareem Hart scores 15 and the program has a record eleventh title.", href: "/season-2024-25" },
+  { month: 12, day: 11, year: 2026, text: "Tied 9-9 after one quarter, Sanford pulls away from Tower Hill 54-43 to go 2-0 in the conference.", href: "/schedule" },
+  { month: 1, day: 26, year: 2012, text: "Sanford holds St. Mark's to 12 points in a 47-12 win, the fewest allowed in any game since 2005.", href: "/season-2011-12" },
+  { month: 2, day: 4, year: 2014, text: "Sanford beats Caravel 79-20. The 59 point margin is the largest in any game since 2005.", href: "/season-2013-14" },
+  { month: 12, day: 4, year: 2010, text: "Sanford opens the season with 94 points against Cape Henlopen, the most in any game since 2005. Trevor Cooney scores 29.", href: "/season-2010-11" },
+  { month: 12, day: 29, year: 2024, text: "Jayden Taylor has 20 points, 22 rebounds and 3 blocks against Boys' Latin (MD).", href: "/season-2024-25" },
+  { month: 1, day: 26, year: 2021, text: "Sanford wins its 39th straight conference game, a run that began on January 7, 2017.", href: "/records" },
+  { month: 2, day: 16, year: 2012, text: "Sanford wins its 25th game in a row, a streak that began on February 19, 2011.", href: "/records" },
+  { month: 12, day: 28, year: 2026, text: "Sanford beats Lebanon (OH) 63-56 to go 5-2.", href: "/schedule" },
+];

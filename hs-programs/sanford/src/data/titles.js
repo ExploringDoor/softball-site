@@ -1,0 +1,71 @@
+// CHAMPIONSHIPS. Written by _work/convert.py from research/data.json.
+// State titles: the DIAA list of champions and MaxPreps. Conference titles 1983 to 2003: the team profile printed
+// for the 2003 STOP-DWI Holiday Classic (21 straight), which fits the school calling 1986 the fourth straight.
+// 2006 on: first in the conference table on MaxPreps (2006 shared, per the school magazine).
+export const levels = [
+  { key: "state", label: "State Champions", short: "State", plural: "state championships", one: "state championship" },
+  { key: "league", label: "Conference Champions", short: "Conference", plural: "conference titles", one: "conference title" },
+  { key: "tournament", label: "Tournament Champions", short: "Tournament", word: "Elmira Classic", plural: "tournament titles", one: "tournament title" },
+];
+
+export const titles = [
+  { year: 1983, season: "1982-83", level: "league", coach: "Gil Jackson", note: "One of 21 straight, 1983 to 2003" },
+  { year: 1984, season: "1983-84", level: "league", coach: "Gil Jackson", note: "One of 21 straight, 1983 to 2003" },
+  { year: 1985, season: "1984-85", level: "league", coach: "Gil Jackson", note: "One of 21 straight, 1983 to 2003" },
+  { year: 1986, season: "1985-86", level: "state", opponent: "Seaford", score: "73-67", coach: "Gil Jackson", note: "First state title" },
+  { year: 1986, season: "1985-86", level: "league", coach: "Gil Jackson", note: "One of 21 straight, 1983 to 2003" },
+  { year: 1987, season: "1986-87", level: "league", coach: "Gil Jackson", note: "One of 21 straight, 1983 to 2003" },
+  { year: 1988, season: "1987-88", level: "league", coach: "Gil Jackson", note: "One of 21 straight, 1983 to 2003" },
+  { year: 1989, season: "1988-89", level: "league", coach: "Gil Jackson", note: "One of 21 straight, 1983 to 2003" },
+  { year: 1990, season: "1989-90", level: "league", note: "One of 21 straight, 1983 to 2003" },
+  { year: 1991, season: "1990-91", level: "state", opponent: "Salesianum", score: "71-57", coach: "Thom Shumosic" },
+  { year: 1991, season: "1990-91", level: "league", coach: "Thom Shumosic", note: "One of 21 straight, 1983 to 2003" },
+  { year: 1992, season: "1991-92", level: "state", opponent: "Mount Pleasant", score: "70-61", coach: "Stan Waterman", note: "Second straight state title" },
+  { year: 1992, season: "1991-92", level: "league", coach: "Stan Waterman", note: "One of 21 straight, 1983 to 2003" },
+  { year: 1993, season: "1992-93", level: "league", coach: "Stan Waterman", note: "One of 21 straight, 1983 to 2003" },
+  { year: 1994, season: "1993-94", level: "league", coach: "Stan Waterman", note: "One of 21 straight, 1983 to 2003" },
+  { year: 1995, season: "1994-95", level: "league", coach: "Stan Waterman", note: "One of 21 straight, 1983 to 2003" },
+  { year: 1996, season: "1995-96", level: "league", coach: "Stan Waterman", note: "One of 21 straight, 1983 to 2003" },
+  { year: 1997, season: "1996-97", level: "league", coach: "Stan Waterman", note: "One of 21 straight, 1983 to 2003" },
+  { year: 1998, season: "1997-98", level: "league", coach: "Stan Waterman", note: "One of 21 straight, 1983 to 2003" },
+  { year: 1999, season: "1998-99", level: "league", coach: "Stan Waterman", note: "One of 21 straight, 1983 to 2003" },
+  { year: 2000, season: "1999-00", level: "league", coach: "Stan Waterman", note: "One of 21 straight, 1983 to 2003" },
+  { year: 2001, season: "2000-01", level: "league", coach: "Stan Waterman", note: "One of 21 straight, 1983 to 2003" },
+  { year: 2002, season: "2001-02", level: "state", opponent: "Hodgson", score: "63-44", coach: "Stan Waterman" },
+  { year: 2002, season: "2001-02", level: "league", coach: "Stan Waterman", note: "One of 21 straight, 1983 to 2003" },
+  { year: 2003, season: "2002-03", level: "league", coach: "Stan Waterman", note: "One of 21 straight, 1983 to 2003" },
+  { year: 2006, season: "2005-06", level: "league", coach: "Stan Waterman", record: "15-6", note: "Shared title, per the school magazine" },
+  { year: 2007, season: "2006-07", level: "league", coach: "Stan Waterman", record: "24-5", note: "8-0 in the conference" },
+  { year: 2008, season: "2007-08", level: "league", coach: "Stan Waterman", record: "17-7", note: "7-1 in the conference" },
+  { year: 2010, season: "2009-10", level: "state", opponent: "Dover", score: "55-45", date: "2010-03-13", coach: "Stan Waterman", record: "23-1", note: "Trevor Cooney had 17 points and 7 rebounds" },
+  { year: 2010, season: "2009-10", level: "league", coach: "Stan Waterman", record: "23-1", note: "7-1 in the conference" },
+  { year: 2011, season: "2010-11", level: "state", opponent: "Red Lion Christian", score: "60-58", date: "2011-03-12", coach: "Stan Waterman", record: "23-2", note: "Deon Jones hit a three at the buzzer. The sixth title, the most in state history" },
+  { year: 2011, season: "2010-11", level: "league", coach: "Stan Waterman", record: "23-2", note: "8-0 in the conference" },
+  { year: 2012, season: "2011-12", level: "state", opponent: "Newark", score: "58-50", date: "2012-03-10", coach: "Stan Waterman", record: "23-1", note: "Third straight state title" },
+  { year: 2012, season: "2011-12", level: "league", coach: "Stan Waterman", record: "23-1", note: "7-1 in the conference" },
+  { year: 2012, season: "2012-13", level: "tournament", opponent: "Williamsport (PA)", score: "73-66", date: "2012-12-29", site: "Elmira, New York", coach: "Stan Waterman", record: "19-5", note: "Elmira Holiday Inn Classic, National Division. Todd Hughes was the tournament MVP" },
+  { year: 2014, season: "2013-14", level: "league", coach: "Stan Waterman", record: "15-7", note: "7-0 in the conference" },
+  { year: 2015, season: "2014-15", level: "league", coach: "Stan Waterman", record: "19-5", note: "7-0 in the conference" },
+  { year: 2016, season: "2015-16", level: "state", opponent: "St. Georges Tech", score: "39-32", date: "2016-03-12", coach: "Stan Waterman", record: "21-2" },
+  { year: 2016, season: "2015-16", level: "league", coach: "Stan Waterman", record: "21-2", note: "8-0 in the conference" },
+  { year: 2017, season: "2016-17", level: "league", coach: "Stan Waterman", record: "15-9", note: "7-1 in the conference" },
+  { year: 2018, season: "2017-18", level: "league", coach: "Stan Waterman", record: "17-6", note: "10-0 in the conference" },
+  { year: 2019, season: "2018-19", level: "state", opponent: "Dover", score: "48-45", date: "2019-03-09", coach: "Stan Waterman", record: "20-4", note: "Dover came in undefeated" },
+  { year: 2019, season: "2018-19", level: "league", coach: "Stan Waterman", record: "20-4", note: "10-0 in the conference" },
+  { year: 2020, season: "2019-20", level: "league", coach: "Stan Waterman", record: "19-3", note: "10-0 in the conference" },
+  { year: 2021, season: "2020-21", level: "state", opponent: "Smyrna", score: "51-45", date: "2021-03-13", coach: "Stan Waterman", record: "16-2", note: "Smyrna came in undefeated" },
+  { year: 2021, season: "2020-21", level: "league", coach: "Stan Waterman", record: "16-2", note: "7-1 in the conference" },
+  { year: 2023, season: "2022-23", level: "league", coach: "Tyrone Perry", record: "14-6", note: "9-0 in the conference" },
+  { year: 2024, season: "2023-24", level: "league", coach: "Khallid Hart", record: "17-5", note: "9-0 in the conference" },
+  { year: 2025, season: "2024-25", level: "state", opponent: "Dover", score: "37-34", date: "2025-03-09", site: "Bob Carpenter Center", coach: "Khallid Hart", record: "19-4", note: "The No. 6 seed beat the No. 1 seed and defending champion. The eleventh title, a state record" },
+  { year: 2025, season: "2024-25", level: "league", coach: "Khallid Hart", record: "19-4", note: "7-0 in the conference" },
+];
+
+
+export const deepRuns = [
+  { year: 2007, what: "State final", note: "Lost to Christiana 41-67, to finish 24-5." },
+  { year: 2013, what: "State final", note: "Lost to Howard 62-81 on March 9, 2013." },
+  { year: 2015, what: "State semifinal", note: "Lost to Polytech 46-48." },
+  { year: 2018, what: "State semifinal", note: "Lost to Smyrna 45-47." },
+  { year: 2020, what: "State semifinal", note: "Reached the semifinal round at 19-3 before the tournament was stopped." },
+];

@@ -1,0 +1,32 @@
+// THE SEASON THAT JUST ENDED, game by game. Written by _work/convert.py from research/data.json.
+// Leaders are the MaxPreps season averages of the players who had one entered (read December 2026).
+export const lastSeason = {
+  season: "2025-26",
+  summary: ["The Warriors finished 11-11 and 6-2 in the conference, second in the DISC. They won at Appoquinimink 47-37 in the first round of the state tournament and lost at Smyrna 46-49 in the second.", "A'Zir Ellegood averaged 15.4 points a game and was named honorable mention All state."],
+  honors: [{ who: "A'Zir Ellegood", what: "All state, honorable mention" }],
+  leaders: [{ label: "Points per game", who: "A'Zir Ellegood", value: "15.4" }, { label: "Rebounds per game", who: "Nyle Watson", value: "7.0" }, { label: "Assists per game", who: "A'Zir Ellegood", value: "2.8" }, { label: "Steals per game", who: "Nyle Watson", value: "2.2" }],
+  games: [
+    { date: "2025-12-05", opp: "Mount Pleasant", site: "A", us: 54, them: 29 },
+    { date: "2025-12-09", opp: "St. Andrew's", site: "H", us: 65, them: 51, tag: "DISC" },
+    { date: "2025-12-12", opp: "Tower Hill", site: "A", us: 65, them: 60, tag: "DISC" },
+    { date: "2025-12-13", opp: "George School (PA)", site: "A", us: 39, them: 54 },
+    { date: "2025-12-19", opp: "Odessa", site: "A", us: 54, them: 47 },
+    { date: "2025-12-27", opp: "John Carroll (MD)", site: "A", us: 55, them: 74, tag: "Tournament" },
+    { date: "2025-12-28", opp: "Archbishop Ryan (PA)", site: "A", us: 56, them: 83, tag: "Tournament" },
+    { date: "2026-01-06", opp: "William Penn", site: "H", us: 45, them: 52 },
+    { date: "2026-01-08", opp: "Tatnall", site: "H", us: 49, them: 64, tag: "DISC" },
+    { date: "2026-01-13", opp: "Wilmington Friends", site: "H", us: 60, them: 48, tag: "DISC" },
+    { date: "2026-01-20", opp: "St. Andrew's", site: "A", us: 41, them: 34, tag: "DISC" },
+    { date: "2026-01-23", opp: "Tower Hill", site: "H", us: 73, them: 57, tag: "DISC" },
+    { date: "2026-01-29", opp: "Wilmington Friends", site: "A", us: 60, them: 46, tag: "DISC" },
+    { date: "2026-01-31", opp: "Salesianum", site: "A", us: 46, them: 72 },
+    { date: "2026-02-02", opp: "Concord", site: "H", us: 53, them: 58 },
+    { date: "2026-02-05", opp: "Conrad", site: "A", us: 48, them: 45 },
+    { date: "2026-02-07", opp: "St. Georges Tech", site: "H", us: 41, them: 60 },
+    { date: "2026-02-10", opp: "Tatnall", site: "A", us: 43, them: 50, tag: "DISC" },
+    { date: "2026-02-12", opp: "St. Elizabeth", site: "A", us: 51, them: 42 },
+    { date: "2026-02-18", opp: "Middletown", site: "H", us: 54, them: 56 },
+    { date: "2026-02-25", opp: "Appoquinimink", site: "A", us: 47, them: 37, tag: "DIAA first round", post: true },
+    { date: "2026-03-05", opp: "Smyrna", site: "A", us: 46, them: 49, tag: "DIAA second round", post: true },
+  ],
+};
