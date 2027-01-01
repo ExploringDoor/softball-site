@@ -1,0 +1,22 @@
+// ON THIS DATE. Only moments with a full date.
+export const moments = [
+  {"month": 3, "day": 26, "year": 1933, "text": "Charley Shipp leads Cathedral to the national Catholic championship at Loyola University in Chicago.", "href": "/championships"},
+  {"month": 3, "day": 27, "year": 1982, "text": "First state finals. A 27-3 season behind Ken Barlow ends in the semifinal at Market Square Arena, 62-59 to eventual champion Plymouth.", "href": "/season-1981-82"},
+  {"month": 3, "day": 3, "year": 1998, "text": "The first title run opens with a 57-56 sectional win over Bishop Chatard.", "href": "/season-1997-98"},
+  {"month": 3, "day": 28, "year": 1998, "text": "First state title: Cathedral 72, Yorktown 47 at the RCA Dome. The Irish make 27 of 39 shots, still a Class 3A final record.", "href": "/season-1997-98"},
+  {"month": 12, "day": 29, "year": 2006, "text": "Two wins in one day at New Castle make the Irish Hall of Fame Tournament champions: Valparaiso 52-49 in overtime, then New Castle 55-44.", "href": "/season-2006-07"},
+  {"month": 3, "day": 16, "year": 2013, "text": "A 74-53 semi-state win over Jeffersonville is the 19th win in a row and sends the Irish to the Class 4A final.", "href": "/season-2012-13"},
+  {"month": 3, "day": 23, "year": 2013, "text": "Behind by 18 to Carmel in the Class 4A final, the Irish score 25 in the fourth quarter and lose 57-53.", "href": "/season-2012-13"},
+  {"month": 1, "day": 22, "year": 2018, "text": "Cathedral outlasts Howe 88-86 in two overtimes to win the City Tournament.", "href": "/season-2017-18"},
+  {"month": 3, "day": 5, "year": 2022, "text": "A 63-49 win over Lawrence North gives the Irish their first sectional title since 2013.", "href": "/season-2021-22"},
+  {"month": 3, "day": 26, "year": 2022, "text": "Class 4A state champions: Cathedral 65, Chesterton 31. The Irish block 14 shots and beat a 29-0 team by 34, the widest margin in a Class 4A final.", "href": "/season-2021-22", "photo": {"src": "/photos/2022-state-champions.jpg", "w": 1200, "h": 900, "alt": "The 2021-22 team and cheerleaders with the state championship trophy at Gainbridge Fieldhouse", "caption": "Class 4A state champions at Gainbridge Fieldhouse, March 26, 2022"}},
+  {"month": 3, "day": 4, "year": 2023, "text": "Six weeks after losing the City final to Crispus Attucks, the Irish beat Attucks 76-33 for a second sectional title in a row.", "href": "/season-2022-23"},
+  {"month": 1, "day": 27, "year": 2025, "text": "A 71-63 win over Crispus Attucks is Jason Delaney’s eighth City Tournament title. Brady Koehler scores 19.", "href": "/season-2024-25"},
+  {"month": 1, "day": 27, "year": 2026, "text": "City title number 20: Keaton Aldridge scores 20 in a 65-58 win over Scecina on the Cathedral floor.", "href": "/season-2025-26"},
+  {"month": 3, "day": 7, "year": 2026, "text": "A year after Crispus Attucks ended their season, the Irish win the sectional final 81-63.", "href": "/season-2025-26"},
+  {"month": 3, "day": 14, "year": 2026, "text": "Keaton Aldridge scores the go-ahead basket with 1.9 seconds left in the regional final. Cathedral 69, Brebeuf Jesuit 67.", "href": "/season-2025-26", "photo": {"src": "/photos/2026-regional-champions.jpg", "w": 1200, "h": 900, "alt": "The 2025-26 team and cheerleaders with the regional trophy at Martinsville", "caption": "Regional champions at Martinsville, March 14, 2026"}},
+  {"month": 3, "day": 21, "year": 2026, "text": "The Irish beat No. 2 Princeton 85-64 in the morning, then come from eight down that night to beat No. 1 Silver Creek 73-68.", "href": "/season-2025-26"},
+  {"month": 3, "day": 28, "year": 2026, "text": "Third state title: Cathedral 71, New Haven 61. Julien Smith scores 21 and the Irish close on a 13-4 run.", "href": "/championships", "photo": {"src": "/photos/2026-state-champions.jpg", "w": 1600, "h": 1067, "alt": "The 2025-26 team and cheerleaders with the state championship trophy on the floor at Gainbridge Fieldhouse", "caption": "Class 3A state champions with the trophy at Gainbridge Fieldhouse, March 28, 2026"}},
+  {"month": 12, "day": 18, "year": 2026, "text": "A 74-54 win over Lipan (Texas) is Jason Delaney’s 200th at Cathedral, counted from the season records.", "href": "/coach"},
+  {"month": 12, "day": 22, "year": 2026, "text": "Xavier Booker, class of 2023, has 14 points and 10 rebounds for UCLA against UC Riverside, his first college double-double.", "href": "/nextlevel"},
+];

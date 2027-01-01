@@ -1,0 +1,45 @@
+/* THIS PROGRAM'S OWN TOUCHES
+   Loaded last, so anything here wins. This is where the site gets its own hand:
+   a banner shape, a uniform trim, a different page heading, a different table.
+   Read colors from the theme names (var(--accent), var(--team) ...). No hex colors here.
+
+   Hooks that are safe to restyle:
+     .page-head, .page-head::before, .page-head::after    inner page headings, the motif, the watermark
+     .player-head, .number-tile                           top of a player page, the tile without a photo
+     .band::before                                        the motif on bands
+     .banner, .banner-in                                  championship banners: the edge and the fill
+     .banner.k1, .banner.k2, .banner.k3                   the biggest kind of title, the next, the rest
+     .kicker::before                                      the small mark in front of labels
+     .marquee, .date-cal                                  the title ticker, the calendar leaf
+     .mast, .foot, .foot::before                          top bar, footer, the big faint word in it
+     .face, .gallery figure                               faces, photos
+   The kit ships with nothing below this line. */
+
+/* A slightly darker paper, so two light sections in a row do not run together. */
+.paper.tinted { --bg: color-mix(in srgb, var(--paper-heading) 5%, var(--paper)); background-color: var(--bg); }
+
+/* 365 days: a ledger of the run. */
+.run-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 34px 48px; align-items: start; }
+.run-text { max-width: 36em; margin-bottom: 14px; font-size: 17px; line-height: 1.55; color: var(--ink); }
+.run-cols figure { margin-top: 8px; }
+.run-list { border-top: var(--rule-weight) solid var(--accent); margin-bottom: 18px; }
+.run-row { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 4px 14px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.run-date { font-size: 14px; color: var(--muted); }
+.run-main b { display: block; font: var(--display-style) var(--display-weight) calc(21px * var(--display-scale))/1.15 var(--font-display); text-transform: var(--display-case); color: var(--heading); }
+.run-main small { display: block; margin-top: 2px; font-size: 14px; color: var(--ink); }
+.run-score { font: var(--display-style) var(--display-weight) calc(21px * var(--display-scale))/1.15 var(--font-display); color: var(--heading); white-space: nowrap; }
+.run-score i { font-style: normal; }
+.run-score .win { color: var(--win); } .run-score .loss { color: var(--loss); }
+@media (max-width: 860px) { .run-cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .run-row { grid-template-columns: minmax(0, 1fr) auto; } .run-date { grid-column: 1 / -1; } }
+
+/* A season heading that is also a link (Past Rosters) is tall enough for a thumb. */
+.h2 > a { display: inline-block; min-height: 40px; }
+
+/* Three portraits are small files (the staff headshot is 160 wide): never draw them past their size. */
+@media (min-width: 521px) { .face:has(img[src$="coaches/jason-delaney.jpg"]) { --face: 160px; } }
+.player-head figure:has(img[src$="players/jc-pohlman.jpg"]) { max-width: 172px; }
+.player-head figure:has(img[src$="players/tristan-lloyd.jpg"]) { max-width: 222px; }
+
+/* The home page ends on the gold ticker: no pale strip between it and the footer. */
+.page:has(> .ticker:last-child) + .foot { margin-top: 0; }
