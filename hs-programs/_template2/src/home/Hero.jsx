@@ -8,6 +8,10 @@
 //   a wide photo on a desktop and a tall one on a phone (<picture>), in a box of about the
 //   photo's own shape: the audit reports a hero that hides more than a fifth of its picture
 //   something real in the first screen of a phone: the photo, the name, the next game
+//   if you print the latest result here, take its label from lastLabel() (lib/derive): it
+//   reads "Last game" and turns into "Last result" once a later game has been played and
+//   nobody has posted its score. Never type "Last game" yourself. A win total on this screen
+//   carries asOf(), the day of the latest final it includes, and only a printed total goes here
 //   with look.bar "crest" the logo of the top bar hangs over the top of this block, right in
 //   the middle: put no face there, and no second logo. Here the words come first
 import { site, look } from "../data/site";

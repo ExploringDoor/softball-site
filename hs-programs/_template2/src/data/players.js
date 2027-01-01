@@ -23,8 +23,13 @@
 //   log        box score lines, any order:
 //                date "2026-12-04", opp, site "H" / "A" / "N", res "W 68-52", pts, reb, ast, stl, blk,
 //                three (threes made), note, src (who printed it, when it differs from source)
+//   logTitle   the heading over the log when the lines are not box scores: "From the game stories".
+//              Leave it out for box scores
 //   source     one sentence naming the source of the log and this season's line
-//   through    the last game counted: "2026-12-22"
+//   through    the last game counted: "2026-12-22". Required with a line for this season: career
+//              points and a milestone bar that include this season show only with this date
+// A line of nothing but zeros, and a log of one scoreless game, show nothing. A "best game"
+// needs four games with that number and a value of three or more.
 //
 // Nothing here is estimated. A number the source did not print is left out, and
 // the page says so instead of showing a blank that reads as a zero.

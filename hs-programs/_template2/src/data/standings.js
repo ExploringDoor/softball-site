@@ -7,12 +7,12 @@
 // PLACEHOLDER table for a made up league. Replace all of it.
 
 export const standings = {
-  asOf: "2026-12-23",
+  asOf: "2026-12-31",
   source: "Placeholder: standings as published by the conference.",
   sourceUrl: "",
   groups: [
     { name: "North Division", teams: [
-      { team: "Template High", w: 5, l: 1, cw: 3, cl: 0, us: true },
+      { team: "Template High", w: 6, l: 2, cw: 3, cl: 0, us: true },
       { team: "Lorem Ridge", w: 4, l: 2, cw: 2, cl: 1 },
       { team: "Sample Valley", w: 4, l: 3, cw: 2, cl: 1 },
       { team: "Test Valley", w: 3, l: 3, cw: 1, cl: 2 },

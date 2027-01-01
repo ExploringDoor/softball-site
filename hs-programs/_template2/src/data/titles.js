@@ -7,6 +7,9 @@
 //            A banner is about 75px wide on a phone. Mark where a word of more than eleven
 //            letters may split: "Super\u00ADsectional"
 //   plural   used in counts ("20 conference titles"), one: the same for a single title
+//   minor    true for a kind that is not a championship banner (an in season tournament, first
+//            place in a division): listed with its years, never a big number and never added
+//            into a count of championships
 export const levels = [
   { key: "state", label: "State Champions", short: "State", plural: "state championships", one: "state championship" },
   { key: "district", label: "District Champions", short: "District", plural: "district titles", one: "district title" },

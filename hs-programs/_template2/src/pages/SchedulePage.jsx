@@ -4,7 +4,7 @@ import { useState } from "react";
 import { site } from "../data/site";
 import { scheduleNote } from "../data/schedule";
 import { PageHead, Section, Stats, TeamMark, Filter, Empty, More, Result } from "../shared/ui";
-import { allGames, counts, nextGame, seasonRecord, recText, upcomingGames, fmt, fmtTime, gameTime, isFinal, unposted, versus, where, onRoad, placeOf } from "../lib/derive";
+import { allGames, counts, nextGame, seasonRecord, recText, upcomingGames, fmt, fmtTime, gameTime, isFinal, unposted, versus, where, onRoad, placeOf, venueOf } from "../lib/derive";
 import { lastSeasonId } from "../routes";
 
 const stamp = (ms) => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
@@ -13,7 +13,8 @@ const icsText = (s) => String(s).replace(/([,;\\])/g, "\\$1");
 function calendarFile(games) {
   const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", `PRODID:-//${icsText(site.siteName)}//Schedule//EN`, "CALSCALE:GREGORIAN", `X-WR-CALNAME:${icsText(site.siteName)}`];
   for (const g of games) {
-    const t = gameTime(g), place = g.site === "H" ? [site.gym, site.address].filter(Boolean).join(", ") : placeOf(g);
+    // Only a real place goes in: the home gym, or the gym or town a source gives. "Away" is not an address.
+    const t = gameTime(g), place = venueOf(g);
     lines.push("BEGIN:VEVENT", `UID:${stamp(t)}-${g.opp.replace(/[^a-z0-9]/gi, "")}@${site.slug}`, `DTSTAMP:${stamp(Date.now())}`,
       // A game with no time yet goes in as an all day entry, never at a made up hour.
       ...(g.tbd ? [`DTSTART;VALUE=DATE:${dayStamp(g)}`, `DTEND;VALUE=DATE:${dayStamp(g, 1)}`] : [`DTSTART:${stamp(t)}`, `DTEND:${stamp(t + 2 * 3600000)}`]),
@@ -69,7 +70,7 @@ export default function SchedulePage() {
   const list = games.filter(keep(filter));
   const monthOf = (g) => fmt(g.iso, { month: "long", year: "numeric" });
   const sub = [
-    rec.played > 0 && `${recText(rec)} overall${played(rec.conf) ? `, ${recText(rec.conf)} in the ${league}` : ""}.`,
+    rec.played > 0 && `${recText(rec)} overall${played(rec.conf) ? `, ${recText(rec.conf)} ${league}` : ""}.`,
     site.gym && `Home games are at ${site.gym}.`,
   ].filter(Boolean).join(" ");
 

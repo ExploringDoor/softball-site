@@ -23,7 +23,8 @@ export const alumniAsOf = "2026-12-22";
 
 // Playing in college this season. line is the latest box score line, exactly as
 // the college prints it, and lineDate is the date of that game. Leave line ""
-// when you could not confirm one: the row then shows the school only.
+// when you could not confirm one: the row then shows the school only, or note when there
+// is one ("On the 2026-27 roster").
 //   name, classOf (high school class), school, level ("NCAA Division I"), pos, year ("Jr.")
 //   line, lineDate ("2026-12-20"), season (season averages, optional), url (college roster page, optional)
 export const college = [
@@ -34,7 +35,8 @@ export const college = [
   { name: "Finley Draft", classOf: 2025, school: "Filler Community College", level: "Junior college", pos: "G", year: "So.", line: "22 points vs Proxy CC", lineDate: "2026-12-12", season: "", url: "" },
 ];
 
-// Everyone who turned pro, playing now or not. league: "NBA", "G League", "Overseas" and so on.
+// Everyone who turned pro, playing now or not. league: "NBA", "G League", "Overseas" and so on
+// (a small label under the name). team and detail may end with or without a period.
 // Somebody who is also in greats or in the hall of fame keeps one entry on All Time Greats, which
 // takes the league, the team and the line from here. detail: the career in one line. For someone playing now, all optional: team, line (the
 // latest box score line), lineDate, url (the page it is from). With a line the player

@@ -28,6 +28,12 @@ export const lastName = (name) => String(name || "").trim().replace(/,?\s+(jr\.?
 // initial ("J. Smith", "T. J. O'Brien").
 export const firstName = (name) => { const w = String(name || "").trim().split(/\s+/)[0]; return /^\p{L}\.?$/u.test(w) ? String(name).trim() : w; };
 
+// Parts of a line joined with ". ": a part that already ends in a period does not get a second
+// one ("Pistons.. Hall of fame"). The line itself ends without a period.
+export const dots = (parts) => parts.filter(Boolean).map((t) => String(t).trim().replace(/[.\s]+$/, "")).filter(Boolean).join(". ");
+// A sentence ends with exactly one period, unless it already ends with one, "!" or "?".
+export const stop = (s) => { const t = String(s || "").trim(); return !t || /[.!?]["”’)]?$/.test(t) ? t : `${t}.`; };
+
 // ─── Dates ───────────────────────────────────────────────────
 const TZ = site.timeZone || "America/New_York";
 // A tip time ("2026-12-29T19:00:00-05:00") in the school's own time zone.

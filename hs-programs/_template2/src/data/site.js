@@ -47,11 +47,22 @@ export const site = {
   statsName: "Zephyr Stats",
 
   // Social accounts for the Follow page. Leave the list empty to show an honest empty state.
+  // by: "program" (the team's own account) or "school" (the school's or the athletic
+  // department's). Open each one before you say whose it is: the page repeats it. Without by
+  // the page does not say. followLine: your own line under the title (optional).
   social: [
-    { label: "Instagram", handle: "@templatezephyrs", url: "https://example.com/instagram" },
-    { label: "X", handle: "@templatezephyrs", url: "https://example.com/x" },
-    { label: "YouTube", handle: "Template Zephyrs TV", url: "https://example.com/youtube" },
+    { label: "Instagram", handle: "@templatezephyrs", url: "https://example.com/instagram", by: "program" },
+    { label: "X", handle: "@templatezephyrs", url: "https://example.com/x", by: "program" },
+    { label: "YouTube", handle: "Template Zephyrs TV", url: "https://example.com/youtube", by: "school" },
   ],
+
+  // The Policies page names only what is true here.
+  //   sources       who the facts come from, as the page should say it. [] and it says "the school,
+  //                 the league and published coverage" (no league for an independent)
+  //   photoSources  where the pictures come from. [] and the page names only what the data
+  //                 proves: the school credit line in photos.js, college headshots, Commons
+  sources: ["the school", "the conference", "the state association", "local coverage"],
+  photoSources: [],
 };
 
 // The footer credit. Do not change this line except for the program name it reads from site.name.

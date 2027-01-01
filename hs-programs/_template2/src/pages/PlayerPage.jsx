@@ -10,7 +10,7 @@ import { Gallery } from "../shared/photos";
 import SamplePlayer from "../shared/SamplePlayer";
 import { playerBySlug, playerPages, currentLine, linesOf, lineNumbers, shotsOf, careerPoints, logOf, perGame, STATS, SHOOTING } from "../lib/players";
 import { photosOf, once } from "../lib/photos";
-import { finals, nextGame, seasonRecord, recText, versus, fmt, fmtDay, dayOf, initials, firstName, plural } from "../lib/derive";
+import { finals, nextGame, seasonRecord, recText, versus, fmt, fmtDay, dayOf, initials, firstName, plural, stop } from "../lib/derive";
 
 const POS = { G: "Guard", F: "Forward", C: "Center", PG: "Point guard", SG: "Shooting guard", SF: "Small forward", PF: "Power forward", W: "Wing" };
 const CLS = { sr: "Senior", jr: "Junior", so: "Sophomore", fr: "Freshman" };
@@ -19,6 +19,9 @@ const year = (cls) => CLS[String(cls || "").toLowerCase().slice(0, 2)] || cls;
 const short = { month: "short", day: "numeric" };
 const known = Number.isFinite;
 const NONE = <span className="none">n/a</span>;
+
+// A portrait is never drawn wider than its file: a small staff or roster headshot keeps its size.
+const fitFigure = (e) => { const img = e.currentTarget; if (img.naturalWidth > 0 && img.parentElement) img.parentElement.style.maxWidth = `${img.naturalWidth}px`; };
 
 // No photo: the number, set large on the team color. No number either: initials.
 const NumberTile = ({ p }) => <div className="number-tile" aria-hidden="true"><b>{p.num || initials(p.name, 2)}</b><span>{site.mascot}</span></div>;
@@ -32,7 +35,7 @@ function Head({ p }) {
     <header className={`page-head player-head ${grounds.heads}`}>
       <div className="wrap">
         {p.photo
-          ? <figure><img src={p.photo} alt={p.name} width="480" height="600" style={{ objectPosition: p.photoPos }} />{p.photoNote && <figcaption>{p.photoNote}</figcaption>}</figure>
+          ? <figure><img src={p.photo} alt={p.name} width="480" height="600" style={{ objectPosition: p.photoPos }} onLoad={fitFigure} />{p.photoNote && <figcaption>{p.photoNote}</figcaption>}</figure>
           : <NumberTile p={p} />}
         <div className="player-words">
           <div className="kicker">{site.season} varsity</div>
@@ -53,12 +56,13 @@ function Head({ p }) {
 
 function ThisSeason({ p }) {
   const line = currentLine(p), { per, rows } = lineNumbers(line), shooting = shotsOf(line);
-  if (!rows.length && !shooting.length) return null;
+  // Nothing but zeros (two minutes in one game) is not a season line worth a section.
+  if ((!rows.length || rows.every((r) => !r.value)) && !shooting.length) return null;
   return (
     <Section title={`${site.season} so far`} aside={rows.length > 0 && <span className="label">{per ? "Per game" : "Season totals"}</span>}>
       <Stats className="compact" items={[{ n: line.gp, label: "Games" }, ...rows.map((r) => ({ n: per ? r.value.toFixed(1) : r.value, label: r.label }))]} />
       {shooting.length > 0 && <p style={{ marginTop: 14 }}>Shooting: {shooting.map(([k, label]) => `${label.toLowerCase()} ${line[k]}`).join(", ")}.</p>}
-      <Source>{[line.source, p.through && `Through ${fmtDay(p.through)}.`].filter(Boolean).join(" ")}</Source>
+      <Source>{[line.source && stop(line.source), p.through && `Through ${fmtDay(p.through)}.`].filter(Boolean).join(" ")}</Source>
     </Section>
   );
 }
@@ -67,9 +71,9 @@ function ThisSeason({ p }) {
 const Res = ({ text }) => <><span className={{ W: "win", L: "loss", T: "tie" }[text[0]]}>{text[0]}</span>{text.slice(1)}</>;
 
 function GameLog({ p }) {
-  const { cols, seasons, highs, missing } = logOf(p);
+  const { cols, seasons, highs, missing, blank } = logOf(p);
   const [all, setAll] = useState(false);
-  if (!seasons.length || !cols.length) return null;
+  if (!seasons.length || !cols.length || blank) return null;
   const lines = seasons.reduce((n, s) => n + s.rows.length, 0);
   // A long log opens with the newest season, the rest is one tap away.
   const shown = all || lines < 21 ? seasons : seasons.slice(0, 1), more = lines - shown.reduce((n, s) => n + s.rows.length, 0);
@@ -85,7 +89,8 @@ function GameLog({ p }) {
           </div>
         )}
         <div>
-          <h2 className="h2 list-head">{lines > 1 ? "Game log" : "In the box score"}</h2>
+          {/* logTitle in players.js says what the lines are when they are not box scores: "From the game stories". */}
+          <h2 className="h2 list-head">{p.logTitle || (lines > 1 ? "Game log" : "One game on record")}</h2>
           {shown.map((s) => (
             <div key={s.season} className="log">
               {seasons.length > 1 && <h3 className="h3">{s.season}</h3>}
@@ -105,7 +110,7 @@ function GameLog({ p }) {
             </div>
           ))}
           {more > 0 && <div className="btn-row"><button type="button" className="btn btn-line" onClick={() => setAll(true)}>{plural(more, "earlier game")}</button></div>}
-          <Source>{[p.source, missing && "n/a: the box score did not print it."].filter(Boolean).join(" ")}</Source>
+          <Source>{[p.source && stop(p.source), missing && "n/a: the source did not print it."].filter(Boolean).join(" ")}</Source>
         </div>
       </div>
     </Section>
@@ -124,7 +129,7 @@ function Earlier({ p }) {
     ...SHOOTING.map(([key]) => ({ key, short: { fg: "FG", three: "3PT", ft: "FT" }[key], get: (s) => s[key] })),
   ].filter((c) => rows.some((s) => c.get(s) != null && c.get(s) !== ""));
   return (
-    <Section title="Earlier seasons">
+    <Section title={rows.every((s) => s.team) ? "Other published numbers" : "Earlier seasons"}>
       <div className="tbl-wrap">
         <table className="tbl stack" style={{ "--cols": 5 }}>
           <thead><tr><th>Season</th>{cols.map((c) => <th className="num" key={c.key}>{c.short}</th>)}</tr></thead>
@@ -138,8 +143,9 @@ function Earlier({ p }) {
           </tbody>
         </table>
       </div>
-      {total && <p className="career"><b>{total.pts.toLocaleString()}</b> career points for {site.schoolShort}, {total.from} to {total.to}.</p>}
-      <Source>{[...new Set(rows.map((s) => s.source).filter(Boolean))].join(" ")}</Source>
+      {/* A total that includes this season moves with every game: it says through which day, or it is not shown. */}
+      {total && (total.to !== site.season || p.through) && <p className="career"><b>{total.pts.toLocaleString()}</b> career points for {site.schoolShort}, {total.from} to {total.to}{total.to === site.season ? `, through ${fmtDay(p.through, { month: "long", day: "numeric", year: "numeric" })}` : ""}.</p>}
+      <Source>{[...new Set(rows.map((s) => s.source).filter(Boolean))].map(stop).join(" ")}</Source>
     </Section>
   );
 }

@@ -8,7 +8,8 @@
 //   opp     opponent, spelled the same way everywhere
 //   site    "H" home, "A" away, "N" neutral. Leave it out when no source says: the game
 //           counts in the record, but home and away records then stay off the pages
-//   place   gym name for away and neutral games (optional)
+//   place   gym name or town for away and neutral games, only when a source gives it (optional).
+//           The calendar file carries a place only then: it never says "Away"
 //   conf    true for a league or division game
 //   type    "regular", "tournament", "playoff" or "scrimmage" (scrimmages never count)
 //   event   name of the tournament or playoff round (optional)
@@ -18,7 +19,8 @@
 //             { us: 61, them: 55 }          add ot: 1 for overtime, ot: 2 for double overtime
 //             { won: true } or { won: false }   when a source says who won but not the score
 //           An equal score is a tie and counts as one. A past game with no result
-//           says "Result not posted" and stays out of the record.
+//           says "Result not posted" two hours after its tip time and stays out of the record,
+//           and the next game line moves on to the game after it.
 // PLACEHOLDER games for a made up program. Replace all of them.
 
 export const games = [
@@ -28,8 +30,8 @@ export const games = [
   { iso: "2026-12-15T19:00:00-05:00", opp: "Demo Academy", site: "A", conf: true, type: "regular", result: { us: 72, them: 49 } },
   { iso: "2026-12-18T19:00:00-05:00", opp: "Lorem Ridge", site: "H", conf: true, type: "regular", result: { us: 66, them: 58 } },
   { iso: "2026-12-22T18:00:00-05:00", opp: "Ipsum Catholic", site: "A", type: "regular", result: { us: 59, them: 51, ot: 1 } },
-  { iso: "2026-12-29T18:00:00-05:00", opp: "Mock Heights", site: "N", place: "Sample Arena", type: "tournament", event: "Holiday Classic" },
-  { iso: "2026-12-30T19:30:00-05:00", opp: "Specimen East", site: "N", place: "Sample Arena", type: "tournament", event: "Holiday Classic" },
+  { iso: "2026-12-29T18:00:00-05:00", opp: "Mock Heights", site: "N", place: "Sample Arena", type: "tournament", event: "Holiday Classic", result: { us: 64, them: 58 } },
+  { iso: "2026-12-30T19:30:00-05:00", opp: "Specimen East", site: "N", place: "Sample Arena", type: "tournament", event: "Holiday Classic", result: { us: 55, them: 61 } },
   { iso: "2027-01-05T19:00:00-05:00", opp: "Test Valley", site: "H", conf: true, type: "regular" },
   { iso: "2027-01-08T19:00:00-05:00", opp: "Filler Tech", site: "A", conf: true, type: "regular" },
   { iso: "2027-01-12T19:00:00-05:00", opp: "Standin North", site: "H", conf: true, type: "regular" },

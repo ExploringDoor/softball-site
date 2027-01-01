@@ -1,11 +1,13 @@
 // EVERY POSTSEASON GAME (optional page, on when this list has anything in it)
 // League, section, district and state tournament games in one searchable list. The
-// competition names, the filters and the records are all built from these rows, so
-// any state association works.
+// competition names and the filters are built from these rows, so any state association
+// works. The big numbers on the page count rows (games, postseasons, finals). The won and
+// lost sum of the rows is one small line: a list of games found is rarely every game.
 //   year, season   2019, "2018-19"
 //   comp           the competition, spelled the same every time: "Conference", "District", "State".
 //                  The page puts the one with the most games first
-//   round          "First round", "Semifinal", "Final"
+//   round          "First round", "Semifinal", "Final". A round that names its bracket
+//                  ("Regional final" in comp "Regional") prints once, not "Regional Regional final"
 //   final          true for the game that decided the title
 //   opp            opponent, spelled as everywhere else
 //   us, them       the score, this program first. ot: 1 for overtime, 2 for double overtime
@@ -31,6 +33,10 @@ export const postseason = [
   { year: 1987, season: "1986-87", comp: "State", round: "Final", final: true, opp: "Ipsum Catholic", us: 66, them: 57, place: "State Arena", date: "1987-03-21" },
   { year: 1969, season: "1968-69", comp: "District", round: "Final", final: true, opp: "Lorem Ridge", us: 56, them: 52 },
 ];
+
+// Postseason records A SOURCE PRINTS, for the big numbers. [] when nobody prints one.
+//   { label: "State tournament", w: 70, l: 46, through: "2025-26", source: "the state association record book" }
+export const postseasonTotals = [];
 
 // Sources, years covered and what is missing, in one or two sentences. "" to drop it.
 export const postseasonNote = "Placeholder: tournament brackets from the state association, 2019 on. Earlier games are the ones a story or a yearbook gives.";

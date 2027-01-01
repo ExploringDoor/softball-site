@@ -12,11 +12,14 @@ const ratio = (p) => (p.w > 0 && p.h > 0 ? p.w / p.h : 1.5);
 
 // A portrait, or a tile: a jersey number or a class year (tile), else the initials.
 //   photo  "/photos/players/first-last.jpg" or { src, pos }     size  "sm", "", "lg", "xl"
+// A portrait is never drawn wider than its file: a 160px staff headshot stays 160px wide in a
+// slot made for 260. The cap is read from the file itself once it has loaded.
+const fitFace = (e) => { const img = e.currentTarget; if (img.naturalWidth > 0 && img.parentElement) img.parentElement.style.maxWidth = `${img.naturalWidth}px`; };
 export const Face = ({ name, photo, pos, size = "", tile }) => {
   const p = photo && typeof photo === "object" ? photo : { src: photo, pos };
   const cls = `face${size ? " " + size : ""}`;
   return p.src
-    ? <div className={cls}><img src={p.src} alt="" loading="lazy" style={{ objectPosition: p.pos || pos }} /></div>
+    ? <div className={cls}><img src={p.src} alt="" loading="lazy" style={{ objectPosition: p.pos || pos }} onLoad={fitFace} /></div>
     : <div className={`${cls} face-in`} aria-hidden="true">{tile || initials(name, 2)}</div>;
 };
 // A face looked up by name: portraits in alumni.js, or a current player's own photo. The tile
@@ -108,7 +111,7 @@ const Viewer = ({ list, at, go, close }) => {
       >
         <img key={p.src} src={p.src} alt={p.alt || p.caption || ""} style={zoom ? { width: zoom.width } : undefined} />
       </div>
-      <p className="viewer-cap">{whole(p.caption || p.alt)}{p.from === "commons" && p.author ? ` Photo: ${p.author}, ${p.license}.` : ""}</p>
+      <p className="viewer-cap">{whole(p.caption || p.alt)}{p.from === "commons" && p.author ? `${/[.!?]$/.test(String(p.caption || p.alt || "").trim()) ? "" : "."} Photo: ${p.author}, ${p.license}.` : ""}</p>
       {list.length > 1 && (
         <div className="viewer-bar viewer-nav">
           <button type="button" className="btn btn-line btn-sm" onClick={() => step(-1)}>Previous</button>

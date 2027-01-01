@@ -3,7 +3,7 @@
 // tie, overtime, a win with no published score and a past game nobody posted.
 import { site } from "../data/site";
 import { games as rawGames, opponents } from "../data/schedule";
-import { plural, dayOf } from "./format";
+import { plural, dayOf, fmt } from "./format";
 
 const HOUR = 3600000;
 const known = Number.isFinite;
@@ -37,6 +37,9 @@ export const where = (g) => ({ H: "Home", A: "Away", N: "Neutral" }[g.site] || "
 export const onRoad = (g) => g.site === "A" || g.site === "N";
 export const versus = (g) => (g.site === "A" ? "at" : "vs");
 export const placeOf = (g) => (g.site === "H" ? site.gym || "Home" : g.place || { A: "Away", N: "Neutral floor" }[g.site] || "");
+// A real place, for a calendar entry: the home gym with its address, or the place a source gives.
+// "Away" and "Neutral floor" are not places, so a game without one has none.
+export const venueOf = (g) => (g.site === "H" ? [site.gym, site.address].filter(Boolean).join(", ") : g.place || "");
 export const oppInfo = (name) => opponents[name] || {};
 
 // ─── This season ─────────────────────────────────────────────
@@ -45,14 +48,22 @@ export const allGames = [...rawGames].filter((g) => g && g.iso && known(gameTime
 export const counts = (g) => g.type !== "scrimmage";
 export const finals = () => allGames.filter((g) => isFinal(g) && counts(g));
 
-// A game stays "next" for three hours after tip, and to the end of its day at the school when
-// the time is not set.
-const over = (g, now) => (g.tbd ? dayOf(g.iso) < dayOf(now) : gameTime(g) + 3 * HOUR < now);
+// A game stays "next" for two hours after tip, and to the end of its day at the school when
+// the time is not set. After that it reads "Result not posted", counts nowhere, and the next
+// game line moves on to the game after it.
+const over = (g, now) => (g.tbd ? dayOf(g.iso) < dayOf(now) : gameTime(g) + 2 * HOUR < now);
 // The game is over and nobody has entered a result. It says so and stays out of the record.
 export const unposted = (g, now = Date.now()) => !isFinal(g) && !g.off && over(g, now);
 export const upcomingGames = (n = Infinity, now = Date.now()) => allGames.filter((g) => !isFinal(g) && !g.off && !over(g, now)).slice(0, n);
 export const nextGame = (now = Date.now()) => upcomingGames(1, now)[0] || null;
 export const lastResult = () => finals().slice(-1)[0] || null;
+// The day of the latest final, "December 30, 2026", or "" before the first one. Every number
+// that counts this season's finals (career wins, a win total, a milestone bar) prints it, so a
+// reader always knows how far the count goes. asOf("short") is "Dec 30, 2026".
+export const asOf = (how) => { const g = lastResult(); return g ? fmt(g.iso, { month: how === "short" ? "short" : "long", day: "numeric", year: "numeric" }) : ""; };
+// What a first screen may call lastResult(). "Last game" is only true while no later game has
+// been played without a result: then it is "Last result". Use this, never the words themselves.
+export const lastLabel = (now = Date.now()) => { const g = lastResult(); return g && allGames.some((x) => counts(x) && gameTime(x) > gameTime(g) && unposted(x, now)) ? "Last result" : "Last game"; };
 // The season is over: every game that counts has a result and spring is here. Before that an
 // empty calendar only means the playoffs, or a score, have not been entered yet.
 export const seasonDone = (now = Date.now()) => {

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { site } from "../data/site";
 import { PageHead, Section, Stats, Empty, Filter, TeamMark, More, Result, PlayerName, Prose, whole, letters } from "../shared/ui";
 import { Gallery } from "../shared/photos";
-import { detailFor, seasonRow, recordOf, recText, outcome, isFinal, hasScore, seasonsWithGames, fmtDay, versus, onRoad, plural } from "../lib/derive";
+import { detailFor, seasonRow, recordOf, recText, outcome, isFinal, hasScore, seasonsWithGames, fmtDay, versus, onRoad, plural, dots } from "../lib/derive";
 import { setsOfSeason, loosePhotosOf } from "../lib/photos";
 
 // A postseason game: post on the row decides, else the words of the tag. "District 12" or
@@ -26,7 +26,8 @@ export default function SeasonPage({ id }) {
   // The games are the whole season only when they add up to the record in seasons.js. Else that
   // record stands, home and away stay out, and the page says how many games it knows.
   const full = !!printed && results.length > 0 && recText(added) === recText(printed);
-  const scored = games.filter(hasScore), known = `the ${plural(scored.length, "game")} found`;
+  // An average needs every score of the season: points a game and the margin show only then.
+  const scored = games.filter(hasScore), every = full && scored.length === games.length;
   const pf = scored.reduce((a, g) => a + g.us, 0), pa = scored.reduce((a, g) => a + g.them, 0);
   const sets = setsOfSeason(season), loose = loosePhotosOf(season);
   const split = full && games.every((g) => g.site); // else home and away would not add up
@@ -34,18 +35,20 @@ export default function SeasonPage({ id }) {
   const kinds = [["all", "All"], ["home", "Home"], ["away", "Away"], ["W", "Wins"], ["L", "Losses"], ["post", "Postseason"]].filter(([k]) => k === "all" || games.some(keep(k)));
   const others = seasonsWithGames().filter((s) => s !== season);
   const numbers = [
-    printed ? { n: recText(printed), label: "Record" } : results.length > 0 && { n: recText(added), label: `In the ${plural(results.length, "game")} found` },
+    printed && { n: recText(printed), label: "Record" }, // no printed record: the games found are one small line, never "1-0" in big type
     split && { n: recText(recordOf(games.filter((g) => g.site === "H"))), label: "Home" },
     split && { n: recText(recordOf(games.filter(onRoad))), label: "Away and neutral" },
-    full && scored.length > 0 && { n: (pf / scored.length).toFixed(1), label: "Points a game" },
+    every && { n: (pf / scored.length).toFixed(1), label: "Points a game" },
   ].filter(Boolean);
   return (
     <>
-      <PageHead id={`season-${season}`} kicker="Season" title={`The ${season} Season`} sub={row ? [row.finish, row.postseason].filter(Boolean).join(". ") || undefined : undefined} />
-      {(numbers.length > 0 || summary.length > 0) && (
+      <PageHead id={`season-${season}`} kicker="Season" title={`The ${season} Season`} sub={row ? dots([row.finish, row.postseason]) || undefined : undefined} />
+      {(numbers.length > 0 || summary.length > 0 || results.length > 0 || (row && row.note)) && (
         <Section>
           <Stats items={numbers} />
-          {scored.length > 0 && <p className="src">Scored {pf.toLocaleString()} points and allowed {pa.toLocaleString()} in {full && scored.length === games.length ? `all ${games.length} games` : known}, an average margin of {((pf - pa) / scored.length).toFixed(1)}.</p>}
+          {!printed && results.length > 0 && <p className="src">No source prints a final record for {season}. {results.length === 1 ? "The one game found is below." : `The ${results.length} games found are below: ${recText(added)} in those.`}</p>}
+          {printed && !full && results.length > 0 && <p className="src">{plural(results.length, "game")} of that season {results.length === 1 ? "is" : "are"} listed below.</p>}
+          {every && <p className="src">Scored {pf.toLocaleString()} points and allowed {pa.toLocaleString()} in all {games.length} games, an average margin of {((pf - pa) / scored.length).toFixed(1)}.</p>}
           {row && row.note && <p className="src">{whole(row.note)}.</p>}
           <Prose className="lead-in" text={summary} />
         </Section>
@@ -56,8 +59,8 @@ export default function SeasonPage({ id }) {
             {kinds.length > 2 && <div className="tools"><Filter options={kinds} value={filter} onChange={setFilter} label="Show games" /></div>}
             <div className="rows two">
               {shown.map((g) => (
-                <div className="row" key={g.date + g.opp}>
-                  <div className="row-date"><b>{fmtDay(g.date, { day: "numeric" })}</b><span>{fmtDay(g.date, { month: "short" })}</span></div>
+                <div className="row" key={[g.date, g.opp, g.tag, g.us, g.them].join(" ")}>
+                  <div className="row-date">{g.date ? <><b>{fmtDay(g.date, { day: "numeric" })}</b><span>{fmtDay(g.date, { month: "short" })}</span></> : <span>No date</span>}</div>
                   <TeamMark name={g.opp} />
                   <div className="row-main">
                     <div className="row-title">{versus(g)} {g.opp}</div>

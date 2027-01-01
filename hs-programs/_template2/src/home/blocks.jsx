@@ -20,7 +20,7 @@ import { whole, phrases, CountUp, TeamMark, Logo, Sample, Section, Stats, Go, Bu
 import { Face, AlumFace, Gallery, Figure, openPhotos } from "../shared/photos";
 import {
   fmt, fmtTime, fmtDay, gameTime, nextGame, upcomingGames, lastResult, allGames, unposted, seasonDone, seasonRecord, recText, hasScore, outcome, versus, where, placeOf,
-  tickerItems, countUpItems, chaseItems, nextMoment, allTitles, titlesOf, titleCounts, levelOf, titleHeading, coachRecord, pageOn, linkOn, lastName, plural, MONTHS,
+  tickerItems, countUpItems, chaseItems, nextMoment, allTitles, titlesOf, titleCounts, levelOf, titleHeading, isBanner, coachRecord, pageOn, linkOn, lastName, plural, MONTHS, asOfWords, stop,
 } from "../lib/derive";
 import { playerPages, statLeaders, hasOnRoster } from "../lib/players";
 import { titlesWithPhotos, alumFace, mostlyFaces } from "../lib/photos";
@@ -129,10 +129,16 @@ export function Ticker({ kicker, title, items = tickerItems(), className = "" })
 }
 
 // ─── CountUps ────────────────────────────────────────────────
-// Wins, coach wins, players in college, 1,000 point scorers. items: your own numbers.
+// Wins, coach wins, players in college, 1,000 point scorers. items: your own numbers. A number
+// that moves with every final (live: true) makes the block say which day it was counted on.
 export function CountUps({ kicker, title, className, items = countUpItems() }) {
   if (off("countUp") || !items.length) return null;
-  return <Section kicker={kicker} title={title} className={className}><Stats items={items.map((s) => ({ n: <CountUp end={s.n} suffix={s.suffix} />, label: s.label }))} /></Section>;
+  return (
+    <Section kicker={kicker} title={title} className={className}>
+      <Stats items={items.map((s) => ({ n: <CountUp end={s.n} suffix={s.suffix} />, label: s.label }))} />
+      {items.some((s) => s.live) && asOfWords() && <Source>{`Win totals count every final${asOfWords(" through ")}.`}</Source>}
+    </Section>
+  );
 }
 
 // ─── BannerWall ──────────────────────────────────────────────
@@ -146,7 +152,7 @@ export function BannerWall({ kicker, title, className, layout = look.banners, li
   const list = layout === "levels" ? all : all.slice(-(top ? 8 : limit));
   const words = top ? plural(top.n, top.one, top.plural) : phrases(titleHeading());
   return (
-    <Section kicker={kicker} title={title ?? words} className={className} aside={<SmallLink to="/championships">{allTitles.length > list.length ? `All ${allTitles.length} titles` : "Championships"}</SmallLink>}>
+    <Section kicker={kicker} title={title ?? words} className={className} aside={<SmallLink to="/championships">{allTitles.length > list.length && allTitles.every(isBanner) ? `All ${allTitles.length} titles` : "Championships"}</SmallLink>}>
       {layout === "levels" ? (
         <Levels titles={all} />
       ) : (
@@ -268,14 +274,15 @@ export function StatLeaders({ kicker, title, className, limit = 3, always = fals
           </div>
         ))}
       </div>
-      <Source>{[s.source, s.through && `Through ${fmtDay(s.through)}.`].filter(Boolean).join(" ")}</Source>
+      <Source>{[s.source && stop(s.source), s.through && `Through ${fmtDay(s.through)}.`].filter(Boolean).join(" ")}</Source>
     </Section>
   );
 }
 
 // ─── Chase ───────────────────────────────────────────────────
 // Milestone bars: a player near 1,000 points first, then the coach and the program. Only marks
-// that can fall this season. items: your own (same shape as chase in site.js).
+// that can fall this season, each with the day it was counted. items: your own (same shape as
+// chase in site.js: write that day into note yourself, "12 wins from 400, as of Dec. 30, 2026").
 export function Chase({ kicker, title = "Milestones in reach", className, items = chaseItems() }) {
   if (off("chase") || !items.length) return null;
   return (
@@ -327,12 +334,12 @@ export function AlumniStrip({ kicker, title, className, limit = 4 }) {
         {list.map((p) => (
           <Go to="/nextlevel" className={`alum${faces ? "" : " no-face"}`} key={p.name}>
             {faces && <AlumFace name={p.name} classOf={p.classOf} size="sm" />}
-            <div><span className="row-title">{p.name}</span><div className="row-meta">{p.school}{p.classOf ? `, class of ${p.classOf}` : ""}</div></div>
+            <div><span className="row-title">{p.name}</span><div className="row-meta">{[p.school, p.classOf && `class of ${p.classOf}`].filter(Boolean).join(", ")}</div></div>
             <div className="alum-line">{p.line || p.season || p.level}{p.line && p.lineDate && <span className="muted">, {fmtDay(p.lineDate, short)}</span>}</div>
           </Go>
         ))}
       </div>
-      {list.some((p) => p.line) && alumniAsOf && <Source>Latest game for each player, checked {fmtDay(alumniAsOf)}.</Source>}
+      {list.some((p) => p.line) && alumniAsOf && <Source>The latest game found for each player, checked {fmtDay(alumniAsOf)}.</Source>}
     </Section>
   );
 }
@@ -373,15 +380,18 @@ export function CoachBlock({ kicker, title, className, layout = look.coach }) {
   if (off("coach") || !c || !c.name) return null;
   const wide = [c.wide, ...(c.photos || [])].find((p) => p && p.src);
   const how = (layout === "wide" && !wide) || (layout === "record" && !r) ? "side" : layout;
-  const line = c.homeLine || [c.since && `Leading the ${site.mascot} since ${c.since}.`, r && `${r.w.toLocaleString()} career wins.`].filter(Boolean).join(" ");
+  const day = r ? asOfWords() : "";
+  const line = c.homeLine || [c.since && `Leading the ${site.mascot} since ${c.since}.`, r && `${r.w.toLocaleString()} career wins${day}.`].filter(Boolean).join(" ");
+  // photoShort (coaches.js): a few words under the portrait when it is not a picture of today ("At Sample State, 2014").
+  const face = c.photo && (c.photoShort ? <figure className="coach-fig"><Face name={c.name} photo={c.photo} pos={c.photoPos} size="lg" /><figcaption>{whole(c.photoShort)}</figcaption></figure> : <Face name={c.name} photo={c.photo} pos={c.photoPos} size="lg" />);
   const words = title ?? c.name;
   return (
     <Section className={className}>
       <div className={`coach-block ${how}${how !== "wide" && !c.photo ? " no-photo" : ""}`}>
-        {how === "wide" ? <Figure p={wide} tall={560} /> : c.photo && <Face name={c.name} photo={c.photo} pos={c.photoPos} size="lg" />}
+        {how === "wide" ? <Figure p={wide} tall={560} /> : face}
         <div>
           {how === "record" && <div className="big">{r.w.toLocaleString()}</div>}
-          <div className="kicker">{kicker ?? (how === "record" ? "Career wins" : c.title || "Head Coach")}</div>
+          <div className="kicker">{kicker ?? (how === "record" ? `Career wins${day}` : c.title || "Head Coach")}</div>
           {words && <h2 className="h2">{words}</h2>}
           {line && <p>{whole(line)}</p>}
           <Buttons plain small items={[[`Coach ${lastName(c.name)}`, "/coach"], ["Coaching staff", "/coaching"]].filter(([, href]) => linkOn(href)).slice(0, 1)} />
@@ -402,9 +412,11 @@ export function RosterStrip({ kicker, title = `${site.season} ${site.mascot}`, c
   if (off("roster") || !pageOn("roster") || !list.length) return null;
   const want = layout === "faces" && !mostlyFaces(list, (p) => p.photo) ? "numbers" : layout;
   const how = want === "numbers" && !hasOnRoster("num") ? "list" : want;
+  // Faces on a desktop: even rows, so ten players stand five and five and never eight and two.
+  const rows = Math.ceil(list.length / 8), across = Math.ceil(list.length / rows);
   return (
     <Section kicker={kicker} title={title} className={className} aside={<SmallLink to="/roster">Full roster</SmallLink>}>
-      <div className={`squad ${how}`}>
+      <div className={`squad ${how}`} style={{ "--across": across }}>
         {list.map((p) => (
           <a className="mate" href={p.path} key={p.slug}>
             {how === "faces" && <Face name={p.name} photo={p.photo} pos={p.photoPos} tile={p.num} />}

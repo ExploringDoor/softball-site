@@ -80,27 +80,27 @@ empty state or switches the page off, so leave out what is not confirmed. Never 
 
 | File | Holds | One row, for example |
 |---|---|---|
-| `site.js` | identity, `host`, hero words, socials, `grounds`, `flags`, `nav`, `homeFeature` | `mascot: "Zephyrs"`, `season: "2026-27"`, `timeZone: "America/New_York"` |
+| `site.js` | identity, `host`, hero words, socials (each with `by`), `sources`, `photoSources`, `grounds`, `flags`, `nav`, `homeFeature` | `mascot: "Zephyrs"`, `season: "2026-27"`, `timeZone: "America/New_York"`, `social: [{ label, handle, url, by: "school" }]` |
 | `schedule.js` | `games`, `opponents` (logo files), `scheduleNote` | `{ iso: "2026-12-29T18:00:00-05:00", opp: "Mock Heights", site: "N", place: "Sample Arena", type: "tournament", event: "Holiday Classic", result: { us: 61, them: 55, ot: 1 } }` |
 | `roster.js` | this season's varsity | `{ num: "3", name: "Casey Demo", pos: "G", ht: "6-0", cls: "So." }` |
 | `players.js` | everything published about those players (section 10) | `{ name, photo, honors: [], seasons: [], log: [] }` |
-| `coaches.js` | `headCoach`, `staff`, `staffPhotos`, `coachHistory` | `careerBase: { w: 359, l: 167, through: "2025-26" }` |
-| `seasons.js` | one row per season, `programBase`, `seasonDetail` (older seasons game by game) | `{ season: "2025-26", w: 24, l: 5, coach: "Chris Sample", league: "11-1", finish: "Conference champions", postseason: "State quarterfinal" }` |
+| `coaches.js` | `headCoach`, `staff`, `staffPhotos`, `coachHistory`, `coachHistoryNote` | `careerBase: { w: 359, l: 167, through: "2025-26", source: "the state coaches association" }` |
+| `seasons.js` | one row per season, `programBase` (a printed total with its `source`), `seasonDetail` (older seasons game by game) | `{ season: "2025-26", w: 24, l: 5, coach: "Chris Sample", league: "11-1", finish: "Conference champions", postseason: "State quarterfinal" }` |
 | `lastSeason.js` | the season that just ended, game by game | `{ date: "2025-12-05", opp: "Demo Academy", site: "H", us: 62, them: 46, tag: "SVC", top: "Quinn Lorem 25" }` |
-| `titles.js` | `levels` (kinds of banner), `titles`, `deepRuns` | `{ year: 2019, season: "2018-19", level: "state", opponent: "Specimen East", score: "62-51", site: "State Arena", coach: "Chris Sample", photos: [] }` |
+| `titles.js` | `levels` (kinds of banner, `minor: true` for tournaments), `titles`, `deepRuns` | `{ year: 2019, season: "2018-19", level: "state", opponent: "Specimen East", score: "62-51", site: "State Arena", coach: "Chris Sample", photos: [] }` |
 | `albums.js` | photo sets (section 11) | `{ id: "state-2019", title, season: "2018-19", year: 2019, level: "state", photos: [] }` |
 | `photos.js` | `gallery`, `wall`, `heads`, `figures`, `creditLines`, `moreCredits` | `{ src: "/photos/2026-huddle.jpg", w: 1200, h: 800, alt, caption, who: [] }` |
-| `records.js` | `records` (groups), `thousand`, `scorers` (every scorer by season) | `{ label: "Points", value: "47", holder: "Morgan Tester", when: "Jan. 23, 1987", note: "vs Sample Valley" }` |
-| `honors.js` | all state, all league, players of the year | `{ year: 2026, name: "Blake Example", honor: "All conference", team: "First team", by: "Conference coaches" }` |
-| `playoffs.js` | every postseason game of any association | `{ year: 2019, season: "2018-19", comp: "State", round: "Final", final: true, opp: "Specimen East", us: 62, them: 51 }` |
+| `records.js` | `records` (groups), `recordsNote`, `thousand`, `thousandSub`, `thousandNote`, `scorers` (every scorer by season) | `{ label: "Points", value: "47", holder: "Morgan Tester", when: "Jan. 23, 1987", note: "vs Sample Valley" }` |
+| `honors.js` | all state, all league, players of the year (`who: "coach"` or `"team"` on a row that is not a player) | `{ year: 2026, name: "Blake Example", honor: "All conference", team: "First team", by: "Conference coaches" }` |
+| `playoffs.js` | every postseason game of any association, `postseasonTotals` (records a source prints) | `{ year: 2019, season: "2018-19", comp: "State", round: "Final", final: true, opp: "Specimen East", us: 62, them: 51 }` |
 | `rosters.js` | every past roster | `{ season: "2018-19", record: "27-2", players: [{ name, num, pos, cls, ht, college }] }` |
 | `alumni.js` | `portraits` (faces), `college`, `pros`, `greats`, `hall`, `alumniAsOf` | `{ name: "Morgan Draft", classOf: 2023, school: "Ipsum University", level: "NCAA Division I", pos: "F", year: "Sr.", line: "17 points, 9 rebounds vs Demo State", lineDate: "2026-12-21" }` |
 | `history.js` | `historyIntro`, `eras` for the timeline | `{ years: "1961 to 1979", title, text: [], points: [{ year: 1969, text }] }` |
 | `moments.js` | dated moments for "on this date" | `{ month: 3, day: 23, year: 2019, text, href: "/championships" }` |
 | `press.js` | links to published stories, newest first | `{ date: "2026-12-19", outlet, title, url, season: "2026-27" }` |
-| `rivalry.js` | records against opponents | `{ opp: "Sample Valley", w: 71, l: 48, first: 1961, rival: true, name: "The Valley Game", note, meetings: [] }` |
+| `rivalry.js` | records against opponents, `seriesSub`, `seriesNote` | `{ opp: "Sample Valley", w: 71, l: 48, first: 1961, source: "the league record book", rival: true, name: "The Valley Game", note, meetings: [] }` |
 | `standings.js` | the league's own table, with its date | `{ team: "Template High", w: 5, l: 1, cw: 3, cl: 0, us: true }` |
-| `jerseys.js` | who wore each number, `retired` | `"23": [{ name: "Jordan Example", years: "2023 to 2026" }]` |
+| `jerseys.js` | who wore each number, `retired`, `jerseysIntro` | `"23": [{ name: "Jordan Example", years: "2023 to 2026" }]` |
 | `news.js` | short posts written for the site | `{ date: "2026-12-22", title, tag: "Recap", body: ["Paragraph."] }` |
 | `camps.js` | camp sessions. `campsReal: false` labels them Sample | `{ id, name, dates, time, ages, price: 120, where }` |
 | `sponsors.js` | `sponsors` (REAL ones only, usually `[]`), `sponsorLevels`, `supportWays` | `{ name: "Banner", price: "$1,000", gets: [] }` |
@@ -121,6 +121,34 @@ Rules that hold everywhere:
 - `site.firstSeason` only when a source says when the program started. Never the oldest row you have.
 - An independent has `league: ""` and `leagueShort: ""`. The words and the Standings page then drop out.
 - Headlines: a long dash or a " - " in the original becomes a comma or a colon.
+- A line the pages join from parts (`team`, `detail`, `note`, `finish`, a `source`) may end with or without
+  a period: the pages never print two.
+
+### Totals: printed, or added up here
+
+One rule, the same in every file. **Big type, the ticker, a count up and a milestone bar carry only a
+total that a source prints, and the data file names that source.** A total this site adds up itself
+(a coach's seasons, "record in known seasons", a decade, a playoff record, a head to head tally) shows
+as ONE small line that says it was added up here, or not at all. You switch a total to "printed" by
+giving it a `source`:
+
+| Total | Where | Printed looks like | Without `source` |
+|---|---|---|---|
+| Program record | `programBase` in `seasons.js` | `{ w: 1046, l: 628, through: "2021-22", source: "the league's all time records" }` (`since: 1975` when it does not start with the program) | `null`: the sum of the season rows is a small line on History and Every Season. No tile, no ticker, no bar |
+| Coach's career | `careerBase` in `coaches.js` | `{ w: 376, l: 167, through: "2025-26", source: "..." }` | no career number, no "road to" bar, no count up |
+| Coach's record here, and every past coach | rows of `coachHistory` | `{ name, years, w: 228, l: 89, source: "...", current: true }` | no record in the lists. For this season's coach the sum of the seasons is a small line on the coach page |
+| Coach's other stops | `stops` in `coaches.js` | `{ school, years, w, l, source }` | the stop is listed without a record |
+| Postseason record | `postseasonTotals` in `playoffs.js` | `{ label: "State tournament", w: 70, l: 46, through: "2025-26", source: "..." }` | the page counts games, postseasons and finals. The sum of the rows is a small line |
+| Series record | a row of `series` in `rivalry.js` | `{ opp, w, l, source: "...", through: "2025-26" }` | your own count: a small line and a table row, named under the table as counted here. Say what it covers in `what` |
+| Season record | `w`, `l` in `seasons.js` | as a source prints it | a record you added up from a game list is not one: `null`, and say so in `note` |
+
+Never type a sum of your own into `w` and `l` with a made up `source`. The audit lists every total that
+has a record and no source (kind `data`).
+
+**Every number that moves with a final prints its day.** Career wins, a win total, a milestone bar, a
+count up and the coach's record here all say "as of December 30, 2026", the day of the latest final on
+`schedule.js` (`asOf()` in `lib/games.js`). Career points say "through" the player's own `through`
+date, and without that date they are not shown. You never type these dates.
 
 ## 5. From `research/data.json` to the data files
 
@@ -129,20 +157,20 @@ Rules that hold everywhere:
 | `identity`, `colors`, `social` | `site.js`, `theme.css` | see `firstSeason` and independents above |
 | `seasons[]` | `seasons.js`, oldest first | `leagueW` and `leagueL` become `league: "11-1"`. A known league record does not make the overall one known. Two printed records: the better source in `w` and `l`, the other in `note: "20-12 per MaxPreps"` |
 | `titles[]` | `titles.js` | There is no season in the row: 2019 is `"2018-19"`. Opponent, score and place sit inside `detail`: pull them out, our score first. "Runner-up", "finalist" and "final four" rows go in `deepRuns`, not `titles`. One level per kind of title, biggest first. A banner is narrow: mark where a long word may split, `short: "Super\u00ADsectional"` |
-| `coaches[]` | `coachHistory` | Give the coach of this season `current: true` |
-| `headCoach` | `headCoach` | Read `careerNote` first. The total often INCLUDES this season's games: take them out, so `careerBase` stands at the END of a season (`through: "2025-26"`). Through last season already: use it as it is. A number from the middle of a season ("542 wins as of January 31, 2025"): `careerBase: null`, and the number goes in `milestones` with its date. Only wins known: `l: null`. The current row of `coachHistory` also stands at the end of last season |
+| `coaches[]` | `coachHistory` | Give the coach of this season `current: true`. `w`, `l` and `source` only for a record a source prints. A record the research added up from seasons stays out |
+| `headCoach` | `headCoach` | `careerBase` needs `source`. Read `careerNote` first. The total often INCLUDES this season's games: take them out, so `careerBase` stands at the END of a season (`through: "2025-26"`). Through last season already: use it as it is. A number from the middle of a season ("542 wins as of January 31, 2025"): `careerBase: null`, and the number goes in `milestones` with its date. Only wins known: `l: null`. The current row of `coachHistory` also stands at the end of last season |
 | `records.career`, `season`, `game`, `team` | `records` | `value` is the number alone ("1,912"), words go in `note`. No number printed: leave `value` out, `note: "School leader, total not published"`. A top ten list is a group of its own without `label` |
 | `records.thousandPoint` | `thousand` | `points: null` when the total is not printed |
-| `records.honors` | `honors.js` | "All-State second team (Providence Journal)" becomes `honor: "All state"`, `team: "Second team"`, `by: "Providence Journal"`. Aim for six kinds of `honor` or fewer |
+| `records.honors` | `honors.js` | "All-State second team (Providence Journal)" becomes `honor: "All state"`, `team: "Second team"`, `by: "Providence Journal"`. Aim for six kinds of `honor` or fewer. Keep "first team" when the source says it. A coach or a team award gets `who: "coach"` or `who: "team"`. A tournament MVP is not a player of the year |
 | `records.hallOfFame` | `hall` in `alumni.js` | |
 | `alumni[]` | `college`, `pros`, `greats` | `lastGame` becomes `line` and `lineDate`. `level`, `now` and `current` decide which list. Someone who has finished playing belongs in `greats` |
 | `schedule2026_27[]` | `schedule.js` | Time unknown: write 19:00 and `tbd: true`. Site unknown: leave `site` out. A score may be printed winner first, turn it around. Postponed or canceled: `off`. Count: the results must add up to the record in `season2026_27` |
 | `roster2026_27[]` | `roster.js` | Heights as `"5-10"`, classes as `"Sr."`, numbers as text |
 | `playerStats[]` | `players.js` | One line per season, the box scores in `log`. A published high without a box score is a sentence in `notes` |
 | `lastSeason`, `gamesBySeason`, `gameLogs`, `championshipSeasons` | `lastSeason.js`, `seasonDetail` | Every season with games gets its own page: the title seasons first |
-| `postseasonGames[]`, `stateTournamentGames[]` | `playoffs.js` | |
+| `postseasonGames[]`, `stateTournamentGames[]` | `playoffs.js` | A printed tournament record goes in `postseasonTotals` with its source. Name a round only as the source names it |
 | `moments[]`, `timeline[]` | `moments.js`, `history.js` | Only a full date (month, day and year) fits `moments.js`. The rest are `points` of an era |
-| `rivalries[]` | `rivalry.js` | "18-3 since 2007-08" is `w: 18, l: 3, what: "Since 2007-08"`. No record: leave `w` and `l` out, the story and the games still show |
+| `rivalries[]` | `rivalry.js` | "18-3 since 2007-08" is `w: 18, l: 3, what: "Since 2007-08"`, with `source` when a page prints that record and without when the research counted it. No record: leave `w` and `l` out, the story and the games still show |
 | `standings` | `standings.js` | Only a table the league or the association publishes. Part of a table stays out |
 | `press[]` | `press.js` | newest first |
 | `camps`, `sponsors`, `boosters`, `store`, `tickets`, `livestream` | `camps.js`, `sponsors.js`, `store.js`, `site.social` | `campsReal: true` only when the program posted those dates and prices |
@@ -165,21 +193,34 @@ Never type these, and never type a number the site can count:
 
 - **This season**: record, league record, home and away, streak, points a game, next game, countdown,
   latest result, all from `schedule.js`. Home and away show only when every final has a `site`.
-- **All time record**: every season with a known record plus this season's finals. The label follows
-  the facts: "All time wins" only when nothing is missing, else "Wins since 1964" or "Wins in known
-  seasons". When a source prints an all time total that reaches further back than your rows, set
+- **All time record**: only from a printed total. Set
   `programBase = { w: 1046, l: 628, t: 3, through: "2021-22", source: "the league's all time records" }`:
-  the site starts there and adds every later season and this one.
-- **Head coach**: `careerBase`, plus later seasons, plus this season's finals. The next milestone and
-  the bar follow. The record at this school comes from the `current` row, or from the seasons, and says
-  "In 22 known seasons" when some are missing.
+  the site starts there, adds every later season and this one, and shows the number big with its day.
+  The label follows the facts: "All time wins", or "Wins since 1975" with `since`. Without `programBase`
+  the seasons are added up into one small line ("Added up from the seasons listed: ..."), nothing more.
+- **Head coach**: `careerBase` (with `source`), plus later seasons, plus this season's finals, with the
+  day. The next milestone and the bar follow. The record at this school is big only when the `current`
+  row of `coachHistory` has a `source`. Added up from the seasons it is a small line on the coach page.
+- **The game after tip off**: a game is "next" until two hours after its start time. Then it reads
+  "Result not posted", counts in nothing, and the next game line moves to the game after it. The
+  latest result on a first screen takes its label from `lastLabel()`: "Last game", or "Last result"
+  while a later game has been played and not posted.
+- **As of dates** for every count that includes this season (see "Totals" in section 4).
+- **A season page** shows points a game and the margin only when every game of that season has a
+  score. A season without a printed record says how many games were found in a small line.
+- **A player page** shows a "best game" only from four games with that number and a value of three or
+  more, and shows no numbers at all for a line of zeros.
 - Title counts, banners, ticker, count up numbers and milestone bars. To write your own, fill
-  `ticker`, `countUp` or `chase` in `site.js`.
+  `ticker`, `countUp` or `chase` in `site.js`: then the rule for totals is yours to keep, and a number
+  that moves carries its day in your own words (`live: true` on a `countUp` item prints it for you).
+  A kind of title marked `minor` in `levels` (an in season tournament) is listed with its years and is
+  never added into a count of championships. The site never adds different kinds of title into one number.
 - **Pages**: a season with games gets `/season-2024-25`, a roster row gets `/player/first-last`. A name
   in the honors, the records, the leaders and the 1,000 point club links to the player page, with the
   player's photo where the list has faces, as long as the player is on the roster and the year fits.
 - **Stat leaders** from the season lines in `players.js`: this season's, or last season's with that label.
-  A category needs two players with a number.
+  A category needs two players with a number, and a leader has played at least half as many games as
+  the busiest teammate.
 - **Highs and career points** on a player page. Career points only when every season has a printed total.
 - **Credits** for every Wikimedia Commons picture.
 
@@ -187,7 +228,8 @@ Never type these, and never type a number the site can count:
 
 - `flags.pages.<id>: false` takes a page out of the menu, the footer, every link and its address.
 - These also switch themselves off while they have nothing: `coach`, `rivalry`, `jerseys`, `rosters`,
-  `playoffs`, `honors`, and `standings` when there is neither a league nor a table.
+  `playoffs`, `honors`, `photos` (the credits then stand on Policies), and `standings` when there is
+  neither a league nor a table.
 - `flags.home.<block>: false` drops a home block. A block with nothing to show leaves itself out anyway.
 - `nav` is the menu: reorder it, rename groups, move pages. Labels may use `{mascot}`, `{league}`,
   `{school}` and `{stats}`.
@@ -204,6 +246,10 @@ deserves: BUILD.md says what it may not look like. Keep one `<h1>` with the prog
 a wide photo on a desktop and a tall one on a phone (`<picture>`), words beside the photo or on solid
 color, never over a face, and something real in the first phone screen. Add any keys you need to
 `site.hero`.
+
+If the first screen prints the latest result and the next game, as most do: the label of the result
+comes from `lastLabel()`, never typed ("Last game" is false the morning after a game nobody posted),
+the next game from `nextGame()`, and a win total there is a printed one with `asOf()` beside it.
 
 ### Signature.jsx
 An empty slot. Write the one block no other site can have: a rivalry, a building, a streak, a season,
@@ -288,6 +334,9 @@ Loaded last, so it wins. It lists the hooks that are safe to restyle: page headi
 the ticker, the top bar, faces. This is where the signature idea travels to the inner pages. Read colors from
 the names (`var(--accent)`, `var(--team)`), and use `color-mix(in srgb, var(--heading) 20%, transparent)` for a
 tint, never white or black with alpha: that breaks on the other ground. No hex color outside `theme.css`.
+A portrait is never drawn wider than its file: the kit reads the width of every face and of the player
+portrait from the file and caps it there. Resize a face with `--face` (`.coach-block .face { --face: 200px; }`),
+never with `width` or `min-width`, and the cap keeps working.
 
 ### Rules the kit already keeps, and you keep too
 No canvas, no blur, no video, no autoplay. Motion moves things with `transform`, only the ticker loops, and
@@ -310,10 +359,13 @@ something published:
   notes: ["Season high 31 points against Demo Academy, per the state stats service."],
   seasons: [{ season: "2026-27", gp: 6, ppg: 17.5, rpg: 5.2, pts: 105, fg: "48%", source: "..." }],
   log: [{ date: "2026-12-22", opp: "Ipsum Catholic", site: "A", res: "W 59-51 (OT)", pts: 21, reb: 6 }],
+  logTitle: "From the game stories",           // only when the lines are not box scores
   source: "Box scores from ...", through: "2026-12-22",
 }
 ```
 
+- `through` is required with a line for this season: career points and a bar that include it show only with that date.
+- One scoreless game, or a season line of zeros, shows nothing. Leave such a record out.
 - Leave out every number the source does not print. A column nobody has disappears, a single gap says "n/a".
 - Averages may be left out when totals and games are there. Both are fine when both are printed.
 - `team` on a season line is for another school or level: it stays out of career points and leaders.
@@ -395,7 +447,7 @@ Once at 375 by 812 and once at 1280 by 800. Reload the page after changing the w
 
 | Kind | What it means and what to do |
 |---|---|
-| `data` | two files disagree, a title without a season, a photo without a size, a player who is not on the roster. Read every line: some are typing mistakes, some are real gaps in the sources |
+| `data` | two files disagree, a title without a season, a photo without a size, a player who is not on the roster, a total with a record and no `source`, a season line with no `through`. Read every line: some are typing mistakes, some are real gaps in the sources |
 | `sideways scroll`, `scrolls sideways inside` | the element named sticks out. Usually a long word or a fixed width in `own.css` or `hero.css` |
 | `text spills out`, `text cut off`, `text on text`, `word broken` | a box is too narrow for its words. Shorten a value, mark a split with `\u00AD`, or check `--glyph` and `--display-scale` |
 | `broken picture`, `picture too small`, `picture stretched`, `picture cropped hard`, `no alt` | the file is missing, is drawn over 1.3 times its size, has a wrong shape, or more than 45 percent of it is hidden. Use another slot or another file |
@@ -433,6 +485,9 @@ the screenshot again before you call a number wrong.
 - Tap a player with stats, one without, then Previous and Next. Tap a title, a photo, the arrows in the viewer, Close.
 - Sort the roster, filter the schedule, search the record book, the honors and the playoff games. "Show all" shows all.
 - Count: the titles in big type, the banners and the rows in the table give the same number.
+- Read every number in big type and ask who prints it. If the answer is "we added it up", it is in the wrong place.
+- Next Level, Honors, All Time Greats and History open short, with a "Show all" button. The pros show their league under the name.
+- Policies and Follow name only what this site has: check `sources`, `photoSources` and `by` in `site.js`.
 - Send each sample form with nothing in it, then filled in. It must end with the note that nothing was sent.
 - An address that does not exist (`/nothing`) shows the not found page.
 - Then the main pages at 1280, the drop down menus included.

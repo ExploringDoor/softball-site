@@ -26,7 +26,8 @@ export default function ChampionshipsPage() {
       <PageHead id="championships" title="Championships" bare={twice} />
       {allTitles.length === 0 ? <Section narrow><Empty title="Banners post here">Championships are listed once each one is confirmed against a source.</Empty></Section> : (
         <>
-          <Section><Stats items={counts.slice(0, 4).map((c) => ({ n: c.n, label: Capital(c.n === 1 ? c.one : c.plural) }))} /></Section>
+          {/* One number per kind of title, never a sum across kinds. A level marked minor (titles.js) has no big number: its years are listed below. */}
+          <Section><Stats items={counts.filter((c) => !c.minor).slice(0, 6).map((c) => ({ n: c.n, label: Capital(c.n === 1 ? c.one : c.plural) }))} /></Section>
           {nights.length > 0 && (
             <Section title="Title nights">
               {nights.map((t) => (
@@ -62,7 +63,7 @@ export default function ChampionshipsPage() {
                 </tbody>
               </table>
             </div>
-            {shown.length < rows.length && <div className="btn-row"><button type="button" className="btn btn-line" onClick={() => setAll(true)}>Show all {plural(rows.length, "title")}</button></div>}
+            {shown.length < rows.length && <div className="btn-row"><button type="button" className="btn btn-line" onClick={() => setAll(true)}>{level === "all" && counts.length > 1 ? "Show every title" : `Show all ${plural(rows.length, levelOf(level).one || "title", levelOf(level).plural)}`}</button></div>}
           </Section>
         </>
       )}

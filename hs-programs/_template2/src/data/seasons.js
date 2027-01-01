@@ -4,7 +4,9 @@
 // be found: the table shows "Record not found" and the season is left out of the
 // all time totals. Never guess a record.
 //   season      "2025-26"
-//   w, l        overall wins and losses (numbers) or null. t: ties, only when there were any
+//   w, l        overall wins and losses (numbers) AS A SOURCE PRINTS THEM, or null. A record you
+//               added up yourself from a game list is not a printed record: leave null and say
+//               so in note. t: ties, only when there were any
 //   coach       head coach that season, spelled the same way as in coaches.js
 //   league      league record as text ("11-1") or ""
 //   finish      titles won that season in a few words, or ""
@@ -85,7 +87,12 @@ export const seasons = [
 // the rows above. The site then counts from it: this total through the named season,
 // plus every known season after it, plus this season's finals.
 //   { w: 1046, l: 628, t: 3, through: "2021-22", source: "the league's all time records" }
-// null: the site adds up the rows above, and says how many seasons that covers.
+// source is required: it is what makes the total a printed one. Only a printed total stands in
+// big type, in the ticker, in a count up and in a milestone bar, always with the day of the
+// latest final it includes. since: 1975 when the printed total starts in that year and not
+// with the program ("Wins since 1975", never "All time wins").
+// null: the site adds up the rows above and shows that sum as ONE SMALL LINE on the history
+// and Every Season pages, labelled as added up here. It is never a big number.
 export const programBase = null;
 
 // Game by game detail for older seasons, when a source has it. Each key gets its

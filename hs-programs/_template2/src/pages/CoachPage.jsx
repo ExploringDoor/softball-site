@@ -1,19 +1,28 @@
 // The head coach: photo, career wins that move with every final, the next milestone,
 // the titles, the story in dates, every stop, and each season here.
+// Big type only for a record a source prints (careerBase and the current row of coachHistory,
+// each with its source). A record added up from the seasons listed is one small line. Every
+// number that includes this season's finals says through which day.
 import { site } from "../data/site";
 import { headCoach as c } from "../data/coaches";
 import { PageHead, Section, Stats, CountUp, Bar, Levels, More, Source, Prose, whole } from "../shared/ui";
 import { Face, Gallery } from "../shared/photos";
 import { once } from "../lib/photos";
-import { coachRecord, coachHere, nextMilestone, seasonRecord, seasonsInOrder, allTitles, recText, fmtDay, plural, pageOn, lastName, sportWords } from "../lib/derive";
+import { coachRecord, coachHere, nextMilestone, seasonRecord, seasonsInOrder, allTitles, isBanner, levelOf, printed, asOfWords, recText, fmtDay, plural, pageOn, lastName, sportWords, dots } from "../lib/derive";
 
 export default function CoachPage() {
   const rec = coachRecord(), here = coachHere(), cur = seasonRecord();
   const known = seasonsInOrder.filter((s) => s.coach === c.name && Number.isFinite(s.w));
   // Never call the known seasons the whole record.
   const partly = `In ${plural(here.known, "known season")}`;
-  const won = allTitles.filter((t) => t.coach === c.name), titlesHere = won.length === 1 ? "Title here" : "Titles here";
+  // The big number counts banners only. A minor level (titles.js) is named in a line under them.
+  const mine = allTitles.filter((t) => t.coach === c.name), won = mine.filter(isBanner), minor = mine.filter((t) => !isBanner(t));
+  const titlesHere = won.length === 1 ? "Title here" : "Titles here";
   const list = (k) => c[k] || [];
+  const day = asOfWords(", as of ", "short"), base = c.careerBase, stops = list("stops");
+  const hereBig = here.printed && here.w + here.l > 0;
+  const hereSum = !here.printed && here.w + here.l > 0
+    ? `${recText(here)} at ${site.schoolShort}${here.whole ? "" : ` in ${plural(here.known, "known season")}`}, added up from the seasons listed on this page${asOfWords()}. No source prints this total.` : "";
   const photos = once([c.wide, ...list("photos")].filter((p) => p && p.src));
   const goal = rec ? nextMilestone(rec.w) : 0;
   const milestones = list("milestones"), honors = list("honors");
@@ -25,11 +34,13 @@ export default function CoachPage() {
           {c.photo && <figure><Face name={c.name} photo={c.photo} pos={c.photoPos} size="xl" />{c.photoNote && <figcaption>{c.photoNote}</figcaption>}</figure>}
           <div className="coach-words">
             <Stats className="compact pairs" items={[
-              rec && { n: <CountUp end={rec.w} />, label: "Career wins" },
-              here.w + here.l > 0 && { n: recText(here), label: here.whole ? `At ${site.schoolShort}` : partly },
+              rec && { n: <CountUp end={rec.w} />, label: `Career wins${day}` },
+              hereBig && { n: recText(here), label: `${here.whole ? `At ${site.schoolShort}` : partly}${day}` },
               { n: here.seasons, label: `${here.seasons === 1 ? "Season" : "Seasons"} with the ${site.mascot}` },
               won.length > 0 && { n: won.length, label: titlesHere },
             ]} />
+            <Source>{hereSum}</Source>
+            {stops.length < 2 && <Source>{c.hereNote}</Source>}
             <Prose className="lead-in" text={list("bio")} />
           </div>
         </div>
@@ -37,10 +48,15 @@ export default function CoachPage() {
       {rec && (
         <Section title={`The road to ${goal.toLocaleString()}`}>
           <Bar p={rec.w / goal} />
-          <p className="chase-note">{plural(goal - rec.w, "win")} from {goal.toLocaleString()}. {whole(Number.isFinite(rec.l) ? `Career record ${recText(rec)}` : `${rec.w.toLocaleString()} career wins`)}, counted through the latest final on the schedule.</p>
+          <p className="chase-note">{plural(goal - rec.w, "win")} from {goal.toLocaleString()}. {whole(`${Number.isFinite(rec.l) ? `Career record ${recText(rec)}` : `${rec.w.toLocaleString()} career wins`}${asOfWords()}. ${recText(base)} through ${base.through} per ${base.source}, plus every final since.`)}</p>
         </Section>
       )}
-      {won.length > 0 && <Section title={titlesHere} className="coach-titles"><Levels titles={won} /></Section>}
+      {mine.length > 0 && (
+        <Section title={won.length ? titlesHere : "Tournaments won here"} className="coach-titles">
+          <Levels titles={won} />
+          {minor.length > 0 && <Source>{`${won.length ? "Also" : "Listed, not counted as championships"}: ${minor.map((t) => `${t.year} ${levelOf(t.level).label}`).join(", ")}.${won.length ? " Not counted with the titles above." : ""}`}</Source>}
+        </Section>
+      )}
       {photos.length > 0 && <Section title={`Coach ${lastName(c.name)} at work`}><Gallery photos={photos} first={6} /></Section>}
       {list("timeline").length > 0 && (
         <Section title={`Coach ${lastName(c.name)} in dates`}>
@@ -55,15 +71,16 @@ export default function CoachPage() {
           </div>
         </Section>
       )}
-      {list("stops").length > 0 && (
+      {/* One stop is no list: the page is already about it. */}
+      {stops.length > 1 && (
         <Section title="Every stop">
           <div className="rows">
-            {[...c.stops].reverse().map((s) => (
+            {[...stops].reverse().map((s) => (
               <div className="row" key={s.school + s.years}>
-                <div className="row-main"><div className="row-title">{s.school}</div><div className="row-meta">{whole([s.years, s.note].filter(Boolean).join(". "))}</div></div>
-                {s.here && here.w + here.l > 0
-                  ? <div className="row-end">{recText(here)}{!here.whole && <small>{partly}</small>}</div>
-                  : <div className={`row-end${Number.isFinite(s.w) ? "" : " small"}`}>{Number.isFinite(s.w) ? recText(s) : "Record not found"}</div>}
+                <div className="row-main"><div className="row-title">{s.school}</div><div className="row-meta">{whole(dots([s.years, s.note, !s.here && printed(s) && `Per ${s.source}`]))}</div></div>
+                {s.here
+                  ? hereBig && <div className="row-end">{recText(here)}<small>{[!here.whole && partly, day.replace(/^, a/, "A")].filter(Boolean).join(". ")}</small></div>
+                  : printed(s) && <div className="row-end">{recText(s)}</div>}
               </div>
             ))}
           </div>

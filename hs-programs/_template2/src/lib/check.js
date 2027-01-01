@@ -119,6 +119,7 @@ export function dataNotes() {
         if (sum != null && num(line[k]) && sum !== line[k]) say("players.js", `${p.name} ${line.season}: the log adds up to ${sum} ${k}, the season line says ${line[k]}`);
       }
       if (num(line.ppg) && num(line.pts) && line.gp && Math.abs(line.pts / line.gp - line.ppg) > 0.06) say("players.js", `${p.name} ${line.season}: ${line.pts} points in ${line.gp} games is not ${line.ppg} a game`);
+      if (line.season === site.season && !line.team && !p.through) say("players.js", `${p.name} has a ${site.season} line but no through date, so career points and a milestone bar that include it are not shown`);
     }
   }
   for (const [odd, who] of Object.entries(logs)) say("players.js", `${who.length > 3 ? `${who[0]} and ${who.length - 1} more` : who.join(", ")}: ${odd}`);
@@ -139,20 +140,24 @@ export function dataNotes() {
   for (const s of twice(seasonsInOrder.map((x) => x.season))) say("seasons.js", `${s} is listed twice`);
   if (programBase && !/^\d{4}-\d{2}$/.test(programBase.through || "")) say("seasons.js", "programBase.through must be a season like 2018-19");
   const total = programRecord();
-  if (total.missing.length) say("seasons.js", `no record for ${some(total.missing)}, so the win total says "${total.label}" and stays out of the ticker and the milestones`);
+  if (programBase && !programBase.source) say("seasons.js", "programBase has no source. Name who prints that total, or set programBase to null: a total with no source is shown as one small line, never in big type");
+  if (programBase && total.missing.length) say("seasons.js", `no record for ${some(total.missing)} after programBase, so the total is one small line and stays out of the big type, the ticker and the milestones`);
   for (const [season, d] of [[lastSeason && lastSeason.season, lastSeason], ...Object.entries(seasonDetail)]) {
     if (!d || !(d.games || []).length) continue;
     const added = recText(recordOf(d.games)), row = record(rowOf(season));
     if (row && added !== row) say("seasons.js", `${season}: the games add up to ${added}, the season says ${row}. The page shows ${row} and says how many games it knows`);
   }
   const base = headCoach && headCoach.careerBase;
-  if (base && !/^\d{4}-\d{2}$/.test(base.through || "")) say("coaches.js", "careerBase.through must be a season like 2025-26");
+  if (base && num(base.w) && !base.source) say("coaches.js", "careerBase has no source, so no career number, bar or count up shows. Name who prints that total. A total you added up yourself is not one: write null");
+  else if (base && !/^\d{4}-\d{2}$/.test(base.through || "")) say("coaches.js", "careerBase.through must be a season like 2025-26");
   else if (base && base.through >= site.season) say("coaches.js", `careerBase runs into ${site.season}, so no new final counts. Take this season's games out and write the last full season in through`);
   else if (base && !coachRecord()) say("coaches.js", `a season of ${headCoach.name} after ${base.through} has no record in seasons.js, so no career total shows`);
   else if (base && seasonsInOrder.length) for (let y = Number(base.through.slice(0, 4)) + 1; y < Number(site.season.slice(0, 4)); y++) {
     const s = `${y}-${String((y + 1) % 100).padStart(2, "0")}`;
     if (!rowOf(s)) say("coaches.js", `careerBase stops at ${base.through} and seasons.js has no ${s}, so the career total misses that season`);
   }
+  for (const c of coachHistory) if (num(c.w) && !c.source) say("coaches.js", `${c.name}: ${recText(c)} in coachHistory has no source, so it is not shown. Name who prints it, or take w and l out: a sum of seasons is not a coach's printed record`);
+  for (const s of (headCoach && headCoach.stops) || []) if (!s.here && num(s.w) && !s.source) say("coaches.js", `${s.school}: the record in stops has no source, so it is not shown`);
   for (const c of coachHistory) {
     const own = seasonsInOrder.filter((s) => s.coach === c.name);
     if (num(c.w) && num(c.l) && own.length && own.every((s) => record(s))) {
@@ -165,6 +170,10 @@ export function dataNotes() {
   for (const m of momentsFile.moments) if (!hasDay(m)) say("moments.js", `"${(m && m.text) || ""}" needs a month and a day`);
   for (const s of twice(rivalryFile.series.map((x) => x.opp))) say("rivalry.js", `${s} is listed twice`);
   for (const s of rivalryFile.series) if (!(num(s.w) && num(s.l)) && !s.note && !(s.meetings || []).length) say("rivalry.js", `${s.opp} has no record, no note and no meetings, so it shows nowhere`);
+  const counted = rivalryFile.series.filter((s) => num(s.w) && num(s.l) && !s.source && !s.what && !s.first);
+  if (counted.length) say("rivalry.js", `${some(counted.map((s) => s.opp))}: a record with no source is your own count. Say in what which games it covers ("Since 2005-06")`);
+  for (const t of playoffsFile.postseasonTotals || []) if (!t.source || !t.label) say("playoffs.js", "a row in postseasonTotals needs a label and a source, or it is not shown");
+  for (const s of site.social || []) if (s && s.url && s.by && !["program", "school"].includes(s.by)) say("site.js", `social: by is "program" or "school", not "${s.by}"`);
 
   // Pictures
   for (const s of sets) if ((s.titleKey || s.year || s.level) && !titleOfSet(s)) say("albums.js", `"${s.id}": no ${s.titleKey || `${s.year || ""} ${s.level || ""}`} title in titles.js`);

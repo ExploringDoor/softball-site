@@ -24,11 +24,11 @@ export default function RostersPage() {
   const found = [...people.values()];
   return (
     <>
-      <PageHead id="rosters" kicker="History" title="Past Rosters" sub={`${plural(teams.length, "team")} and everyone on them.`} />
+      <PageHead id="rosters" kicker="History" title="Past Rosters" sub={teams.length === 1 ? `The ${teams[0].season} team and everyone on it.` : `${plural(teams.length, "team")} and everyone on them.`} />
       {!team ? <Section narrow><Empty title="Past rosters post here">Teams are added as each roster is confirmed.</Empty></Section> : (
         <>
           <Section>
-            <Stats items={[{ n: teams.length, label: "Teams" }, { n: names(() => true), label: "Roster spots" }, names((p) => p.college) > 0 && { n: names((p) => p.college), label: "Listed with a college" }]} />
+            <Stats items={[teams.length > 1 && { n: teams.length, label: "Teams" }, { n: names(() => true), label: "Roster spots" }, names((p) => p.college) > 0 && { n: names((p) => p.college), label: "Listed with a college" }]} />
             <Source>{rostersNote}</Source>
           </Section>
           <Section>

@@ -3,7 +3,7 @@
 import { site, homeFeature } from "../data/site";
 import { sets } from "../data/albums";
 import { titles } from "../data/titles";
-import { gallery, wall, heads, figures, moreCredits } from "../data/photos";
+import { gallery, wall, heads, figures, moreCredits, creditLines } from "../data/photos";
 import { portraits } from "../data/alumni";
 import { players } from "../data/players";
 import { eras } from "../data/history";
@@ -79,3 +79,8 @@ export function commonsCredits() {
     .map((p) => ({ title: p.title || (p.who || []).join(", ") || p.caption || p.alt || "Photo", author: p.author || "", license: p.license || "", licenseUrl: p.licenseUrl || "", url: p.url || "" }));
 }
 export const usesCollegePhotos = () => Object.values(portraits).some((p) => p && p.from === "college");
+// Where this site's pictures come from, for the Policies page: site.photoSources as typed
+// (["the school's athletics site", "Wikimedia Commons"]), else only what the data proves:
+// Commons credits, college headshots, a school credit line. [] and the page says nothing.
+export const photoSources = () => ((site.photoSources || []).length ? site.photoSources
+  : [creditLines.school && "the school", usesCollegePhotos() && "official college athletics sites", commonsCredits().length > 0 && "Wikimedia Commons"].filter(Boolean));

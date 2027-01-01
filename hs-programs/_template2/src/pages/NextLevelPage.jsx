@@ -5,7 +5,7 @@ import { college, pros, hall, alumniAsOf } from "../data/alumni";
 import { PageHead, Section, Stats, Empty, Source, More } from "../shared/ui";
 import { AlumFace, Credits } from "../shared/photos";
 import { alumFace, mostlyFaces } from "../lib/photos";
-import { fmtDay } from "../lib/derive";
+import { fmtDay, dots } from "../lib/derive";
 
 const day = (d) => fmtDay(d, { month: "short", day: "numeric" });
 export const hallTag = (name) => { const h = hall.find((x) => x.name === name); return h ? `Hall of fame${h.inducted ? `, ${h.inducted}` : ""}` : ""; };
@@ -26,10 +26,11 @@ export const ProRows = ({ list }) => {
           {faces && <AlumFace name={p.name} classOf={p.classOf} />}
           <div className="row-main">
             <div className="row-title">{p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer">{p.name}</a> : p.name}</div>
-            <div className="row-meta">{[p.classOf && `Class of ${p.classOf}`, p.team, p.detail, hallTag(p.name)].filter(Boolean).join(". ")}</div>
+            {/* The league stands under the name: beside the text a long one ("G League and overseas") squeezed the words into a three word column on a phone. */}
+            {p.league && <div className="label alum-league">{p.league}</div>}
+            <div className="row-meta">{dots([p.classOf && `Class of ${p.classOf}`, p.team, p.detail, hallTag(p.name)])}</div>
             {p.line && <Line p={p} />}
           </div>
-          <span className="row-end small">{p.league}</span>
         </div>
       ))}
     </div>
@@ -61,12 +62,12 @@ export default function NextLevelPage() {
                   <Tag className={`alum${faces ? "" : " no-face"}`} key={p.name + p.school} {...(p.url ? { href: p.url, target: "_blank", rel: "noopener noreferrer" } : {})}>
                     {faces && <AlumFace name={p.name} classOf={p.classOf} />}
                     <div><span className="row-title">{p.name}</span><div className="row-meta">{[p.school, p.level].filter(Boolean).join(", ")}<br />{[p.pos, p.year, p.classOf && `${site.schoolShort} class of ${p.classOf}`].filter(Boolean).join(", ")}</div></div>
-                    <div>{p.line ? <Line p={p} /> : <span className="row-meta">First game line posts here.</span>}{p.season && <div className="row-meta">Season: {p.season}</div>}</div>
+                    <div>{p.line ? <Line p={p} /> : p.note ? <span className="row-meta">{p.note}</span> : null}{p.season && <div className="row-meta">Season: {p.season}</div>}</div>
                   </Tag>
                 );
               })}
             </div>
-            <Source>The line shown is each player's most recent game, with its date.{alumniAsOf ? ` Last checked ${fmtDay(alumniAsOf)}.` : ""}</Source>
+            {sorted.some((p) => p.line) && <Source>The line shown is the latest game found for each player, with its date.{alumniAsOf ? ` Last checked ${fmtDay(alumniAsOf)}.` : ""}</Source>}
           </>
         )}
       </Section>

@@ -1,11 +1,11 @@
 // Coaching staff: the head coach on top, assistants with their faces, then every head
 // coach in program history.
 import { site } from "../data/site";
-import { headCoach, staff, staffNote, staffPhotos } from "../data/coaches";
+import { headCoach, staff, staffNote, staffPhotos, coachHistoryNote } from "../data/coaches";
 import { PageHead, Section, Empty, Buttons, Source, More, Prose, whole } from "../shared/ui";
 import { Face, Gallery } from "../shared/photos";
 import { mostlyFaces } from "../lib/photos";
-import { coachRecord, headCoaches, recText, lastName } from "../lib/derive";
+import { coachRecord, headCoaches, recText, lastName, printed, asOfWords, dots } from "../lib/derive";
 
 export default function CoachingPage() {
   const rec = coachRecord(), c = headCoach, all = headCoaches();
@@ -21,7 +21,7 @@ export default function CoachingPage() {
               <div>
                 <div className="kicker">{c.title || "Head Coach"}</div>
                 <h2 className="h2">{c.name}</h2>
-                <p className="lede" style={{ marginTop: 10 }}>{[c.since && `Leading the ${site.mascot} since ${c.since}.`, rec && `${rec.w.toLocaleString()} career wins.`].filter(Boolean).join(" ")}</p>
+                <p className="lede" style={{ marginTop: 10 }}>{[c.since && `Leading the ${site.mascot} since ${c.since}.`, rec && `${rec.w.toLocaleString()} career wins${asOfWords()}.`].filter(Boolean).join(" ")}</p>
               </div>
               <Prose className="lead-in" text={(c.bio || []).slice(0, 1)} />
               <Buttons items={[[`Coach ${lastName(c.name)}'s page`, "/coach"]]} />
@@ -35,7 +35,7 @@ export default function CoachingPage() {
             {staff.map((s) => (
               <div className="row" key={s.name}>
                 {faces && <Face name={s.name} photo={s.photo} pos={s.photoPos} />}
-                <div className="row-main"><div className="row-title">{s.name}</div><div className="row-meta">{[s.role, s.note].filter(Boolean).join(". ")}</div></div>
+                <div className="row-main"><div className="row-title">{s.name}</div><div className="row-meta">{dots([s.role, s.note])}</div></div>
               </div>
             ))}
           </div>
@@ -48,11 +48,13 @@ export default function CoachingPage() {
           <div className="rows two">
             {[...all].reverse().map((h) => (
               <div className="row" key={h.name + h.years}>
-                <div className="row-main"><div className="row-title">{h.name}</div><div className="row-meta">{whole([h.years, h.note].filter(Boolean).join(". "))}</div></div>
-                <div className={`row-end${Number.isFinite(h.w) ? "" : " small"}`}>{Number.isFinite(h.w) ? recText(h) : "Record not found"}</div>
+                <div className="row-main"><div className="row-title">{h.name}</div><div className="row-meta">{whole(dots([h.years, h.note, h.current && printed(h) && asOfWords("Record through ", "short")]))}</div></div>
+                {/* A record only when the row names who prints it. Nothing is better than "not found" or a sum of our own. */}
+                {printed(h) && <div className="row-end">{recText(h)}</div>}
               </div>
             ))}
           </div>
+          <Source>{coachHistoryNote}</Source>
         </Section>
       )}
       <More items={[["Roster", "/roster"], ["Every season", "/seasons"], ["Program history", "/history"], ["Contact", "/contact"]]} />

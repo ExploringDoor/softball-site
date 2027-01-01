@@ -6,16 +6,17 @@ import { honors, honorsNote } from "../data/honors";
 import { PageHead, Section, Stats, Filter, Pick, Search, Source, PlayerName, More } from "../shared/ui";
 import { AlumFace } from "../shared/photos";
 import { alumFace, mostlyFaces } from "../lib/photos";
-import { honorWords } from "../lib/players";
+import { honorWords, isPlayerPick } from "../lib/players";
 import { plural } from "../lib/derive";
 
-const TOP = /player of the year|mvp/i;
+const TOP = /player of the year/i; // a tournament MVP is not a player of the year: it stays in the year by year list
 const list = [...honors].sort((a, b) => b.year - a.year);
 const kinds = [...new Set(honors.map((h) => h.honor).filter(Boolean))];
 // All picks of one player in one year.
 const people = (rows) => [...rows.reduce((m, h) => { const k = `${h.year} ${h.name}`; return m.set(k, [...(m.get(k) || []), h]); }, new Map()).values()];
 const line = (h) => [h.gp && plural(h.gp, "game"), h.pts && `${h.pts} points`, h.avg && `${h.avg} a game`].filter(Boolean).join(", ");
-const FIRST = 40; // players shown before the button
+const FIRST = 15; // players shown before the button: the page opens short, the button and the search show the rest
+const kindWords = kinds.length > 4 ? `${kinds.slice(0, 3).join(", ")} and ${kinds.length - 3} more kinds of honor` : kinds.join(", ").replace(/, ([^,]*)$/, " and $1");
 
 const Picks = ({ rows, words }) => rows.map((h, i) => {
   const what = words(h), by = [h.by, line(h)].filter(Boolean).join(", ");
@@ -28,14 +29,16 @@ export default function HonorsPage() {
   const [more, setMore] = useState(false);
   const needle = q.trim().toLowerCase();
   const found = list.filter((h) => (kind === "all" || h.honor === kind) && (!needle || `${h.year} ${h.name} ${h.honor} ${h.team || ""} ${h.by || ""}`.toLowerCase().includes(needle)));
-  const all = people(found), shown = more || all.length < FIRST + 8 ? all : all.slice(0, FIRST);
+  const all = people(found), shown = more || needle || all.length < FIRST + 5 ? all : all.slice(0, FIRST);
+  // Coaches and team awards are picks, not players.
+  const players = new Set(honors.filter(isPlayerPick).map((h) => h.name)).size;
   const best = people(list.filter((h) => TOP.test(h.honor))), faces = mostlyFaces(best, ([h]) => alumFace(h.name, h.classOf, h.year));
   return (
     <>
-      <PageHead id="honors" kicker="History" title="Honors" sub={`Every all league, all state and player of the year pick for ${site.name} on record.`} />
+      <PageHead id="honors" kicker="History" title="Honors" sub={`The honors on record for ${site.name}${kindWords ? `: ${kindWords}` : ""}.`} />
       <Section>
         <Stats items={[
-          { n: honors.length, label: "Picks" }, { n: new Set(honors.map((h) => h.name)).size, label: "Players" },
+          { n: honors.length, label: "Picks" }, players > 0 && { n: players, label: players === 1 ? "Player" : "Players" },
           ...kinds.slice(0, 2).map((k) => ({ n: honors.filter((h) => h.honor === k).length, label: k })),
         ]} />
         <Source>{honorsNote}</Source>

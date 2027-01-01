@@ -1,5 +1,8 @@
-// Every season. A long history folds up by decade, each decade with its record and its titles;
-// any other order, or one coach, is one table.
+// Every season. A long history folds up by decade, each decade with its titles; any other
+// order, or one coach, is one table. The page adds nothing up in big type: a program record
+// stands there only when a source prints it (programBase in seasons.js, with its source). A
+// sum of the seasons listed is the one small line under the numbers, and decades and filters
+// count seasons, never wins and losses.
 import { useState } from "react";
 import { site } from "../data/site";
 import { headCoach } from "../data/coaches";
@@ -11,7 +14,6 @@ const decadeOf = (s) => `${Math.floor(startYear(s) / 10) * 10}s`;
 const games = (s) => s.w + s.l + (s.t || 0);
 const full = (s) => Number.isFinite(s.w) && Number.isFinite(s.l); // wins and losses are both known
 const share = (s) => (full(s) && games(s) ? (s.w + (s.t || 0) / 2) / games(s) : -1);
-const sum = (list) => recText(list.filter(full).reduce((a, s) => ({ w: a.w + s.w, l: a.l + s.l, t: a.t + (s.t || 0) }), { w: 0, l: 0, t: 0 }));
 const newest = (a, b) => startYear(b) - startYear(a);
 const ORDERS = { new: newest, old: (a, b) => -newest(a, b), w: (a, b) => (b.w ?? -1) - (a.w ?? -1) || newest(a, b), pct: (a, b) => share(b) - share(a) || newest(a, b) };
 const pageOf = (s) => (s.live ? (pageOn("schedule") ? "/schedule" : "") : pageOn(`season-${s.season}`) ? `/season-${s.season}` : "");
@@ -47,7 +49,10 @@ export default function SeasonsPage() {
   const coaches = [...new Set(all.map((s) => s.coach).filter(Boolean))].reverse();
   const mine = all.filter((s) => coach === "all" || s.coach === coach);
   const folded = sort === "decade" && coach === "all";
-  const list = [...mine].sort(ORDERS[sort] || newest), known = list.filter(full);
+  // "Most wins" and "Best record" can only rank the seasons that have a record.
+  const ranked = sort === "w" || sort === "pct";
+  const list = [...(ranked ? mine.filter(full) : mine)].sort(ORDERS[sort] || newest);
+  const among = knownSeasons.length < seasonsInOrder.length ? " among them" : "";
   const decades = [...new Set(all.map(decadeOf))].reverse();
   const p = programRecord();
   const won = (d) => { const here = allTitles.filter((t) => decadeOf(t) === d); return titleCounts().map((c) => [here.filter((t) => t.level === c.key).length, c.short]).filter(([n]) => n).map(([n, word]) => `${n} ${word}`).join(", "); };
@@ -59,9 +64,10 @@ export default function SeasonsPage() {
           <Section>
             <Stats items={[
               { n: all.length, label: "Seasons listed" },
-              p.w + p.l > 0 && { n: recText(p), label: p.recordLabel },
-              { n: knownSeasons.filter((s) => s.w > s.l).length, label: "Winning seasons" },
-              { n: knownSeasons.filter((s) => s.w >= 20).length, label: "20 win seasons" },
+              p.printed && { n: recText(p), label: p.recordLabel },
+              among && { n: knownSeasons.length, label: "Final records found" },
+              { n: knownSeasons.filter((s) => s.w > s.l).length, label: `Winning seasons${among}` },
+              { n: knownSeasons.filter((s) => s.w >= 20).length, label: `20 win seasons${among}` },
             ]} />
             <Source>{p.note}</Source>
           </Section>
@@ -69,14 +75,14 @@ export default function SeasonsPage() {
             <div className="tools">
               <Pick label="Show" value={sort} onChange={setSort} options={[...(long ? [["decade", "By decade"]] : []), ["new", "Newest first"], ["old", "Oldest first"], ["w", "Most wins"], ["pct", "Best record"]]} />
               {coaches.length > 1 && <Pick label="Coach" value={coach} onChange={setCoach} options={[["all", "All coaches"], ...coaches.map((c) => [c, c])]} />}
-              <span className="label tools-count">{plural(list.length, "season")}{known.length ? `, ${sum(known)}` : ""}</span>
+              <span className="label tools-count">{plural(list.length, "season")}{ranked && list.length < mine.length ? " with a record" : ""}</span>
             </div>
             {folded ? (
               <div className="rows">
                 {decades.map((d, i) => {
                   const rows = list.filter((s) => decadeOf(s) === d), have = rows.filter(full);
                   return (
-                    <Fold key={d} title={d} open={i === 0} end={have.length ? sum(have) : ""} meta={[have.length === rows.length ? plural(rows.length, "season") : `${have.length} of ${rows.length} records known`, won(d)].filter(Boolean).join(". ")}>
+                    <Fold key={d} title={d} open={i === 0} meta={[have.length === rows.length ? plural(rows.length, "season") : `${plural(rows.length, "season")}, ${have.length ? `${have.length} with a final record` : "no final record found"}`, won(d)].filter(Boolean).join(". ")}>
                       <Table list={rows} />
                     </Fold>
                   );

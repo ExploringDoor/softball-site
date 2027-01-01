@@ -11,6 +11,10 @@
 // groups the page also gets a picker.
 // PLACEHOLDER rows for a made up program. Replace all of them.
 
+// One line under the record book: where the lists come from and where they stop ("Career and
+// season lists run through 2025-26"). "" to drop it.
+export const recordsNote = "";
+
 export const records = [
   { group: "Career", rows: [
     { label: "Points", value: "1,912", holder: "Morgan Tester", when: "1984 to 1987" },
@@ -51,6 +55,12 @@ export const records = [
 // 1,000 POINT CLUB, most points first (the page sorts it again to be safe).
 //   name, points (null when the total is not published), classOf, note (optional)
 // A player who is still on the roster gets the photo and the link to the player page.
+// Place numbers show only when every member has a printed total.
+//   thousandSub   the line under the title. "" and it reads "The 1,000 point scorers a source
+//                 names for <school>". Write "Every ..." only when the school's own list is complete
+//   thousandNote  one line under the list: the source, and where the list stops. "" to drop it
+export const thousandSub = "";
+export const thousandNote = "";
 export const thousand = [
   { name: "Morgan Tester", points: 1912, classOf: 1987 },
   { name: "Jordan Example", points: 1640, classOf: 2026 },

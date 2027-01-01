@@ -1,7 +1,7 @@
 // Who wore it: pick a number, see everyone who wore it. A retired number hangs as a banner.
 import { useState } from "react";
 import { site } from "../data/site";
-import { jerseys, retired } from "../data/jerseys";
+import { jerseys, retired, jerseysIntro } from "../data/jerseys";
 import { PageHead, Section, PlayerName, More } from "../shared/ui";
 import { plural } from "../lib/derive";
 
@@ -14,7 +14,7 @@ export default function JerseysPage() {
   const honored = retired.find((r) => r.num === num);
   return (
     <>
-      <PageHead id="jerseys" kicker="History" title="Who Wore It" sub={`Every number in ${site.schoolShort} basketball and the players who wore it.`} />
+      <PageHead id="jerseys" kicker="History" title="Who Wore It" sub={jerseysIntro || `The numbers on record in ${site.schoolShort} basketball and the players who wore them.`} />
       <Section>
         <div className="jersey-pick" role="group" aria-label="Pick a number">
           {nums.map((n) => <button type="button" key={n} className={n === num ? "on" : ""} aria-pressed={n === num} onClick={() => setNum(n)}>{n}</button>)}

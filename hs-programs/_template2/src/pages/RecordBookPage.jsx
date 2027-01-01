@@ -2,8 +2,8 @@
 // its first rows and a button for the rest, a picker opens one group on its own.
 import { useState } from "react";
 import { site } from "../data/site";
-import { records } from "../data/records";
-import { PageHead, Section, Empty, Search, Pick, PlayerName, More, letters } from "../shared/ui";
+import { records, recordsNote } from "../data/records";
+import { PageHead, Section, Empty, Search, Pick, PlayerName, More, Source, letters } from "../shared/ui";
 import { plural } from "../lib/derive";
 
 const groups = records.filter((g) => g.rows && g.rows.length);
@@ -61,6 +61,7 @@ export default function RecordBookPage() {
             </div>
             <div className={shown.length > 1 ? "flow" : undefined}>{shown.map((g) => <Group g={g} whole={!!needle || part !== "all"} alone={shown.length === 1} key={g.group} />)}</div>
             {shown.length === 0 && <p className="note">Nothing in the record book matches "{q}".</p>}
+            <Source>{recordsNote}</Source>
           </>
         )}
       </Section>

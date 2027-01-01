@@ -1,8 +1,9 @@
 // 1,000 point club: ranked rows with a bar scaled to the leader. Under it, when a
 // source keeps one, the list of every scorer: pick a season or search a name.
+// A place number needs every total: with one member whose total nobody printed the rows carry none.
 import { useState } from "react";
 import { site } from "../data/site";
-import { thousand, scorers, scorersNote } from "../data/records";
+import { thousand, thousandSub, thousandNote, scorers, scorersNote } from "../data/records";
 import { PageHead, Section, Stats, Empty, Search, Pick, Bar, Source, PlayerName, More } from "../shared/ui";
 import { AlumFace } from "../shared/photos";
 import { alumFace, mostlyFaces } from "../lib/photos";
@@ -12,6 +13,7 @@ function Club() {
   const known = (p) => Number.isFinite(p.points);
   const ranked = thousand.filter(known).sort((a, b) => b.points - a.points), top = ranked[0];
   const rank = (p) => 1 + ranked.filter((x) => x.points > p.points).length; // equal totals share a place
+  const placed = ranked.length === thousand.length;
   const faces = mostlyFaces(thousand, (p) => alumFace(p.name, p.classOf));
   return (
     <>
@@ -19,7 +21,7 @@ function Club() {
       <div className="rows" style={{ marginTop: 28 }}>
         {[...ranked, ...thousand.filter((p) => !known(p))].map((p) => (
           <div className="row" key={p.name + p.classOf}>
-            <div className="club-rank">{known(p) ? rank(p) : ""}</div>
+            {placed && <div className="club-rank">{rank(p)}</div>}
             {faces && <AlumFace name={p.name} classOf={p.classOf} size="sm" />}
             <div className="row-main">
               <div className="row-title"><PlayerName name={p.name} classOf={p.classOf} /></div>
@@ -30,6 +32,7 @@ function Club() {
           </div>
         ))}
       </div>
+      <Source>{thousandNote}</Source>
     </>
   );
 }
@@ -65,7 +68,7 @@ function EveryScorer() {
 export default function ThousandClubPage() {
   return (
     <>
-      <PageHead id="thousand" kicker="History" title="1,000 Point Club" sub={`Every ${site.mascotOne || "player"} who scored 1,000 points in a ${site.schoolShort} uniform.`} />
+      <PageHead id="thousand" kicker="History" title="1,000 Point Club" sub={thousandSub || `The 1,000 point scorers a source names for ${site.schoolShort}.`} />
       <Section>{thousand.length === 0 ? <Empty title="The club posts here">Members are added as each total is confirmed against a source.</Empty> : <Club />}</Section>
       {scorers.length > 0 && <EveryScorer />}
       <More items={[["Record book", "/records"], ["All time greats", "/alumni"], ["Honors", "/honors"], ["Every season", "/seasons"]]} />
