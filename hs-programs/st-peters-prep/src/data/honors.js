@@ -1,0 +1,27 @@
+// HONORS. Built by _work/convert.py from the school basketball page, the archived school history page and the other sources in research/REPORT.md.
+export const honors = [
+  {"year": 2026, "name": "Richie Rosa", "honor": "All state", "team": "First team"},
+  {"year": 2026, "name": "Richie Rosa", "honor": "All Non-Public", "team": "First team"},
+  {"year": 2026, "name": "Richie Rosa", "honor": "Player of the year", "by": "HCIAL"},
+  {"year": 2026, "name": "Mason Santiago", "honor": "All Non-Public", "team": "Second team"},
+  {"year": 2026, "name": "Mason Santiago", "honor": "All HCIAL", "team": "First team"},
+  {"year": 2026, "name": "Oscar Martinez", "honor": "All HCIAL", "team": "First team"},
+  {"year": 2026, "name": "Nick Ferdinand", "honor": "All HCIAL", "team": "Honorable mention"},
+  {"year": 2026, "name": "Derek Gomez", "honor": "All HCIAL", "team": "Honorable mention"},
+  {"year": 2026, "name": "2025-26 Marauders", "honor": "HCIAL Team of the Year", "who": "team"},
+  {"year": 2026, "name": "2025-26 Marauders", "honor": "No. 2 in the final New Jersey ranking", "who": "team"},
+  {"year": 2026, "name": "Richie Rosa", "honor": "Rich and Elisse Hansen Award", "by": "Commencement"},
+  {"year": 2026, "name": "Derek Gomez", "honor": "John McGovern Award", "by": "Commencement"},
+  {"year": 2022, "name": "Mark Armstrong", "honor": "Player of the year", "by": "HCIAL"},
+  {"year": 2013, "name": "Austin White", "honor": "All county", "team": "Second team", "by": "All Hudson"},
+  {"year": 2010, "name": "Ronald Roberts Jr.", "honor": "All state", "team": "Third team"},
+  {"year": 2010, "name": "Kevin Walker", "honor": "County finals MVP"},
+  {"year": 2009, "name": "Myles Davis", "honor": "County finals MVP"},
+  {"year": 2009, "name": "2008-09 Marauders", "honor": "Hudson County Team of the Year", "who": "team"},
+  {"year": 2009, "name": "2008-09 Marauders", "honor": "No. 7 in the final Star-Ledger Top 20", "who": "team"},
+  {"year": 2009, "name": "Mike Kelly", "honor": "Hudson County Coach of the Year", "who": "coach"},
+  {"year": 2008, "name": "Nick Rabiecki", "honor": "County finals MVP"},
+  {"year": 1959, "name": "Jim Barry", "honor": "State tournament MVP"},
+  {"year": 1955, "name": "Jack Nies", "honor": "All state"},
+];
+export const honorsNote = "The 2026 picks are the ones the school lists on its basketball page. Earlier years are only what a source printed: the school history page for 2008 to 2010, The Petroc for 2013, and the sources named in the record book for the rest. Most all state and all county picks before 2008 have not been found.";

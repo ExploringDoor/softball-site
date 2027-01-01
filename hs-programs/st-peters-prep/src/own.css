@@ -1,0 +1,60 @@
+/* THIS PROGRAM'S OWN TOUCHES
+   Loaded last, so anything here wins. This is where the site gets its own hand:
+   a banner shape, a uniform trim, a different page heading, a different table.
+   Read colors from the theme names (var(--accent), var(--team) ...). No hex colors here.
+
+   Hooks that are safe to restyle:
+     .page-head, .page-head::before, .page-head::after    inner page headings, the motif, the watermark
+     .player-head, .number-tile                           top of a player page, the tile without a photo
+     .band::before                                        the motif on bands
+     .banner, .banner-in                                  championship banners: the edge and the fill
+     .banner.k1, .banner.k2, .banner.k3                   the biggest kind of title, the next, the rest
+     .kicker::before                                      the small mark in front of labels
+     .marquee, .date-cal                                  the title ticker, the calendar leaf
+     .mast, .foot, .foot::before                          top bar, footer, the big faint word in it
+     .face, .gallery figure                               faces, photos
+   The kit ships with nothing below this line. */
+
+/* ── Saint Peter's Prep ───────────────────────────────────── */
+/* The staff photo of the head coach is small: never draw it larger than it is. */
+.coach-top .face.face.xl { --face: 140px; } .coach-top.coach-top figcaption { max-width: 140px; }
+.coach-block .face { --face: 140px; }
+
+/* The signature: one row of nine years, then the two runs of four county titles. */
+.sig-lede { max-width: 760px; font-size: 18px; line-height: 1.5; color: var(--ink); }
+.sig-run { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 0; border-top: var(--rule-weight) solid var(--accent); }
+.sig-run li { display: flex; flex-direction: column; gap: 4px; padding: 14px 10px 16px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.sig-run li:first-child { border-left: 1px solid var(--rule); }
+.sig-run b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: calc(34px * var(--display-scale)); line-height: 1; color: var(--heading); }
+.sig-run span { font-family: var(--font-label); font-size: 12.5px; letter-spacing: var(--label-tracking); text-transform: var(--label-case); color: var(--muted); }
+.sig-run small { font-size: 13px; line-height: 1.3; color: var(--muted); }
+.sig-run .won { background: var(--team); border-color: color-mix(in srgb, var(--on-team) 28%, transparent); }
+.sig-run .won b, .sig-run .won span { color: var(--on-team); }
+.sig-run .won small { color: color-mix(in srgb, var(--on-team) 82%, var(--team)); }
+.sig-fours { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin: 34px 0 6px; }
+.sig-fours .h3 { margin-bottom: 10px; }
+.sig-fours .row { text-decoration: none; color: inherit; }
+.sig-fours .row-title, .sig-fours .row-meta { display: block; }
+.sig-boards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 30px; }
+.sig .btn-row { margin-top: 22px; }
+@media (max-width: 900px) {
+  .sig-run { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sig-run li:nth-child(3n + 1) { border-left: 1px solid var(--rule); }
+  .sig-run li { padding: 12px 9px 13px; }
+  .sig-run b { font-size: calc(30px * var(--display-scale)); }
+  .sig-fours { grid-template-columns: 1fr; gap: 26px; }
+  .sig-boards { grid-template-columns: 1fr; }
+}
+
+/* A long tournament name under a score wraps instead of squeezing the opponent's name. */
+@media (max-width: 700px) {
+  .row .row-end small { white-space: normal; max-width: 40vw; text-align: right; text-wrap: balance; }
+  .row .row-main { min-width: 36%; }
+}
+@media (max-width: 620px) { .board .board-side b { font-size: 15px; letter-spacing: 0; } .board .board-day { max-width: 112px; } }
+
+/* Banners are plain boards, as the school paints them: maroon with white numerals, no tail. */
+.banner-in { padding-bottom: 14px; }
+.banners.large .banner-in { padding-bottom: 26px; }
+.banner.k3 .banner-in { background: var(--primary-deep); color: var(--on-primary-deep); }
+@media (max-width: 700px) { .banner-in { padding-bottom: 11px; } .banners.large .banner-in { padding-bottom: 18px; } }
