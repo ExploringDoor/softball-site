@@ -1,0 +1,41 @@
+// HONORS. Written by _work/convert2.py from research/data.json (records.honors, lastSeason.awards).
+// Only the honors a page opened for the research prints. year is the year the season ended.
+// The holiday invitational MVPs are on the Invitational page, with the finals they were won in.
+export const honors = [
+  { year: 2026, name: "Micah Gunter", honor: "Player of the year", by: "PTAC" },
+  { year: 2026, name: "Micah Gunter", honor: "All conference", by: "PTAC" },
+  { year: 2026, name: "Marty Giant", honor: "All conference", by: "PTAC" },
+  { year: 2026, name: "Grant Duggins", honor: "All conference", by: "PTAC" },
+  { year: 2026, name: "Andrew Juergens", honor: "All conference", by: "PTAC" },
+  { year: 2026, name: "Julian Adigun", honor: "All conference", by: "PTAC" },
+  { year: 2026, name: "Mason Robinson", honor: "All conference", by: "PTAC" },
+  { year: 2026, name: "Micah Gunter", honor: "Team award", team: "Team MVP" },
+  { year: 2026, name: "Julian Adigun", honor: "Team award", team: "Best Defensive Player" },
+  { year: 2026, name: "Marty Giant", honor: "Team award", team: "Coaches Award" },
+  { year: 2026, name: "Andrew Juergens", honor: "Team award", team: "Most Improved Player (shared)" },
+  { year: 2026, name: "Grant Duggins", honor: "Team award", team: "Most Improved Player (shared)" },
+  { year: 2023, name: "Jaydon Young", honor: "All state", by: "NCISAA" },
+  { year: 2023, name: "Joe Bachman", honor: "All state", by: "NCISAA" },
+  { year: 2023, name: "Jaydon Young", honor: "Team award", team: "Team MVP" },
+  { year: 2018, name: "John Newman III", honor: "All state", by: "NCISAA" },
+  { year: 2018, name: "John Newman III", honor: "State final MVP", by: "NCISAA 3A final" },
+  { year: 2017, name: "John Newman III", honor: "All state", by: "NCISAA" },
+  { year: 2017, name: "JP Moorman", honor: "All state", by: "NCISAA" },
+  { year: 1996, name: "Justin Gainey", honor: "Player of the year", by: "NCISAA" },
+  { year: 1996, name: "Justin Gainey", honor: "Player of the year", by: "PACIS" },
+  { year: 1996, name: "Justin Gainey", honor: "Player of the year", by: "News & Record All-Guilford" },
+  { year: 1995, name: "Justin Gainey", honor: "Player of the year", by: "NCISAA" },
+  { year: 1995, name: "Justin Gainey", honor: "Player of the year", by: "PACIS" },
+  { year: 1995, name: "Justin Gainey", honor: "Player of the year", by: "News & Record All-Guilford" },
+  { year: 1989, name: "Thomas Roberts", honor: "Player of the year", by: "Conference" },
+  { year: 1989, name: "Thomas Roberts", honor: "All state", team: "First team", by: "Private schools" },
+  { year: 1989, name: "Thomas Roberts", honor: "Player of the year", by: "All-City" },
+  { year: 1989, name: "Thomas Roberts", honor: "All state", by: "Associated Press" },
+  { year: 1989, name: "Thomas Roberts", honor: "All America", team: "Honorable mention", by: "USA Today" },
+  { year: 1988, name: "Thomas Roberts", honor: "Player of the year", by: "Conference" },
+  { year: 1988, name: "Thomas Roberts", honor: "All state", team: "First team", by: "Private schools" },
+  { year: 1987, name: "Thomas Roberts", honor: "Player of the year", by: "Conference" },
+  { year: 1987, name: "Thomas Roberts", honor: "All state", team: "First team", by: "Private schools" },
+];
+
+export const honorsNote = "These are the honors found so far: the school's pages on its retired jerseys, its all-state and awards posts from 2017, 2018, 2023 and 2026, and GreensboroSports.com. The school prints no full list of all-state or all-conference players, so most years are still missing. The holiday invitational MVPs are on the Invitational page.";

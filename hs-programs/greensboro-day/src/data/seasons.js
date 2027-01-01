@@ -1,0 +1,71 @@
+// EVERY SEASON, 1971-72 to 2025-26. Written by _work/convert.py from research/data.json.
+// Records: 2005-06 to 2016-17, 2019-20 to 2021-22 and 2023-24 from the MaxPreps season pages; 2017-18, 2018-19,
+// 2022-23, 2024-25 and 2025-26 as printed by the school or GreensboroSports.com. No source has a season record
+// before 2005-06, and nobody names the coach of 1971-72 to 1976-77. This season is counted from schedule.js.
+export const seasons = [
+  { season: "1971-72", w: null, l: null, coach: "", league: "", finish: "", postseason: "", note: "First varsity team at Greensboro Day School" },
+  { season: "1972-73", w: null, l: null, coach: "", league: "", finish: "", postseason: "" },
+  { season: "1973-74", w: null, l: null, coach: "", league: "", finish: "", postseason: "" },
+  { season: "1974-75", w: null, l: null, coach: "", league: "", finish: "", postseason: "" },
+  { season: "1975-76", w: null, l: null, coach: "", league: "", finish: "", postseason: "" },
+  { season: "1976-77", w: null, l: null, coach: "", league: "", finish: "", postseason: "" },
+  { season: "1977-78", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "", postseason: "", note: "Freddy Johnson's first season. First win Dec. 13, 1977, 49-48 over North State, in the fourth game" },
+  { season: "1978-79", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "", postseason: "" },
+  { season: "1979-80", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "", postseason: "" },
+  { season: "1980-81", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "", postseason: "" },
+  { season: "1981-82", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "", postseason: "" },
+  { season: "1982-83", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "", postseason: "" },
+  { season: "1983-84", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "PACIS champions", postseason: "" },
+  { season: "1984-85", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "", postseason: "", note: "Coach Johnson's 100th win came in the eighth game" },
+  { season: "1985-86", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "", postseason: "" },
+  { season: "1986-87", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "PACIS champions", postseason: "" },
+  { season: "1987-88", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "PACIS champions", postseason: "", note: "Won the Little Four holiday invitational, 57-55 (OT) over Dudley (MVP Thomas Roberts). Lost to Laurinburg Institute in the state tournament, as Coach Johnson recalled in March 2026" },
+  { season: "1988-89", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "State and PACIS champions", postseason: "Won the NCISAA state final", note: "First state title. Thomas Roberts '89 was conference player of the year for the third time and a USA Today honorable mention All-American" },
+  { season: "1989-90", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "State and PACIS champions", postseason: "Won the NCISAA state final", note: "Second straight state title. Johnson's 200th win came in the opener, 77-38 over Oak Ridge Academy" },
+  { season: "1990-91", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "", postseason: "" },
+  { season: "1991-92", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "", postseason: "" },
+  { season: "1992-93", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "PACIS champions", postseason: "", note: "Lost the final of the Little Four holiday invitational to Dudley, 63-66 (OT)" },
+  { season: "1993-94", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "PACIS champions", postseason: "NCISAA state runner-up", note: "Won the Little Four holiday invitational, 83-80 over Dudley (MVP Julian London). Johnson's 300th win, Feb. 7, 1994, 110-51 over Woodland Christian" },
+  { season: "1994-95", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "State and PACIS champions", postseason: "Won the NCISAA state final", note: "Lost the final of the Little Four holiday invitational to Smith, 61-66. 35 wins, the school record until 2025-26. Justin Gainey '96 was NCISAA, conference and All-Guilford player of the year" },
+  { season: "1995-96", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "State and PACIS champions", postseason: "Won the NCISAA state final", note: "Back-to-back state titles. Justin Gainey repeated as NCISAA, conference and All-Guilford player of the year" },
+  { season: "1996-97", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "PACIS champions", postseason: "NCISAA state runner-up", note: "Lost the final of the Little Four holiday invitational to Dudley, 35-49" },
+  { season: "1997-98", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "PACIS champions", postseason: "", note: "Coach Johnson's 400th win, Nov. 28, 1997, 62-34 over Cresset" },
+  { season: "1998-99", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "PACIS champions", postseason: "NCISAA state runner-up", note: "Won the Little Four holiday invitational, 69-50 over Dudley (MVP Brent Halsch)" },
+  { season: "1999-00", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "State and PACIS champions", postseason: "Won the NCISAA state final" },
+  { season: "2000-01", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "PACIS champions", postseason: "", note: "Won the Little Four holiday invitational, 55-49 over Dudley (MVP KJ Garland). Johnson's 500th win came in the Little Four final, 55-49 over Dudley, Dec. 29, 2000" },
+  { season: "2001-02", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "State and PACIS champions", postseason: "Won the NCISAA state final", note: "Lost the final of the Little Four holiday invitational to Dudley, 34-57" },
+  { season: "2002-03", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "PACIS champions", postseason: "", note: "Won the Little Four holiday invitational, 39-33 over Smith (MVP KJ Garland)" },
+  { season: "2003-04", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "PACIS champions", postseason: "", note: "Coach Johnson's 600th win, Feb. 27, 2004, 61-42 over Forsyth Country Day in the state playoffs" },
+  { season: "2004-05", w: null, l: null, coach: "Freddy Johnson", league: "", finish: "", postseason: "" },
+  { season: "2005-06", w: 33, l: 2, coach: "Freddy Johnson", league: "7-0", finish: "State and PACIS champions", postseason: "Won the NCISAA state final (61-53 over Charlotte Christian, Feb. 25, 2006)", note: "Won the Little Four holiday invitational, 70-54 over Dudley (MVP Alan Fox)" },
+  { season: "2006-07", w: 31, l: 2, coach: "Freddy Johnson", league: "6-0", finish: "PACIS champions", postseason: "State runner-up (lost 53-49 to Christ School, Feb. 24, 2007)", note: "Won the Little Four holiday invitational, 68-63 over Dudley (MVP Johnny Thomas)" },
+  { season: "2007-08", w: 30, l: 4, coach: "Freddy Johnson", league: "3-0", finish: "PACIS champions", postseason: "State runner-up (lost 50-41 to Christ School, Feb. 23, 2008)", note: "Won the Little Four holiday invitational, 51-46 over Dudley (MVP Javan Mitchell). Johnson's 700th win, Nov. 19, 2007, 67-45 over Mt. Zion" },
+  { season: "2008-09", w: 28, l: 4, coach: "Freddy Johnson", league: "2-0", finish: "PACIS champions", postseason: "Last game on MaxPreps: a loss, 57-45 to Ravenscroft in the playoffs, Feb. 27, 2009", note: "Won the Little Four holiday invitational, 57-42 over Ragsdale (MVP Jay Lewis). Johnson's 750th win, over Forsyth Country Day in the state semifinals" },
+  { season: "2009-10", w: 26, l: 8, coach: "Freddy Johnson", league: "0-4", finish: "", postseason: "Lost 82-63 to Forsyth Country Day in the playoffs, Feb. 25, 2010" },
+  { season: "2010-11", w: 26, l: 7, coach: "Freddy Johnson", league: "7-2", finish: "PACIS champions", postseason: "Lost 72-58 to Rabun Gap-Nacoochee in the playoffs, Feb. 24, 2011", note: "Coach Johnson's 800th win, Feb. 7, 2011, 67-27 over Calvary Baptist" },
+  { season: "2011-12", w: 31, l: 4, coach: "Freddy Johnson", league: "6-2", finish: "", postseason: "State runner-up (lost 64-52 to Ravenscroft, Feb. 25, 2012)", note: "Won the Pizza Hut Invitational (the Little Four), 55-50 over Northeast Guilford (MVP Jalen Ross). Win No. 819, Jan. 7, 2012, 87-47 at Providence Day, made Johnson the winningest coach in North Carolina history" },
+  { season: "2012-13", w: 34, l: 4, coach: "Freddy Johnson", league: "6-2", finish: "", postseason: "State runner-up (lost 59-49 to Wesleyan Christian Academy, Feb. 23, 2013)", note: "Won the holiday invitational (the Little Four), 66-52 over Page (MVP Reggie Dillard)" },
+  { season: "2013-14", w: 29, l: 5, coach: "Freddy Johnson", league: "8-1", finish: "PACIS champions", postseason: "State runner-up (lost 53-46 to Wesleyan Christian Academy, Feb. 22, 2014)", note: "Won the holiday invitational (the Little Four), 53-51 (OT) over Page (MVP Darius Moore)" },
+  { season: "2014-15", w: 33, l: 3, coach: "Freddy Johnson", league: "8-2", finish: "State champions", postseason: "Won the NCISAA 3A state title (44-34 over Wesleyan Christian Academy). Lost 50-34 to Montverde Academy at DICK'S Nationals in New York, April 2, 2015", note: "Won the HAECO Invitational, 67-50 over Northwest Guilford (MVP Peter Agba). Johnson's 900th win, Nov. 18, 2014. First Greensboro team invited to DICK'S Nationals (No. 7 seed). Ranked USA Today No. 17, MaxPreps No. 11, BallisLife FAB 50 No. 6" },
+  { season: "2015-16", w: 28, l: 5, coach: "Freddy Johnson", league: "7-1", finish: "PACIS champions", postseason: "Lost 51-50 to High Point Christian Academy in the playoffs, Feb. 19, 2016", note: "Won the HAECO Invitational, 81-60 over Northwest Guilford (MVP JP Moorman). Johnson's 950th win, Jan. 12, 2016, over Wesleyan Christian Academy. Ranked BallisLife FAB 50 No. 49" },
+  { season: "2016-17", w: 34, l: 4, coach: "Freddy Johnson", league: "6-0", finish: "State and PACIS champions", postseason: "Won the NCISAA 3A state title (63-60 over Wesleyan Christian Academy). At DICK'S Nationals beat IMG Academy 59-40 (March 30) and lost 72-45 to Montverde Academy (March 31)", note: "Won the HAECO Invitational, 54-36 over Northwest Guilford (MVP JP Moorman). Only North Carolina team to win a game at the national tournament (59-40 over No. 2 seed IMG Academy). Ranked USA Today No. 10, MaxPreps No. 6, BallisLife FAB 50 No. 13" },
+  { season: "2017-18", w: 27, l: 7, coach: "Freddy Johnson", league: "", finish: "State champions", postseason: "Won the NCISAA 3A state title (67-53 over Wesleyan Christian Academy). 5th at the 'Iolani Classic in Hawaii (3-1)", note: "Won the HAECO Invitational, 73-49 over Smith (MVP John Newman). Johnson's 1,000th win, in November 2017, over Vance High School. Started 12-0" },
+  { season: "2018-19", w: 30, l: 5, coach: "Freddy Johnson", league: "", finish: "State and PTAC champions", postseason: "Won the NCISAA 4A state title (67-53 over Christ School, Feb. 23, 2019)", note: "Lost the final of the HAECO Invitational to Northwest Guilford, 67-68 (OT)" },
+  { season: "2019-20", w: 31, l: 5, coach: "Freddy Johnson", league: "10-0", finish: "PTAC champions", postseason: "Lost 75-64 to Cannon School in the playoffs, Feb. 21, 2020", note: "Won the HAECO Invitational, 62-57 over Smith (MVP Brock Williams)" },
+  { season: "2020-21", w: 24, l: 6, coach: "Freddy Johnson", league: "10-0", finish: "PTAC champions", postseason: "Lost 82-78 to Cannon School in the playoffs, Feb. 23, 2021", note: "Coach Johnson's 1,100th win, Feb. 1, 2021, over Caldwell Academy. No holiday invitational was played in December 2020" },
+  { season: "2021-22", w: 32, l: 4, coach: "Freddy Johnson", league: "10-0", finish: "PTAC champions", postseason: "State runner-up in 4A (lost 71-66 to Carmel Christian, Feb. 26, 2022)", note: "Won the HAECO Invitational, 64-49 over Grimsley (MVP Jaydon Young). Beat Oak Hill Academy 55-54 on Nov. 13, 2021. Ranked MaxPreps No. 33, BallisLife FAB 50 No. 47" },
+  { season: "2022-23", w: 30, l: 5, coach: "Freddy Johnson", league: "", finish: "State and PTAC champions", postseason: "Won the NCISAA 3A state title (58-56 over Concord Academy, Feb. 25, 2023)", note: "Won the HAECO Invitational, 64-50 over Smith (MVP Jaydon Young)" },
+  { season: "2023-24", w: 24, l: 13, coach: "Freddy Johnson", league: "5-7", finish: "", postseason: "Lost 65-58 at Gaston Christian in the playoffs, Feb. 17, 2024" },
+  { season: "2024-25", w: 31, l: 5, coach: "Freddy Johnson", league: "", finish: "State and PTAC champions", postseason: "Won the NCISAA 3A state title (46-39 over Concord Academy, Feb. 22, 2025)", note: "Won the HAECO Invitational, 56-42 over Smith (MVP Addison Newkirk). Johnson's 1,200th win, Dec. 6, 2024, 66-65 over Caldwell Academy" },
+  { season: "2025-26", w: 36, l: 2, coach: "Freddy Johnson", league: "12-0", finish: "State and PTAC champions", postseason: "Won the NCISAA 3A state title (62-34 over Concord Academy, Feb. 27, 2026). Won the last 17 games. School record for wins", note: "Won the AAR Invitational, 72-43 over Wesleyan Christian Academy (MVP Micah Gunter). Most wins in school history (36). 8-2 against teams that appeared in a national ranking, with wins over Tennessee Collegiate and IMG Academy. As of March 5, 2026: MaxPreps No. 11, USA Today No. 17, BallisLife FAB 50 No. 18, Sports Illustrated No. 22" },
+];
+
+// No source prints an all time record for the program (the first six seasons have no record at all), so there
+// is no program total in big type. The head coach's own printed total is in coaches.js.
+export const programBase = null;
+
+// One line under the table on the Every Season page.
+export const seasonsNote = "Season records from 2005-06 on are from the MaxPreps season pages, the school and GreensboroSports.com. For 2011-12 to 2013-14 the school's count is one win higher than the MaxPreps pages. No season record before 2005-06 has been found: for those years the school prints only the totals by decade shown on the head coach's page.";
+
+// Older seasons game by game: none found yet. Last season is in lastSeason.js.
+export const seasonDetail = {};

@@ -251,7 +251,7 @@ export function SeasonNumbers({ kicker, title, className, posts = 2 }) {
       )}
       {stories.map((n) => (
         <a className="row" href="/news" key={n.title}>
-          <div className="row-main"><div className="label">{fmtDay(n.date, short)}</div><div className="row-title">{n.title}</div>{(n.body || [])[0] && <div className="row-meta">{whole(n.body[0])}</div>}</div>
+          <div className="row-main"><div className="label">{fmtDay(n.date, short)}</div><div className="row-title">{whole(n.title)}</div>{(n.body || [])[0] && <div className="row-meta">{whole(n.body[0])}</div>}</div>
         </a>
       ))}
     </Section>
