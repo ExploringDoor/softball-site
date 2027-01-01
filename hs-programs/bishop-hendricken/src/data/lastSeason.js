@@ -1,0 +1,41 @@
+// THE SEASON THAT JUST ENDED, game by game. Written by _work/convert.py from research/data.json.
+// Postseason games carry no site: the state history site gives none, and MaxPreps calls one team
+// "away" even on a neutral floor, so "at" would be a guess.
+export const lastSeason = {
+  season: "2025-26",
+  summary: [
+    "The Hawks went 15-12 and reached the state Final Four. They knocked La Salle out of the state tournament 70-62 on March 12, then lost the semifinal to Central 71-68 in overtime two days later, when senior Deion Ellis-Cipriano had 38 points and 12 rebounds.",
+    "On January 2 they handed Central its first loss of the season, 60-47 on the road.",
+  ],
+  honors: [],
+  leaders: [],
+  games: [
+    {"date": "2025-12-19", "opp": "New London (CT)", "us": 70, "them": 49},
+    {"date": "2025-12-28", "opp": "Neumann-Goretti (PA)", "site": "N", "us": 70, "them": 80},
+    {"date": "2026-01-02", "opp": "Central", "site": "A", "us": 60, "them": 47, "tag": "Division I", "top": "Will Cary 19", "scorers": "Will Cary 19, Michael D'Ambra 17, Deion Ellis-Cipriano 10, Jake Brock 9"},
+    {"date": "2026-01-06", "opp": "Cumberland", "us": 70, "them": 50, "tag": "Division I"},
+    {"date": "2026-01-09", "opp": "Cumberland", "us": 78, "them": 51, "tag": "Division I"},
+    {"date": "2026-01-10", "opp": "Bridgewater-Raynham (MA)", "us": 61, "them": 65},
+    {"date": "2026-01-14", "opp": "Classical", "site": "A", "us": 56, "them": 66, "tag": "Division I"},
+    {"date": "2026-01-17", "opp": "Chaminade (NY)", "site": "A", "us": 57, "them": 68},
+    {"date": "2026-01-18", "opp": "Niskayuna (NY)", "us": 49, "them": 54, "tag": "Tournament"},
+    {"date": "2026-01-20", "opp": "North Kingstown", "us": 64, "them": 48, "tag": "Division I", "top": "Deion Ellis-Cipriano 16", "scorers": "Deion Ellis-Cipriano 16, Will Cary 15, Zach Roebuck 12, Chase D'Ambra 9"},
+    {"date": "2026-01-22", "opp": "Classical", "us": 57, "them": 55, "tag": "Division I"},
+    {"date": "2026-01-28", "opp": "East Providence", "site": "A", "us": 53, "them": 65, "tag": "Division I"},
+    {"date": "2026-01-29", "opp": "Shea", "us": 44, "them": 30, "tag": "Division I"},
+    {"date": "2026-01-30", "opp": "Barrington", "us": 49, "them": 54, "tag": "Division I", "top": "Michael D'Ambra 17", "scorers": "Michael D'Ambra 17, Will Cary 13, Zach Roebuck 6, Chase D'Ambra 6, Jake Brock 4, Jaylen Reynolds 2, Isaiah Brito 1"},
+    {"date": "2026-02-01", "opp": "Wareham (MA)", "site": "A", "us": 68, "them": 79},
+    {"date": "2026-02-03", "opp": "Lincoln", "us": 51, "them": 59, "tag": "Division I", "top": "Michael D'Ambra 17", "scorers": "Michael D'Ambra 17, Izaya Carter 16"},
+    {"date": "2026-02-05", "opp": "Johnston", "site": "A", "us": 55, "them": 41, "tag": "Division I"},
+    {"date": "2026-02-09", "opp": "Smithfield", "site": "A", "us": 63, "them": 50, "tag": "Division I", "top": "Michael D'Ambra 27", "scorers": "Michael D'Ambra 27, Will Cary 12, Jake Brock 11"},
+    {"date": "2026-02-11", "opp": "East Catholic (CT)", "us": 72, "them": 81},
+    {"date": "2026-02-13", "opp": "La Salle", "site": "A", "us": 57, "them": 54, "tag": "Division I", "top": "Deion Ellis-Cipriano 20", "scorers": "Deion Ellis-Cipriano 20, Michael D'Ambra 13, Will Cary 10"},
+    {"date": "2026-02-14", "opp": "La Salle Institute (NY)", "site": "A", "us": 60, "them": 56},
+    {"date": "2026-02-16", "opp": "Portsmouth", "site": "A", "us": 58, "them": 47, "tag": "Division I"},
+    {"date": "2026-02-20", "opp": "Cumberland", "us": 60, "them": 41, "tag": "Division I playoff preliminary round", "post": true, "top": "Deion Ellis-Cipriano 22", "scorers": "Deion Ellis-Cipriano 22, Michael D'Ambra 19"},
+    {"date": "2026-02-26", "opp": "La Salle", "us": 54, "them": 61, "tag": "Division I playoff quarterfinal", "post": true},
+    {"date": "2026-03-09", "opp": "St. Raphael", "us": 76, "them": 60, "tag": "State preliminary round", "post": true},
+    {"date": "2026-03-12", "opp": "La Salle", "us": 70, "them": 62, "tag": "State quarterfinal", "post": true},
+    {"date": "2026-03-14", "opp": "Central", "us": 68, "them": 71, "tag": "State semifinal", "post": true, "top": "Deion Ellis-Cipriano 38", "scorers": "Deion Ellis-Cipriano 38 (12 rebounds)"},
+  ],
+};

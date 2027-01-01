@@ -1,0 +1,98 @@
+// PLAYER PAGES: what has been printed about this season's players.
+// No full statistics are posted anywhere for 2026-27 or 2025-26, so there are no season averages
+// here: only single game lines from Providence Journal game stories, each with its date.
+const PJ = "Providence Journal game stories";
+export const players = [
+  {
+    name: "Michael D'Ambra",
+    photo: "",
+    notes: [
+      "Reached 1,000 career points on Dec. 21, 2026 at South Kingstown. He needed 7, got there in the second quarter and finished with 20.",
+      "Scored 27 in a 63-50 win at Smithfield on Feb. 9, 2026.",
+      "Team high 17 points in the 70-67 overtime win over Classical in the 2025 state semifinal.",
+      "Scored 14 as a freshman in a 75-70 win over East Providence on Jan. 18, 2024.",
+      "Listed as committed to Babson by the New England Recruiting Report.",
+    ],
+    seasons: [],
+    log: [
+      { date: "2026-12-21", opp: "South Kingstown", site: "A", res: "W 83-38", pts: 20, note: "Passed 1,000 career points" },
+      { date: "2026-12-17", opp: "Barrington", site: "A", res: "W 52-38", pts: 13 },
+      { date: "2026-02-20", opp: "Cumberland", res: "W 60-41", pts: 19, note: "Division I playoffs" },
+      { date: "2026-02-13", opp: "La Salle", res: "W 57-54", pts: 13 },
+      { date: "2026-02-09", opp: "Smithfield", site: "A", res: "W 63-50", pts: 27 },
+      { date: "2026-02-03", opp: "Lincoln", res: "L 51-59", pts: 17, note: "13 in the first quarter" },
+      { date: "2026-01-30", opp: "Barrington", res: "L 49-54", pts: 17 },
+      { date: "2026-01-02", opp: "Central", site: "A", res: "W 60-47", pts: 17, note: "Central's first loss of the season" },
+      { date: "2025-03-15", opp: "Classical", res: "W 70-67 (OT)", pts: 17, note: "State semifinal" },
+      { date: "2024-01-18", opp: "East Providence", res: "W 75-70", pts: 14 },
+    ],
+    source: "Single game points from Providence Journal game stories. No season totals are published, so no average is shown.",
+    through: "2026-12-21",
+  },
+  {
+    name: "Zach Roebuck",
+    photo: "",
+    notes: ["Scored 12 in a 64-48 win over North Kingstown on Jan. 20, 2026."],
+    seasons: [],
+    log: [
+      { date: "2026-12-21", opp: "South Kingstown", site: "A", res: "W 83-38", pts: 10 },
+      { date: "2026-12-17", opp: "Barrington", site: "A", res: "W 52-38", pts: 8 },
+      { date: "2026-01-30", opp: "Barrington", res: "L 49-54", pts: 6 },
+      { date: "2026-01-20", opp: "North Kingstown", res: "W 64-48", pts: 12 },
+    ],
+    source: `Single game points from ${PJ}.`,
+    through: "2026-12-21",
+  },
+  {
+    name: "Chase D'Ambra",
+    photo: "",
+    notes: [],
+    seasons: [],
+    log: [
+      { date: "2026-12-17", opp: "Barrington", site: "A", res: "W 52-38", pts: 13 },
+      { date: "2026-01-30", opp: "Barrington", res: "L 49-54", pts: 6 },
+      { date: "2026-01-20", opp: "North Kingstown", res: "W 64-48", pts: 9 },
+    ],
+    source: `Single game points from ${PJ}.`,
+    through: "2026-12-17",
+  },
+  {
+    name: "Jake Brock",
+    photo: "",
+    notes: ["Made 5 of 6 free throws in the win at Barrington on Dec. 17, 2026."],
+    seasons: [],
+    log: [
+      { date: "2026-12-17", opp: "Barrington", site: "A", res: "W 52-38", pts: 9 },
+      { date: "2026-02-09", opp: "Smithfield", site: "A", res: "W 63-50", pts: 11 },
+      { date: "2026-01-30", opp: "Barrington", res: "L 49-54", pts: 4 },
+      { date: "2026-01-02", opp: "Central", site: "A", res: "W 60-47", pts: 9 },
+    ],
+    source: `Single game points from ${PJ}.`,
+    through: "2026-12-17",
+  },
+  {
+    name: "Jaylen Reynolds",
+    photo: "",
+    notes: [],
+    seasons: [],
+    log: [{ date: "2026-01-30", opp: "Barrington", res: "L 49-54", pts: 2 }],
+    source: `One game line from ${PJ}.`,
+    through: "2026-01-30",
+  },
+  {
+    name: "Isaiah Brito",
+    photo: "",
+    notes: [],
+    seasons: [],
+    log: [{ date: "2026-01-30", opp: "Barrington", res: "L 49-54", pts: 1 }],
+    source: `One game line from ${PJ}.`,
+    through: "2026-01-30",
+  },
+  {
+    name: "Jaiden Reuter",
+    photo: "",
+    notes: [],
+    seasons: [],
+    log: [],
+  },
+];
