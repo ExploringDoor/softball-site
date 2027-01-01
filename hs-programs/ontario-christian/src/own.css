@@ -1,0 +1,45 @@
+/* THIS PROGRAM'S OWN TOUCHES
+   Loaded last, so anything here wins. This is where the site gets its own hand:
+   a banner shape, a uniform trim, a different page heading, a different table.
+   Read colors from the theme names (var(--accent), var(--team) ...). No hex colors here.
+
+   Hooks that are safe to restyle:
+     .page-head, .page-head::before, .page-head::after    inner page headings, the motif, the watermark
+     .player-head, .number-tile                           top of a player page, the tile without a photo
+     .band::before                                        the motif on bands
+     .banner, .banner-in                                  championship banners: the edge and the fill
+     .banner.k1, .banner.k2, .banner.k3                   the biggest kind of title, the next, the rest
+     .kicker::before                                      the small mark in front of labels
+     .marquee, .date-cal                                  the title ticker, the calendar leaf
+     .mast, .foot, .foot::before                          top bar, footer, the big faint word in it
+     .face, .gallery figure                               faces, photos
+   The kit ships with nothing below this line. */
+
+/* ── Labels: a short gold bar in front of the small labels ── */
+.page-head::before { opacity: .5; }
+
+/* ── The story block (src/home/Signature.jsx): photo beside the words, a row of banner years ── */
+.story-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; align-items: start; margin-bottom: 30px; }
+.story-in figure { margin: 0; }
+.story-text p + p { margin-top: 12px; }
+.story-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px 16px; margin-top: 24px; padding-top: 18px; border-top: var(--rule-weight) solid var(--accent); }
+.story-year { display: grid; gap: 2px; align-content: start; align-self: flex-start; width: 98px; color: var(--ink); text-decoration: none; }
+.story-year b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: calc(40px * var(--display-scale)); line-height: .95; color: var(--accent); }
+.story-year small, .story-gap small { font-size: 13.5px; line-height: 1.25; color: var(--ink); }
+.story-gap { display: grid; gap: 6px; padding-top: 8px; }
+.story-ticks { display: flex; gap: 2px; align-items: flex-end; height: 26px; }
+.story-ticks i { width: 2px; height: 14px; background: color-mix(in srgb, var(--heading) 42%, transparent); }
+.story-ticks i:nth-child(10n) { height: 22px; }
+@media (min-width: 900px) {
+  .story-year { width: 124px; }
+  .story-in { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 44px; align-items: center; }
+  .story-ticks { gap: 3px; }
+}
+
+/* Stat leaders: three wide columns on a desktop, so a face, a name and a number fit on one line. */
+.leaders { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+
+/* Ten on the roster: two even rows of five on a desktop instead of eight and two. */
+@media (min-width: 900px) {
+  .squad.faces { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
