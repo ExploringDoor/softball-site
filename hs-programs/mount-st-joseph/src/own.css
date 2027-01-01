@@ -1,0 +1,78 @@
+/* THIS PROGRAM'S OWN TOUCHES
+   Loaded last, so anything here wins. This is where the site gets its own hand:
+   a banner shape, a uniform trim, a different page heading, a different table.
+   Read colors from the theme names (var(--accent), var(--team) ...). No hex colors here.
+
+   Hooks that are safe to restyle:
+     .page-head, .page-head::before, .page-head::after    inner page headings, the motif, the watermark
+     .player-head, .number-tile                           top of a player page, the tile without a photo
+     .band::before                                        the motif on bands
+     .banner, .banner-in                                  championship banners: the edge and the fill
+     .banner.k1, .banner.k2, .banner.k3                   the biggest kind of title, the next, the rest
+     .kicker::before                                      the small mark in front of labels
+     .marquee, .date-cal                                  the title ticker, the calendar leaf
+     .mast, .foot, .foot::before                          top bar, footer, the big faint word in it
+     .face, .gallery figure                               faces, photos
+   The kit ships with nothing below this line. */
+
+/* ── Mount Saint Joseph ───────────────────────────────────────
+   No logo file may be used, so nothing stands where a logo would: the name is the mark. */
+
+/* Top bar: the name alone. */
+.mast .brand b { font-size: calc(30px * var(--display-scale)); letter-spacing: .2px; }
+.mast .brand span { color: var(--accent); letter-spacing: 1.4px; }
+@media (max-width: 420px) { .mast .brand b { font-size: calc(24px * var(--display-scale)); } }
+
+/* Our own tile in a game row: the initials on the school purple, like an opponent's tile. */
+.mono.ours { background: var(--team); color: var(--on-team); box-shadow: inset 0 0 0 1px var(--edge); }
+.garment-type { fill: var(--on-team); font-family: var(--font-display); font-weight: 600; letter-spacing: .5px; }
+.garment.tone-spark .garment-type { fill: var(--on-spark); }
+
+/* Inner page headings: a purple field with a cream rule under the words. */
+.page-head .wrap { position: relative; }
+.page-head .page-words::after { content: ""; display: block; width: 72px; height: 3px; margin-top: 18px; background: var(--accent); }
+.player-head .page-words::after { display: none; }
+
+/* The footer: the name in type where a logo would sit. */
+.foot-id p b { display: block; margin-bottom: 4px; font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case); font-size: calc(22px * var(--display-scale)); line-height: 1.05; }
+
+/* Head coach wins (src/home/Signature.jsx). */
+.cw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.cw .big { margin: 14px 0 18px; font-size: calc(clamp(120px, 15vw, 210px) * var(--display-scale)); line-height: .9; letter-spacing: -1px; }
+.cw .h2 { max-width: 12em; }
+.cw-asof { margin: 12px 0 18px; font-size: 18px; line-height: 1.45; color: var(--ink); }
+.cw .bar { height: 14px; }
+.cw .btn-row { margin-top: 22px; }
+.cw-list .rows { border-top: var(--rule-weight) solid var(--accent); }
+.cw-list .row { align-items: center; }
+.cw-list .src { margin-top: 14px; }
+@media (max-width: 900px) { .cw { grid-template-columns: minmax(0, 1fr); gap: 34px; } .cw .big { font-size: calc(clamp(112px, 34vw, 170px) * var(--display-scale)); } }
+
+/* The record against each league opponent (src/home/LeagueBlock.jsx). */
+.series-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; border-top: var(--rule-weight) solid var(--accent); }
+.series-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; align-items: baseline; padding: 14px 0 15px; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
+.series-row b { font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case); font-size: calc(21px * var(--display-scale)); line-height: 1.15; color: var(--heading); }
+.series-row span { font-family: var(--font-display); font-weight: var(--display-weight); font-size: calc(21px * var(--display-scale)); font-variant-numeric: tabular-nums; color: var(--heading); }
+.series-row i { grid-column: 1 / -1; display: block; height: 5px; background: var(--track); }
+.series-row em { display: block; height: 100%; background: var(--accent); transform-origin: left center; transform: scaleX(var(--p, 0)); }
+a.series-row:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+@media (max-width: 760px) { .series-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* A tournament game nobody printed a date for. */
+.row-date > span:only-child { font-size: 11px; line-height: 1.2; letter-spacing: .6px; }
+
+/* Head to head: both tiles start on one line, however long a name runs. */
+.versus { align-items: start; }
+.versus-mid { align-self: center; }
+
+/* Coach page: one bar a season. */
+.wins-chart { display: flex; align-items: flex-end; gap: 3px; height: 220px; border-bottom: 2px solid var(--heading); }
+.wc-bar { position: relative; flex: 1 1 0; min-width: 0; height: calc(var(--h) * 100%); background: color-mix(in srgb, var(--accent) 42%, var(--bg)); }
+.wc-bar.title { background: var(--accent); }
+.wc-bar.now { background: none; box-shadow: inset 0 0 0 2px var(--accent); }
+.wc-axis { display: flex; justify-content: space-between; margin-top: 6px; font-family: var(--font-label); font-size: 13px; letter-spacing: .6px; color: var(--muted); }
+@media (max-width: 560px) { .wins-chart { gap: 2px; height: 170px; } }
+.cw-hit { margin: 0 0 16px; font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case); font-size: calc(24px * var(--display-scale)); line-height: 1.15; color: var(--accent); }
+
+/* The pros: the league as a small label under the name (src/pages/NextLevelPage.jsx). */
+.alum-league { margin: 3px 0 4px; font-size: 12.5px; color: var(--muted); }
