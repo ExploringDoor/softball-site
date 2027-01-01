@@ -1,0 +1,19 @@
+// Support and boosters: a short list of ways to help. Each one leads to the page that does it.
+import { site } from "../data/site";
+import { supportWays } from "../data/sponsors";
+import { PageHead, Section, Empty, Go, More } from "../shared/ui";
+import { fill } from "../lib/derive";
+
+export default function SupportPage() {
+  return (
+    <>
+      <PageHead id="support" kicker={site.sport} title={fill("Support the {mascot}")} sub={`Here is how to help ${site.name} ${site.sport}.`} />
+      <Section>
+        {supportWays.length === 0 ? <Empty title="Ways to help post here">They will be listed here.</Empty> : (
+          <div className="lines">{supportWays.map((w) => <Go to={w.to || "/contact"} className="line" key={w.title}><h2 className="h2">{w.title}</h2><p>{w.text}</p></Go>)}</div>
+        )}
+      </Section>
+      <More items={[["Sponsors", "/sponsors"], ["Team store", "/store"], ["Summer camps", "/camps"], ["Contact", "/contact"]]} />
+    </>
+  );
+}
