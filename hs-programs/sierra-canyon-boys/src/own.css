@@ -1,0 +1,72 @@
+/* THIS PROGRAM'S OWN TOUCHES
+   Loaded last, so anything here wins. This is where the site gets its own hand:
+   a banner shape, a uniform trim, a different page heading, a different table.
+   Read colors from the theme names (var(--accent), var(--team) ...). No hex colors here.
+
+   Hooks that are safe to restyle:
+     .page-head, .page-head::before, .page-head::after    inner page headings, the motif, the watermark
+     .player-head, .number-tile                           top of a player page, the tile without a photo
+     .band::before                                        the motif on bands
+     .banner, .banner-in                                  championship banners: the edge and the fill
+     .banner.k1, .banner.k2, .banner.k3                   the biggest kind of title, the next, the rest
+     .kicker::before                                      the small mark in front of labels
+     .marquee, .date-cal                                  the title ticker, the calendar leaf
+     .mast, .foot, .foot::before                          top bar, footer, the big faint word in it
+     .face, .gallery figure                               faces, photos
+   A face is never drawn wider than its file: the kit caps it at the file's real width. Resize one
+   with its own size, never with width:   .coach-block .face { --face: 200px; }
+   The kit ships with nothing below this line. */
+
+/* ── Five state finals (home/Signature.jsx) ── */
+.finals-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px 40px; align-items: start; }
+.finals-tbl td small { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); font-weight: 400; }
+.finals-tbl td b { color: var(--heading); }
+.finals-tbl td.strong { font-family: var(--font-display); font-size: 21px; }
+.finals-off { margin: 4px 0 14px; padding: 12px 0 12px 14px; border-left: 3px solid var(--accent); color: var(--ink); line-height: 1.5; }
+.finals-off b { font-family: var(--font-display); font-size: 19px; color: var(--heading); margin-right: 6px; }
+.finals-side .src { margin-bottom: 16px; }
+.finals-photos { margin-top: 28px; }
+@media (max-width: 900px) { .finals-grid { grid-template-columns: minmax(0, 1fr); } .finals-off { margin-top: 12px; } .finals-photos { margin-top: 22px; } }
+
+/* ── The head coach and his count (home/CoachCount.jsx) ── */
+.count-grid { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 34px; align-items: start; }
+.count-grid.no-photo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.count-printed { display: flex; align-items: center; gap: 18px; padding-bottom: 14px; border-bottom: var(--rule-weight) solid var(--accent); }
+.count-printed .big { font-family: var(--font-display); font-weight: var(--display-weight); font-size: calc(clamp(74px, 9vw, 120px) * var(--display-scale)); line-height: .9; color: var(--heading); }
+.count-printed p { font-size: 16px; line-height: 1.45; color: var(--ink); max-width: 22em; }
+.count-printed p b { display: block; font-family: var(--font-label); text-transform: var(--label-case); letter-spacing: var(--label-tracking); font-size: 13.5px; color: var(--accent); }
+.count-how { margin-top: 14px; font-size: 18px; line-height: 1.5; color: var(--ink); }
+.count-how b { color: var(--heading); }
+.coach-count.on-page { margin-top: 20px; }
+.count-here { margin: 14px 0 18px; font-size: 16px; line-height: 1.5; color: var(--ink); }
+@media (max-width: 900px) { .count-grid, .count-grid.no-photo { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
+
+/* ── The run of wins: one small line ── */
+.run-line { padding-top: 0; padding-bottom: 18px; }
+.run-line .src { margin: 0; }
+
+/* A player with no published number: initials in the tile, small enough to stay inside it. */
+.number-tile.no-num b { font-size: calc(var(--tile) * .46 * var(--display-scale)); line-height: 1; }
+
+/* Between a phone and a desktop the next game row is tight: the opponent's name gets a smaller size and the
+   team's own logo steps aside, so a long name wraps between words and never inside one. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .next-opp b { font-size: calc(clamp(24px, 2.9vw, 34px) * var(--display-scale)); }
+  .next-vs { gap: 12px; padding-left: 22px; }
+  .next-vs .us-logo { height: 58px; max-width: 70px; }
+}
+
+/* The crest file is 316px wide: the faint one in the page heads stays under that. */
+.page-head::after { width: 300px; height: 300px; right: -22px; }
+
+/* All Time Greats: some rows have a face and some do not, so the honors column keeps one width in all of them. */
+@media (min-width: 761px) {
+  .great { grid-template-columns: auto minmax(0, 1fr) calc((100% - 28px) * .42); }
+  .great.no-face { grid-template-columns: minmax(0, 1fr) calc((100% - 28px) * .42); }
+}
+
+/* The coach page has no photo of him: on a wide screen his four paragraphs stand in two columns, not in half a page. */
+@media (min-width: 901px) {
+  .coach-count.on-page ~ .lead-in { max-width: none; columns: 2; column-gap: 44px; }
+  .coach-count.on-page ~ .lead-in p { break-inside: avoid; }
+}

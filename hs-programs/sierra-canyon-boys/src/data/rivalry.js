@@ -1,0 +1,87 @@
+// HEAD TO HEAD. Every record here was counted from the MaxPreps season pages that were read (full game lists from
+// 2014-15 and 2016-17 on): no source prints a series record, so none carries a source and none stands in big type.
+// Written by _work/gen.py from research/data.json (rivalries[]). Scores list Sierra Canyon first.
+export const series = [
+  {opp: "Harvard-Westlake", w: 6, l: 4, what: "From 2019-20 through 2025-26", rival: true, note: "Three meetings in 2026, all won by Sierra Canyon, two of them for titles: the CIF-SS Open Division final and the regional final.",
+    meetings: [
+      {date: "2026-03-10", us: 63, them: 57},
+      {date: "2026-02-28", us: 59, them: 53},
+      {date: "2026-01-21", us: 55, them: 47},
+      {date: "2025-01-28", us: 52, them: 63},
+      {date: "2024-02-13", us: 38, them: 72},
+      {date: "2024-01-19", us: 74, them: 68},
+      {date: "2023-01-20", us: 52, them: 72},
+      {date: "2022-03-05", us: 72, them: 55},
+      {date: "2022-02-18", us: 60, them: 63},
+      {date: "2020-03-07", us: 75, them: 65},
+    ]},
+  {opp: "Notre Dame (Sherman Oaks)", w: 5, l: 5, what: "From 2021-22 through 2025-26", rival: true, note: "Sierra Canyon has won four of the five meetings since March 2023, the 81-75 comeback of January 26, 2024 among them.",
+    meetings: [
+      {date: "2026-02-24", us: 70, them: 46},
+      {date: "2026-01-09", us: 78, them: 74},
+      {date: "2025-02-04", us: 72, them: 83},
+      {date: "2025-02-01", us: 63, them: 54},
+      {date: "2024-01-26", us: 81, them: 75},
+      {date: "2023-03-07", us: 61, them: 80},
+      {date: "2023-02-17", us: 53, them: 70},
+      {date: "2023-02-01", us: 61, them: 88},
+      {date: "2023-01-27", us: 62, them: 66},
+      {date: "2022-02-11", us: 89, them: 70},
+    ]},
+  {opp: "Mater Dei", w: 5, l: 1, what: "Since 2017-18, through Dec. 22, 2026", rival: true, note: "Two CIF-SS Open Division finals and a regional final in three years, 2018 to 2020.",
+    meetings: [
+      {date: "2026-12-22", us: 85, them: 68},
+      {date: "2022-02-15", us: 60, them: 53},
+      {date: "2020-02-28", us: 59, them: 48},
+      {date: "2019-03-05", us: 83, them: 73},
+      {date: "2019-02-08", us: 71, them: 61},
+      {date: "2018-03-02", us: 53, them: 55},
+    ]},
+  {opp: "Etiwanda", w: 7, l: 2, what: "From 2014-15 through 2022-23", note: "Two regional finals, both won by three points or fewer.",
+    meetings: [
+      {date: "2023-03-02", us: 61, them: 55},
+      {date: "2021-06-17", us: 76, them: 82},
+      {date: "2021-06-04", us: 82, them: 76},
+      {date: "2020-03-10", us: 63, them: 61},
+      {date: "2020-02-21", us: 73, them: 62},
+      {date: "2019-12-28", us: 57, them: 53},
+      {date: "2018-03-17", us: 58, them: 55},
+      {date: "2015-02-25", us: 60, them: 65},
+      {date: "2014-12-29", us: 72, them: 53},
+    ]},
+  {opp: "Bishop Montgomery", w: 6, l: 3, what: "From 2013-14 through 2022-23",
+    meetings: [
+      {date: "2023-03-04", us: 64, them: 47},
+      {date: "2023-02-14", us: 49, them: 51},
+      {date: "2019-02-23", us: 64, them: 57},
+      {date: "2018-03-13", us: 72, them: 70},
+      {date: "2018-02-24", us: 77, them: 74, ot: 2},
+      {date: "2018-01-05", us: 62, them: 65},
+      {date: "2017-02-24", us: 63, them: 70},
+      {date: "2016-02-26", us: 78, them: 69},
+      {date: "2014-03-07", us: 66, them: 62},
+    ]},
+  {opp: "Centennial (Corona)", w: 4, l: 3, what: "From 2018-19 through 2024-25",
+    meetings: [
+      {date: "2025-03-04", us: 73, them: 48},
+      {date: "2024-02-16", us: 61, them: 55},
+      {date: "2023-02-10", us: 63, them: 68},
+      {date: "2022-03-08", us: 59, them: 83},
+      {date: "2021-06-11", won: false},
+      {date: "2019-02-15", us: 75, them: 58},
+      {date: "2018-12-04", us: 83, them: 67},
+    ]},
+  {opp: "Sheldon", w: 2, l: 0, what: "In state finals", note: "Two state finals, 2018 and 2019. A third straight final against Sheldon, in 2020, was cancelled.",
+    meetings: [
+      {date: "2019-03-09", us: 76, them: 52},
+      {date: "2018-03-24", us: 75, them: 62},
+    ]},
+  {opp: "Salesian", w: 1, l: 1, what: "In 2009 and 2026", note: "A 52-27 loss on December 26, 2009, in the program's fourth season on record. A 78-70 win for the state title sixteen years later.",
+    meetings: [
+      {date: "2026-03-14", us: 78, them: 70},
+      {date: "2009-12-26", us: 27, them: 52},
+    ]},
+];
+
+export const seriesSub = "Eight opponents Sierra Canyon keeps meeting in February and March.";
+export const seriesNote = "Counted here from the MaxPreps season pages, 2013-14 on, plus one 2009 game. Not all time records: no source prints one. The June 11, 2021 final against Centennial is counted as a loss without a score because two sources print two scores";
